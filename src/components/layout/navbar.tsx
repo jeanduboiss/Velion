@@ -18,12 +18,15 @@ const navLinks = [
     { key: "reviews", href: "/nosotros" },
 ]
 
+const SCROLL_THRESHOLD_SHRINK = 50
+const SCROLL_THRESHOLD_EXPAND = 25
+
 export function Navbar() {
     const [scrolled, setScrolled] = useState(false)
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const t = useTranslations("Navbar")
     const params = useParams()
-    const locale = params?.locale || "es"
+    const locale = (params?.locale as string) || "es"
 
     useEffect(() => {
         let ticking = false
@@ -32,7 +35,7 @@ export function Navbar() {
             ticking = true
             requestAnimationFrame(() => {
                 const y = window.scrollY
-                setScrolled((prev) => (y > 50 ? true : y < 25 ? false : prev))
+                setScrolled((prev) => (y > SCROLL_THRESHOLD_SHRINK ? true : y < SCROLL_THRESHOLD_EXPAND ? false : prev))
                 ticking = false
             })
         }

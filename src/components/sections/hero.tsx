@@ -6,11 +6,14 @@ import { Button } from "@/components/ui/button"
 import { useRef } from "react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
+import { useParams } from "next/navigation"
 
 export function Hero() {
     const containerRef = useRef<HTMLDivElement>(null)
     const { scrollY } = useScroll()
     const t = useTranslations("Hero")
+    const params = useParams()
+    const locale = (params?.locale as string) || "es"
 
     // Parallax y opacidad: VELION se desvanece hasta nivel visible y no desaparece (rango amplio para móvil/tablet)
     const textY = useTransform(scrollY, [0, 500], [0, 120])
@@ -90,7 +93,7 @@ export function Hero() {
                                 {t('startProject')}
                             </Button>
                             <Link
-                                href="/works"
+                                href={`/${locale}/proyectos`}
                                 className="text-foreground text-base font-medium hover:text-foreground/80 transition-colors"
                             >
                                 {t('explorePortfolio')}

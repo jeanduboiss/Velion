@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
+/** Proveedor de scroll suave (Lenis) sincronizado con GSAP ScrollTrigger. Limpia correctamente en unmount. */
 export function LenisProvider({ children }: { children: React.ReactNode }) {
     const lenisRef = useRef<Lenis | null>(null)
 
@@ -47,8 +48,12 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
             window.clearTimeout(refreshTimeout)
             window.removeEventListener("resize", onResize)
             gsap.ticker.remove(onTicker)
-            ScrollTrigger.clearScrollProxy()
+            // clearScrollProxy existe en runtime; tipos de GSAP pueden no declararlo
+            if ("clearScrollProxy" in ScrollTrigger && typeof (ScrollTrigger as { clearScrollProxy?: () => void }).clearScrollProxy === "function") {
+                (ScrollTrigger as { clearScrollProxy: () => void }).clearScrollProxy()
+            }
             lenis.destroy()
+            lenisRef.current = null
         }
     }, [])
 
