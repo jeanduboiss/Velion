@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" preserveAspectRatio="xMidYMid">
+  <defs>
+    <linearGradient id="a" x1="58.972%" x2="37.191%" y1="7.411%" y2="103.762%">
+      <stop offset="0%" stop-color="#114A8B"/>
+      <stop offset="100%" stop-color="#0669BC"/>
+    </linearGradient>
+    <linearGradient id="b" x1="59.719%" x2="52.691%" y1="52.312%" y2="54.531%">
+      <stop offset="0%" stop-opacity=".3"/>
+      <stop offset="7.1%" stop-opacity=".2"/>
+      <stop offset="32.1%" stop-opacity=".1"/>
+      <stop offset="62.3%" stop-opacity=".05"/>
+      <stop offset="100%" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="c" x1="37.279%" x2="62.473%" y1="3.853%" y2="99.873%">
+      <stop offset="0%" stop-color="#3CCBF4"/>
+      <stop offset="100%" stop-color="#2892DF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#a)" d="M85.343 107.736L126.006.136h75.103L85.343 107.736z"/>
+  <path fill="#0078D4" d="M195.423 156.668c-9.573 0-18.906-2.533-27.134-7.338l-87.875-51.37a50.092 50.092 0 0 1-19.121-19.91L0 193.227l66.084 52.3c9.197 7.286 20.722 11.185 32.56 11.018h94.924l-.02-99.856-.125-.02z"/>
+  <path fill="url(#b)" d="M201.11 156.668h-.02l-.02-99.856L85.343 107.736l-4.636 5.756 19.936 11.56 87.875 51.37c8.228 4.806 17.56 7.338 27.133 7.338l-.124-27.092h-14.417z"/>
+  <path fill="url(#c)" d="M98.644 0C76.502 0 56.33 13.75 47.656 35.292L1.076 148.187a50.092 50.092 0 0 0 4.553 41.91l56.665-82.401L85.343 56.812 126.006.136 98.644 0z"/>
+</svg>

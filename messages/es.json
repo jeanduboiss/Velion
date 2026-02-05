@@ -1,0 +1,65 @@
+{
+    "Navbar": {
+        "services": "Servicios",
+        "works": "Proyectos",
+        "reviews": "Nosotros",
+        "bookCall": "Agendar llamada"
+    },
+    "Hero": {
+        "title": "Ingeniería de Autoridad<br></br><span>Digital de Alto Rendimiento.</span>",
+        "subtext": "Construimos arquitecturas escalables y software de misión crítica. Elevamos tu visión con ingeniería de élite, eliminando la deuda técnica desde el primer commit.",
+        "startProject": "Iniciar Proyecto",
+        "explorePortfolio": "Explorar Portafolio"
+    },
+    "Services": {
+        "title": "Soluciones Core",
+        "subtitle": "Ingeniería de software a medida para cada etapa de tu crecimiento.",
+        "items": {
+            "uxui": {
+                "title": "Diseño UX/UI",
+                "description": "Creamos interfaces intuitivas y estéticamente agradables para una experiencia sin fricción. Combinamos creatividad y usabilidad para diseñar productos que enamoran."
+            },
+            "branding": {
+                "title": "Branding e Identidad",
+                "description": "Tu marca es tu historia. Desarrollamos identidades poderosas que resuenan, inspiran y te diferencian del mercado."
+            },
+            "development": {
+                "title": "Desarrollo",
+                "description": "Desde sitios web y apps móviles hasta complejos ERPs y plataformas SaaS. Construimos software escalable para cualquier necesidad."
+            },
+            "marketing": {
+                "title": "Marketing Digital",
+                "description": "Desde SEO hasta gestión de comunidades, creamos campañas basadas en datos que conectan con tu audiencia y generan resultados medibles."
+            }
+        }
+    },
+    "home": {
+        "empathy": {
+            "sectionTitle": "Por qué las mejores marcas confían en nosotros",
+            "labels": {
+                "performance": "RENDIMIENTO CRÍTICO",
+                "techDebt": "DEUDA TÉCNICA",
+                "scalability": "ESCALABILIDAD",
+                "security": "SEGURIDAD Y CUMPLIMIENTO"
+            },
+            "points": {
+                "performance": {
+                    "title": "Rendimiento Crítico",
+                    "description": "Software obsoleto o lento que frena tu operación. Optimizamos y modernizamos tu stack para que responda bajo demanda."
+                },
+                "techDebt": {
+                    "title": "Deuda Técnica",
+                    "description": "Código heredado y soluciones parcheadas que no escalan. Reducimos la deuda y construimos bases sólidas desde el primer commit."
+                },
+                "scalability": {
+                    "title": "Escalabilidad",
+                    "description": "Falta de escalabilidad técnica cuando el negocio crece. Diseñamos arquitecturas que crecen contigo sin colapsar."
+                },
+                "security": {
+                    "title": "Seguridad y Cumplimiento",
+                    "description": "Riesgos de seguridad y normativas que exigen trazabilidad. Implementamos buenas prácticas, auditoría y cumplimiento desde el diseño."
+                }
+            }
+        }
+    }
+}

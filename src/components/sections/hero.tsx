@@ -1,0 +1,105 @@
+"use client"
+
+import Image from "next/image"
+import { motion, useScroll, useTransform } from "framer-motion"
+import { Button } from "@/components/ui/button"
+import { useRef } from "react"
+import Link from "next/link"
+import { useTranslations } from "next-intl"
+
+export function Hero() {
+    const containerRef = useRef<HTMLDivElement>(null)
+    const { scrollY } = useScroll()
+    const t = useTranslations("Hero")
+
+    // Parallax y opacidad: VELION se desvanece hasta nivel visible y no desaparece (rango amplio para móvil/tablet)
+    const textY = useTransform(scrollY, [0, 500], [0, 120])
+    const opacity = useTransform(scrollY, [0, 500], [1, 0.25])
+
+    return (
+        <section
+            ref={containerRef}
+            className="relative w-full flex min-h-[100dvh] items-center overflow-hidden bg-background sm:min-h-[700px] lg:min-h-[900px] lg:h-screen"
+        >
+            {/* 1. Background Image */}
+            <div className="absolute inset-0 z-0">
+                <Image
+                    src="/assets/images/Fondo.png"
+                    alt="Velion Background"
+                    fill
+                    className="object-cover object-center opacity-80 dark:opacity-80 opacity-20"
+                    priority
+                    quality={100}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+            </div>
+
+            {/* 2. VELION: siempre visible en viewport (móvil/tablet/desktop), desvanecido al hacer scroll */}
+            <motion.div
+                style={{ y: textY, opacity }}
+                className="absolute bottom-0 left-0 right-0 z-10 flex w-full justify-center pointer-events-none select-none sm:bottom-[-1%] md:bottom-[-2%] lg:bottom-[-4%]"
+            >
+                <span
+                    className="font-title text-[22vw] font-bold leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-foreground/20 to-transparent mix-blend-overlay sm:text-[24vw]"
+                    style={{ letterSpacing: "-0.04em" }}
+                >
+                    VELION
+                </span>
+            </motion.div>
+
+            {/* 3. Main Content: mismo layout premium en móvil (espaciado y jerarquía) */}
+            <div className="relative z-20 container mx-auto w-full flex-1 px-5 py-16 sm:px-8 sm:py-20 md:px-12 md:pb-32 lg:flex lg:h-full lg:flex-col lg:justify-center lg:pb-56">
+                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
+
+                    {/* Columna Izquierda: Título Principal — misma jerarquía en móvil y desktop */}
+                    <div className="lg:col-span-7 flex flex-col">
+                        <motion.h1
+                            initial={{ opacity: 0, y: 50 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                            className="text-4xl font-medium leading-[1.12] tracking-tight text-foreground font-title sm:text-5xl md:text-6xl lg:text-7xl"
+                            style={{ letterSpacing: "-0.04em" }}
+                        >
+                            {t.rich('title', {
+                                br: () => <br />,
+                                span: (chunks) => <span className="text-foreground/90">{chunks}</span>
+                            })}
+                        </motion.h1>
+                    </div>
+
+                    {/* Columna Derecha: Descripción + CTAs — espaciado premium en móvil */}
+                    <div className="lg:col-span-5 flex flex-col gap-6 sm:gap-8 pb-2">
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+                            className="max-w-md text-base font-light leading-relaxed text-foreground/70 font-sans sm:text-lg md:text-xl"
+                        >
+                            {t('subtext')}
+                        </motion.p>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+                            className="flex flex-wrap items-center gap-4 sm:gap-6"
+                        >
+                            <Button
+                                className="bg-foreground text-background hover:bg-foreground/90 h-12 rounded-full px-6 text-base font-medium transition-transform hover:scale-105 sm:px-8"
+                            >
+                                {t('startProject')}
+                            </Button>
+                            <Link
+                                href="/works"
+                                className="text-foreground text-base font-medium hover:text-foreground/80 transition-colors"
+                            >
+                                {t('explorePortfolio')}
+                            </Link>
+                        </motion.div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    )
+}

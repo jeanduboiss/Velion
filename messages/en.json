@@ -1,0 +1,65 @@
+{
+    "Navbar": {
+        "services": "Services",
+        "works": "Works",
+        "reviews": "About Us",
+        "bookCall": "Book a call"
+    },
+    "Hero": {
+        "title": "High-Performance<br></br><span>Digital Authority Engineering.</span>",
+        "subtext": "We build scalable architectures and mission-critical software. Elevating your vision with elite engineering, eliminating technical debt from the first commit.",
+        "startProject": "Start Project",
+        "explorePortfolio": "Explore Portfolio"
+    },
+    "Services": {
+        "title": "Core Solutions",
+        "subtitle": "Custom software engineering for every stage of your growth.",
+        "items": {
+            "uxui": {
+                "title": "UX/UI Design",
+                "description": "Creating intuitive and aesthetically pleasing user interfaces that offer a frictionless experience. We combine creativity with usability to design experiences users love."
+            },
+            "branding": {
+                "title": "Branding and Identity",
+                "description": "Your brand is your story. We develop powerful brand identities that resonate, inspire, and differentiate."
+            },
+            "development": {
+                "title": "Development",
+                "description": "From websites and mobile apps to complex ERPs and SaaS platforms. We build scalable software for every need."
+            },
+            "marketing": {
+                "title": "Marketing",
+                "description": "From SEO to social media management, we create data-driven campaigns that connect with your audience and deliver measurable results."
+            }
+        }
+    },
+    "home": {
+        "empathy": {
+            "sectionTitle": "Why top brands trust us",
+            "labels": {
+                "performance": "CRITICAL PERFORMANCE",
+                "techDebt": "TECHNICAL DEBT",
+                "scalability": "SCALABILITY",
+                "security": "SECURITY & COMPLIANCE"
+            },
+            "points": {
+                "performance": {
+                    "title": "Critical Performance",
+                    "description": "Outdated or slow software holding your operation back. We optimize and modernize your stack so it performs under demand."
+                },
+                "techDebt": {
+                    "title": "Technical Debt",
+                    "description": "Legacy code and patched solutions that don't scale. We reduce debt and build solid foundations from the first commit."
+                },
+                "scalability": {
+                    "title": "Scalability",
+                    "description": "Lack of technical scalability when the business grows. We design architectures that grow with you without collapsing."
+                },
+                "security": {
+                    "title": "Security & Compliance",
+                    "description": "Security risks and regulations that require traceability. We implement best practices, auditing and compliance from the design stage."
+                }
+            }
+        }
+    }
+}
