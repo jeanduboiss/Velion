@@ -1,0 +1,6 @@
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#0f1219"/>
+  <rect x="50" y="50" width="1100" height="700" fill="#1c171e" stroke="#ffffff" stroke-width="2" stroke-opacity="0.1"/>
+  <text x="50%" y="50%" font-family="Arial, sans-serif" font-size="42" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">Fitness App</text>
+  <text x="50%" y="58%" font-family="Arial, sans-serif" font-size="20" fill="#67a0c1" text-anchor="middle" dominant-baseline="middle">Screenshot Placeholder</text>
+</svg>

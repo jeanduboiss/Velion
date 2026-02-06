@@ -33,6 +33,10 @@
             }
         }
     },
+    "Projects": {
+        "title": "Proyectos Destacados",
+        "subtitle": "Soluciones de software que transforman negocios. Cada proyecto es una historia de ingeniería de alto nivel."
+    },
     "home": {
         "empathy": {
             "sectionTitle": "Por qué las mejores marcas confían en nosotros",

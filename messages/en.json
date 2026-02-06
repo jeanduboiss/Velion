@@ -33,6 +33,10 @@
             }
         }
     },
+    "Projects": {
+        "title": "Featured Projects",
+        "subtitle": "Software solutions that transform businesses. Every project is a story of elite engineering."
+    },
     "home": {
         "empathy": {
             "sectionTitle": "Why top brands trust us",
