@@ -30,16 +30,36 @@ export function Hero() {
                     src="/assets/images/Fondo.png"
                     alt="Velion Background"
                     fill
-                    className="object-cover object-center opacity-80 dark:opacity-80 opacity-20"
+                    className="object-cover object-center opacity-80 dark:opacity-80 opacity-20 scale-x-[-1]"
                     priority
                     quality={100}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-                {/* Gradiente que sale de la última parte de VELION y se funde con el blanco */}
+                {/* Overlay suave sin bandas: muchos pasos para transición imperceptible */}
                 <div
-                    className="absolute bottom-0 left-0 right-0 z-[1] h-[20vh] min-h-[100px] max-h-[180px] pointer-events-none"
+                    className="absolute inset-0 z-0 pointer-events-none"
                     style={{
-                        background: "linear-gradient(to top, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.35) 40%, transparent 65%, transparent 100%)",
+                        background: "linear-gradient(to top, rgba(28,23,30,0.72) 0%, rgba(28,23,30,0.58) 8%, rgba(28,23,30,0.42) 18%, rgba(28,23,30,0.28) 30%, rgba(28,23,30,0.16) 45%, rgba(28,23,30,0.08) 60%, rgba(28,23,30,0.03) 78%, transparent 100%)",
+                    }}
+                    aria-hidden
+                />
+                {/* Transición imperceptible al blanco: degradado muy suave, sin líneas visibles */}
+                <div
+                    className="absolute bottom-0 left-0 right-0 z-[1] h-[22vh] min-h-[140px] max-h-[200px] pointer-events-none"
+                    style={{
+                        background: [
+                            "linear-gradient(to top",
+                            "rgb(255,255,255) 0%",
+                            "rgba(255,255,255,0.995) 4%",
+                            "rgba(254,253,253,0.97) 10%",
+                            "rgba(252,251,251,0.92) 18%",
+                            "rgba(250,249,249,0.82) 28%",
+                            "rgba(247,246,246,0.68) 40%",
+                            "rgba(243,242,242,0.5) 52%",
+                            "rgba(238,237,237,0.32) 65%",
+                            "rgba(232,231,231,0.18) 78%",
+                            "rgba(225,224,224,0.08) 90%",
+                            "transparent 100%)",
+                        ].join(", "),
                     }}
                     aria-hidden
                 />
