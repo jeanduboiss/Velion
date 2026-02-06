@@ -20,7 +20,10 @@ export function Empathy() {
 
     return (
         <section
-            className="relative w-full bg-background py-16 sm:py-20 md:py-24 lg:py-32"
+            className="relative w-full py-16 sm:py-20 md:py-24 lg:py-32"
+            style={{
+                background: "linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.98) 8%, rgba(250,248,252,0.95) 18%, transparent 42%, rgba(28,23,30,0.4) 70%, rgba(28,23,30,0.85) 100%)",
+            }}
             aria-labelledby="empathy-heading"
         >
             <div className="absolute inset-0 z-0">
@@ -28,24 +31,24 @@ export function Empathy() {
                     src="/assets/images/Fondo.png"
                     alt=""
                     fill
-                    className="object-cover object-center opacity-80"
+                    className="object-cover object-center opacity-70"
                     sizes="100vw"
                     unoptimized={false}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/30" />
-                <div
-                    className="absolute left-0 right-0 top-0 z-[1] h-[28vh] min-h-[140px] sm:min-h-[160px]"
-                    style={{
-                        background:
-                            "linear-gradient(to bottom, var(--background) 0%, var(--background) 20%, transparent 100%)",
-                    }}
-                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1c171e] via-[#1c171e]/60 to-transparent" />
             </div>
+            <div
+                className="absolute left-0 right-0 top-0 z-[1] h-[38vh] min-h-[200px] sm:min-h-[220px] pointer-events-none"
+                style={{
+                    background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0.97) 25%, rgba(255,255,255,0) 100%)",
+                }}
+                aria-hidden
+            />
 
             <div className="relative z-10 container mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
                 <h2
                     id="empathy-heading"
-                    className="font-title text-2xl font-normal tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl"
+                    className="font-title text-2xl font-normal tracking-tight text-zinc-900 sm:text-3xl md:text-4xl lg:text-5xl"
                     style={{ letterSpacing: "-0.04em" }}
                 >
                     {t("sectionTitle")}

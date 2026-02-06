@@ -12,13 +12,13 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
     children,
-    params
+    params,
 }: {
     children: React.ReactNode
     params: Promise<{ locale: string }>
 }) {
-    const { locale } = await params;
-    const messages = await getMessages();
+    const { locale } = await params
+    const messages = (await getMessages()) ?? {}
 
     return (
         <html lang={locale} suppressHydrationWarning>

@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
 import { LanguageSwitcher } from "./language-switcher"
-import { ThemeToggle } from "./theme-toggle"
 
 const navLinks = [
     { key: "services", href: "/servicios" },
@@ -20,13 +19,20 @@ const navLinks = [
 
 const SCROLL_THRESHOLD_SHRINK = 50
 const SCROLL_THRESHOLD_EXPAND = 25
+const NAVBAR_LIGHT_THRESHOLD = 120
 
 export function Navbar() {
     const [scrolled, setScrolled] = useState(false)
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+    const [isOverLightSection, setIsOverLightSection] = useState(false)
+    const [mounted, setMounted] = useState(false)
     const t = useTranslations("Navbar")
     const params = useParams()
     const locale = (params?.locale as string) || "es"
+
+    useEffect(() => {
+        setMounted(true)
+    }, [])
 
     useEffect(() => {
         let ticking = false
@@ -44,6 +50,30 @@ export function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
 
+    useEffect(() => {
+        let observer: IntersectionObserver | null = null
+        const setup = () => {
+            const el = document.getElementById("services-section")
+            if (!el) return false
+            observer = new IntersectionObserver(
+                ([entry]) => setIsOverLightSection(entry.isIntersecting),
+                { rootMargin: `${NAVBAR_LIGHT_THRESHOLD}px 0px 0px 0px`, threshold: 0 }
+            )
+            observer.observe(el)
+            return true
+        }
+        if (!setup()) {
+            const id = setInterval(() => {
+                if (setup()) clearInterval(id)
+            }, 300)
+            return () => {
+                clearInterval(id)
+                observer?.disconnect()
+            }
+        }
+        return () => observer?.disconnect()
+    }, [])
+
     return (
         <header className="fixed top-0 left-0 right-0 z-50 flex justify-center py-6 pointer-events-none">
             <motion.div
@@ -58,7 +88,9 @@ export function Navbar() {
                     "pointer-events-auto mx-auto",
                     "transition-[padding,border-radius,background,box-shadow,border-color,backdrop-filter,margin-top] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
                     scrolled
-                        ? "bg-white/5 backdrop-blur-xl border border-white/10 rounded-full py-2.5 px-6 mt-4 shadow-lg w-fit"
+                        ? isOverLightSection
+                            ? "bg-white/90 backdrop-blur-xl border border-zinc-200/80 rounded-full py-2.5 px-6 mt-4 shadow-lg shadow-zinc-200/30 w-fit"
+                            : "bg-white/5 backdrop-blur-xl border border-white/10 rounded-full py-2.5 px-6 mt-4 shadow-lg w-fit"
                         : "bg-transparent border border-transparent rounded-2xl w-full container px-6 md:px-12 py-4 mt-0"
                 )}
             >
@@ -69,52 +101,55 @@ export function Navbar() {
                         scrolled ? "gap-4 md:gap-8" : "gap-4 md:gap-12"
                     )}
                 >
-                    {/* Logo - White Filter enforced */}
                     <Link href={`/${locale}`} className="relative z-50 flex items-center shrink-0">
                         <div className={cn("relative transition-[width,height] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]", scrolled ? "h-7 w-20 md:h-8 md:w-24" : "h-8 w-24 md:h-10 md:w-32")}>
                             <Image
                                 src="/assets/logos/Velion-03.svg"
                                 alt="Velion Logo"
                                 fill
-                                className="object-contain object-left brightness-0 invert"
+                                className={cn(
+                                    "object-contain object-left transition-[filter] duration-300",
+                                    isOverLightSection ? "brightness-0" : "brightness-0 invert"
+                                )}
                                 priority
                                 unoptimized
                             />
                         </div>
                     </Link>
 
-                    {/* Desktop Nav */}
                     <nav className="hidden md:flex items-center gap-8">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.key}
                                 href={`/${locale}${link.href}`}
-                                className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors tracking-wide"
+                                className={cn(
+                                    "text-sm font-medium transition-colors tracking-wide",
+                                    isOverLightSection ? "text-zinc-900 hover:text-zinc-700" : "text-foreground/70 hover:text-foreground"
+                                )}
                             >
                                 {t(link.key)}
                             </Link>
                         ))}
                     </nav>
 
-                    {/* CTA & Toggles & Mobile Toggle */}
                     <div className="flex items-center gap-4">
                         <div className="hidden md:flex items-center gap-2">
-                            <LanguageSwitcher />
-                            <ThemeToggle />
+                            {mounted && <LanguageSwitcher lightBg={isOverLightSection} />}
                         </div>
-
                         <Button
                             className={cn(
-                                "hidden md:inline-flex bg-foreground text-background hover:bg-foreground/90 rounded-full font-medium",
-                                "transition-[height,padding,font-size] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                "hidden md:inline-flex rounded-full font-medium transition-[height,padding,font-size] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                isOverLightSection ? "bg-zinc-900 text-white hover:bg-zinc-800" : "bg-foreground text-background hover:bg-foreground/90",
                                 scrolled ? "h-9 px-5 text-xs" : "h-11 px-7 text-sm"
                             )}
                         >
                             {t("bookCall")}
                         </Button>
-
                         <button
-                            className="md:hidden relative z-50 text-foreground p-1"
+                            type="button"
+                            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+                            aria-expanded={mobileMenuOpen}
+                            className={cn("md:hidden relative z-50 p-1 transition-colors", isOverLightSection ? "text-zinc-900" : "text-foreground")}
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         >
                             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -145,7 +180,6 @@ export function Navbar() {
                             ))}
                             <div className="flex items-center gap-4 mt-4">
                                 <LanguageSwitcher />
-                                <ThemeToggle />
                             </div>
                             <Button
                                 className="mt-4 bg-foreground text-background hover:bg-foreground/90 rounded-full px-8 py-6 text-lg"

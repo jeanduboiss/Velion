@@ -15,9 +15,9 @@ export function Hero() {
     const params = useParams()
     const locale = (params?.locale as string) || "es"
 
-    // Parallax y opacidad: VELION se desvanece hasta nivel visible y no desaparece (rango amplio para móvil/tablet)
+    // Parallax y opacidad: VELION desvanecido también aquí (arriba) y se desvanece más al hacer scroll
     const textY = useTransform(scrollY, [0, 500], [0, 120])
-    const opacity = useTransform(scrollY, [0, 500], [1, 0.25])
+    const opacity = useTransform(scrollY, [0, 500], [0.5, 0.18])
 
     return (
         <section
@@ -35,20 +35,36 @@ export function Hero() {
                     quality={100}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+                {/* Gradiente que sale de la última parte de VELION y se funde con el blanco */}
+                <div
+                    className="absolute bottom-0 left-0 right-0 z-[1] h-[20vh] min-h-[100px] max-h-[180px] pointer-events-none"
+                    style={{
+                        background: "linear-gradient(to top, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.35) 40%, transparent 65%, transparent 100%)",
+                    }}
+                    aria-hidden
+                />
             </div>
 
-            {/* 2. VELION: siempre visible en viewport (móvil/tablet/desktop), desvanecido al hacer scroll */}
-            <motion.div
-                style={{ y: textY, opacity }}
-                className="absolute bottom-0 left-0 right-0 z-10 flex w-full justify-center pointer-events-none select-none sm:bottom-[-1%] md:bottom-[-2%] lg:bottom-[-4%]"
+            {/* VELION marca de agua: pegado al borde inferior, como en el último commit */}
+            <div
+                className="absolute bottom-0 left-0 right-0 z-[25] flex min-h-[28vh] w-full items-end justify-center pb-0 pointer-events-none select-none sm:bottom-[-1%] md:bottom-[-2%] lg:bottom-[-4%]"
+                aria-hidden
             >
-                <span
-                    className="font-title text-[22vw] font-bold leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-foreground/20 to-transparent mix-blend-overlay sm:text-[24vw]"
-                    style={{ letterSpacing: "-0.04em" }}
-                >
-                    VELION
-                </span>
-            </motion.div>
+                <motion.div style={{ y: textY, opacity }} className="relative w-full flex justify-center" initial={{ opacity: 0.5 }}>
+                    <span
+                        className="font-title text-[22vw] font-bold leading-none tracking-tighter sm:text-[24vw]"
+                        style={{
+                            letterSpacing: "-0.04em",
+                            color: "transparent",
+                            background: "linear-gradient(180deg, rgba(161,161,170,0.85) 0%, rgba(212,212,216,0.9) 25%, rgba(228,228,231,0.92) 50%, rgba(244,244,245,0.95) 75%, rgba(255,255,255,0.98) 100%)",
+                            WebkitBackgroundClip: "text",
+                            backgroundClip: "text",
+                        }}
+                    >
+                        VELION
+                    </span>
+                </motion.div>
+            </div>
 
             {/* 3. Main Content: mismo layout premium en móvil (espaciado y jerarquía) */}
             <div className="relative z-20 container mx-auto w-full flex-1 px-5 py-16 sm:px-8 sm:py-20 md:px-12 md:pb-32 lg:flex lg:h-full lg:flex-col lg:justify-center lg:pb-56">
@@ -60,12 +76,12 @@ export function Hero() {
                             initial={{ opacity: 0, y: 50 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                            className="text-4xl font-medium leading-[1.12] tracking-tight text-foreground font-title sm:text-5xl md:text-6xl lg:text-7xl"
+                            className="text-4xl font-medium leading-[1.12] tracking-tight text-zinc-100 font-title sm:text-5xl md:text-6xl lg:text-7xl"
                             style={{ letterSpacing: "-0.04em" }}
                         >
                             {t.rich('title', {
                                 br: () => <br />,
-                                span: (chunks) => <span className="text-foreground/90">{chunks}</span>
+                                span: (chunks) => <span className="text-zinc-200">{chunks}</span>
                             })}
                         </motion.h1>
                     </div>
@@ -76,7 +92,7 @@ export function Hero() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                            className="max-w-md text-base font-light leading-relaxed text-foreground/70 font-sans sm:text-lg md:text-xl"
+                            className="max-w-md text-base font-light leading-relaxed text-zinc-300 font-sans sm:text-lg md:text-xl"
                         >
                             {t('subtext')}
                         </motion.p>
@@ -94,7 +110,7 @@ export function Hero() {
                             </Button>
                             <Link
                                 href={`/${locale}/proyectos`}
-                                className="text-foreground text-base font-medium hover:text-foreground/80 transition-colors"
+                                className="text-zinc-200 text-base font-medium hover:text-zinc-100 transition-colors"
                             >
                                 {t('explorePortfolio')}
                             </Link>

@@ -1,14 +1,15 @@
-import { Hero } from "@/components/sections/hero"
-import { Services } from "@/components/sections/services"
+import { HeroClient } from "@/components/sections/hero-client"
+import { ServicesClient } from "@/components/sections/services-client"
 import { Empathy } from "@/components/sections/empathy"
+import { Process } from "@/components/sections/process"
 
 export default function HomePage() {
     return (
         <main className="flex flex-col min-h-screen">
-            <Hero />
-            <Services />
+            <HeroClient />
+            <ServicesClient />
             <Empathy />
-            {/* Otras secciones vendrán aquí */}
+            <Process />
         </main>
     )
 }

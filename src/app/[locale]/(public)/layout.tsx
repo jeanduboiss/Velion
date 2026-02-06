@@ -1,4 +1,4 @@
-import { Navbar } from "@/components/layout/navbar"
+import { NavbarClient } from "@/components/layout/navbar-client"
 
 export default function PublicLayout({
     children,
@@ -7,7 +7,7 @@ export default function PublicLayout({
 }) {
     return (
         <div className="relative min-h-screen bg-background text-foreground flex flex-col">
-            <Navbar />
+            <NavbarClient />
             <main className="flex-1 w-full flex flex-col">
                 {children}
             </main>

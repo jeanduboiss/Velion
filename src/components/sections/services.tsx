@@ -181,27 +181,23 @@ GraphVisual.displayName = "GraphVisual"
 const servicesData = [
     {
         key: "development",
-        colSpan: "lg:col-span-8", // BIG (Left - Was UX/UI)
-        visual: CodeVisual, // Swapped Visual
-        gradient: "from-brand-accent/20 via-brand-primary/5 to-transparent shadow-[inset_0_40px_100px_-20px_rgba(232,113,33,0.15)]"
+        colSpan: "lg:col-span-8",
+        visual: CodeVisual,
     },
     {
         key: "branding",
-        colSpan: "lg:col-span-4", // SMALL (Right)
+        colSpan: "lg:col-span-4",
         visual: IdentityVisual,
-        gradient: "from-brand-accent/20 via-brand-primary/5 to-transparent shadow-[inset_0_40px_100px_-20px_rgba(232,113,33,0.15)]"
     },
     {
         key: "uxui",
-        colSpan: "lg:col-span-4", // SMALL (Left - Was Development)
-        visual: ScreensVisual, // Swapped Visual
-        gradient: "from-brand-accent/20 via-brand-primary/5 to-transparent shadow-[inset_0_40px_100px_-20px_rgba(232,113,33,0.15)]"
+        colSpan: "lg:col-span-4",
+        visual: ScreensVisual,
     },
     {
         key: "marketing",
-        colSpan: "lg:col-span-8", // BIG (Right)
+        colSpan: "lg:col-span-8",
         visual: GraphVisual,
-        gradient: "from-brand-accent/20 via-brand-primary/5 to-transparent shadow-[inset_0_40px_100px_-20px_rgba(232,113,33,0.15)]"
     },
 ]
 
@@ -209,8 +205,17 @@ export function Services() {
     const t = useTranslations("Services")
 
     return (
-        <section className="relative overflow-hidden bg-background px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24 content-auto">
-            <div className="container mx-auto max-w-5xl">
+        <section id="services-section" className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24 content-auto">
+            {/* Core siempre en blanco: sin franja negra inferior */}
+            <div
+                aria-hidden
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                    background: "linear-gradient(180deg, #fafafa 0%, #f4f4f5 15%, #ffffff 35%, #ffffff 65%, #f4f4f5 85%, #fafafa 100%)",
+                }}
+            />
+
+            <div className="container relative z-10 mx-auto max-w-5xl">
                 <div className="mb-10 sm:mb-12 md:mb-16">
                     <motion.h2
                         layout={false}
@@ -218,7 +223,7 @@ export function Services() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "0px 0px 40px 0px" }}
                         transition={{ duration: 0.6 }}
-                        className="font-title mb-3 text-2xl font-normal tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-6xl lg:mb-4"
+                        className="font-title mb-3 text-2xl font-normal tracking-tight text-zinc-900 sm:text-3xl md:text-4xl lg:text-6xl lg:mb-4 transition-colors duration-500"
                         style={{ letterSpacing: "-0.04em" }}
                     >
                         {t("title")}
@@ -229,7 +234,7 @@ export function Services() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "0px 0px 40px 0px" }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="max-w-xl font-sans text-base font-light leading-relaxed text-foreground/60 sm:text-lg md:text-xl"
+                        className="max-w-xl font-sans text-base font-light leading-relaxed text-zinc-600 sm:text-lg md:text-xl transition-colors duration-500"
                     >
                         {t("subtitle")}
                     </motion.p>
@@ -245,44 +250,39 @@ export function Services() {
                             viewport={{ once: true, margin: "80px 0px", amount: 0.2 }}
                             transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
                             className={cn(
-                                "services-card-glass group relative cursor-pointer overflow-hidden rounded-2xl",
-                                "flex flex-col transition-colors duration-300 [transform:translateZ(0)]",
+                                "group relative cursor-pointer overflow-hidden rounded-2xl flex flex-col",
+                                "bg-white/95 border border-zinc-200/80 shadow-lg shadow-zinc-200/40",
+                                "hover:border-zinc-300 hover:shadow-xl hover:shadow-zinc-300/30",
+                                "transition-all duration-500 ease-out",
                                 "h-[300px] sm:h-[320px] md:h-[380px]",
                                 service.colSpan
                             )}
                         >
-                            {/* 1. Blur/Glow en una sola capa composited para menos repaint */}
-                            <div className="absolute inset-0 pointer-events-none overflow-hidden [contain:paint] [transform:translateZ(0)]">
-                                <div className="absolute -bottom-[20%] -right-[10%] w-[80%] h-[80%] bg-brand-accent/10 blur-[32px] rounded-full group-hover:bg-brand-accent/15 transition-colors duration-500" />
-                                <div className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-brand-primary/5 blur-[32px] rounded-full" />
+                            <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl">
+                                <div className="absolute -bottom-[20%] -right-[10%] w-[80%] h-[80%] bg-zinc-200/40 blur-[32px] rounded-full group-hover:bg-zinc-300/50 transition-colors duration-500" />
+                                <div className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-zinc-100/60 blur-[32px] rounded-full" />
                             </div>
 
-                            {/* 2. Zona gráfica fija (~45%) — el texto nunca la tapa */}
                             <div className="relative flex-[0_0_45%] min-h-[110px] overflow-hidden shrink-0">
                                 <div className="absolute inset-0">
                                     <service.visual />
                                 </div>
-                                {/* Desvanecimiento en el borde inferior de la zona gráfica */}
                                 <div
                                     className="absolute bottom-0 left-0 right-0 h-14 sm:h-16 pointer-events-none"
                                     style={{
-                                        background: "linear-gradient(to top, var(--background), transparent)",
+                                        background: "linear-gradient(to top, rgba(255,255,255,0.98), transparent)",
                                     }}
                                 />
                             </div>
 
-                            {/* 3. Zona de texto (~55%), fondo sólido — título + descripción siempre visibles */}
-                            <div className="relative flex-1 min-h-[140px] flex flex-col justify-end bg-background p-5 sm:p-6 md:p-8">
-                                <h3 className="font-title mb-2 text-lg font-normal tracking-tight text-foreground sm:text-xl md:text-2xl md:mb-3 shrink-0" style={{ letterSpacing: "-0.04em" }}>
+                            <div className="relative flex-1 min-h-[140px] flex flex-col justify-end bg-white p-5 sm:p-6 md:p-8 transition-colors duration-500">
+                                <h3 className="font-title mb-2 text-lg font-normal tracking-tight text-zinc-900 sm:text-xl md:text-2xl md:mb-3 shrink-0" style={{ letterSpacing: "-0.04em" }}>
                                     {t(`items.${service.key}.title`)}
                                 </h3>
-                                <p className="max-w-[95%] font-sans text-sm font-light leading-relaxed text-foreground/60 sm:text-base line-clamp-3">
+                                <p className="max-w-[95%] font-sans text-sm font-light leading-relaxed text-zinc-600 sm:text-base line-clamp-3">
                                     {t(`items.${service.key}.description`)}
                                 </p>
                             </div>
-
-                            {/* 4. Glass Shine on Hover */}
-                            <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/0 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                         </motion.div>
                     ))}
                 </div>

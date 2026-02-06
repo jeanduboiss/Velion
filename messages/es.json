@@ -60,6 +60,33 @@
                     "description": "Riesgos de seguridad y normativas que exigen trazabilidad. Implementamos buenas prácticas, auditoría y cumplimiento desde el diseño."
                 }
             }
+        },
+        "process": {
+            "title": "Nuestro Proceso",
+            "titleUnderline": "Nuestro",
+            "subtitle": "Un protocolo de ejecución militar para transformar ideas abstractas en armamento digital.",
+            "steps": [
+                {
+                    "mainHeading": "Inmersión Profunda",
+                    "subHeading": "Decodificación & Estrategia",
+                    "description": "No asumimos, investigamos. Decodificamos el ADN de tu marca y analizamos el terreno enemigo para trazar una ruta de ataque infalible."
+                },
+                {
+                    "mainHeading": "Arquitectura & Diseño",
+                    "subHeading": "Planificación Técnica",
+                    "description": "Diseñamos la estructura y la experiencia. Plan de ataque técnico y diseños listos para ejecutar."
+                },
+                {
+                    "mainHeading": "Construcción & Iteración",
+                    "subHeading": "Ejecución Activa",
+                    "description": "Construcción con entregas iterativas. Feedback continuo y ajustes en tiempo real hasta la victoria."
+                },
+                {
+                    "mainHeading": "Lanzamiento & Escala",
+                    "subHeading": "Despliegue y Dominación",
+                    "description": "Despliegue a producción, monitoreo y soporte. Escalamos contigo cuando el mercado es tuyo."
+                }
+            ]
         }
     }
 }

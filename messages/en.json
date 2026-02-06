@@ -60,6 +60,33 @@
                     "description": "Security risks and regulations that require traceability. We implement best practices, auditing and compliance from the design stage."
                 }
             }
+        },
+        "process": {
+            "title": "Our Process",
+            "titleUnderline": "Our",
+            "subtitle": "A military-grade execution protocol to turn abstract ideas into digital armament.",
+            "steps": [
+                {
+                    "mainHeading": "Deep Immersion",
+                    "subHeading": "Decoding & Strategy",
+                    "description": "We don't assume, we investigate. We decode your brand's DNA and analyze the battlefield to chart an infallible attack route."
+                },
+                {
+                    "mainHeading": "Architecture & Design",
+                    "subHeading": "Technical Planning",
+                    "description": "We design the structure and the experience. Technical attack plan and designs ready to execute."
+                },
+                {
+                    "mainHeading": "Build & Iteration",
+                    "subHeading": "Active Execution",
+                    "description": "Build with iterative deliveries. Continuous feedback and real-time adjustments until victory."
+                },
+                {
+                    "mainHeading": "Launch & Scale",
+                    "subHeading": "Deploy & Dominate",
+                    "description": "Deploy to production, monitoring and support. We scale with you when the market is yours."
+                }
+            ]
         }
     }
 }
