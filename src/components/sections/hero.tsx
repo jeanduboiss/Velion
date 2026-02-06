@@ -1,9 +1,9 @@
 "use client"
 
 import Image from "next/image"
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion"
+import { motion, useScroll, useTransform } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { useRef, useMemo } from "react"
+import { useRef } from "react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
@@ -15,9 +15,9 @@ export function Hero() {
     const params = useParams()
     const locale = (params?.locale as string) || "es"
 
-    // Memoizar transforms para evitar recreación en cada render
-    const textY = useMemo(() => useTransform(scrollY, [0, 500], [0, 120]), [scrollY])
-    const opacity = useMemo(() => useTransform(scrollY, [0, 500], [0.5, 0.18]), [scrollY])
+    // useTransform ya está optimizado internamente por Framer Motion
+    const textY = useTransform(scrollY, [0, 500], [0, 120])
+    const opacity = useTransform(scrollY, [0, 500], [0.5, 0.18])
 
     return (
         <section
