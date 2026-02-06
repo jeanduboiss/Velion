@@ -1,48 +1,31 @@
 "use client"
 
-import { memo } from "react"
+import { memo, useMemo } from "react"
 import { useTranslations } from "next-intl"
 import { motion } from "framer-motion"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { projects } from "@/data/projects"
 import type { Project } from "@/types/project.type"
+import "@/app/projects-carousel.css"
 
 interface ProjectCardProps {
     project: Project
-    index: number
 }
 
-const ProjectCard = memo(({ project, index }: ProjectCardProps) => {
-    const isFeatured = project.type === "featured"
-
-    // Patrón alternado para Bento Grid
-    // Featured en posiciones pares: col-span-8, impares: col-span-8
-    // Regular siempre: col-span-4
-    const getColSpan = () => {
-        if (!isFeatured) return "lg:col-span-4"
-
-        // Alternar featured entre izquierda y derecha
-        const featuredIndex = projects
-            .filter((p) => p.type === "featured")
-            .findIndex((p) => p.id === project.id)
-        return "lg:col-span-8"
-    }
-
+const ProjectCard = memo(({ project }: ProjectCardProps) => {
     return (
-        <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
+        <div
             className={cn(
-                "group relative overflow-hidden rounded-2xl",
-                "bg-zinc-900 border border-white/10",
-                "hover:border-white/20 transition-all duration-500",
-                "cursor-pointer",
-                isFeatured ? "h-[450px] md:h-[500px]" : "h-[400px]",
-                getColSpan()
+                "relative flex-shrink-0 rounded-2xl overflow-hidden",
+                "bg-zinc-900/90 backdrop-blur-sm border border-white/10",
+                "transition-all duration-500",
+                "w-[460px] h-[300px]"
             )}
+            style={{
+                transformStyle: "preserve-3d",
+                contain: "paint layout",
+            }}
         >
             {/* Imagen con overlay */}
             <div className="absolute inset-0">
@@ -50,140 +33,206 @@ const ProjectCard = memo(({ project, index }: ProjectCardProps) => {
                     src={project.image}
                     alt={project.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700"
-                    loading={index === 0 ? "eager" : "lazy"}
+                    sizes="460px"
+                    className="object-cover opacity-50"
+                    loading="lazy"
+                    quality={75}
                 />
-                {/* Gradiente overlay para legibilidad */}
+                {/* Gradiente overlay */}
                 <div
                     className="absolute inset-0"
                     style={{
                         background:
-                            "linear-gradient(to top, #1c171e 0%, rgba(28, 23, 30, 0.8) 40%, rgba(28, 23, 30, 0.4) 70%, transparent 100%)",
+                            "linear-gradient(to top, #1c171e 0%, rgba(28, 23, 30, 0.9) 50%, rgba(28, 23, 30, 0.6) 100%)",
                     }}
                 />
             </div>
 
             {/* Contenido */}
-            <div className="relative h-full flex flex-col justify-end p-6 md:p-8 z-10">
+            <div className="relative h-full flex flex-col justify-end p-6 z-10">
                 {/* Tech badges */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies.slice(0, 4).map((tech) => (
+                <div className="flex flex-wrap gap-2 mb-3">
+                    {project.technologies.slice(0, 3).map((tech) => (
                         <span
                             key={tech}
-                            className="px-3 py-1 text-xs rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-foreground/90 font-sans"
+                            className="px-2.5 py-1 text-[10px] rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-foreground/90 font-sans uppercase tracking-wide"
                         >
                             {tech}
                         </span>
                     ))}
-                    {project.technologies.length > 4 && (
-                        <span className="px-3 py-1 text-xs rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-foreground/90 font-sans">
-                            +{project.technologies.length - 4}
-                        </span>
-                    )}
                 </div>
 
-                {/* Título y descripción */}
+                {/* Título */}
                 <h3
-                    className="font-title text-2xl md:text-3xl mb-2 text-foreground"
+                    className="font-title text-xl md:text-2xl mb-1.5 text-foreground leading-tight"
                     style={{ letterSpacing: "-0.04em" }}
                 >
                     {project.title}
                 </h3>
-                <p className="font-sans text-sm md:text-base text-foreground/70 mb-4 line-clamp-2 leading-relaxed">
+
+                {/* Descripción */}
+                <p className="font-sans text-xs text-foreground/60 mb-3 line-clamp-2 leading-relaxed">
                     {project.description}
                 </p>
 
                 {/* Métricas */}
                 {project.metrics && (
-                    <div className="flex items-baseline gap-2 mt-auto">
-                        <span className="font-title text-3xl md:text-4xl text-brand-accent">
+                    <div className="flex items-baseline gap-2">
+                        <span className="font-title text-2xl text-brand-accent">
                             {project.metrics.value}
                         </span>
-                        <span className="text-sm text-foreground/60 font-sans">
+                        <span className="text-[10px] text-foreground/50 font-sans uppercase">
                             {project.metrics.label}
                         </span>
                     </div>
                 )}
             </div>
 
-            {/* Efecto holográfico en hover */}
+            {/* Efecto de reflexión/glow debajo */}
             <div
-                className="absolute -bottom-20 -right-20 w-60 h-60 bg-brand-tech-deep/20 blur-[60px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                className="absolute -bottom-1 left-0 right-0 h-24 pointer-events-none opacity-60"
+                style={{
+                    background:
+                        "linear-gradient(to top, rgba(103, 160, 193, 0.15), transparent)",
+                    filter: "blur(20px)",
+                }}
                 aria-hidden="true"
             />
-
-            {/* Indicador de link si existe */}
-            {project.link && (
-                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <svg
-                        className="w-5 h-5 text-foreground"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                        />
-                    </svg>
-                </div>
-            )}
-        </motion.article>
+        </div>
     )
 })
 ProjectCard.displayName = "ProjectCard"
 
+interface CarouselRowProps {
+    projects: Project[]
+    direction?: "left" | "right"
+    rowIndex: number
+}
+
+const CarouselRow = memo(({ projects: rowProjects, direction = "left", rowIndex }: CarouselRowProps) => {
+    // Duplicar proyectos para loop infinito seamless
+    const duplicatedProjects = useMemo(
+        () => [...rowProjects, ...rowProjects],
+        [rowProjects]
+    )
+
+    return (
+        <div
+            className="relative w-full overflow-visible py-1"
+            style={{
+                // Rotación diagonal para la fila completa - más empinado
+                transform:
+                    direction === "left"
+                        ? "rotateX(15deg) rotateZ(-1.5deg)"
+                        : "rotateX(15deg) rotateZ(1.5deg)",
+                transformStyle: "preserve-3d",
+            }}
+        >
+            <div
+                className="projects-carousel-track flex gap-6"
+                style={{
+                    willChange: "transform",
+                }}
+                data-direction={direction}
+            >
+                {duplicatedProjects.map((project, index) => (
+                    <ProjectCard key={`${project.id}-${index}`} project={project} />
+                ))}
+            </div>
+        </div>
+    )
+})
+CarouselRow.displayName = "CarouselRow"
+
 export function Projects() {
     const t = useTranslations("Projects")
+
+    // Dividir proyectos en dos filas
+    const { row1, row2 } = useMemo(() => {
+        const midPoint = Math.ceil(projects.length / 2)
+        return {
+            row1: projects.slice(0, midPoint),
+            row2: projects.slice(midPoint),
+        }
+    }, [])
 
     return (
         <section
             id="projects-section"
-            className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24"
+            className="relative overflow-hidden px-4 py-16 sm:py-20 md:py-24"
         >
-            {/* Fondo oscuro con gradiente sutil */}
+            {/* Fondo oscuro */}
             <div
                 aria-hidden
                 className="absolute inset-0 pointer-events-none"
                 style={{
-                    background: "#1c171e",
+                    background: "#000000",
                 }}
             />
 
-            <div className="container relative z-10 mx-auto max-w-6xl">
+            {/* Efecto de profundidad con gradiente radial */}
+            <div
+                aria-hidden
+                className="absolute inset-0 pointer-events-none opacity-40"
+                style={{
+                    background:
+                        "radial-gradient(circle at 50% 50%, rgba(73, 104, 169, 0.15), transparent 70%)",
+                }}
+            />
+
+            <div className="relative z-10 mx-auto w-full">
                 {/* Header */}
-                <div className="mb-10 sm:mb-12 md:mb-16">
+                <div className="mb-12 text-center md:mb-16">
                     <motion.h2
-                        layout={false}
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "0px 0px 40px 0px" }}
+                        viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="font-title mb-3 text-2xl font-normal tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-6xl lg:mb-4"
+                        className="font-title mb-4 text-3xl font-normal tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl"
                         style={{ letterSpacing: "-0.04em" }}
                     >
                         {t("title")}
                     </motion.h2>
                     <motion.p
-                        layout={false}
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "0px 0px 40px 0px" }}
+                        viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="max-w-2xl font-sans text-base font-light leading-relaxed text-foreground/70 sm:text-lg md:text-xl"
+                        className="mx-auto max-w-2xl font-sans text-base font-light leading-relaxed text-foreground/70 sm:text-lg"
                     >
                         {t("subtitle")}
                     </motion.p>
                 </div>
 
-                {/* Bento Grid */}
-                <div className="grid grid-cols-1 gap-4 sm:gap-5 md:gap-6 lg:grid-cols-12">
-                    {projects.map((project, index) => (
-                        <ProjectCard key={project.id} project={project} index={index} />
-                    ))}
+                {/* Contenedor 3D con perspectiva */}
+                <div
+                    className="relative overflow-hidden"
+                    style={{
+                        perspective: "1500px",
+                        perspectiveOrigin: "center center",
+                    }}
+                >
+                    {/* Primera fila - se mueve hacia la izquierda */}
+                    <CarouselRow projects={row1} direction="left" rowIndex={1} />
+
+                    {/* Segunda fila - también se mueve hacia la izquierda */}
+                    <CarouselRow projects={row2} direction="left" rowIndex={2} />
+
+                    {/* Gradientes laterales para fade effect */}
+                    <div
+                        className="absolute top-0 left-0 bottom-0 w-32 pointer-events-none z-20"
+                        style={{
+                            background: "linear-gradient(to right, #000000, transparent)",
+                        }}
+                        aria-hidden
+                    />
+                    <div
+                        className="absolute top-0 right-0 bottom-0 w-32 pointer-events-none z-20"
+                        style={{
+                            background: "linear-gradient(to left, #000000, transparent)",
+                        }}
+                        aria-hidden
+                    />
                 </div>
             </div>
         </section>

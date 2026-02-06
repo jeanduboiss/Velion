@@ -1,9 +1,9 @@
 "use client"
 
 import Image from "next/image"
-import { motion, useScroll, useTransform } from "framer-motion"
+import { motion, useScroll, useTransform, MotionValue } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { useRef } from "react"
+import { useRef, useMemo } from "react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
@@ -15,9 +15,9 @@ export function Hero() {
     const params = useParams()
     const locale = (params?.locale as string) || "es"
 
-    // Parallax y opacidad: VELION desvanecido también aquí (arriba) y se desvanece más al hacer scroll
-    const textY = useTransform(scrollY, [0, 500], [0, 120])
-    const opacity = useTransform(scrollY, [0, 500], [0.5, 0.18])
+    // Memoizar transforms para evitar recreación en cada render
+    const textY = useMemo(() => useTransform(scrollY, [0, 500], [0, 120]), [scrollY])
+    const opacity = useMemo(() => useTransform(scrollY, [0, 500], [0.5, 0.18]), [scrollY])
 
     return (
         <section
@@ -32,7 +32,8 @@ export function Hero() {
                     fill
                     className="object-cover object-center opacity-80 dark:opacity-80 opacity-20 scale-x-[-1]"
                     priority
-                    quality={100}
+                    quality={85}
+                    sizes="100vw"
                 />
                 {/* Overlay suave sin bandas: muchos pasos para transición imperceptible */}
                 <div

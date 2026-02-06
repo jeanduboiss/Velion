@@ -4,6 +4,7 @@ import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { Gauge, Code2, TrendingUp, Shield } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { memo } from "react"
 
 const ACCENT_COLOR = "rgba(103, 160, 193, 0.18)"
 
@@ -14,6 +15,16 @@ const ICONS = {
     scalability: TrendingUp,
     security: Shield,
 } as const
+
+// Memoizar iconos para evitar re-renders
+const MemoizedIcon = memo(({ IconComponent, className, strokeWidth }: {
+    IconComponent: typeof Gauge
+    className: string
+    strokeWidth: number
+}) => (
+    <IconComponent className={className} strokeWidth={strokeWidth} aria-hidden />
+))
+MemoizedIcon.displayName = "MemoizedIcon"
 
 export function Empathy() {
     const t = useTranslations("home.empathy")
@@ -33,7 +44,8 @@ export function Empathy() {
                     fill
                     className="object-cover object-center opacity-70"
                     sizes="100vw"
-                    unoptimized={false}
+                    quality={75}
+                    loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#1c171e]/50 to-transparent" />
             </div>
@@ -113,10 +125,10 @@ export function Empathy() {
                                         className="flex h-24 shrink-0 items-center justify-center sm:h-28 md:h-32"
                                         style={{ color: ACCENT_COLOR }}
                                     >
-                                        <Icon
+                                        <MemoizedIcon
+                                            IconComponent={Icon}
                                             className="h-14 w-14 sm:h-16 sm:w-16 md:h-20 md:w-20"
                                             strokeWidth={1.2}
-                                            aria-hidden
                                         />
                                     </div>
 

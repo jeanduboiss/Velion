@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, useMemo, useCallback } from "react"
 import { useTranslations } from "next-intl"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -13,11 +13,16 @@ export function Process() {
     const sectionRef = useRef<HTMLElement>(null)
     const contentRef = useRef<HTMLDivElement>(null)
 
-    const steps = t.raw("steps") as Array<{ mainHeading: string; subHeading: string; description: string }>
-    const titleUnderline = t("titleUnderline")
-    const titleRest = t("title").replace(new RegExp(`^${titleUnderline}\\s*`, "i"), "").trim() || t("title")
+    // Memoizar valores derivados para evitar recalculaciones
+    const steps = useMemo(() => t.raw("steps") as Array<{ mainHeading: string; subHeading: string; description: string }>, [t])
+    const titleUnderline = useMemo(() => t("titleUnderline"), [t])
+    const titleRest = useMemo(() => t("title").replace(new RegExp(`^${titleUnderline}\\s*`, "i"), "").trim() || t("title"), [t, titleUnderline])
 
     const activeIndex = hoveredIndex !== null ? hoveredIndex : 0
+
+    // Estabilizar callbacks
+    const handleMouseEnter = useCallback((index: number) => setHoveredIndex(index), [])
+    const handleMouseLeave = useCallback(() => setHoveredIndex(null), [])
 
     useEffect(() => {
         if (!sectionRef.current || !contentRef.current) return
@@ -77,7 +82,7 @@ export function Process() {
                     className="flex gap-3 sm:gap-4"
                     role="list"
                     aria-label={t("title")}
-                    onMouseLeave={() => setHoveredIndex(null)}
+                    onMouseLeave={handleMouseLeave}
                 >
                     {steps.map((step, index) => {
                         const isActive = activeIndex === index
@@ -85,7 +90,7 @@ export function Process() {
                             <div
                                 key={`${step.mainHeading}-${index}`}
                                 role="listitem"
-                                onMouseEnter={() => setHoveredIndex(index)}
+                                onMouseEnter={() => handleMouseEnter(index)}
                                 className={`flex shrink-0 overflow-hidden rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                                     isActive
                                         ? "min-w-0 flex-[1_1_48%] sm:flex-[1_1_50%]"

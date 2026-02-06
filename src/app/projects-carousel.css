@@ -1,0 +1,25 @@
+@keyframes carousel-slide-left {
+    0% {
+        transform: translate3d(0%, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes carousel-slide-right {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0%, 0, 0);
+    }
+}
+
+.projects-carousel-track[data-direction="left"] {
+    animation: carousel-slide-left 40s linear infinite;
+}
+
+.projects-carousel-track[data-direction="right"] {
+    animation: carousel-slide-right 40s linear infinite;
+}

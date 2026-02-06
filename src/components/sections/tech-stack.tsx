@@ -123,7 +123,7 @@ export function TechStack() {
       ref={containerRef}
       className="tech-stack-noise relative w-full min-h-[100dvh] py-24 overflow-x-hidden flex flex-col items-center z-10"
       style={{
-        background: "linear-gradient(180deg, #000000 0%, #0a0706 15%, #151008 32%, #1f140a 50%, #2a180c 68%, #351c0e 85%, #3d2010 100%)",
+        background: "#000000",
       }}
       aria-labelledby="techstack-heading"
     >
