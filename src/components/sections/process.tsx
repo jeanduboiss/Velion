@@ -46,19 +46,7 @@ export function Process() {
             ref={sectionRef}
             className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-24 md:px-8 md:py-28"
             style={{
-                background: [
-                    "linear-gradient(180deg",
-                    "rgb(28,23,30) 0%",
-                    "rgb(24,20,26) 8%",
-                    "rgb(20,17,22) 16%",
-                    "rgb(16,14,18) 24%",
-                    "rgb(12,10,14) 32%",
-                    "rgb(8,7,10) 40%",
-                    "rgb(5,4,6) 48%",
-                    "rgb(2,2,3) 56%",
-                    "rgb(0,0,0) 65%",
-                    "rgb(0,0,0) 100%)",
-                ].join(", "),
+                background: "linear-gradient(180deg, #3d2010 0%, #352018 18%, #2a1c18 38%, #231a18 60%, #1c171e 85%, #1c171e 100%)",
             }}
             aria-labelledby="process-heading"
         >

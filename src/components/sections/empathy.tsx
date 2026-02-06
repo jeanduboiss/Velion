@@ -22,7 +22,7 @@ export function Empathy() {
         <section
             className="relative w-full py-16 sm:py-20 md:py-24 lg:py-32"
             style={{
-                background: "linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.98) 8%, rgba(250,248,252,0.95) 18%, transparent 42%, rgba(28,23,30,0.4) 70%, rgba(28,23,30,0.85) 100%)",
+                background: "linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.98) 8%, rgba(250,248,252,0.95) 18%, transparent 42%, rgba(28,23,30,0.4) 70%, rgba(18,16,20,0.9) 82%, rgba(8,7,10,0.95) 92%, #000000 100%)",
             }}
             aria-labelledby="empathy-heading"
         >
@@ -35,7 +35,7 @@ export function Empathy() {
                     sizes="100vw"
                     unoptimized={false}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1c171e] via-[#1c171e]/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#1c171e]/50 to-transparent" />
             </div>
             <div
                 className="absolute left-0 right-0 top-0 z-[1] h-[38vh] min-h-[200px] sm:min-h-[220px] pointer-events-none"
@@ -48,7 +48,7 @@ export function Empathy() {
             <div className="relative z-10 container mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
                 <h2
                     id="empathy-heading"
-                    className="font-title text-2xl font-normal tracking-tight text-zinc-900 sm:text-3xl md:text-4xl lg:text-5xl"
+                    className="font-sans text-2xl font-normal tracking-tight text-zinc-900 sm:text-3xl md:text-4xl lg:text-5xl"
                     style={{ letterSpacing: "-0.04em" }}
                 >
                     {t("sectionTitle")}

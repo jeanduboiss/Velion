@@ -1,6 +1,7 @@
 import { HeroClient } from "@/components/sections/hero-client"
 import { ServicesClient } from "@/components/sections/services-client"
 import { Empathy } from "@/components/sections/empathy"
+import { TechStack } from "@/components/sections/tech-stack"
 import { Process } from "@/components/sections/process"
 
 export default function HomePage() {
@@ -9,6 +10,7 @@ export default function HomePage() {
             <HeroClient />
             <ServicesClient />
             <Empathy />
+            <TechStack />
             <Process />
         </main>
     )

@@ -61,6 +61,11 @@
                 }
             }
         },
+        "techStack": {
+            "title": "Armamento",
+            "titleAccent": "digital",
+            "subtitle": "Potencia bruta. Precisión quirúrgica. Las herramientas que construyen el mañana."
+        },
         "process": {
             "title": "Nuestro Proceso",
             "titleUnderline": "Nuestro",

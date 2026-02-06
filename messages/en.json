@@ -61,6 +61,11 @@
                 }
             }
         },
+        "techStack": {
+            "title": "Digital",
+            "titleAccent": "armament",
+            "subtitle": "Brute power. Surgical precision. The tools that build tomorrow."
+        },
         "process": {
             "title": "Our Process",
             "titleUnderline": "Our",
