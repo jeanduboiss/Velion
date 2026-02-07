@@ -10,8 +10,39 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                background: "#1c171e",
+                background: "#000000",
                 foreground: "#ffffff",
+                primary: {
+                    DEFAULT: "#c2210f",
+                    foreground: "#ffffff",
+                },
+                secondary: {
+                    DEFAULT: "#2a2430",
+                    foreground: "#e0dde3",
+                },
+                muted: {
+                    DEFAULT: "#2a2430",
+                    foreground: "#a1a1aa",
+                },
+                card: {
+                    DEFAULT: "#221d25",
+                    foreground: "#ffffff",
+                },
+                popover: {
+                    DEFAULT: "#221d25",
+                    foreground: "#ffffff",
+                },
+                border: "#333333",
+                input: "#333333",
+                ring: "#c2210f",
+                destructive: {
+                    DEFAULT: "#ef4444",
+                    foreground: "#ffffff",
+                },
+                accent: {
+                    DEFAULT: "#2a2430",
+                    foreground: "#ffffff",
+                },
                 brand: {
                     primary: "#c2210f",
                     accent: "#e87121",

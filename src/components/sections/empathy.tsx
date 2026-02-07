@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl"
 import { Gauge, Code2, TrendingUp, Shield } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { memo } from "react"
+import { NeonGradientCard } from "@/components/ui/neon-gradient-card"
 
 const ACCENT_COLOR = "rgba(103, 160, 193, 0.18)"
 
@@ -70,45 +71,19 @@ export function Empathy() {
                     {CARD_KEYS.map((key) => {
                         const Icon = ICONS[key]
                         return (
-                            <div key={key} className="empathy-card-neon-wrapper">
-                                <svg
-                                    className="empathy-worm-svg"
-                                    viewBox="0 0 100 115"
-                                    preserveAspectRatio="none"
-                                    aria-hidden
-                                >
-                                    <defs>
-                                        {/* De menos a más: desvanecimiento en los extremos del gusano */}
-                                        <linearGradient
-                                            id={`empathy-worm-gradient-${key}`}
-                                            x1="0"
-                                            y1="0"
-                                            x2="1"
-                                            y2="1"
-                                            gradientUnits="objectBoundingBox"
-                                        >
-                                            <stop offset="0%" stopColor="rgba(232, 113, 33, 0)" />
-                                            <stop offset="35%" stopColor="rgba(232, 113, 33, 0.5)" />
-                                            <stop offset="50%" stopColor="rgba(232, 113, 33, 1)" />
-                                            <stop offset="65%" stopColor="rgba(194, 33, 15, 0.95)" />
-                                            <stop offset="100%" stopColor="rgba(194, 33, 15, 0)" />
-                                        </linearGradient>
-                                    </defs>
-                                    {/* Mismo contorno que la tarjeta: rx/ry ≈ 22px en escala 100:115 */}
-                                    <rect
-                                        x="0"
-                                        y="0"
-                                        width="100"
-                                        height="115"
-                                        rx="5.5"
-                                        ry="5.5"
-                                        fill="none"
-                                        stroke={`url(#empathy-worm-gradient-${key})`}
-                                    />
-                                </svg>
+                            <NeonGradientCard
+                                key={key}
+                                className="min-h-[380px] sm:min-h-[400px] md:min-h-[460px]"
+                                borderSize={2}
+                                borderRadius={22}
+                                neonColors={{
+                                    firstColor: "#e87121",
+                                    secondColor: "#c2210f"
+                                }}
+                            >
                                 <div
                                     className={cn(
-                                        "empathy-card-glass relative flex min-h-[380px] flex-col overflow-hidden rounded-[22px] p-6 transition-all duration-500 sm:min-h-[400px] sm:p-8 md:min-h-[460px]"
+                                        "relative flex h-full min-h-[380px] flex-col overflow-hidden p-6 sm:min-h-[400px] sm:p-8 md:min-h-[460px] bg-[#1c171e]/95"
                                     )}
                                 >
                                     <div className="h-5 shrink-0 flex items-center">
@@ -153,7 +128,7 @@ export function Empathy() {
                                         }}
                                     />
                                 </div>
-                            </div>
+                            </NeonGradientCard>
                         )
                     })}
                 </div>

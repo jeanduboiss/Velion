@@ -1,17 +1,23 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { usePathname } from "next/navigation"
 import Lenis from "lenis"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
-/** Proveedor de scroll suave (Lenis) sincronizado con GSAP ScrollTrigger. Limpia correctamente en unmount. */
+/** Proveedor de scroll suave (Lenis) sincronizado con GSAP ScrollTrigger. Se desactiva en /auth/. */
 export function LenisProvider({ children }: { children: React.ReactNode }) {
     const lenisRef = useRef<Lenis | null>(null)
+    const pathname = usePathname()
+    const isAuth = pathname?.includes('/auth')
 
     useEffect(() => {
+        // No activar Lenis en rutas de auth (login, register, etc.)
+        if (isAuth) return
+
         const lenis = new Lenis({
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -55,7 +61,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
             lenis.destroy()
             lenisRef.current = null
         }
-    }, [])
+    }, [isAuth])
 
     return <>{children}</>
 }

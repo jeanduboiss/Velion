@@ -38,3 +38,14 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Environment variables
+.env.local
+.env*.local
+
+# Database
+*.db
+*.sqlite
+
+# Scripts output
+scripts/*.log

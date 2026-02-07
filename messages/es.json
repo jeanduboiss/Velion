@@ -6,7 +6,7 @@
         "bookCall": "Agendar llamada"
     },
     "Hero": {
-        "title": "Ingeniería de Autoridad<br></br><span>Digital de Alto Rendimiento.</span>",
+        "title": "Ingeniería de Autoridad Digital de Alto Rendimiento.",
         "subtext": "Construimos arquitecturas escalables y software de misión crítica. Elevamos tu visión con ingeniería de élite, eliminando la deuda técnica desde el primer commit.",
         "startProject": "Iniciar Proyecto",
         "explorePortfolio": "Explorar Portafolio"
@@ -97,5 +97,42 @@
                 }
             ]
         }
+    },
+    "Auth": {
+        "home": "Inicio",
+        "login": {
+            "title": "Bienvenido",
+            "description": "Accede a tu cuenta y continúa tu camino con nosotros",
+            "submit": "Iniciar sesión",
+            "loading": "Iniciando sesión...",
+            "switchText": "¿Primera vez aquí?",
+            "switchLink": "Crear cuenta"
+        },
+        "register": {
+            "title": "Crear cuenta",
+            "description": "Únete y comienza tu camino hoy",
+            "submit": "Crear cuenta",
+            "loading": "Creando cuenta...",
+            "switchText": "¿Ya tienes cuenta?",
+            "switchLink": "Iniciar sesión"
+        },
+        "labels": {
+            "fullName": "Nombre completo",
+            "email": "Correo electrónico",
+            "password": "Contraseña"
+        },
+        "placeholders": {
+            "fullName": "Ingresa tu nombre completo",
+            "email": "Ingresa tu correo electrónico",
+            "password": "Ingresa tu contraseña"
+        },
+        "rememberMe": "Mantener sesión iniciada",
+        "resetPassword": "Restablecer contraseña",
+        "orContinueWith": "O continuar con",
+        "continueWithGoogle": "Continuar con Google",
+        "acceptTerms": "Aceptar términos y condiciones",
+        "acceptTermsDescription": "Al marcar esta casilla, aceptas los términos.",
+        "enableNotifications": "Activar notificaciones",
+        "enableNotificationsDescription": "Puedes activar o desactivar las notificaciones en cualquier momento."
     }
 }

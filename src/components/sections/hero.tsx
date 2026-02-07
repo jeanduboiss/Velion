@@ -7,6 +7,7 @@ import { useRef } from "react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
+import { TextAnimate } from "@/components/ui/text-animate"
 
 export function Hero() {
     const containerRef = useRef<HTMLDivElement>(null)
@@ -43,22 +44,25 @@ export function Hero() {
                     }}
                     aria-hidden
                 />
-                {/* Transición imperceptible al blanco: degradado muy suave, sin líneas visibles */}
+                {/* Transición imperceptible: degradado ultra suave que termina en #fafafa */}
                 <div
-                    className="absolute bottom-0 left-0 right-0 z-[1] h-[22vh] min-h-[140px] max-h-[200px] pointer-events-none"
+                    className="absolute bottom-0 left-0 right-0 z-[1] h-[28vh] min-h-[180px] max-h-[240px] pointer-events-none"
                     style={{
                         background: [
                             "linear-gradient(to top",
-                            "rgb(255,255,255) 0%",
-                            "rgba(255,255,255,0.995) 4%",
-                            "rgba(254,253,253,0.97) 10%",
-                            "rgba(252,251,251,0.92) 18%",
-                            "rgba(250,249,249,0.82) 28%",
-                            "rgba(247,246,246,0.68) 40%",
-                            "rgba(243,242,242,0.5) 52%",
-                            "rgba(238,237,237,0.32) 65%",
-                            "rgba(232,231,231,0.18) 78%",
-                            "rgba(225,224,224,0.08) 90%",
+                            "#fafafa 0%",
+                            "rgba(250,250,250,0.98) 3%",
+                            "rgba(249,249,249,0.94) 7%",
+                            "rgba(248,248,248,0.88) 12%",
+                            "rgba(246,246,246,0.8) 18%",
+                            "rgba(244,244,244,0.7) 25%",
+                            "rgba(241,241,241,0.58) 33%",
+                            "rgba(237,237,237,0.45) 42%",
+                            "rgba(233,233,233,0.32) 52%",
+                            "rgba(228,228,228,0.22) 62%",
+                            "rgba(222,222,222,0.14) 72%",
+                            "rgba(215,215,215,0.08) 82%",
+                            "rgba(208,208,208,0.04) 91%",
                             "transparent 100%)",
                         ].join(", "),
                     }}
@@ -93,18 +97,17 @@ export function Hero() {
 
                     {/* Columna Izquierda: Título Principal — misma jerarquía en móvil y desktop */}
                     <div className="lg:col-span-7 flex flex-col">
-                        <motion.h1
-                            initial={{ opacity: 0, y: 50 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                        <TextAnimate
+                            as="h1"
+                            animation="blurInUp"
+                            by="word"
+                            delay={0}
+                            duration={1.2}
                             className="text-4xl font-medium leading-[1.12] tracking-tight text-zinc-100 font-title sm:text-5xl md:text-6xl lg:text-7xl"
                             style={{ letterSpacing: "-0.04em" }}
                         >
-                            {t.rich('title', {
-                                br: () => <br />,
-                                span: (chunks) => <span className="text-zinc-200">{chunks}</span>
-                            })}
-                        </motion.h1>
+                            {t('title')}
+                        </TextAnimate>
                     </div>
 
                     {/* Columna Derecha: Descripción + CTAs — espaciado premium en móvil */}

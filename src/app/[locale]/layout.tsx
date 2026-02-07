@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { LenisProvider } from "@/components/providers/lenis-provider"
 import { ThemeProvider } from "@/components/providers/theme-provider"
+import { CursorProvider } from "@/components/providers/cursor-provider"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages } from "next-intl/server"
 import "../globals.css"
@@ -8,6 +9,9 @@ import "../globals.css"
 export const metadata: Metadata = {
     title: "Velion | Digital Agency",
     description: "Velion is a digital agency that specializes in creating premium digital experiences.",
+    icons: {
+        icon: '/icon.svg',
+    },
 }
 
 export default async function RootLayout({
@@ -30,6 +34,7 @@ export default async function RootLayout({
                         enableSystem
                         disableTransitionOnChange
                     >
+                        <CursorProvider />
                         <LenisProvider>
                             {children}
                         </LenisProvider>

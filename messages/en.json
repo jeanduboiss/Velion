@@ -6,7 +6,7 @@
         "bookCall": "Book a call"
     },
     "Hero": {
-        "title": "High-Performance<br></br><span>Digital Authority Engineering.</span>",
+        "title": "High-Performance Digital Authority Engineering.",
         "subtext": "We build scalable architectures and mission-critical software. Elevating your vision with elite engineering, eliminating technical debt from the first commit.",
         "startProject": "Start Project",
         "explorePortfolio": "Explore Portfolio"
@@ -97,5 +97,42 @@
                 }
             ]
         }
+    },
+    "Auth": {
+        "home": "Home",
+        "login": {
+            "title": "Welcome",
+            "description": "Access your account and continue your journey with us",
+            "submit": "Sign In",
+            "loading": "Signing in...",
+            "switchText": "New to our platform?",
+            "switchLink": "Create Account"
+        },
+        "register": {
+            "title": "Create Account",
+            "description": "Join us and start your journey today",
+            "submit": "Create Account",
+            "loading": "Creating account...",
+            "switchText": "Already have an account?",
+            "switchLink": "Sign In"
+        },
+        "labels": {
+            "fullName": "Full Name",
+            "email": "Email Address",
+            "password": "Password"
+        },
+        "placeholders": {
+            "fullName": "Enter your full name",
+            "email": "Enter your email address",
+            "password": "Enter your password"
+        },
+        "rememberMe": "Keep me signed in",
+        "resetPassword": "Reset password",
+        "orContinueWith": "Or continue with",
+        "continueWithGoogle": "Continue with Google",
+        "acceptTerms": "Accept terms and conditions",
+        "acceptTermsDescription": "By clicking this checkbox, you agree to the terms.",
+        "enableNotifications": "Enable notifications",
+        "enableNotificationsDescription": "You can enable or disable notifications at any time."
     }
 }

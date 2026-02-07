@@ -136,15 +136,31 @@ export function Navbar() {
                         <div className="hidden md:flex items-center gap-2">
                             {mounted && <LanguageSwitcher lightBg={isOverLightSection} />}
                         </div>
-                        <Button
-                            className={cn(
-                                "hidden md:inline-flex rounded-full font-medium transition-[height,padding,font-size] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
-                                isOverLightSection ? "bg-zinc-900 text-white hover:bg-zinc-800" : "bg-foreground text-background hover:bg-foreground/90",
-                                scrolled ? "h-9 px-5 text-xs" : "h-11 px-7 text-sm"
-                            )}
-                        >
-                            {t("bookCall")}
-                        </Button>
+                        <div className="hidden md:flex items-center gap-2">
+                            <Link href={`/${locale}/auth/login`}>
+                                <Button
+                                    variant="ghost"
+                                    className={cn(
+                                        "rounded-full font-medium transition-[height,padding,font-size] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                        isOverLightSection ? "text-zinc-900 hover:bg-zinc-100" : "text-foreground hover:bg-white/10",
+                                        scrolled ? "h-9 px-5 text-xs" : "h-11 px-7 text-sm"
+                                    )}
+                                >
+                                    Login
+                                </Button>
+                            </Link>
+                            <Link href={`/${locale}/auth/register`}>
+                                <Button
+                                    className={cn(
+                                        "rounded-full font-medium transition-[height,padding,font-size] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                        isOverLightSection ? "bg-zinc-900 text-white hover:bg-zinc-800" : "bg-foreground text-background hover:bg-foreground/90",
+                                        scrolled ? "h-9 px-5 text-xs" : "h-11 px-7 text-sm"
+                                    )}
+                                >
+                                    Register
+                                </Button>
+                            </Link>
+                        </div>
                         <button
                             type="button"
                             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -181,12 +197,25 @@ export function Navbar() {
                             <div className="flex items-center gap-4 mt-4">
                                 <LanguageSwitcher />
                             </div>
-                            <Button
-                                className="mt-4 bg-foreground text-background hover:bg-foreground/90 rounded-full px-8 py-6 text-lg"
-                                onClick={() => setMobileMenuOpen(false)}
-                            >
-                                {t("bookCall")}
-                            </Button>
+                            <div className="flex flex-col items-center gap-4 mt-4">
+                                <Link href={`/${locale}/auth/login`} className="w-full">
+                                    <Button
+                                        variant="outline"
+                                        className="w-full bg-transparent border-foreground/20 text-foreground hover:bg-foreground/10 rounded-full px-8 py-6 text-lg"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                        Login
+                                    </Button>
+                                </Link>
+                                <Link href={`/${locale}/auth/register`} className="w-full">
+                                    <Button
+                                        className="w-full bg-foreground text-background hover:bg-foreground/90 rounded-full px-8 py-6 text-lg"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                    >
+                                        Register
+                                    </Button>
+                                </Link>
+                            </div>
                         </nav>
                     </motion.div>
                 )}

@@ -2,7 +2,14 @@
   "permissions": {
     "allow": [
       "Bash(git add:*)",
-      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: implement projects section with Bento Grid layout\n\nImplementa sección de proyectos destacados según diseño validado:\n\n**Arquitectura:**\n- Tipos TypeScript strict \\(project.type.ts\\)\n- Datos estáticos en array \\(fácil migración a Supabase\\)\n- Server Component con client animations \\(Framer Motion\\)\n\n**Features:**\n- Bento Grid asimétrico en desktop \\(col-span-8 + col-span-4\\)\n- Stack vertical en mobile \\(performance óptimo, CLS=0\\)\n- Mix híbrido: mockups 3D \\(featured\\) + screenshots \\(regular\\)\n- 8 proyectos de ejemplo con métricas y tech badges\n- Efectos holográficos en hover \\(blur + brand colors\\)\n- Animaciones scroll-reveal con stagger\n- i18n completo \\(ES/EN\\)\n\n**Performance:**\n- Loading eager primera imagen, lazy resto\n- Gradiente overlay para legibilidad\n- Viewport once:true \\(anima solo una vez\\)\n- Responsive images con sizes optimizados\n\n**Assets:**\n- SVG placeholders temporales \\(8 proyectos\\)\n- README con specs técnicas y workflow\n- Preparado para imágenes reales WebP\n\n**Integración:**\n- Agregado a home después de TechStack\n- Traducciones ES/EN agregadas\n- Componente listo para producción\n\nPróximos pasos: Reemplazar placeholders con imágenes reales.\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: implement projects section with Bento Grid layout\n\nImplementa sección de proyectos destacados según diseño validado:\n\n**Arquitectura:**\n- Tipos TypeScript strict \\(project.type.ts\\)\n- Datos estáticos en array \\(fácil migración a Supabase\\)\n- Server Component con client animations \\(Framer Motion\\)\n\n**Features:**\n- Bento Grid asimétrico en desktop \\(col-span-8 + col-span-4\\)\n- Stack vertical en mobile \\(performance óptimo, CLS=0\\)\n- Mix híbrido: mockups 3D \\(featured\\) + screenshots \\(regular\\)\n- 8 proyectos de ejemplo con métricas y tech badges\n- Efectos holográficos en hover \\(blur + brand colors\\)\n- Animaciones scroll-reveal con stagger\n- i18n completo \\(ES/EN\\)\n\n**Performance:**\n- Loading eager primera imagen, lazy resto\n- Gradiente overlay para legibilidad\n- Viewport once:true \\(anima solo una vez\\)\n- Responsive images con sizes optimizados\n\n**Assets:**\n- SVG placeholders temporales \\(8 proyectos\\)\n- README con specs técnicas y workflow\n- Preparado para imágenes reales WebP\n\n**Integración:**\n- Agregado a home después de TechStack\n- Traducciones ES/EN agregadas\n- Componente listo para producción\n\nPróximos pasos: Reemplazar placeholders con imágenes reales.\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git commit:*)",
+      "Bash(git push origin main)",
+      "Bash(npm install:*)",
+      "Bash(.gitignore.additions << 'EOF'\n\n# Environment variables\n.env.local\n.env*.local\n\n# Database\n*.db\n*.sqlite\n\n# Scripts output\nscripts/*.log\nEOF)",
+      "Bash(npm ls:*)",
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(npm run build:*)"
     ]
   }
 }

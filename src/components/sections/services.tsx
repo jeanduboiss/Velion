@@ -206,12 +206,12 @@ export function Services() {
 
     return (
         <section id="services-section" className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24 content-auto">
-            {/* Core siempre en blanco: sin franja negra inferior */}
+            {/* Degradado sutil que sincroniza con el Hero */}
             <div
                 aria-hidden
                 className="absolute inset-0 pointer-events-none"
                 style={{
-                    background: "linear-gradient(180deg, #fafafa 0%, #f4f4f5 15%, #ffffff 35%, #ffffff 65%, #f4f4f5 85%, #fafafa 100%)",
+                    background: "linear-gradient(180deg, #fafafa 0%, #fafafa 8%, #f8f8f8 20%, #ffffff 40%, #ffffff 60%, #f8f8f8 80%, #fafafa 92%, #fafafa 100%)",
                 }}
             />
 
