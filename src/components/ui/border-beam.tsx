@@ -34,6 +34,7 @@ export function BorderBeam({
 
   return (
     <div
+      aria-hidden="true"
       className={cn('pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]', className)}
       style={style}
     >

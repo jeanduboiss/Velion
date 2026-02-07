@@ -28,7 +28,7 @@ export function LanguageSwitcher({ lightBg = false }: { lightBg?: boolean }) {
                 variant="ghost"
                 size="sm"
                 onClick={() => switchLanguage('es')}
-                className={`h-7 px-3 text-xs rounded-full transition-all ${currentLocale === 'es' ? 'bg-[#c2210f] text-white font-bold' : inactiveClass}`}
+                className={`h-7 px-3 text-xs rounded-full transition-all ${currentLocale === 'es' ? 'bg-primary text-white font-bold' : inactiveClass}`}
             >
                 ES
             </Button>
@@ -36,7 +36,7 @@ export function LanguageSwitcher({ lightBg = false }: { lightBg?: boolean }) {
                 variant="ghost"
                 size="sm"
                 onClick={() => switchLanguage('en')}
-                className={`h-7 px-3 text-xs rounded-full transition-all ${currentLocale === 'en' ? 'bg-[#e87121] text-white font-bold' : inactiveClass}`}
+                className={`h-7 px-3 text-xs rounded-full transition-all ${currentLocale === 'en' ? 'bg-brand-accent text-white font-bold' : inactiveClass}`}
             >
                 EN
             </Button>

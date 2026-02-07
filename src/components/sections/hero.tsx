@@ -29,7 +29,8 @@ export function Hero() {
             <div className="absolute inset-0 z-0">
                 <Image
                     src="/assets/images/Fondo.png"
-                    alt="Velion Background"
+                    alt=""
+                    role="presentation"
                     fill
                     className="object-cover object-center opacity-80 dark:opacity-80 opacity-20 scale-x-[-1]"
                     priority
@@ -42,7 +43,7 @@ export function Hero() {
                     style={{
                         background: "linear-gradient(to top, rgba(28,23,30,0.72) 0%, rgba(28,23,30,0.58) 8%, rgba(28,23,30,0.42) 18%, rgba(28,23,30,0.28) 30%, rgba(28,23,30,0.16) 45%, rgba(28,23,30,0.08) 60%, rgba(28,23,30,0.03) 78%, transparent 100%)",
                     }}
-                    aria-hidden
+                    aria-hidden="true"
                 />
                 {/* Transición imperceptible: degradado ultra suave que termina en #fafafa */}
                 <div
@@ -66,14 +67,14 @@ export function Hero() {
                             "transparent 100%)",
                         ].join(", "),
                     }}
-                    aria-hidden
+                    aria-hidden="true"
                 />
             </div>
 
             {/* VELION marca de agua: pegado al borde inferior, como en el último commit */}
             <div
                 className="absolute bottom-0 left-0 right-0 z-[25] flex min-h-[28vh] w-full items-end justify-center pb-0 pointer-events-none select-none sm:bottom-[-1%] md:bottom-[-2%] lg:bottom-[-4%]"
-                aria-hidden
+                aria-hidden="true"
             >
                 <motion.div style={{ y: textY, opacity }} className="relative w-full flex justify-center" initial={{ opacity: 0.5 }}>
                     <span

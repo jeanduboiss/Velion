@@ -65,16 +65,16 @@ const IdentityVisual = memo(() => (
         <div className="grid grid-cols-5 gap-3 p-3 bg-white/5 rounded-xl border border-white/5">
             {/* Row 1 */}
             <div className="w-3 h-3 rounded-full bg-[#1c171e]"></div>
-            <div className="w-3 h-3 rounded-full bg-[#67a0c1]"></div>
-            <div className="w-3 h-3 rounded-full bg-[#4968a9]"></div>
-            <div className="w-3 h-3 rounded-full bg-[#c2210f]"></div>
-            <div className="w-3 h-3 rounded-full bg-[#e87121]"></div>
+            <div className="w-3 h-3 rounded-full bg-brand-tech-light"></div>
+            <div className="w-3 h-3 rounded-full bg-brand-tech-deep"></div>
+            <div className="w-3 h-3 rounded-full bg-brand-primary"></div>
+            <div className="w-3 h-3 rounded-full bg-brand-accent"></div>
             {/* Row 2 */}
             <div className="w-3 h-3 rounded-full bg-[#1c171e]/50"></div>
-            <div className="w-3 h-3 rounded-full bg-[#67a0c1]/50"></div>
-            <div className="w-3 h-3 rounded-full bg-[#4968a9]/50"></div>
-            <div className="w-3 h-3 rounded-full bg-[#c2210f]/50"></div>
-            <div className="w-3 h-3 rounded-full bg-[#e87121]/50"></div>
+            <div className="w-3 h-3 rounded-full bg-brand-tech-light/50"></div>
+            <div className="w-3 h-3 rounded-full bg-brand-tech-deep/50"></div>
+            <div className="w-3 h-3 rounded-full bg-brand-primary/50"></div>
+            <div className="w-3 h-3 rounded-full bg-brand-accent/50"></div>
         </div>
     </div>
 ))

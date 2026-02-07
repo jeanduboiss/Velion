@@ -25,7 +25,7 @@ export default async function ProfilePage() {
             <Link href="/dashboard">
               <Button variant="outline">Volver</Button>
             </Link>
-            <form action={signOut}>
+            <form action={() => signOut()}>
               <Button variant="outline" type="submit">
                 Cerrar Sesión
               </Button>

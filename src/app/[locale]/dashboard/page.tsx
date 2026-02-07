@@ -24,7 +24,7 @@ export default async function DashboardPage() {
               Bienvenido, {user.email}
             </p>
           </div>
-          <form action={signOut}>
+          <form action={() => signOut()}>
             <Button variant="outline" type="submit">
               Cerrar Sesión
             </Button>

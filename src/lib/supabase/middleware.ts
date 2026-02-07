@@ -29,20 +29,26 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
+  // Extraer pathname sin prefijo de locale para matching correcto
+  const pathname = request.nextUrl.pathname
+  const pathnameWithoutLocale = pathname.replace(/^\/(en|es)/, '')
+
   // Proteger rutas que requieren autenticación
   if (
     !user &&
-    (request.nextUrl.pathname.startsWith('/dashboard') ||
-      request.nextUrl.pathname.startsWith('/profile') ||
-      request.nextUrl.pathname.startsWith('/admin'))
+    (pathnameWithoutLocale.startsWith('/dashboard') ||
+      pathnameWithoutLocale.startsWith('/profile') ||
+      pathnameWithoutLocale.startsWith('/admin'))
   ) {
     const url = request.nextUrl.clone()
-    url.pathname = '/auth/login'
+    // Preservar locale del pathname actual
+    const locale = pathname.match(/^\/(en|es)/)?.[1] || 'es'
+    url.pathname = `/${locale}/auth/login`
     return NextResponse.redirect(url)
   }
 
   // Proteger rutas de admin (verificar rol)
-  if (user && request.nextUrl.pathname.startsWith('/admin')) {
+  if (user && pathnameWithoutLocale.startsWith('/admin')) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role')
@@ -51,7 +57,8 @@ export async function updateSession(request: NextRequest) {
 
     if (profile?.role !== 'admin') {
       const url = request.nextUrl.clone()
-      url.pathname = '/dashboard'
+      const locale = pathname.match(/^\/(en|es)/)?.[1] || 'es'
+      url.pathname = `/${locale}/dashboard`
       return NextResponse.redirect(url)
     }
   }
@@ -59,11 +66,12 @@ export async function updateSession(request: NextRequest) {
   // Redirigir usuarios autenticados fuera de páginas de auth
   if (
     user &&
-    (request.nextUrl.pathname.startsWith('/auth/login') ||
-      request.nextUrl.pathname.startsWith('/auth/register'))
+    (pathnameWithoutLocale.startsWith('/auth/login') ||
+      pathnameWithoutLocale.startsWith('/auth/register'))
   ) {
     const url = request.nextUrl.clone()
-    url.pathname = '/dashboard'
+    const locale = pathname.match(/^\/(en|es)/)?.[1] || 'es'
+    url.pathname = `/${locale}/dashboard`
     return NextResponse.redirect(url)
   }
 

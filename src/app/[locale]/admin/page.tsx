@@ -20,8 +20,8 @@ export default async function AdminPage() {
           <Link href="/admin/users">
             <div className="border border-neutral-200 dark:border-neutral-700 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer group bg-white dark:bg-neutral-800">
               <div className="flex items-center gap-4 mb-4">
-                <div className="bg-[#e87121]/10 p-3 rounded-full group-hover:bg-[#e87121]/20 transition-colors">
-                  <Users className="w-6 h-6 text-[#e87121]" />
+                <div className="bg-brand-accent/10 p-3 rounded-full group-hover:bg-brand-accent/20 transition-colors">
+                  <Users className="w-6 h-6 text-brand-accent" />
                 </div>
                 <h2 className="text-xl font-semibold text-neutral-900 dark:text-white">Usuarios</h2>
               </div>
@@ -33,8 +33,8 @@ export default async function AdminPage() {
 
           <div className="border border-neutral-200 dark:border-neutral-700 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer group bg-white dark:bg-neutral-800">
             <div className="flex items-center gap-4 mb-4">
-              <div className="bg-[#e87121]/10 p-3 rounded-full group-hover:bg-[#e87121]/20 transition-colors">
-                <Settings className="w-6 h-6 text-[#e87121]" />
+              <div className="bg-brand-accent/10 p-3 rounded-full group-hover:bg-brand-accent/20 transition-colors">
+                <Settings className="w-6 h-6 text-brand-accent" />
               </div>
               <h2 className="text-xl font-semibold text-neutral-900 dark:text-white">Configuración</h2>
             </div>
@@ -45,8 +45,8 @@ export default async function AdminPage() {
 
           <div className="border border-neutral-200 dark:border-neutral-700 rounded-lg p-6 hover:shadow-lg transition-all cursor-pointer group bg-white dark:bg-neutral-800">
             <div className="flex items-center gap-4 mb-4">
-              <div className="bg-[#e87121]/10 p-3 rounded-full group-hover:bg-[#e87121]/20 transition-colors">
-                <TrendingUp className="w-6 h-6 text-[#e87121]" />
+              <div className="bg-brand-accent/10 p-3 rounded-full group-hover:bg-brand-accent/20 transition-colors">
+                <TrendingUp className="w-6 h-6 text-brand-accent" />
               </div>
               <h2 className="text-xl font-semibold text-neutral-900 dark:text-white">Estadísticas</h2>
             </div>
@@ -66,7 +66,7 @@ export default async function AdminPage() {
             <div>
               <p className="text-neutral-600 dark:text-neutral-400">Rol</p>
               <p className="font-medium">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#e87121]/10 text-[#e87121]">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-accent/10 text-brand-accent">
                   {admin.role.toUpperCase()}
                 </span>
               </p>

@@ -171,11 +171,13 @@ export function SmoothCursor({
     }
 
     document.body.style.cursor = "none"
-    window.addEventListener("mousemove", throttledMouseMove)
+    document.documentElement.classList.add("custom-cursor-active")
+    window.addEventListener("mousemove", throttledMouseMove, { passive: true })
 
     return () => {
       window.removeEventListener("mousemove", throttledMouseMove)
       document.body.style.cursor = "auto"
+      document.documentElement.classList.remove("custom-cursor-active")
       if (rafId) cancelAnimationFrame(rafId)
     }
   }, [cursorX, cursorY, rotation, scale])

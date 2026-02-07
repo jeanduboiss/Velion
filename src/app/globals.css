@@ -62,11 +62,22 @@ html {
   color: var(--foreground);
 }
 
-/* Ocultar cursor nativo en toda la página para usar el cursor custom de MagicUI */
-*,
-*::before,
-*::after {
+/* Ocultar cursor nativo — solo cuando el cursor custom esta activo */
+.custom-cursor-active,
+.custom-cursor-active *,
+.custom-cursor-active *::before,
+.custom-cursor-active *::after {
   cursor: none !important;
+}
+
+/* Respetar prefers-reduced-motion: restaurar cursor nativo */
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-active,
+  .custom-cursor-active *,
+  .custom-cursor-active *::before,
+  .custom-cursor-active *::after {
+    cursor: auto !important;
+  }
 }
 
 /* Empathy cards: gusano neón sobre el contorno real (rx/ry 5.5 = 22px en escala tarjeta) */

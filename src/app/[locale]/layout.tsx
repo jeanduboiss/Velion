@@ -21,8 +21,10 @@ export default async function RootLayout({
     children: React.ReactNode
     params: Promise<{ locale: string }>
 }) {
-    const { locale } = await params
-    const messages = (await getMessages()) ?? {}
+    const [{ locale }, messages] = await Promise.all([
+        params,
+        getMessages().then((m) => m ?? {}),
+    ])
 
     return (
         <html lang={locale} suppressHydrationWarning>

@@ -32,7 +32,7 @@ export function LoginForm() {
     setLoading(true)
     setError(null)
 
-    const result = await signInWithGoogle()
+    const result = await signInWithGoogle(locale)
 
     if (result?.error) {
       setError(result.error)

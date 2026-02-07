@@ -80,7 +80,7 @@ export function AuthPage({
   const switchLinkKey = isLogin ? 'login.switchLink' : 'register.switchLink'
 
   return (
-    <div className="fixed inset-0 flex flex-col md:flex-row" style={{ backgroundColor: '#000000' }}>
+    <div className="fixed inset-0 flex flex-col md:flex-row bg-background">
       {/* Left column: auth form — scroll container */}
       <div className="md:w-1/2 h-[100dvh] overflow-y-auto scrollbar-none relative" data-lenis-prevent>
         {/* Back to home — glass pill */}
@@ -103,7 +103,7 @@ export function AuthPage({
             </p>
 
             {error && (
-              <div className="animate-element bg-red-500/10 text-red-400 px-4 py-3 rounded-2xl text-sm border border-red-500/20">
+              <div role="alert" aria-live="polite" className="animate-element bg-red-500/10 text-red-400 px-4 py-3 rounded-2xl text-sm border border-red-500/20">
                 {error}
               </div>
             )}
@@ -112,51 +112,58 @@ export function AuthPage({
               {/* Full Name — solo en register */}
               {!isLogin && (
                 <div className="animate-element animate-delay-250">
-                  <label className="text-sm font-medium text-zinc-400">{t('labels.fullName')}</label>
+                  <label htmlFor="full_name" className="text-sm font-medium text-zinc-400">{t('labels.fullName')}</label>
                   <GlassInputWrapper borderBeam>
                     <input
+                      id="full_name"
                       name="full_name"
                       type="text"
                       placeholder={t('placeholders.fullName')}
                       required
                       disabled={loading}
-                      className="w-full bg-transparent text-sm text-white p-4 rounded-2xl focus:outline-none placeholder:text-zinc-500 disabled:opacity-50"
+                      autoComplete="name"
+                      className="w-full bg-transparent text-sm text-white p-4 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/60 placeholder:text-zinc-500 disabled:opacity-50"
                     />
                   </GlassInputWrapper>
                 </div>
               )}
 
               <div className="animate-element animate-delay-300">
-                <label className="text-sm font-medium text-zinc-400">{t('labels.email')}</label>
+                <label htmlFor="email" className="text-sm font-medium text-zinc-400">{t('labels.email')}</label>
                 <GlassInputWrapper borderBeam>
                   <input
+                    id="email"
                     name="email"
                     type="email"
                     placeholder={t('placeholders.email')}
                     required
                     disabled={loading}
-                    className="w-full bg-transparent text-sm text-white p-4 rounded-2xl focus:outline-none placeholder:text-zinc-500 disabled:opacity-50"
+                    autoComplete="email"
+                    className="w-full bg-transparent text-sm text-white p-4 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/60 placeholder:text-zinc-500 disabled:opacity-50"
                   />
                 </GlassInputWrapper>
               </div>
 
               <div className="animate-element animate-delay-400">
-                <label className="text-sm font-medium text-zinc-400">{t('labels.password')}</label>
+                <label htmlFor="password" className="text-sm font-medium text-zinc-400">{t('labels.password')}</label>
                 <GlassInputWrapper borderBeam>
                   <div className="relative">
                     <input
+                      id="password"
                       name="password"
                       type={showPassword ? 'text' : 'password'}
                       placeholder={t('placeholders.password')}
                       required
                       minLength={isLogin ? undefined : 6}
                       disabled={loading}
-                      className="w-full bg-transparent text-sm text-white p-4 pr-12 rounded-2xl focus:outline-none placeholder:text-zinc-500 disabled:opacity-50"
+                      autoComplete={isLogin ? 'current-password' : 'new-password'}
+                      className="w-full bg-transparent text-sm text-white p-4 pr-12 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/60 placeholder:text-zinc-500 disabled:opacity-50"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-3 flex items-center"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute inset-y-0 right-3 flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/60 rounded-lg"
                     >
                       {showPassword ? (
                         <EyeOff className="w-5 h-5 text-zinc-500 hover:text-white transition-colors" />
@@ -243,7 +250,7 @@ export function AuthPage({
 
             <div className="animate-element animate-delay-700 relative flex items-center justify-center">
               <span className="w-full border-t border-white/10"></span>
-              <span className="px-4 text-sm text-zinc-500 absolute" style={{ backgroundColor: '#000000' }}>
+              <span className="px-4 text-sm text-zinc-500 absolute bg-background">
                 {t('orContinueWith')}
               </span>
             </div>

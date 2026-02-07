@@ -101,7 +101,7 @@ export function Navbar() {
                         scrolled ? "gap-4 md:gap-8" : "gap-4 md:gap-12"
                     )}
                 >
-                    <Link href={`/${locale}`} className="relative z-50 flex items-center shrink-0">
+                    <Link href={`/${locale}`} aria-label="Velion — Home" className="relative z-50 flex items-center shrink-0">
                         <div className={cn("relative transition-[width,height] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]", scrolled ? "h-7 w-20 md:h-8 md:w-24" : "h-8 w-24 md:h-10 md:w-32")}>
                             <Image
                                 src="/assets/logos/Velion-03.svg"
@@ -183,7 +183,7 @@ export function Navbar() {
                         exit={{ opacity: 0, y: -20 }}
                         className="fixed inset-0 bg-background/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center gap-8 md:hidden pointer-events-auto"
                     >
-                        <nav className="flex flex-col items-center gap-6">
+                        <nav aria-label="Mobile navigation" className="flex flex-col items-center gap-6">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.key}
