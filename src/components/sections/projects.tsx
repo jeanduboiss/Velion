@@ -235,6 +235,15 @@ export function Projects() {
                     />
                 </div>
             </div>
+
+            {/* Transición de fondo negro a blanco */}
+            <div
+                aria-hidden
+                className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none z-10"
+                style={{
+                    background: "linear-gradient(to bottom, transparent 0%, #000000 20%, #ffffff 100%)",
+                }}
+            />
         </section>
     )
 }

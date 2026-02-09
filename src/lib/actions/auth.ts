@@ -78,7 +78,15 @@ export async function signup(formData: FormData) {
   redirect(`/${parsed.data.locale}/dashboard`)
 }
 
-export async function signOut(locale = 'es') {
+export async function signOut(localeOrFormData?: string | FormData) {
+  let locale = 'es'
+
+  if (localeOrFormData instanceof FormData) {
+    locale = (localeOrFormData.get('locale') as string) || 'es'
+  } else if (typeof localeOrFormData === 'string') {
+    locale = localeOrFormData
+  }
+
   try {
     const supabase = await createClient()
     await supabase.auth.signOut()

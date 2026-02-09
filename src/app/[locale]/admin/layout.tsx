@@ -63,6 +63,7 @@ export default function AdminLayout({
           </div>
           <div>
             <form action={signOut}>
+              <input type="hidden" name="locale" value={locale} />
               <button
                 type="submit"
                 className="flex items-center justify-start gap-2 group/sidebar py-2 w-full text-left"
