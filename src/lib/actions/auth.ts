@@ -36,7 +36,7 @@ export async function login(formData: FormData) {
   })
 
   if (!parsed.success) {
-    return { error: parsed.error.errors[0]?.message ?? 'Invalid input' }
+    return { error: parsed.error.issues[0]?.message ?? 'Invalid input' }
   }
 
   const supabase = await createClient()
@@ -60,7 +60,7 @@ export async function signup(formData: FormData) {
   })
 
   if (!parsed.success) {
-    return { error: parsed.error.errors[0]?.message ?? 'Invalid input' }
+    return { error: parsed.error.issues[0]?.message ?? 'Invalid input' }
   }
 
   const supabase = await createClient()
@@ -153,7 +153,7 @@ export async function updateProfile(formData: FormData) {
   })
 
   if (!parsed.success) {
-    return { error: parsed.error.errors[0]?.message ?? 'Invalid input' }
+    return { error: parsed.error.issues[0]?.message ?? 'Invalid input' }
   }
 
   const { error } = await supabase.from('profiles').upsert({
@@ -168,4 +168,14 @@ export async function updateProfile(formData: FormData) {
 
   revalidatePath('/profile')
   return { success: true }
+}
+
+// Wrapper compatible con useFormState
+export type UpdateProfileState = { error?: string; success?: boolean }
+
+export async function updateProfileWithState(
+  prevState: UpdateProfileState,
+  formData: FormData
+): Promise<UpdateProfileState> {
+  return await updateProfile(formData)
 }

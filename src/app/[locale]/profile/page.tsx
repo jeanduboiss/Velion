@@ -1,14 +1,19 @@
-import { getProfile, updateProfile, signOut } from '@/lib/actions/auth'
+import { getProfile, signOut } from '@/lib/actions/auth'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import { ProfileForm } from './profile-form'
 
-export default async function ProfilePage() {
+export default async function ProfilePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
   const profile = await getProfile()
 
   if (!profile) {
-    redirect('/auth/login')
+    redirect(`/${locale}/auth/login`)
   }
 
   return (
@@ -22,10 +27,11 @@ export default async function ProfilePage() {
             </p>
           </div>
           <div className="flex gap-2">
-            <Link href="/dashboard">
+            <Link href={`/${locale}/dashboard`}>
               <Button variant="outline">Volver</Button>
             </Link>
-            <form action={() => signOut()}>
+            <form action={signOut}>
+              <input type="hidden" name="locale" value={locale} />
               <Button variant="outline" type="submit">
                 Cerrar Sesión
               </Button>
@@ -33,79 +39,7 @@ export default async function ProfilePage() {
           </div>
         </div>
 
-        <div className="border rounded-lg p-6">
-          <form action={updateProfile} className="space-y-6">
-            <div className="space-y-2">
-              <label htmlFor="email" className="text-sm font-medium">
-                Email
-              </label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                defaultValue={profile.email || ''}
-                disabled
-                className="bg-muted"
-              />
-              <p className="text-xs text-muted-foreground">
-                El email no se puede cambiar
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="full_name" className="text-sm font-medium">
-                Nombre Completo
-              </label>
-              <Input
-                id="full_name"
-                name="full_name"
-                type="text"
-                defaultValue={profile.full_name || ''}
-                placeholder="Tu nombre completo"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="bio" className="text-sm font-medium">
-                Biografía
-              </label>
-              <textarea
-                id="bio"
-                name="bio"
-                rows={4}
-                defaultValue={profile.bio || ''}
-                placeholder="Cuéntanos sobre ti..."
-                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="website" className="text-sm font-medium">
-                Sitio Web
-              </label>
-              <Input
-                id="website"
-                name="website"
-                type="url"
-                defaultValue={profile.website || ''}
-                placeholder="https://tusitio.com"
-              />
-            </div>
-
-            <Button type="submit" className="w-full">
-              Guardar Cambios
-            </Button>
-          </form>
-
-          <div className="mt-6 pt-6 border-t">
-            <p className="text-sm text-muted-foreground mb-2">
-              Cuenta creada: {new Date(profile.created_at).toLocaleDateString('es-ES')}
-            </p>
-            <p className="text-sm text-muted-foreground">
-              Última actualización: {new Date(profile.updated_at).toLocaleDateString('es-ES')}
-            </p>
-          </div>
-        </div>
+        <ProfileForm profile={profile} />
       </div>
     </div>
   )

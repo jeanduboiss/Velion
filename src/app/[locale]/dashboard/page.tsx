@@ -5,11 +5,16 @@ import { Button } from '@/components/ui/button'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
   const user = await getUser()
 
   if (!user) {
-    redirect('/auth/login')
+    redirect(`/${locale}/auth/login`)
   }
 
   const userIsAdmin = await isAdmin()
@@ -24,7 +29,8 @@ export default async function DashboardPage() {
               Bienvenido, {user.email}
             </p>
           </div>
-          <form action={() => signOut()}>
+          <form action={signOut}>
+            <input type="hidden" name="locale" value={locale} />
             <Button variant="outline" type="submit">
               Cerrar Sesión
             </Button>
@@ -42,7 +48,7 @@ export default async function DashboardPage() {
               <p className="text-sm text-muted-foreground">ID de Usuario</p>
               <p className="font-mono text-sm">{user.id}</p>
             </div>
-            <Link href="/profile">
+            <Link href={`/${locale}/profile`}>
               <Button className="w-full mt-4">Ver Perfil</Button>
             </Link>
           </div>
@@ -51,20 +57,20 @@ export default async function DashboardPage() {
             <h2 className="text-2xl font-semibold">Acciones Rápidas</h2>
             <div className="space-y-2">
               {userIsAdmin && (
-                <Link href="/admin">
+                <Link href={`/${locale}/admin`}>
                   <Button variant="default" className="w-full justify-start">
-                    🔐 Panel de Administración
+                    Panel de Administración
                   </Button>
                 </Link>
               )}
               <Button variant="outline" className="w-full justify-start">
-                📊 Ver Proyectos
+                Ver Proyectos
               </Button>
               <Button variant="outline" className="w-full justify-start">
-                ⚙️ Configuración
+                Configuración
               </Button>
               <Button variant="outline" className="w-full justify-start">
-                📧 Mensajes
+                Mensajes
               </Button>
             </div>
           </div>
