@@ -1,25 +1,39 @@
-import createMiddleware from 'next-intl/middleware';
-import { updateSession } from '@/lib/supabase/middleware';
-import { NextRequest, NextResponse } from 'next/server';
+import createMiddleware from 'next-intl/middleware'
+import { updateSession } from '@/lib/supabase/middleware'
+import { NextRequest, NextResponse } from 'next/server'
 
 const intlMiddleware = createMiddleware({
     locales: ['en', 'es'],
-    defaultLocale: 'es'
-});
+    defaultLocale: 'es',
+})
 
 export async function middleware(request: NextRequest) {
-    // Primero ejecutar el middleware de Supabase para auth
-    const supabaseResponse = await updateSession(request);
+    try {
+        // 1. Ejecutar el middleware de Supabase para manejar la sesión
+        const supabaseResponse = await updateSession(request)
 
-    // Si Supabase devuelve una redirección, usarla
-    if (supabaseResponse.status === 307 || supabaseResponse.status === 308) {
-        return supabaseResponse;
+        // 2. Si es una redirección de auth, retornarla inmediatamente
+        if (supabaseResponse.status === 307 || supabaseResponse.status === 308) {
+            return supabaseResponse
+        }
+
+        // 3. Ejecutar el middleware de internacionalización
+        const response = intlMiddleware(request)
+
+        // 4. IMPORTANTE: Transferir las cookies de sesión de Supabase a la respuesta de intl
+        // Esto asegura que el token refrescado se guarde en el navegador
+        supabaseResponse.cookies.getAll().forEach((cookie) => {
+            response.cookies.set(cookie)
+        })
+
+        return response
+    } catch (error) {
+        console.error('Critical middleware error:', error)
+        // Devolver una respuesta básica de intl en caso de error crítico para evitar el 500
+        return intlMiddleware(request)
     }
-
-    // Luego ejecutar el middleware de internacionalización
-    return intlMiddleware(request);
 }
 
 export const config = {
-    matcher: ['/((?!api|_next|_vercel|.*\\..*).*)']
-};
+    matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
+}

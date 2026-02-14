@@ -1,79 +1,67 @@
-import { createServerClient, type CookieOptions } from '@supabase/ssr'
+import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function updateSession(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({
-    request,
-  })
+  try {
+    let supabaseResponse = NextResponse.next({
+      request,
+    })
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value, options }) => {
-            request.cookies.set(name, value)
-            supabaseResponse.cookies.set(name, value, options)
-          })
-        },
-      },
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+    if (!supabaseUrl || !supabaseAnonKey) {
+      return supabaseResponse
     }
-  )
 
-  // Refrescar la sesión si existe
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+    const supabase = createServerClient(
+      supabaseUrl,
+      supabaseAnonKey,
+      {
+        cookies: {
+          getAll() {
+            return request.cookies.getAll()
+          },
+          setAll(cookiesToSet) {
+            cookiesToSet.forEach(({ name, value, options }) => {
+              request.cookies.set(name, value)
+              supabaseResponse.cookies.set(name, value, options)
+            })
+          },
+        },
+      }
+    )
 
-  // Extraer pathname sin prefijo de locale para matching correcto
-  const pathname = request.nextUrl.pathname
-  const pathnameWithoutLocale = pathname.replace(/^\/(en|es)/, '')
+    // Solo refrescamos la sesión. getUser() es seguro porque usa el JWT del cookie.
+    const { data: { user } } = await supabase.auth.getUser()
 
-  // Proteger rutas que requieren autenticación
-  if (
-    !user &&
-    (pathnameWithoutLocale.startsWith('/dashboard') ||
+    const pathname = request.nextUrl.pathname
+    const localeMatch = pathname.match(/^\/(en|es)/)
+    const locale = localeMatch ? localeMatch[1] : 'es'
+    const pathnameWithoutLocale = pathname.replace(/^\/(en|es)/, '') || '/'
+
+    // Rutas protegidas (Login requerido)
+    const isProtectedRoute =
+      pathnameWithoutLocale.startsWith('/dashboard') ||
       pathnameWithoutLocale.startsWith('/profile') ||
-      pathnameWithoutLocale.startsWith('/admin'))
-  ) {
-    const url = request.nextUrl.clone()
-    // Preservar locale del pathname actual
-    const locale = pathname.match(/^\/(en|es)/)?.[1] || 'es'
-    url.pathname = `/${locale}/auth/login`
-    return NextResponse.redirect(url)
-  }
+      pathnameWithoutLocale.startsWith('/admin')
 
-  // Proteger rutas de admin (verificar rol)
-  if (user && pathnameWithoutLocale.startsWith('/admin')) {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .single()
-
-    if (profile?.role !== 'admin') {
+    if (!user && isProtectedRoute) {
       const url = request.nextUrl.clone()
-      const locale = pathname.match(/^\/(en|es)/)?.[1] || 'es'
+      url.pathname = `/${locale}/auth/login`
+      return NextResponse.redirect(url)
+    }
+
+    // Si está autenticado y va a login/register -> a dashboard
+    if (user && (pathnameWithoutLocale.startsWith('/auth/login') || pathnameWithoutLocale.startsWith('/auth/register'))) {
+      const url = request.nextUrl.clone()
       url.pathname = `/${locale}/dashboard`
       return NextResponse.redirect(url)
     }
-  }
 
-  // Redirigir usuarios autenticados fuera de páginas de auth
-  if (
-    user &&
-    (pathnameWithoutLocale.startsWith('/auth/login') ||
-      pathnameWithoutLocale.startsWith('/auth/register'))
-  ) {
-    const url = request.nextUrl.clone()
-    const locale = pathname.match(/^\/(en|es)/)?.[1] || 'es'
-    url.pathname = `/${locale}/dashboard`
-    return NextResponse.redirect(url)
+    return supabaseResponse
+  } catch (error) {
+    // Si algo falla, dejamos pasar la petición para no romper la web
+    return NextResponse.next({ request })
   }
-
-  return supabaseResponse
 }
