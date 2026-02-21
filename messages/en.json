@@ -25,7 +25,12 @@
     },
     "Projects": {
         "title": "Featured Projects",
-        "subtitle": "Software solutions that transform businesses. Every project is a story of elite engineering."
+        "subtitle": "Software solutions that transform businesses. Every project is a story of elite engineering.",
+        "headingGray": "How",
+        "headingWhite": "we helped",
+        "headingWhite2": "other succeed",
+        "seeAllProjects": "See all projects",
+        "viewProject": "View Project"
     },
     "home": {
         "credo": {

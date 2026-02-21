@@ -25,7 +25,12 @@
     },
     "Projects": {
         "title": "Proyectos Destacados",
-        "subtitle": "Soluciones de software que transforman negocios. Cada proyecto es una historia de ingeniería de alto nivel."
+        "subtitle": "Soluciones de software que transforman negocios. Cada proyecto es una historia de ingeniería de alto nivel.",
+        "headingGray": "Cómo ayudamos",
+        "headingWhite": "a otros a",
+        "headingWhite2": "triunfar",
+        "seeAllProjects": "Ver todos los proyectos",
+        "viewProject": "Ver Proyecto"
     },
     "home": {
         "credo": {

@@ -76,10 +76,10 @@ export function Projects() {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1]"
                     >
-                        <span className="text-zinc-600">How </span>
-                        <span className="text-white">we helped</span>
+                        <span className="text-zinc-600">{t("headingGray")} </span>
+                        <span className="text-white">{t("headingWhite")}</span>
                         <br />
-                        <span className="text-white">other succeed</span>
+                        <span className="text-white">{t("headingWhite2")}</span>
                     </motion.h2>
                 </div>
 
@@ -94,7 +94,7 @@ export function Projects() {
                         whileHover={{ scale: 1.05 }}
                         className="absolute -top-16 right-0 lg:right-8 group flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-zinc-100 transition-all duration-300 overflow-hidden z-30"
                     >
-                        <span className="relative z-10">See all projects</span>
+                        <span className="relative z-10">{t("seeAllProjects")}</span>
                         <motion.span
                             className="relative z-10"
                             initial={{ x: 0 }}
@@ -159,7 +159,7 @@ export function Projects() {
                         </div>
                     </motion.div>
 
-                    {/* CUADRO PEQUEÑO (DELANTE): Card beige con imagen del proyecto */}
+                    {/* CUADRO PEQUEÑO (DELANTE): imagen a pantalla completa */}
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -167,9 +167,9 @@ export function Projects() {
                         transition={{ duration: 0.8 }}
                         className="relative z-20 w-full lg:w-[60%]"
                     >
-                        <div className="relative bg-[#d8d6d1] rounded-[2rem] p-5 sm:p-6 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] flex items-center justify-center min-h-[550px] lg:min-h-[650px]">
-                            {/* Imagen del proyecto - CENTRADA */}
-                            <div className="relative aspect-[16/9] rounded-xl overflow-hidden bg-zinc-900 w-full">
+                        <div className="relative rounded-[2rem] overflow-hidden shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] min-h-[550px] lg:min-h-[650px]">
+                            {/* Imagen ocupa todo el card sin fondo */}
+                            <div className="absolute inset-0">
                                 <AnimatePresence initial={false} custom={direction}>
                                     <motion.div
                                         key={currentIndex}
@@ -222,7 +222,7 @@ export function Projects() {
                                                 exit={{ opacity: 0, scale: 0.8 }}
                                                 transition={{ duration: 0.2 }}
                                             >
-                                                Ver Proyecto
+                                                {t("viewProject")}
                                             </motion.div>
                                         )}
                                     </motion.div>

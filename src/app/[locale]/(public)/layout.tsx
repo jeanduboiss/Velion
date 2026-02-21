@@ -18,7 +18,7 @@ export default function PublicLayout({
                             <img
                                 src="/assets/logos/Velion-03.svg"
                                 alt="Velion Logo"
-                                className="object-contain filter invert dark:invert-0"
+                                className="w-full h-full object-contain filter invert dark:invert-0"
                             />
                         </div>
                         <p className="text-zinc-500 text-base max-w-xs text-center md:text-left">

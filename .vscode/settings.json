@@ -1,4 +1,6 @@
 {
     "css.customData": [],
-    "css.lint.unknownAtRules": "ignore"
+    "css.lint.unknownAtRules": "ignore",
+    // Permite que VS Code descargue y valide schemas externos (ej: shadcn/ui)
+    "json.schemaDownload.enable": true
 }

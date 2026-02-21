@@ -7,7 +7,7 @@ export const projects: Project[] = [
         description: "Plataforma multi-rol para gestión de torneos con sistema de puntuación en tiempo real, gestión de equipos y estadísticas avanzadas. Más de 5000 usuarios activos.",
         type: "featured",
         category: "PORTAFOLIO",
-        image: "/projects/liga-mockup.png",
+        image: "/projects/victoria-highlanders.png",
         technologies: ["Next.js", "Supabase", "Prisma", "PostgreSQL", "TypeScript"],
         metrics: {
             value: "+80%",

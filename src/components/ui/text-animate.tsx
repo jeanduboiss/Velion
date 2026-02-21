@@ -382,7 +382,10 @@ const TextAnimateBase = ({
       : { container: defaultContainerVariants, item: defaultItemVariants }
 
   return (
-    <AnimatePresence mode="popLayout">
+    // mode="popLayout" extrae nodos del DOM con ReactDOM.flushSync, lo que
+    // React 19 rechaza con insertBefore NotFoundError. "wait" produce el mismo
+    // efecto visual (espera el exit antes del enter) sin manipulación DOM directa.
+    <AnimatePresence mode="wait">
       <MotionComponent
         variants={finalVariants.container as Variants}
         initial="hidden"

@@ -64,6 +64,9 @@ function PremiumCard({ demo, index }: { demo: typeof DEMOS[0], index: number }) 
                 className="relative w-full h-full rounded-[2.5rem] border border-white/5 bg-[#0a0a0a]/80 backdrop-blur-2xl overflow-hidden group flex flex-col lg:flex-row shadow-[0_0_50px_rgba(0,0,0,0.5)] cursor-default"
                 whileHover={{ scale: 0.98, rotateY: 2, rotateX: -2 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
+                // layout={false} previene que framer-motion intente insertar nodos
+                // de layout en posiciones que React 19 strict mode ya desmontó
+                layout={false}
                 style={{ transformStyle: "preserve-3d" }}
             >
                 {/* Spotlight Background Effect */}
@@ -145,19 +148,25 @@ export function Empathy() {
     const cardsContainerRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        let ctx = gsap.context(() => {
-            // Setup inicial estricto con GSAP para evitar conflictos de renderizado inicial
-            gsap.set(titleRef.current, { y: 0, autoAlpha: 1, scale: 1, filter: "blur(0px)" });
-            gsap.set(cardsContainerRef.current, { autoAlpha: 0, y: 100, x: 0, pointerEvents: "none" });
+        const ctx = gsap.context(() => {
+            gsap.set(titleRef.current, { y: 0, autoAlpha: 1, scale: 1, filter: "blur(0px)" })
+            gsap.set(cardsContainerRef.current, { autoAlpha: 0, y: 100, x: 0, pointerEvents: "none" })
 
-            // Única timeline maestra para todo el proceso dentro del PIN
+            // ─── ENFOQUE: CSS sticky + GSAP scrub ─────────────────────────────────
+            // NUNCA usar pin:true con Lenis. Lenis intercepta el scroll nativo y el
+            // spacer de GSAP queda desfasado → la sección no se bloquea.
+            //
+            // En cambio: el containerRef tiene height=600vh en CSS.
+            // El sectionRef tiene position:sticky;top:0 → se queda visualmente fijo
+            // mientras el usuario scrollea los 600vh del contenedor.
+            // GSAP solo mapea ese progreso de scroll a las animaciones. Sin pin, sin DOM.
+            // ──────────────────────────────────────────────────────────────────────
             const tl = gsap.timeline({
                 scrollTrigger: {
-                    trigger: containerRef.current, // Pin sobre el contendor absoluto para estabilizar
+                    trigger: containerRef.current,
                     start: "top top",
-                    end: "+=500%", // Distancia de scroll considerable para suavidad
-                    pin: true,
-                    scrub: 0.5, // 0.5 de suavizado proporciona una sensación premium y responsiva
+                    end: "bottom bottom",   // el fondo del contenedor alto = fin natural
+                    scrub: 0.5,
                     invalidateOnRefresh: true,
                 }
             })
@@ -170,50 +179,49 @@ export function Empathy() {
                 filter: "blur(15px)",
                 duration: 1,
                 ease: "power2.inOut"
-            });
+            })
 
-            // Pequeña franja de scroll vacía para separación
-            tl.to({}, { duration: 0.2 });
+            tl.to({}, { duration: 0.2 })
 
             // 2. Cartas aparecen desde abajo
             tl.to(cardsContainerRef.current, {
                 autoAlpha: 1,
                 y: 0,
-                pointerEvents: "auto", // Habilitar clics cuando ya es visible
+                pointerEvents: "auto",
                 duration: 1.2,
                 ease: "power3.out"
-            });
+            })
 
-            // 3. Scroll horizontal estricto de las cartas
+            // 3. Scroll horizontal de las cartas
             tl.to(cardsContainerRef.current, {
                 x: () => {
-                    const track = cardsContainerRef.current;
-                    if (!track) return 0;
-
-                    // Cálculo de CSS Zoom para compensar los bugs de window.innerWidth
-                    const zoomStr = window.getComputedStyle(document.documentElement).zoom;
-                    const zoom = (zoomStr && zoomStr !== 'normal') ? parseFloat(zoomStr) : 1;
-                    const realViewportWidth = document.documentElement.clientWidth / zoom;
-
-                    // Mueve exactamente el ancho restante de las cartas respecto al viewport corregido
-                    return -(track.scrollWidth - realViewportWidth);
+                    const track = cardsContainerRef.current
+                    if (!track) return 0
+                    const zoomStr = window.getComputedStyle(document.documentElement).zoom
+                    const zoom = (zoomStr && zoomStr !== "normal") ? parseFloat(zoomStr) : 1
+                    const realViewportWidth = document.documentElement.clientWidth / zoom
+                    return -(track.scrollWidth - realViewportWidth)
                 },
-                duration: 5, // Larga duración para un escaneo pacífico
+                duration: 5,
                 ease: "none"
-            });
+            })
 
-            // 4. Pausa de contemplación final antes de despinear y pasar a la siguiente sección
-            tl.to({}, { duration: 1.5 });
-
+            tl.to({}, { duration: 1.5 })
         }, containerRef)
 
         return () => ctx.revert()
     }, [])
 
     return (
-        <div className="relative w-full" ref={containerRef}>
-            {/* Wrapper esencial para proteger a React del pin-spacer de GSAP. ELIMINADO OVERFLOW-HIDDEN PARA EVITAR CLIPPING CON EL BUG DE ZOOM */}
-            <section ref={sectionRef} className="relative !w-[100vw] !max-w-[100vw] h-screen z-20 bg-[#000000] flex flex-col items-center justify-center">
+        // Contenedor ALTO: su height define cuánto scroll debe consumir el usuario.
+        // position:sticky del hijo se ancla dentro de este espacio.
+        <div ref={containerRef} style={{ height: "600vh" }} className="relative w-full">
+            <section
+                ref={sectionRef}
+                className="relative !w-[100vw] !max-w-[100vw] h-screen z-20 bg-[#000000] flex flex-col items-center justify-center overflow-hidden"
+                // sticky: se queda visualmente pegado al top mientras el padre scrollea
+                style={{ position: "sticky", top: 0 }}
+            >
 
                 {/* Luces Ambientales Premium y Partículas */}
                 <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -271,6 +279,7 @@ export function Empathy() {
                             <motion.div
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
+                                layout={false}
                                 className="relative h-16 px-10 rounded-full bg-white text-black overflow-hidden flex items-center gap-6 shadow-[0_0_40px_rgba(255,255,255,0.2)] hover:shadow-[0_0_60px_rgba(255,85,0,0.4)] transition-shadow duration-500"
                             >
                                 <div className="relative z-10 flex flex-col items-end overflow-hidden h-[40px] justify-center text-left">
