@@ -45,9 +45,9 @@ h3 {
   letter-spacing: -0.04em;
 }
 
-/* Smooth Scroll - Complementa Lenis */
+/* Smooth Scroll - Complementa Lenis and Global Zoom */
 html {
-  scroll-behavior: smooth;
+  zoom: 0.9;
 }
 
 /* Custom Utilities */
@@ -72,6 +72,7 @@ html {
 
 /* Respetar prefers-reduced-motion: restaurar cursor nativo */
 @media (prefers-reduced-motion: reduce) {
+
   .custom-cursor-active,
   .custom-cursor-active *,
   .custom-cursor-active *::before,
@@ -85,6 +86,7 @@ html {
   from {
     stroke-dashoffset: 421;
   }
+
   to {
     stroke-dashoffset: 0;
   }
@@ -116,13 +118,11 @@ html {
 
 /* Empathy cards: liquid glass — gradiente premium + blur + brillo */
 .empathy-card-glass {
-  background: linear-gradient(
-    165deg,
-    rgba(28, 23, 30, 0.75) 0%,
-    rgba(37, 32, 41, 0.65) 35%,
-    rgba(55, 48, 62, 0.5) 70%,
-    rgba(73, 104, 169, 0.08) 100%
-  );
+  background: linear-gradient(165deg,
+      rgba(28, 23, 30, 0.75) 0%,
+      rgba(37, 32, 41, 0.65) 35%,
+      rgba(55, 48, 62, 0.5) 70%,
+      rgba(73, 104, 169, 0.08) 100%);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   box-shadow:
@@ -137,22 +137,18 @@ html {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(
-    ellipse 80% 50% at 50% -20%,
-    rgba(103, 160, 193, 0.06) 0%,
-    transparent 50%
-  );
+  background: radial-gradient(ellipse 80% 50% at 50% -20%,
+      rgba(103, 160, 193, 0.06) 0%,
+      transparent 50%);
   pointer-events: none;
 }
 
 .empathy-card-glass:hover {
-  background: linear-gradient(
-    165deg,
-    rgba(28, 23, 30, 0.8) 0%,
-    rgba(37, 32, 41, 0.7) 35%,
-    rgba(55, 48, 62, 0.55) 70%,
-    rgba(73, 104, 169, 0.1) 100%
-  );
+  background: linear-gradient(165deg,
+      rgba(28, 23, 30, 0.8) 0%,
+      rgba(37, 32, 41, 0.7) 35%,
+      rgba(55, 48, 62, 0.55) 70%,
+      rgba(73, 104, 169, 0.1) 100%);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
     inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
@@ -165,13 +161,11 @@ html {
   contain: layout paint;
   transform: translateZ(0);
   isolation: isolate;
-  background: linear-gradient(
-    165deg,
-    rgba(28, 23, 30, 0.88) 0%,
-    rgba(37, 32, 41, 0.78) 40%,
-    rgba(55, 48, 62, 0.62) 75%,
-    rgba(73, 104, 169, 0.1) 100%
-  );
+  background: linear-gradient(165deg,
+      rgba(28, 23, 30, 0.88) 0%,
+      rgba(37, 32, 41, 0.78) 40%,
+      rgba(55, 48, 62, 0.62) 75%,
+      rgba(73, 104, 169, 0.1) 100%);
   backdrop-filter: blur(10px) saturate(120%);
   -webkit-backdrop-filter: blur(10px) saturate(120%);
   box-shadow:
@@ -186,22 +180,18 @@ html {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(
-    ellipse 70% 40% at 50% -10%,
-    rgba(103, 160, 193, 0.05) 0%,
-    transparent 55%
-  );
+  background: radial-gradient(ellipse 70% 40% at 50% -10%,
+      rgba(103, 160, 193, 0.05) 0%,
+      transparent 55%);
   pointer-events: none;
 }
 
 .services-card-glass:hover {
-  background: linear-gradient(
-    165deg,
-    rgba(28, 23, 30, 0.82) 0%,
-    rgba(37, 32, 41, 0.72) 40%,
-    rgba(55, 48, 62, 0.58) 75%,
-    rgba(73, 104, 169, 0.1) 100%
-  );
+  background: linear-gradient(165deg,
+      rgba(28, 23, 30, 0.82) 0%,
+      rgba(37, 32, 41, 0.72) 40%,
+      rgba(55, 48, 62, 0.58) 75%,
+      rgba(73, 104, 169, 0.1) 100%);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
     inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
@@ -230,11 +220,12 @@ html {
 
 @theme inline {
   @keyframes background-position-spin {
-  0% {
-    background-position: top center;
+    0% {
+      background-position: top center;
     }
-  100% {
-    background-position: bottom center;
+
+    100% {
+      background-position: bottom center;
     }
   }
 }
@@ -292,18 +283,53 @@ html {
 }
 
 /* Staggered animation delays */
-.animate-delay-100 { animation-delay: 100ms; }
-.animate-delay-200 { animation-delay: 200ms; }
-.animate-delay-300 { animation-delay: 300ms; }
-.animate-delay-400 { animation-delay: 400ms; }
-.animate-delay-500 { animation-delay: 500ms; }
-.animate-delay-600 { animation-delay: 600ms; }
-.animate-delay-700 { animation-delay: 700ms; }
-.animate-delay-800 { animation-delay: 800ms; }
-.animate-delay-900 { animation-delay: 900ms; }
-.animate-delay-1000 { animation-delay: 1000ms; }
-.animate-delay-1200 { animation-delay: 1200ms; }
-.animate-delay-1400 { animation-delay: 1400ms; }
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animate-delay-500 {
+  animation-delay: 500ms;
+}
+
+.animate-delay-600 {
+  animation-delay: 600ms;
+}
+
+.animate-delay-700 {
+  animation-delay: 700ms;
+}
+
+.animate-delay-800 {
+  animation-delay: 800ms;
+}
+
+.animate-delay-900 {
+  animation-delay: 900ms;
+}
+
+.animate-delay-1000 {
+  animation-delay: 1000ms;
+}
+
+.animate-delay-1200 {
+  animation-delay: 1200ms;
+}
+
+.animate-delay-1400 {
+  animation-delay: 1400ms;
+}
 
 /* Custom checkbox — Velion brand accent */
 .custom-checkbox {
@@ -342,6 +368,7 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
@@ -351,6 +378,7 @@ html {
   from {
     offset-distance: 0%;
   }
+
   to {
     offset-distance: 100%;
   }

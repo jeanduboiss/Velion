@@ -59,7 +59,7 @@ interface ColoredIconProps {
   useImg?: boolean
 }
 
-function ColoredIcon({ src, color, name, size = "h-16 md:h-20", useImg = false }: ColoredIconProps) {
+function ColoredIcon({ src, color, name, size = "h-20 md:h-24", useImg = false }: ColoredIconProps) {
   if (useImg) {
     return (
       <img
@@ -121,16 +121,13 @@ export function TechStack() {
   return (
     <section
       ref={containerRef}
-      className="tech-stack-noise relative w-full min-h-[100dvh] py-24 overflow-x-hidden flex flex-col items-center z-10"
-      style={{
-        background: "#000000",
-      }}
+      className="relative w-full min-h-[100dvh] py-24 overflow-x-hidden flex flex-col items-center z-10 bg-black"
       aria-labelledby="techstack-heading"
     >
       <div className="text-center z-40 px-4 w-full relative mb-10 md:mb-12">
         <h2
           id="techstack-heading"
-          className="font-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal mb-4 md:mb-6 tracking-tight"
+          className="font-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal mb-4 md:mb-6 tracking-tight"
           style={{
             letterSpacing: "-0.04em",
             color: "transparent",
@@ -145,7 +142,7 @@ export function TechStack() {
           </span>
         </h2>
         <p
-          className="max-w-3xl mx-auto font-sans text-sm md:text-base tracking-wide leading-relaxed normal-case"
+          className="max-width-3xl mx-auto font-sans text-base md:text-lg tracking-wide leading-relaxed normal-case"
           style={{
             color: "transparent",
             background: "linear-gradient(180deg, rgba(161,161,170,0.95) 0%, rgba(113,113,122,0.9) 50%, rgba(82,82,91,0.75) 100%)",
@@ -206,7 +203,7 @@ export function TechStack() {
               <div ref={track2} className="flex w-max items-center gap-14 md:gap-28 will-change-transform">
                 {[...row2Icons, ...row2Icons, ...row2Icons, ...row2Icons].map((icon, i) => (
                   <div key={`row2-${icon.name}-${i}`} className="flex-shrink-0 flex flex-col items-center">
-                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-20 md:h-24" useImg={icon.useImg} />
+                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-24 md:h-28" useImg={icon.useImg} />
                     <span className="mt-3 text-xs md:text-sm text-white/95 font-sans font-medium tracking-wide normal-case">
                       {icon.name}
                     </span>
@@ -230,7 +227,7 @@ export function TechStack() {
           <div
             className="w-full py-8 md:py-10 rounded-xl overflow-hidden backdrop-blur-xl"
             style={{
-              background: "linear-gradient(180deg, rgba(24,20,28,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(28,23,30,0.82) 100%)",
+              background: "linear-gradient(180deg, rgba(24,20,28,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(24,20,28,0.82) 100%)",
               boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
             }}
           >

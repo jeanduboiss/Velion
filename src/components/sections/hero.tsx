@@ -1,149 +1,200 @@
 "use client"
 
-import Image from "next/image"
-import { motion, useScroll, useTransform } from "framer-motion"
+import * as React from "react"
+import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { useRef } from "react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
-import { TextAnimate } from "@/components/ui/text-animate"
+import { HeroTitle } from "./hero-title"
+import { LanguageSwitcher } from "@/components/layout/language-switcher"
+import { ArrowUpRight } from "lucide-react"
 
 export function Hero() {
-    const containerRef = useRef<HTMLDivElement>(null)
-    const { scrollY } = useScroll()
     const t = useTranslations("Hero")
+    const tNav = useTranslations("Navbar")
     const params = useParams()
     const locale = (params?.locale as string) || "es"
 
-    // useTransform ya está optimizado internamente por Framer Motion
-    const textY = useTransform(scrollY, [0, 500], [0, 120])
-    const opacity = useTransform(scrollY, [0, 500], [0.5, 0.18])
+    const phrases = [
+        "Legado Digital.",
+        "Futuro Sólido.",
+        "Diseño Eterno.",
+        "Ingeniería Real.",
+        "Visión Global."
+    ]
+    const [index, setIndex] = React.useState(0)
+
+    React.useEffect(() => {
+        const timer = setInterval(() => {
+            setIndex((prev) => (prev + 1) % phrases.length)
+        }, 3000)
+        return () => clearInterval(timer)
+    }, [])
 
     return (
-        <section
-            ref={containerRef}
-            className="relative w-full flex min-h-[100dvh] items-center overflow-hidden bg-background sm:min-h-[700px] lg:min-h-[900px] lg:h-screen"
+        <div
+            className="relative flex min-h-screen flex-col overflow-hidden pt-2 md:pt-3"
         >
-            {/* 1. Background Image */}
-            <div className="absolute inset-0 z-0">
-                <Image
-                    src="/assets/images/Fondo.png"
-                    alt=""
-                    role="presentation"
-                    fill
-                    className="object-cover object-center opacity-80 dark:opacity-80 opacity-20 scale-x-[-1]"
-                    priority
-                    quality={85}
-                    sizes="100vw"
-                />
-                {/* Overlay suave sin bandas: muchos pasos para transición imperceptible */}
-                <div
-                    className="absolute inset-0 z-0 pointer-events-none"
-                    style={{
-                        background: "linear-gradient(to top, rgba(28,23,30,0.72) 0%, rgba(28,23,30,0.58) 8%, rgba(28,23,30,0.42) 18%, rgba(28,23,30,0.28) 30%, rgba(28,23,30,0.16) 45%, rgba(28,23,30,0.08) 60%, rgba(28,23,30,0.03) 78%, transparent 100%)",
-                    }}
-                    aria-hidden="true"
-                />
-                {/* Transición imperceptible: degradado ultra suave que termina en #fafafa */}
-                <div
-                    className="absolute bottom-0 left-0 right-0 z-[1] h-[28vh] min-h-[180px] max-h-[240px] pointer-events-none"
-                    style={{
-                        background: [
-                            "linear-gradient(to top",
-                            "#fafafa 0%",
-                            "rgba(250,250,250,0.98) 3%",
-                            "rgba(249,249,249,0.94) 7%",
-                            "rgba(248,248,248,0.88) 12%",
-                            "rgba(246,246,246,0.8) 18%",
-                            "rgba(244,244,244,0.7) 25%",
-                            "rgba(241,241,241,0.58) 33%",
-                            "rgba(237,237,237,0.45) 42%",
-                            "rgba(233,233,233,0.32) 52%",
-                            "rgba(228,228,228,0.22) 62%",
-                            "rgba(222,222,222,0.14) 72%",
-                            "rgba(215,215,215,0.08) 82%",
-                            "rgba(208,208,208,0.04) 91%",
-                            "transparent 100%)",
-                        ].join(", "),
-                    }}
-                    aria-hidden="true"
-                />
-            </div>
-
-            {/* VELION marca de agua: pegado al borde inferior, como en el último commit */}
-            <div
-                className="absolute bottom-0 left-0 right-0 z-[25] flex min-h-[28vh] w-full items-end justify-center pb-0 pointer-events-none select-none sm:bottom-[-1%] md:bottom-[-2%] lg:bottom-[-4%]"
-                aria-hidden="true"
+            {/* 1. SECCIÓN SUPERIOR: Título Gigante (Hacerlo desvanecer al cambiar idioma) */}
+            <motion.div
+                key={`title-${locale}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8 }}
+                className="w-full px-0 select-none pointer-events-none"
             >
-                <motion.div style={{ y: textY, opacity }} className="relative w-full flex justify-center" initial={{ opacity: 0.5 }}>
-                    <span
-                        className="font-title text-[22vw] font-bold leading-none tracking-tighter sm:text-[24vw]"
-                        style={{
-                            letterSpacing: "-0.04em",
-                            color: "transparent",
-                            background: "linear-gradient(180deg, rgba(161,161,170,0.85) 0%, rgba(212,212,216,0.9) 25%, rgba(228,228,231,0.92) 50%, rgba(244,244,245,0.95) 75%, rgba(255,255,255,0.98) 100%)",
-                            WebkitBackgroundClip: "text",
-                            backgroundClip: "text",
-                        }}
-                    >
-                        VELION
-                    </span>
-                </motion.div>
+                <HeroTitle />
+            </motion.div>
+
+            {/* 2. NAVEGACIÓN (Simetria Perfecta + Animaciones) */}
+            <div className="w-full mt-4 md:mt-6 relative z-30 pointer-events-auto px-6 md:px-12 lg:px-20">
+                <div className="flex justify-end items-center gap-6 md:gap-10">
+                    <nav className="flex items-center gap-6 md:gap-8 text-[13px] font-semibold tracking-wide">
+                        {[
+                            { name: tNav('services'), href: `/${locale}/servicios` },
+                            { name: tNav('reviews'), href: `/${locale}/nosotros` },
+                            { name: tNav('works'), href: `/${locale}/proyectos` },
+                        ].map((link) => (
+                            <Link key={link.href} href={link.href} className="group relative overflow-hidden flex flex-col h-[24px] justify-center">
+                                <motion.div
+                                    className="flex flex-col transition-transform duration-500 ease-[0.16,1,0.3,1] group-hover:-translate-y-full"
+                                >
+                                    <span className="text-white py-1">{link.name}</span>
+                                    <span className="text-[#ff5500] absolute top-full left-0 py-1">{link.name}</span>
+                                </motion.div>
+                                <div className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#ff5500] translate-x-[-105%] group-hover:translate-x-0 transition-transform duration-500 ease-[0.16,1,0.3,1]" />
+                            </Link>
+                        ))}
+                    </nav>
+
+                    <div className="flex items-center gap-6">
+                        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                            <LanguageSwitcher />
+                        </motion.div>
+
+                        <Link href={`/${locale}/auth/login`}>
+                            <motion.button
+                                whileHover={{ scale: 1.03 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="relative h-11 px-8 rounded-full bg-white/5 border border-white/10 backdrop-blur-md overflow-hidden group transition-all duration-300 hover:border-white/40 hover:bg-white/10"
+                            >
+                                <motion.div
+                                    variants={{ hover: { x: ["-100%", "100%"] } }}
+                                    transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+                                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.05] to-transparent -translate-x-full pointer-events-none"
+                                />
+                                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_var(--x,_50%)_var(--y,_50%),rgba(255,85,0,0.15)_0%,transparent_50%)]"
+                                    onMouseMove={(e) => {
+                                        const rect = e.currentTarget.getBoundingClientRect();
+                                        const x = e.clientX - rect.left;
+                                        const y = e.clientY - rect.top;
+                                        e.currentTarget.style.setProperty("--x", `${x}px`);
+                                        e.currentTarget.style.setProperty("--y", `${y}px`);
+                                    }}
+                                />
+                                <div className="relative z-10 flex items-center gap-3">
+                                    <span className="text-[12px] font-bold tracking-[0.1em] text-white/90 uppercase group-hover:text-white transition-colors">
+                                        Acceso Cliente
+                                    </span>
+                                    <div className="h-1.5 w-1.5 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" />
+                                </div>
+                            </motion.button>
+                        </Link>
+                    </div>
+                </div>
             </div>
 
-            {/* 3. Main Content: mismo layout premium en móvil (espaciado y jerarquía) */}
-            <div className="relative z-20 container mx-auto w-full flex-1 px-5 py-16 sm:px-8 sm:py-20 md:px-12 md:pb-32 lg:flex lg:h-full lg:flex-col lg:justify-center lg:pb-56">
-                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 lg:items-center">
-
-                    {/* Columna Izquierda: Título Principal — misma jerarquía en móvil y desktop */}
-                    <div className="lg:col-span-7 flex flex-col">
-                        <TextAnimate
-                            as="h1"
-                            animation="blurInUp"
-                            by="word"
-                            delay={0}
-                            duration={1.2}
-                            className="text-4xl font-medium leading-[1.12] tracking-tight text-zinc-100 font-title sm:text-5xl md:text-6xl lg:text-7xl"
-                            style={{ letterSpacing: "-0.04em" }}
-                        >
-                            {t('title')}
-                        </TextAnimate>
-                    </div>
-
-                    {/* Columna Derecha: Descripción + CTAs — espaciado premium en móvil */}
-                    <div className="lg:col-span-5 flex flex-col gap-6 sm:gap-8 pb-2">
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
+            {/* 3. SECCIÓN INFERIOR: Sincronizada con la superior (También desvanece al cambiar idioma) */}
+            <motion.div
+                key={`content-${locale}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8 }}
+                className="flex-1 flex items-end pb-8 md:pb-12 relative z-20 px-6 md:px-12 lg:px-20"
+            >
+                <div className="w-full flex flex-col md:flex-row md:items-end justify-between gap-10">
+                    <div className="flex flex-col gap-6 max-w-4xl">
+                        <motion.h2
+                            initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                            className="max-w-md text-base font-light leading-relaxed text-zinc-300 font-sans sm:text-lg md:text-xl"
+                            transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                            className="text-[2rem] sm:text-[3rem] md:text-[4rem] lg:text-[4.6rem] leading-[1.3] font-serif text-white tracking-[-0.03em] flex flex-col"
                         >
-                            {t('subtext')}
-                        </motion.p>
+                            <span className="block whitespace-nowrap">Sistemas Únicos.</span>
+                            <div className="h-[1.2em] relative overflow-hidden mt-1">
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={index}
+                                        initial={{ y: "-50%", opacity: 0 }}
+                                        animate={{ y: "0%", opacity: 1 }}
+                                        exit={{ y: "50%", opacity: 0 }}
+                                        transition={{
+                                            duration: 0.5,
+                                            ease: [0.215, 0.61, 0.355, 1]
+                                        }}
+                                        className="absolute inset-0 whitespace-nowrap text-white/80 flex items-center"
+                                    >
+                                        {phrases[index]}
+                                    </motion.div>
+                                </AnimatePresence>
+                            </div>
+                        </motion.h2>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-                            className="flex flex-wrap items-center gap-4 sm:gap-6"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ duration: 0.8, delay: 0.6 }}
+                            className="flex flex-col gap-4 pl-1"
                         >
-                            <Button
-                                className="bg-foreground text-background hover:bg-foreground/90 h-12 rounded-full px-6 text-base font-medium transition-transform hover:scale-105 sm:px-8"
-                            >
-                                {t('startProject')}
-                            </Button>
-                            <Link
-                                href={`/${locale}/proyectos`}
-                                className="text-zinc-200 text-base font-medium hover:text-zinc-100 transition-colors"
-                            >
-                                {t('explorePortfolio')}
-                            </Link>
+                            <p className="text-sm md:text-[15px] text-white/60 max-w-md font-sans leading-relaxed tracking-wide">
+                                Una firma de ingeniería que arquitecta sistemas diseñados para perdurar.
+                            </p>
                         </motion.div>
                     </div>
 
+                    <motion.div
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, delay: 0.8 }}
+                        className="flex flex-col items-end"
+                    >
+                        <Link href={`/${locale}/servicios`}>
+                            <motion.button
+                                whileHover={{ scale: 1.03 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="relative h-14 px-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md overflow-hidden group transition-all duration-300 hover:border-[#ff5500]/40 hover:bg-white/10 flex items-center gap-6"
+                            >
+                                {/* Shimmer */}
+                                <motion.div
+                                    animate={{ x: ["-100%", "100%"] }}
+                                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent pointer-events-none"
+                                />
+
+                                <div className="relative z-10 flex flex-col items-end overflow-hidden h-[40px] justify-center">
+                                    <motion.div
+                                        className="flex flex-col items-end transition-transform duration-500 ease-[0.16,1,0.3,1] group-hover:-translate-y-full"
+                                    >
+                                        <div className="flex flex-col items-end">
+                                            <span className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-bold">Explorar</span>
+                                            <span className="text-[15px] font-serif italic text-white/90">Universo Velion</span>
+                                        </div>
+                                        <div className="absolute top-full flex flex-col items-end">
+                                            <span className="text-[10px] uppercase tracking-[0.3em] text-[#ff5500] font-bold">Explorar</span>
+                                            <span className="text-[15px] font-serif italic text-white">Universo Velion</span>
+                                        </div>
+                                    </motion.div>
+                                </div>
+
+                                <div className="relative h-10 w-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-[#ff5500] transition-colors duration-500">
+                                    <ArrowUpRight size={20} className="text-white group-hover:rotate-45 transition-transform duration-500" />
+                                </div>
+                            </motion.button>
+                        </Link>
+                    </motion.div>
                 </div>
-            </div>
-        </section>
+            </motion.div>
+        </div>
     )
 }

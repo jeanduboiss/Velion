@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { LenisProvider } from "@/components/providers/lenis-provider"
 import { ThemeProvider } from "@/components/providers/theme-provider"
-import { CursorProvider } from "@/components/providers/cursor-provider"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages } from "next-intl/server"
 import "../globals.css"
@@ -13,6 +12,8 @@ export const metadata: Metadata = {
         icon: '/icon.svg',
     },
 }
+
+import { GlobalBackground } from "@/components/layout/global-background"
 
 export default async function RootLayout({
     children,
@@ -36,8 +37,8 @@ export default async function RootLayout({
                         enableSystem
                         disableTransitionOnChange
                     >
-                        <CursorProvider />
                         <LenisProvider>
+                            <GlobalBackground />
                             {children}
                         </LenisProvider>
                     </ThemeProvider>

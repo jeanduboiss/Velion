@@ -14,4 +14,5 @@ export interface Project {
     technologies: string[]
     metrics?: ProjectMetrics
     link?: string
+    category?: string
 }

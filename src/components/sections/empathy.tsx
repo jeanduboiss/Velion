@@ -1,138 +1,298 @@
 "use client"
 
+import React, { useRef, useState, useEffect } from "react"
+import { motion } from "framer-motion"
 import Image from "next/image"
-import { useTranslations } from "next-intl"
-import { Gauge, Code2, TrendingUp, Shield } from "lucide-react"
+import Link from "next/link"
 import { cn } from "@/lib/utils"
-import { memo } from "react"
-import { NeonGradientCard } from "@/components/ui/neon-gradient-card"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { ArrowUpRight, Sparkles, Layers, Box, Cpu } from "lucide-react"
 
-const ACCENT_COLOR = "rgba(103, 160, 193, 0.18)"
+const DEMOS = [
+    {
+        title: "Gourmet Experience",
+        category: "Restaurantes",
+        technologies: ["Reservas Online", "Menú Digital", "Delivery", "SEO Local"],
+        description: "Transforma la experiencia de tus comensales. Desde un menú digital interactivo con fotografías vibrantes hasta un sistema de reservas en tiempo real y gestión de envíos. Todo optimizado para vender más.",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop",
+        icon: <Box className="w-5 h-5" />
+    },
+    {
+        title: "E-Commerce Inteligente",
+        category: "Tiendas",
+        technologies: ["Pagos Seguros", "Carrito", "Inventario", "Fidelización"],
+        description: "Una tienda online de alto rendimiento diseñada para convertir visitantes en compradores. Gestión de catálogo a medida, pasarelas de pago ágiles y una experiencia fluida que invita a volver.",
+        image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=2070&auto=format&fit=crop",
+        icon: <Layers className="w-5 h-5" />
+    },
+    {
+        title: "Presencia Ejecutiva",
+        category: "Corporativo",
+        technologies: ["Identidad", "Integración CRM", "Seguridad", "Portales B2B"],
+        description: "Transmite la autoridad y trayectoria de tu empresa. Un diseño institucional impecable con velocidad de carga extrema e integración de CRM para captar clientes potenciales desde el primer minuto.",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop",
+        icon: <Cpu className="w-5 h-5" />
+    }
+]
 
-const CARD_KEYS = ["performance", "techDebt", "scalability", "security"] as const
-const ICONS = {
-    performance: Gauge,
-    techDebt: Code2,
-    scalability: TrendingUp,
-    security: Shield,
-} as const
+if (typeof window !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger)
+}
 
-// Memoizar iconos para evitar re-renders
-const MemoizedIcon = memo(({ IconComponent, className, strokeWidth }: {
-    IconComponent: typeof Gauge
-    className: string
-    strokeWidth: number
-}) => (
-    <IconComponent className={className} strokeWidth={strokeWidth} aria-hidden />
-))
-MemoizedIcon.displayName = "MemoizedIcon"
+function PremiumCard({ demo, index }: { demo: typeof DEMOS[0], index: number }) {
+    const cardRef = useRef<HTMLDivElement>(null);
+    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+    const [isHovered, setIsHovered] = useState(false);
 
-export function Empathy() {
-    const t = useTranslations("home.empathy")
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!cardRef.current) return;
+        const rect = cardRef.current.getBoundingClientRect();
+        setMousePos({
+            x: e.clientX - rect.left,
+            y: e.clientY - rect.top,
+        });
+    };
 
     return (
-        <section
-            className="relative w-full py-16 sm:py-20 md:py-24 lg:py-32"
-            style={{
-                background: "linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.98) 8%, rgba(250,248,252,0.95) 18%, transparent 42%, rgba(28,23,30,0.4) 70%, rgba(18,16,20,0.9) 82%, rgba(8,7,10,0.95) 92%, #000000 100%)",
-            }}
-            aria-labelledby="empathy-heading"
-        >
-            <div className="absolute inset-0 z-0">
-                <Image
-                    src="/assets/images/Fondo.png"
-                    alt=""
-                    fill
-                    className="object-cover object-center opacity-70"
-                    sizes="100vw"
-                    quality={75}
-                    loading="lazy"
+        <div className="relative flex-shrink-0 w-[90vw] max-w-[1200px] h-[600px] lg:h-[700px] flex items-center justify-center p-4 lg:p-12 perspective-[2000px] pointer-events-auto">
+            <motion.div
+                ref={cardRef}
+                onMouseMove={handleMouseMove}
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+                className="relative w-full h-full rounded-[2.5rem] border border-white/5 bg-[#0a0a0a]/80 backdrop-blur-2xl overflow-hidden group flex flex-col lg:flex-row shadow-[0_0_50px_rgba(0,0,0,0.5)] cursor-default"
+                whileHover={{ scale: 0.98, rotateY: 2, rotateX: -2 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                style={{ transformStyle: "preserve-3d" }}
+            >
+                {/* Spotlight Background Effect */}
+                <motion.div
+                    className="absolute inset-0 z-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                    style={{
+                        background: `radial-gradient(circle 600px at ${mousePos.x}px ${mousePos.y}px, rgba(255,85,0,0.12), transparent 80%)`,
+                    }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#1c171e]/50 to-transparent" />
-            </div>
-            <div
-                className="absolute left-0 right-0 top-0 z-[1] h-[38vh] min-h-[200px] sm:min-h-[220px] pointer-events-none"
-                style={{
-                    background: "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0.97) 25%, rgba(255,255,255,0) 100%)",
-                }}
-                aria-hidden
-            />
 
-            <div className="relative z-10 container mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-                <h2
-                    id="empathy-heading"
-                    className="font-sans text-2xl font-normal tracking-tight text-zinc-900 sm:text-3xl md:text-4xl lg:text-5xl"
-                    style={{ letterSpacing: "-0.04em" }}
-                >
-                    {t("sectionTitle")}
-                </h2>
+                {/* Noise overlay */}
+                <div className="absolute inset-0 z-0 opacity-[0.15] mix-blend-overlay pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
-                <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4 lg:gap-12">
-                    {CARD_KEYS.map((key) => {
-                        const Icon = ICONS[key]
-                        return (
-                            <NeonGradientCard
-                                key={key}
-                                className="min-h-[380px] sm:min-h-[400px] md:min-h-[460px]"
-                                borderSize={2}
-                                borderRadius={22}
-                                neonColors={{
-                                    firstColor: "#e87121",
-                                    secondColor: "#c2210f"
-                                }}
-                            >
-                                <div
-                                    className={cn(
-                                        "relative flex h-full min-h-[380px] flex-col overflow-hidden p-6 sm:min-h-[400px] sm:p-8 md:min-h-[460px] bg-[#1c171e]/95"
-                                    )}
-                                >
-                                    <div className="h-5 shrink-0 flex items-center">
-                                        <span
-                                            className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] md:text-[11px]"
-                                            style={{ color: "rgba(255,255,255,0.5)" }}
-                                        >
-                                            [ {t(`labels.${key}`)} ]
-                                        </span>
-                                    </div>
+                {/* Left Content Area */}
+                <div className="relative z-10 w-full lg:w-[45%] h-[50%] lg:h-full p-8 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/5">
+                    <div className="flex flex-col gap-6">
+                        <div className="flex items-center gap-3">
+                            <div className="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white/70 shadow-inner">
+                                {demo.icon}
+                            </div>
+                            <span className="text-xs uppercase tracking-[0.3em] font-bold text-[#ff5500]">
+                                {demo.category}
+                            </span>
+                        </div>
+                        <h3 className="text-4xl lg:text-5xl font-title tracking-tight text-white leading-[1.1] drop-shadow-lg">
+                            {demo.title}
+                        </h3>
+                        <p className="text-base lg:text-lg text-zinc-400 font-medium leading-relaxed">
+                            {demo.description}
+                        </p>
+                    </div>
 
-                                    {/* Zona fija de altura para simetría: todos los iconos a la misma altura */}
-                                    <div
-                                        className="flex h-24 shrink-0 items-center justify-center sm:h-28 md:h-32"
-                                        style={{ color: ACCENT_COLOR }}
-                                    >
-                                        <MemoizedIcon
-                                            IconComponent={Icon}
-                                            className="h-14 w-14 sm:h-16 sm:w-16 md:h-20 md:w-20"
-                                            strokeWidth={1.2}
-                                        />
-                                    </div>
-
-                                    {/* Zona de texto con altura fija para el título: simetría entre tarjetas */}
-                                    <div className="flex min-h-0 flex-1 flex-col pt-2">
-                                        <h3
-                                            className="font-title min-h-[2.75rem] text-lg font-normal leading-tight tracking-tight text-foreground md:min-h-[3rem] md:text-xl"
-                                            style={{ letterSpacing: "-0.04em" }}
-                                        >
-                                            {t(`points.${key}.title`)}
-                                        </h3>
-                                        <p className="mt-2 font-sans text-sm font-extralight leading-relaxed text-foreground/70 md:text-[15px]">
-                                            {t(`points.${key}.description`)}
-                                        </p>
-                                    </div>
-
-                                    <div
-                                        className="absolute left-0 top-0 h-px w-full"
-                                        style={{
-                                            background:
-                                                "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)",
-                                        }}
-                                    />
-                                </div>
-                            </NeonGradientCard>
-                        )
-                    })}
+                    <div className="flex flex-wrap gap-2 mt-6 lg:mt-0">
+                        {demo.technologies.map((tech, i) => (
+                            <span key={i} className="px-4 py-2 text-xs font-semibold text-white/70 bg-white/5 border border-white/10 rounded-full backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)]">
+                                {tech}
+                            </span>
+                        ))}
+                    </div>
                 </div>
-            </div>
-        </section>
+
+                {/* Right Image Area */}
+                <div className="relative z-10 w-full lg:w-[55%] h-[50%] lg:h-full overflow-hidden p-4 lg:p-8">
+                    <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 group-hover:border-white/25 transition-colors duration-500 rounded-[2rem] shadow-2xl">
+                        <Image
+                            src={demo.image}
+                            alt={demo.title}
+                            fill
+                            className="object-cover transform scale-100 group-hover:scale-110 group-hover:rotate-1 transition-transform duration-[1.5s] ease-[0.16,1,0.3,1]"
+                            quality={100}
+                        />
+                        {/* Overlay Gradient */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
+
+                        {/* Interactive floating elements inside image */}
+                        <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between pointer-events-none opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-700 ease-[0.16,1,0.3,1]">
+                            <div className="flex items-center gap-3 bg-black/60 backdrop-blur-xl border border-white/10 px-5 py-2.5 rounded-full shadow-2xl">
+                                <Sparkles className="w-4 h-4 text-[#ff5500]" />
+                                <span className="text-sm font-semibold text-white tracking-wide">Casos de Éxito</span>
+                            </div>
+                            <div className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center shadow-2xl rotate-45 group-hover:rotate-0 transition-transform duration-700">
+                                <ArrowUpRight className="w-5 h-5" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Subtle border shine effect */}
+                <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#ff5500]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+            </motion.div>
+        </div>
+    );
+}
+
+export function Empathy() {
+    const sectionRef = useRef<HTMLElement>(null)
+    const containerRef = useRef<HTMLDivElement>(null)
+    const titleRef = useRef<HTMLDivElement>(null)
+    const cardsContainerRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        let ctx = gsap.context(() => {
+            // Setup inicial estricto con GSAP para evitar conflictos de renderizado inicial
+            gsap.set(titleRef.current, { y: 0, autoAlpha: 1, scale: 1, filter: "blur(0px)" });
+            gsap.set(cardsContainerRef.current, { autoAlpha: 0, y: 100, x: 0, pointerEvents: "none" });
+
+            // Única timeline maestra para todo el proceso dentro del PIN
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: containerRef.current, // Pin sobre el contendor absoluto para estabilizar
+                    start: "top top",
+                    end: "+=500%", // Distancia de scroll considerable para suavidad
+                    pin: true,
+                    scrub: 0.5, // 0.5 de suavizado proporciona una sensación premium y responsiva
+                    invalidateOnRefresh: true,
+                }
+            })
+
+            // 1. Título desaparece y sube
+            tl.to(titleRef.current, {
+                y: -150,
+                autoAlpha: 0,
+                scale: 0.9,
+                filter: "blur(15px)",
+                duration: 1,
+                ease: "power2.inOut"
+            });
+
+            // Pequeña franja de scroll vacía para separación
+            tl.to({}, { duration: 0.2 });
+
+            // 2. Cartas aparecen desde abajo
+            tl.to(cardsContainerRef.current, {
+                autoAlpha: 1,
+                y: 0,
+                pointerEvents: "auto", // Habilitar clics cuando ya es visible
+                duration: 1.2,
+                ease: "power3.out"
+            });
+
+            // 3. Scroll horizontal estricto de las cartas
+            tl.to(cardsContainerRef.current, {
+                x: () => {
+                    const track = cardsContainerRef.current;
+                    if (!track) return 0;
+
+                    // Cálculo de CSS Zoom para compensar los bugs de window.innerWidth
+                    const zoomStr = window.getComputedStyle(document.documentElement).zoom;
+                    const zoom = (zoomStr && zoomStr !== 'normal') ? parseFloat(zoomStr) : 1;
+                    const realViewportWidth = document.documentElement.clientWidth / zoom;
+
+                    // Mueve exactamente el ancho restante de las cartas respecto al viewport corregido
+                    return -(track.scrollWidth - realViewportWidth);
+                },
+                duration: 5, // Larga duración para un escaneo pacífico
+                ease: "none"
+            });
+
+            // 4. Pausa de contemplación final antes de despinear y pasar a la siguiente sección
+            tl.to({}, { duration: 1.5 });
+
+        }, containerRef)
+
+        return () => ctx.revert()
+    }, [])
+
+    return (
+        <div className="relative w-full" ref={containerRef}>
+            {/* Wrapper esencial para proteger a React del pin-spacer de GSAP. ELIMINADO OVERFLOW-HIDDEN PARA EVITAR CLIPPING CON EL BUG DE ZOOM */}
+            <section ref={sectionRef} className="relative !w-[100vw] !max-w-[100vw] h-screen z-20 bg-[#000000] flex flex-col items-center justify-center">
+
+                {/* Luces Ambientales Premium y Partículas */}
+                <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+                    <div className="absolute top-[10%] left-[20%] w-[60vw] h-[60vw] bg-[#ff5500]/[0.05] blur-[150px] rounded-full mix-blend-screen animate-pulse" />
+                    <div className="absolute bottom-[20%] right-[10%] w-[50vw] h-[50vw] bg-[#ffaa00]/[0.03] blur-[150px] rounded-full mix-blend-screen" />
+                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.04] mix-blend-overlay" />
+                </div>
+
+                {/* TITULO CENTRAL (Absolute y Centrado Absoluto) */}
+                <div
+                    ref={titleRef}
+                    className="absolute z-40 w-full px-4 flex flex-col items-center justify-center pointer-events-none transform-gpu origin-center"
+                >
+                    <div className="inline-flex items-center gap-3 px-5 py-2.5 border border-[#ff5500]/20 bg-[#ff5500]/5 backdrop-blur-xl rounded-full mb-8 shadow-[0_0_30px_rgba(255,85,0,0.1)]">
+                        <Sparkles className="w-3.5 h-3.5 text-[#ff5500] animate-pulse" />
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-[#ff5500]">Anatomía del éxito</span>
+                    </div>
+
+                    <h2 className="text-[clamp(3.5rem,8vw,10rem)] font-title tracking-tighter leading-[0.85] text-white text-center drop-shadow-2xl">
+                        El ADN de nuestra <br />
+                        <span className="relative inline-block italic font-serif font-light text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#ffaa00] to-[#ff5500] bg-[length:200%_auto] animate-gradient">
+                            confianza.
+                            <svg className="absolute w-full h-[0.3em] -bottom-[0.1em] left-0 opacity-80" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="100" strokeDashoffset="0">
+                                    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" fill="freeze" />
+                                </path>
+                            </svg>
+                        </span>
+                    </h2>
+                </div>
+
+                {/* CONTENEDOR DE CARTAS HOTIZONTAL (Absolute) */}
+                <div
+                    ref={cardsContainerRef}
+                    className="absolute left-0 z-50 flex flex-row items-center h-full gap-12 lg:gap-20 will-change-transform"
+                    style={{ width: "max-content", paddingLeft: 'min(10vw, 200px)', paddingRight: 'min(10vw, 200px)' }}
+                >
+                    {DEMOS.map((demo, i) => (
+                        <PremiumCard
+                            key={demo.title}
+                            demo={demo}
+                            index={i}
+                        />
+                    ))}
+
+                    {/* BLOQUE FINAL DE LLAMADA A LA ACCIÓN */}
+                    <div className="flex-shrink-0 w-[400px] h-full flex flex-col items-center justify-center gap-12 pl-10 relative pointer-events-auto">
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#ff5500]/5 to-transparent blur-3xl rounded-full pointer-events-none" />
+
+                        <h3 className="text-4xl lg:text-5xl font-serif text-white text-center italic leading-tight drop-shadow-2xl z-10">
+                            Descubrimos <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] to-[#ffaa00]">horizontes.</span>
+                        </h3>
+
+                        <Link href="/es/proyectos" className="z-10 group">
+                            <motion.div
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="relative h-16 px-10 rounded-full bg-white text-black overflow-hidden flex items-center gap-6 shadow-[0_0_40px_rgba(255,255,255,0.2)] hover:shadow-[0_0_60px_rgba(255,85,0,0.4)] transition-shadow duration-500"
+                            >
+                                <div className="relative z-10 flex flex-col items-end overflow-hidden h-[40px] justify-center text-left">
+                                    <motion.div className="flex flex-col items-start transition-transform duration-500 ease-[0.16,1,0.3,1] group-hover:-translate-y-full">
+                                        <div className="flex flex-col items-start h-[40px] justify-center">
+                                            <span className="text-[14px] font-bold uppercase tracking-[0.2em]">Ver Portafolio</span>
+                                        </div>
+                                        <div className="absolute top-full flex flex-col items-start h-[40px] justify-center text-[#ff5500]">
+                                            <span className="text-[14px] font-bold uppercase tracking-[0.2em] w-max">Explorar Ahora</span>
+                                        </div>
+                                    </motion.div>
+                                </div>
+
+                                <div className="relative w-10 h-10 flex items-center justify-center bg-black rounded-full group-hover:bg-[#ff5500] transition-colors duration-500">
+                                    <ArrowUpRight size={20} className="text-white group-hover:rotate-45 transition-transform duration-500" />
+                                </div>
+                            </motion.div>
+                        </Link>
+                    </div>
+                </div>
+
+            </section>
+        </div>
     )
 }

@@ -2,11 +2,11 @@
 
 import dynamic from "next/dynamic"
 
-const Services = dynamic(
-    () => import("@/components/sections/services").then((m) => ({ default: m.Services })),
-    { ssr: false, loading: () => <section className="min-h-[400px] bg-[#fafafa]" aria-hidden /> }
+const Showcase = dynamic(
+    () => import("./bent-grid").then((m) => ({ default: m.Showcase })),
+    { ssr: false, loading: () => <section className="min-h-[160vh] bg-[#1a1510]" aria-hidden /> }
 )
 
 export function ServicesClient() {
-    return <Services />
+    return <Showcase />
 }

@@ -1,247 +1,263 @@
 "use client"
 
-import { memo, useMemo } from "react"
+import { useState, useRef } from "react"
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
-import { cn } from "@/lib/utils"
 import { projects } from "@/data/projects"
-import type { Project } from "@/types/project.type"
-import "@/app/projects-carousel.css"
-
-interface ProjectCardProps {
-    project: Project
-}
-
-const ProjectCard = memo(({ project }: ProjectCardProps) => {
-    return (
-        <div
-            className={cn(
-                "relative flex-shrink-0 rounded-2xl overflow-hidden",
-                "bg-zinc-900/90 backdrop-blur-sm border border-white/10",
-                "transition-all duration-500",
-                "w-[460px] h-[300px]"
-            )}
-            style={{
-                transformStyle: "preserve-3d",
-                contain: "paint layout",
-            }}
-        >
-            {/* Imagen con overlay */}
-            <div className="absolute inset-0">
-                <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="460px"
-                    className="object-cover opacity-50"
-                    loading="lazy"
-                    quality={75}
-                />
-                {/* Gradiente overlay */}
-                <div
-                    className="absolute inset-0"
-                    style={{
-                        background:
-                            "linear-gradient(to top, #1c171e 0%, rgba(28, 23, 30, 0.9) 50%, rgba(28, 23, 30, 0.6) 100%)",
-                    }}
-                />
-            </div>
-
-            {/* Contenido */}
-            <div className="relative h-full flex flex-col justify-end p-6 z-10">
-                {/* Tech badges */}
-                <div className="flex flex-wrap gap-2 mb-3">
-                    {project.technologies.slice(0, 3).map((tech) => (
-                        <span
-                            key={tech}
-                            className="px-2.5 py-1 text-[10px] rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-foreground/90 font-sans uppercase tracking-wide"
-                        >
-                            {tech}
-                        </span>
-                    ))}
-                </div>
-
-                {/* Título */}
-                <h3
-                    className="font-title text-xl md:text-2xl mb-1.5 text-foreground leading-tight"
-                    style={{ letterSpacing: "-0.04em" }}
-                >
-                    {project.title}
-                </h3>
-
-                {/* Descripción */}
-                <p className="font-sans text-xs text-foreground/60 mb-3 line-clamp-2 leading-relaxed">
-                    {project.description}
-                </p>
-
-                {/* Métricas */}
-                {project.metrics && (
-                    <div className="flex items-baseline gap-2">
-                        <span className="font-title text-2xl text-brand-accent">
-                            {project.metrics.value}
-                        </span>
-                        <span className="text-[10px] text-foreground/50 font-sans uppercase">
-                            {project.metrics.label}
-                        </span>
-                    </div>
-                )}
-            </div>
-
-            {/* Efecto de reflexión/glow debajo */}
-            <div
-                className="absolute -bottom-1 left-0 right-0 h-24 pointer-events-none opacity-60"
-                style={{
-                    background:
-                        "linear-gradient(to top, rgba(103, 160, 193, 0.15), transparent)",
-                    filter: "blur(20px)",
-                }}
-                aria-hidden="true"
-            />
-        </div>
-    )
-})
-ProjectCard.displayName = "ProjectCard"
-
-interface CarouselRowProps {
-    projects: Project[]
-    direction?: "left" | "right"
-    rowIndex: number
-}
-
-const CarouselRow = memo(({ projects: rowProjects, direction = "left", rowIndex }: CarouselRowProps) => {
-    // Duplicar proyectos para loop infinito seamless
-    const duplicatedProjects = useMemo(
-        () => [...rowProjects, ...rowProjects],
-        [rowProjects]
-    )
-
-    return (
-        <div
-            className="relative w-full overflow-visible py-1"
-            style={{
-                // Rotación diagonal para la fila completa - más empinado
-                transform:
-                    direction === "left"
-                        ? "rotateX(15deg) rotateZ(-1.5deg)"
-                        : "rotateX(15deg) rotateZ(1.5deg)",
-                transformStyle: "preserve-3d",
-            }}
-        >
-            <div
-                className="projects-carousel-track flex gap-6"
-                style={{
-                    willChange: "transform",
-                }}
-                data-direction={direction}
-            >
-                {duplicatedProjects.map((project, index) => (
-                    <ProjectCard key={`${project.id}-${index}`} project={project} />
-                ))}
-            </div>
-        </div>
-    )
-})
-CarouselRow.displayName = "CarouselRow"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 export function Projects() {
     const t = useTranslations("Projects")
+    const [currentIndex, setCurrentIndex] = useState(0)
+    const [direction, setDirection] = useState(0)
+    const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 })
+    const [isHovering, setIsHovering] = useState(false)
+    const imageRef = useRef<HTMLDivElement>(null)
 
-    // Dividir proyectos en dos filas
-    const { row1, row2 } = useMemo(() => {
-        const midPoint = Math.ceil(projects.length / 2)
-        return {
-            row1: projects.slice(0, midPoint),
-            row2: projects.slice(midPoint),
+    const currentProject = projects[currentIndex]
+
+    const slideVariants = {
+        enter: (direction: number) => ({
+            x: direction > 0 ? 1000 : -1000,
+            opacity: 0,
+        }),
+        center: {
+            zIndex: 1,
+            x: 0,
+            opacity: 1,
+        },
+        exit: (direction: number) => ({
+            zIndex: 0,
+            x: direction < 0 ? 1000 : -1000,
+            opacity: 0,
+        }),
+    }
+
+    const swipeConfidenceThreshold = 10000
+    const swipePower = (offset: number, velocity: number) => {
+        return Math.abs(offset) * velocity
+    }
+
+    const paginate = (newDirection: number) => {
+        setDirection(newDirection)
+        setCurrentIndex((prevIndex) => {
+            if (newDirection === 1) {
+                return prevIndex === projects.length - 1 ? 0 : prevIndex + 1
+            } else {
+                return prevIndex === 0 ? projects.length - 1 : prevIndex - 1
+            }
+        })
+    }
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (imageRef.current) {
+            const rect = imageRef.current.getBoundingClientRect()
+            setCursorPosition({
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top,
+            })
         }
-    }, [])
+    }
 
     return (
         <section
             id="projects-section"
-            className="relative overflow-hidden px-4 py-16 sm:py-20 md:py-24"
+            className="relative overflow-hidden bg-transparent px-6 sm:px-8 md:px-12 pt-12 sm:pt-16 md:pt-20 pb-60 sm:pb-72"
         >
-            {/* Fondo oscuro */}
-            <div
-                aria-hidden
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                    background: "#000000",
-                }}
-            />
-
-            {/* Efecto de profundidad con gradiente radial */}
-            <div
-                aria-hidden
-                className="absolute inset-0 pointer-events-none opacity-40"
-                style={{
-                    background:
-                        "radial-gradient(circle at 50% 50%, rgba(73, 104, 169, 0.15), transparent 70%)",
-                }}
-            />
-
-            <div className="relative z-10 mx-auto w-full">
+            <div className="max-w-7xl mx-auto">
                 {/* Header */}
-                <div className="mb-12 text-center md:mb-16">
+                <div className="mb-4">
+                    {/* Título */}
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        className="font-title mb-4 text-3xl font-normal tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl"
-                        style={{ letterSpacing: "-0.04em" }}
+                        transition={{ duration: 0.6, delay: 0.1 }}
+                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1]"
                     >
-                        {t("title")}
+                        <span className="text-zinc-600">How </span>
+                        <span className="text-white">we helped</span>
+                        <br />
+                        <span className="text-white">other succeed</span>
                     </motion.h2>
-                    <motion.p
+                </div>
+
+                {/* === 2 CUADROS === */}
+                <div className="relative min-h-[550px] lg:min-h-[650px]">
+                    {/* Botón See all projects - ARRIBA del cuadro, fuera */}
+                    <motion.button
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.1 }}
-                        className="mx-auto max-w-2xl font-sans text-base font-light leading-relaxed text-foreground/70 sm:text-lg"
+                        transition={{ duration: 0.6 }}
+                        whileHover={{ scale: 1.05 }}
+                        className="absolute -top-16 right-0 lg:right-8 group flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-zinc-100 transition-all duration-300 overflow-hidden z-30"
                     >
-                        {t("subtitle")}
-                    </motion.p>
-                </div>
+                        <span className="relative z-10">See all projects</span>
+                        <motion.span
+                            className="relative z-10"
+                            initial={{ x: 0 }}
+                            whileHover={{ x: 4 }}
+                            transition={{ duration: 0.3 }}
+                        >
+                            →
+                        </motion.span>
+                        <motion.div
+                            className="absolute inset-0 bg-zinc-200"
+                            initial={{ x: "-100%" }}
+                            whileHover={{ x: 0 }}
+                            transition={{ duration: 0.4, ease: "easeInOut" }}
+                        />
+                    </motion.button>
 
-                {/* Contenedor 3D con perspectiva */}
-                <div
-                    className="relative overflow-hidden"
-                    style={{
-                        perspective: "1500px",
-                        perspectiveOrigin: "center center",
-                    }}
-                >
-                    {/* Primera fila - se mueve hacia la izquierda */}
-                    <CarouselRow projects={row1} direction="left" rowIndex={1} />
+                    {/* CUADRO GRANDE (DETRÁS): Rectángulo con título y descripción */}
+                    <motion.div
+                        initial={{ opacity: 0, x: 50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8 }}
+                        className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[72%] z-0"
+                    >
+                        <div className="bg-[#1a1a1a] border border-zinc-800/40 rounded-[2rem] p-8 sm:p-10 lg:p-12 lg:pl-[52%] h-full flex flex-col justify-between min-h-[550px]">
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={currentIndex}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -20 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="flex flex-col justify-between h-full"
+                                >
+                                    {/* Top: Category + Title */}
+                                    <div>
+                                        {/* Category badge */}
+                                        <div className="flex items-center gap-2 mb-3">
+                                            <div className="w-2 h-2 rounded-full bg-[#C8B888]" />
+                                            <span className="text-xs text-[#C8B888] uppercase tracking-[0.2em] font-semibold">
+                                                {currentProject.category || "DEVELOPMENT"}
+                                            </span>
+                                        </div>
 
-                    {/* Segunda fila - también se mueve hacia la izquierda */}
-                    <CarouselRow projects={row2} direction="left" rowIndex={2} />
+                                        {/* Title */}
+                                        <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white leading-tight">
+                                            {currentProject.title}
+                                        </h3>
+                                    </div>
 
-                    {/* Gradientes laterales para fade effect */}
-                    <div
-                        className="absolute top-0 left-0 bottom-0 w-32 pointer-events-none z-20"
-                        style={{
-                            background: "linear-gradient(to right, #000000, transparent)",
-                        }}
-                        aria-hidden
-                    />
-                    <div
-                        className="absolute top-0 right-0 bottom-0 w-32 pointer-events-none z-20"
-                        style={{
-                            background: "linear-gradient(to left, #000000, transparent)",
-                        }}
-                        aria-hidden
-                    />
+                                    {/* Bottom: Tags + Description */}
+                                    <div className="mt-auto pt-6">
+                                        <p className="text-xs text-[#C8B888] uppercase tracking-[0.15em] font-semibold mb-3">
+                                            {currentProject.technologies.slice(0, 3).join(" · ")}
+                                        </p>
+                                        <p className="text-base sm:text-lg text-zinc-400 leading-relaxed italic font-semibold">
+                                            {currentProject.description}
+                                        </p>
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+                    </motion.div>
+
+                    {/* CUADRO PEQUEÑO (DELANTE): Card beige con imagen del proyecto */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8 }}
+                        className="relative z-20 w-full lg:w-[60%]"
+                    >
+                        <div className="relative bg-[#d8d6d1] rounded-[2rem] p-5 sm:p-6 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] flex items-center justify-center min-h-[550px] lg:min-h-[650px]">
+                            {/* Imagen del proyecto - CENTRADA */}
+                            <div className="relative aspect-[16/9] rounded-xl overflow-hidden bg-zinc-900 w-full">
+                                <AnimatePresence initial={false} custom={direction}>
+                                    <motion.div
+                                        key={currentIndex}
+                                        custom={direction}
+                                        variants={slideVariants}
+                                        initial="enter"
+                                        animate="center"
+                                        exit="exit"
+                                        transition={{
+                                            x: { type: "spring", stiffness: 300, damping: 30 },
+                                            opacity: { duration: 0.2 },
+                                        }}
+                                        drag="x"
+                                        dragConstraints={{ left: 0, right: 0 }}
+                                        dragElastic={1}
+                                        onDragEnd={(e, { offset, velocity }) => {
+                                            const swipe = swipePower(offset.x, velocity.x)
+
+                                            if (swipe < -swipeConfidenceThreshold) {
+                                                paginate(1)
+                                            } else if (swipe > swipeConfidenceThreshold) {
+                                                paginate(-1)
+                                            }
+                                        }}
+                                        className="absolute inset-0 cursor-pointer"
+                                        ref={imageRef}
+                                        onMouseMove={handleMouseMove}
+                                        onMouseEnter={() => setIsHovering(true)}
+                                        onMouseLeave={() => setIsHovering(false)}
+                                    >
+                                        <Image
+                                            src={currentProject.image}
+                                            alt={currentProject.title}
+                                            fill
+                                            className="object-cover"
+                                            priority
+                                            quality={90}
+                                        />
+
+                                        {/* Cursor Follower */}
+                                        {isHovering && (
+                                            <motion.div
+                                                className="absolute pointer-events-none z-50 px-6 py-3 bg-white text-black text-sm font-semibold rounded-full shadow-2xl"
+                                                style={{
+                                                    left: cursorPosition.x,
+                                                    top: cursorPosition.y,
+                                                }}
+                                                initial={{ opacity: 0, scale: 0.8 }}
+                                                animate={{ opacity: 1, scale: 1 }}
+                                                exit={{ opacity: 0, scale: 0.8 }}
+                                                transition={{ duration: 0.2 }}
+                                            >
+                                                Ver Proyecto
+                                            </motion.div>
+                                        )}
+                                    </motion.div>
+                                </AnimatePresence>
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* Navigation arrows - ABAJO del cuadro, fuera */}
+                    <div className="absolute -bottom-20 right-0 lg:right-8 flex items-center gap-3 z-30">
+                        <button
+                            onClick={() => paginate(-1)}
+                            className="w-12 h-12 rounded-full border border-zinc-700 flex items-center justify-center text-white hover:bg-white/10 transition-all hover:border-zinc-500"
+                            aria-label="Previous project"
+                        >
+                            <ChevronLeft className="w-5 h-5" />
+                        </button>
+                        <button
+                            onClick={() => paginate(1)}
+                            className="w-12 h-12 rounded-full border border-zinc-700 flex items-center justify-center text-white hover:bg-white/10 transition-all hover:border-zinc-500"
+                            aria-label="Next project"
+                        >
+                            <ChevronRight className="w-5 h-5" />
+                        </button>
+                    </div>
+
                 </div>
             </div>
 
-            {/* Transición de fondo negro a blanco */}
+            {/* Transición de fondo - Suavizado sutil hacia la siguiente sección */}
             <div
                 aria-hidden
-                className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none z-10"
+                className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-10"
                 style={{
-                    background: "linear-gradient(to bottom, transparent 0%, #000000 20%, #ffffff 100%)",
+                    background: "linear-gradient(to bottom, transparent, rgba(5,6,8,0.5))",
                 }}
             />
         </section>
