@@ -33,6 +33,68 @@
         "viewProject": "View Project"
     },
     "home": {
+        "whatWeDo": {
+            "eyebrow": "WHAT WE DO",
+            "headline": "We build what",
+            "headlineAccent": "others can't.",
+            "subtitle": "We're not a generalist agency. We're a product team that designs, builds and scales high-performance digital solutions.",
+            "labels": {
+                "solves": "Solves",
+                "forWhom": "For whom",
+                "impact": "Impact"
+            },
+            "services": [
+                {
+                    "title": "Custom software",
+                    "description": "Proprietary architectures built from scratch for your business logic. No templates, no limitations.",
+                    "solves": "Unique needs that no template can cover",
+                    "forWhom": "Companies with complex processes or unique products",
+                    "impact": "Own digital product, scalable and dependency-free"
+                },
+                {
+                    "title": "SaaS & scalable platforms",
+                    "description": "Multi-tenant, subscriptions, billing and user management. Everything ready to scale.",
+                    "solves": "Monetizing software as a recurring service",
+                    "forWhom": "Startups and companies launching their own platform",
+                    "impact": "Recurring revenue and exponential growth"
+                },
+                {
+                    "title": "Mobile apps iOS & Android",
+                    "description": "High-performance native applications. Fluid design, production-ready from day one.",
+                    "solves": "Mobile presence and direct user access",
+                    "forWhom": "Companies that need to be in their client's pocket",
+                    "impact": "Direct engagement and native experience"
+                },
+                {
+                    "title": "Discord ecosystems",
+                    "description": "Bots, analytics dashboards and community tools that transform servers into products.",
+                    "solves": "Managing and monetizing digital communities",
+                    "forWhom": "Creators and brands with active communities",
+                    "impact": "Automation, analytics and community engagement"
+                },
+                {
+                    "title": "Automation & internal systems",
+                    "description": "Workflows, integrations and bots that eliminate repetitive manual work from your operation.",
+                    "solves": "Manual processes consuming resources",
+                    "forWhom": "Ops teams that need to scale without hiring",
+                    "impact": "Fewer errors, more speed, efficient operations"
+                },
+                {
+                    "title": "Graphic design & branding",
+                    "description": "Complete visual identity, design systems and graphic pieces that communicate authority.",
+                    "solves": "Weak or inconsistent visual identity",
+                    "forWhom": "Brands that need to stand out with clarity",
+                    "impact": "Brand recognition and instant trust"
+                },
+                {
+                    "title": "Digital marketing",
+                    "description": "Acquisition strategy, technical SEO, campaigns and funnels designed to convert.",
+                    "solves": "Lack of visibility and online traction",
+                    "forWhom": "Companies that need to generate leads and position",
+                    "impact": "More qualified traffic, more conversions, measurable ROI"
+                }
+            ]
+        },
         "problem": {
             "eyebrow": "THE PROBLEM",
             "headline": "The problem isn't",

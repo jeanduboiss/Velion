@@ -33,6 +33,68 @@
         "viewProject": "Ver Proyecto"
     },
     "home": {
+        "whatWeDo": {
+            "eyebrow": "QUE HACEMOS",
+            "headline": "Construimos lo que",
+            "headlineAccent": "otros no pueden.",
+            "subtitle": "No somos una agencia generalista. Somos un equipo de producto que diseña, construye y escala soluciones digitales de alto rendimiento.",
+            "labels": {
+                "solves": "Resuelve",
+                "forWhom": "Para quién",
+                "impact": "Impacto"
+            },
+            "services": [
+                {
+                    "title": "Software a medida",
+                    "description": "Arquitecturas propias diseñadas desde cero para tu lógica de negocio. Sin templates, sin limitaciones.",
+                    "solves": "Necesidades únicas que ningún template cubre",
+                    "forWhom": "Empresas con procesos complejos o productos únicos",
+                    "impact": "Producto digital propio, escalable y sin dependencias"
+                },
+                {
+                    "title": "SaaS y plataformas escalables",
+                    "description": "Multi-tenant, suscripciones, facturación y gestión de usuarios. Todo listo para escalar.",
+                    "solves": "Monetizar software como servicio recurrente",
+                    "forWhom": "Startups y empresas lanzando su propia plataforma",
+                    "impact": "Ingresos recurrentes y crecimiento exponencial"
+                },
+                {
+                    "title": "Apps móviles iOS & Android",
+                    "description": "Aplicaciones nativas de alto rendimiento. Diseño fluido, listo para producción desde el día uno.",
+                    "solves": "Presencia móvil y acceso directo al usuario",
+                    "forWhom": "Empresas que necesitan estar en el bolsillo del cliente",
+                    "impact": "Engagement directo y experiencia nativa"
+                },
+                {
+                    "title": "Ecosistemas Discord",
+                    "description": "Bots, dashboards de analítica y herramientas de comunidad que transforman servidores en productos.",
+                    "solves": "Gestión y monetización de comunidades digitales",
+                    "forWhom": "Creadores y marcas con comunidades activas",
+                    "impact": "Automatización, analítica y engagement comunitario"
+                },
+                {
+                    "title": "Automatización y sistemas internos",
+                    "description": "Workflows, integraciones y bots que eliminan trabajo manual repetitivo de tu operación.",
+                    "solves": "Procesos manuales que consumen recursos",
+                    "forWhom": "Equipos operativos que necesitan escalar sin contratar",
+                    "impact": "Menos errores, más velocidad, operación eficiente"
+                },
+                {
+                    "title": "Diseño gráfico y branding",
+                    "description": "Identidad visual completa, sistemas de diseño y piezas gráficas que comunican autoridad.",
+                    "solves": "Identidad visual débil o inconsistente",
+                    "forWhom": "Marcas que necesitan diferenciarse con claridad",
+                    "impact": "Reconocimiento de marca y confianza inmediata"
+                },
+                {
+                    "title": "Marketing digital",
+                    "description": "Estrategia de adquisición, SEO técnico, campañas y funnels diseñados para convertir.",
+                    "solves": "Falta de visibilidad y tracción online",
+                    "forWhom": "Empresas que necesitan generar leads y posicionarse",
+                    "impact": "Más tráfico cualificado, más conversiones, ROI medible"
+                }
+            ]
+        },
         "problem": {
             "eyebrow": "EL PROBLEMA",
             "headline": "El problema no es",
