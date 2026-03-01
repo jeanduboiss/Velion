@@ -1,17 +1,16 @@
 "use client"
 
-import { useState, useRef, useEffect, useMemo, useCallback } from "react"
+import { useState, useRef, useEffect, useMemo } from "react"
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { RefreshCw } from "lucide-react"
 
 gsap.registerPlugin(ScrollTrigger)
 
 export function Process() {
     const t = useTranslations("home.process")
-    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+    const [activeStep, setActiveStep] = useState<number>(0)
     const sectionRef = useRef<HTMLElement>(null)
     const contentRef = useRef<HTMLDivElement>(null)
 
@@ -19,11 +18,6 @@ export function Process() {
         () => t.raw("steps") as Array<{ mainHeading: string; subHeading: string; description: string }>,
         [t]
     )
-
-    const activeIndex = hoveredIndex !== null ? hoveredIndex : 0
-
-    const handleMouseEnter = useCallback((index: number) => setHoveredIndex(index), [])
-    const handleMouseLeave = useCallback(() => setHoveredIndex(null), [])
 
     useEffect(() => {
         if (!sectionRef.current || !contentRef.current) return
@@ -39,7 +33,7 @@ export function Process() {
                     scrollTrigger: {
                         trigger: sectionRef.current,
                         start: "top 85%",
-                        toggleActions: "play none none reverse",
+                        once: true,
                     },
                 }
             )
@@ -84,92 +78,104 @@ export function Process() {
                     </p>
                 </header>
 
-                {/* Steps */}
+                {/* Accordion */}
                 <div
-                    className="flex gap-3 sm:gap-4"
+                    className="flex flex-col md:flex-row gap-4 h-[700px] md:h-[500px]"
                     role="list"
                     aria-label={t("title")}
-                    onMouseLeave={handleMouseLeave}
                 >
                     {steps.map((step, index) => {
-                        const isActive = activeIndex === index
+                        const isActive = activeStep === index
                         const stepNum = String(index + 1).padStart(2, "0")
 
                         return (
-                            <div
+                            <motion.div
                                 key={`${step.mainHeading}-${index}`}
+                                layout
                                 role="listitem"
-                                onMouseEnter={() => handleMouseEnter(index)}
-                                className={`flex shrink-0 overflow-hidden rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                                    isActive
-                                        ? "min-w-0 flex-[1_1_50%]"
-                                        : "min-w-[32px] flex-[0_0_11%] sm:min-w-0 sm:flex-[0_0_calc(16%)]"
+                                onClick={() => setActiveStep(index)}
+                                onMouseEnter={() => setActiveStep(index)}
+                                className={`relative rounded-3xl overflow-hidden cursor-pointer border border-white/10 transition-all duration-500 ease-out flex-shrink-0 ${
+                                    isActive ? "md:flex-[3] flex-[4]" : "md:flex-1 flex-1"
                                 }`}
-                                style={{ minHeight: "300px" }}
+                                style={{
+                                    backgroundColor: isActive ? "#111" : "#0a0a0a",
+                                }}
                             >
-                                <div
-                                    className={`flex h-full w-full flex-col rounded-2xl border transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                                        isActive
-                                            ? "bg-[#111111] border-white/[0.07]"
-                                            : "cursor-pointer bg-[#0d0d0d] border-white/[0.04] hover:bg-[#0f0f0f]"
-                                    }`}
-                                >
-                                    {/* Top: number + icon */}
-                                    <div className="flex items-center justify-between px-4 py-4 sm:px-5">
+                                <div className="relative h-full w-full p-6 sm:p-8 flex flex-col justify-between z-20">
+                                    {/* Top: number + arrow */}
+                                    <div className="flex justify-between items-start">
                                         <span
-                                            className={`font-title text-lg font-black uppercase tracking-tight transition-colors duration-700 sm:text-2xl ${
-                                                isActive ? "text-white" : "text-white/40"
+                                            className={`font-title text-xl font-black uppercase tracking-tight transition-colors duration-300 ${
+                                                isActive ? "text-[#ff5500]" : "text-white/40"
                                             }`}
                                             style={{ letterSpacing: "-0.04em" }}
                                         >
                                             {stepNum}
                                         </span>
-                                        {isActive && (
-                                            <motion.div
-                                                initial={{ opacity: 0, scale: 0.7, rotate: -90 }}
-                                                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                                                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                                                className="w-8 h-8 rounded-full bg-[#ff5500]/10 border border-[#ff5500]/20 flex items-center justify-center"
+
+                                        <div
+                                            className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-500 ${
+                                                isActive
+                                                    ? "bg-white text-black rotate-45 border-white"
+                                                    : "border-white/20 text-white/40"
+                                            }`}
+                                        >
+                                            <svg
+                                                width="12"
+                                                height="12"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="2"
                                             >
-                                                <RefreshCw size={13} className="text-[#ff5500]" />
-                                            </motion.div>
-                                        )}
+                                                <path d="M7 17L17 7M17 7H7M17 7V17" />
+                                            </svg>
+                                        </div>
                                     </div>
 
-                                    {/* Body */}
-                                    <div className="relative flex flex-col flex-1 px-4 pb-5 sm:px-5">
-                                        {isActive ? (
+                                    {/* Giant watermark number */}
+                                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+                                        <span
+                                            className={`font-title text-[100px] md:text-[150px] font-black text-white/[0.04] leading-none select-none transition-all duration-500 ${
+                                                isActive
+                                                    ? "opacity-0 scale-90 blur-sm"
+                                                    : "opacity-100 scale-100 blur-0"
+                                            }`}
+                                            style={{ letterSpacing: "-0.04em" }}
+                                            aria-hidden
+                                        >
+                                            {stepNum}
+                                        </span>
+                                    </div>
+
+                                    {/* Bottom: active content */}
+                                    <AnimatePresence mode="wait">
+                                        {isActive && (
                                             <motion.div
-                                                initial={{ opacity: 0 }}
-                                                animate={{ opacity: 1 }}
-                                                transition={{ duration: 0.35, delay: 0.1 }}
-                                                className="flex flex-col gap-3"
+                                                initial={{ opacity: 0, y: 20 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0, y: 10, transition: { duration: 0.2 } }}
+                                                transition={{ duration: 0.4, delay: 0.1 }}
+                                                className="relative z-30"
                                             >
                                                 <h3
-                                                    className="font-title text-base font-black uppercase tracking-tight text-white sm:text-xl"
+                                                    className="font-title text-lg sm:text-2xl md:text-3xl font-black uppercase text-white leading-none mb-3"
                                                     style={{ letterSpacing: "-0.04em" }}
                                                 >
                                                     {step.mainHeading}
                                                 </h3>
-                                                <p className="font-sans text-[13px] font-semibold text-[#ff5500]/80">
+                                                <p className="font-sans text-xs font-semibold tracking-widest uppercase text-[#ff5500]/80 mb-3">
                                                     {step.subHeading}
                                                 </p>
-                                                <p className="font-sans text-[13px] font-light leading-relaxed text-white/50">
+                                                <p className="font-sans text-[13px] font-light leading-relaxed text-white/50 max-w-md">
                                                     {step.description}
                                                 </p>
                                             </motion.div>
-                                        ) : (
-                                            <span
-                                                className="absolute inset-0 flex items-center justify-center font-title text-[5rem] font-black uppercase tracking-tight text-white/[0.03] sm:text-[7rem] md:text-[8rem]"
-                                                style={{ letterSpacing: "-0.04em" }}
-                                                aria-hidden
-                                            >
-                                                {stepNum}
-                                            </span>
                                         )}
-                                    </div>
+                                    </AnimatePresence>
                                 </div>
-                            </div>
+                            </motion.div>
                         )
                     })}
                 </div>
