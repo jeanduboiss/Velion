@@ -1,5 +1,4 @@
 import { HeroCredoWrapper } from "@/components/sections/hero-credo-wrapper"
-import { Demos } from "@/components/sections/demos"
 import { Problem } from "@/components/sections/problem"
 import { WhatWeDo } from "@/components/sections/what-we-do"
 import { Process } from "@/components/sections/process"
@@ -9,9 +8,8 @@ import { Testimonials } from "@/components/sections/testimonials"
 
 export default function HomePage() {
     return (
-        <main className="flex flex-col min-h-screen">
+        <main className="flex flex-col min-h-screen bg-[#050505]">
             <HeroCredoWrapper />
-            <Demos />
             <Problem />
             <WhatWeDo />
             <ProjectStack />

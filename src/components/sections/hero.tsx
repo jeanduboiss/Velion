@@ -6,6 +6,7 @@ import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { ArrowUpRight } from "lucide-react"
 import { TypingAnimation } from "@/components/ui/typing-animation"
+import { HyperText } from "@/components/ui/hyper-text"
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -16,20 +17,11 @@ export function Hero() {
 
     return (
         <section
-            className="relative bg-[#050505] overflow-hidden flex flex-col justify-end"
-            style={{ minHeight: "85vh" }}
+            className="relative overflow-hidden flex flex-col justify-end"
+            style={{ minHeight: "100vh" }}
         >
-            {/* Glow sutil — centro-derecha */}
-            <div
-                className="absolute inset-0 pointer-events-none z-0"
-                style={{
-                    background:
-                        "radial-gradient(ellipse 55% 45% at 72% 65%, rgba(255,85,0,0.06) 0%, transparent 70%)",
-                }}
-            />
-
             {/* Contenido anclado al fondo */}
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 px-8 md:px-12 lg:px-16 pb-16 lg:pb-20">
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 px-8 md:px-12 lg:px-16 pb-16 lg:pb-20" style={{ zIndex: 2 }}>
 
                 {/* Izquierda: eyebrow badge + heading */}
                 <div className="flex flex-col gap-6">
@@ -38,15 +30,16 @@ export function Hero() {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="self-start flex items-center gap-2 border border-white/10 rounded-full px-3 py-1.5 bg-white/[0.03]"
+                        className="self-start flex items-center gap-2 border border-white/20 rounded-full px-3 py-1.5"
+                        style={{ background: "rgba(0,0,0,0.3)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}
                     >
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
-                        <span className="text-[11px] tracking-[0.18em] uppercase text-white/55">
+                        <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                        <span className="text-[11px] tracking-[0.18em] uppercase text-white/70">
                             {t("eyebrow")}
                         </span>
                     </motion.div>
 
-                    {/* Headline — cada linea es un bloque independiente para evitar reflow */}
+                    {/* Headline */}
                     <h1
                         className="font-title font-black leading-[0.92] tracking-[-0.04em]"
                         style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
@@ -73,7 +66,7 @@ export function Hero() {
                         </TypingAnimation>
                         <TypingAnimation
                             as="span"
-                            className="block font-title font-black leading-[0.92] tracking-[-0.04em] font-serif italic font-normal text-[#ff5500]"
+                            className="block font-title font-black leading-[0.92] tracking-[-0.04em] font-serif italic font-normal text-white/90"
                             duration={60}
                             delay={600 + (t("headlineLine1").length + t("headlineLine2").length) * 60}
                             showCursor={true}
@@ -85,16 +78,18 @@ export function Hero() {
                     </h1>
                 </div>
 
-                {/* Derecha: subheadline + CTAs — alineado a la derecha */}
+                {/* Derecha: subheadline + CTAs */}
                 <div className="flex flex-col gap-8 lg:justify-end lg:items-end lg:pb-1">
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.4 }}
-                        className="text-white/40 text-[15px] leading-relaxed max-w-[340px] lg:text-right"
+                    <HyperText
+                        as="p"
+                        className="text-white/55 text-[15px] leading-relaxed max-w-[340px] lg:text-right font-sans"
+                        duration={1200}
+                        delay={800}
+                        startOnView={false}
+                        animateOnHover={false}
                     >
                         {t("subheadline")}
-                    </motion.p>
+                    </HyperText>
 
                     <motion.div
                         initial={{ opacity: 0, y: 14 }}
@@ -102,24 +97,23 @@ export function Hero() {
                         transition={{ duration: 0.8, delay: 0.55 }}
                         className="flex flex-wrap items-center gap-3"
                     >
-                        {/* CTA principal: Ver demos → sección de proyectos */}
                         <a href="#projects-section">
                             <motion.button
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
-                                className="h-11 px-5 rounded-lg bg-[#ff5500] text-white text-[13px] font-semibold flex items-center gap-2 transition-colors hover:bg-[#e04800]"
+                                className="h-11 px-5 rounded-lg bg-white text-black text-[13px] font-semibold flex items-center gap-2 transition-colors hover:bg-white/90"
                             >
                                 {t("ctaPrimary")}
                                 <ArrowUpRight size={14} />
                             </motion.button>
                         </a>
 
-                        {/* CTA secundario: Agendar consultoría */}
                         <Link href={`/${locale}/contacto`}>
                             <motion.button
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
-                                className="h-11 px-5 rounded-lg bg-white/[0.05] border border-white/[0.12] text-white text-[13px] font-semibold flex items-center gap-2 transition-colors hover:bg-white/[0.08] hover:border-white/20"
+                                className="h-11 px-5 rounded-lg border border-white/25 text-white text-[13px] font-semibold flex items-center gap-2 transition-colors hover:bg-white/10 hover:border-white/40"
+                                style={{ background: "rgba(0,0,0,0.2)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
                             >
                                 {t("ctaSecondary")}
                             </motion.button>

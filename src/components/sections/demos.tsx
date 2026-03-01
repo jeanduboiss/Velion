@@ -161,7 +161,7 @@ export function Demos() {
     return (
         <section
             ref={sectionRef}
-            className="relative bg-[#050505]"
+            className="relative"
         >
             <div className="sticky top-0 h-screen flex items-center overflow-hidden">
                 {/* ── Sidebar: desktop ── */}

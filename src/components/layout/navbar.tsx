@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useCallback } from "react"
+import { useState, useRef, useCallback, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { motion, animate, AnimatePresence } from "framer-motion"
@@ -103,12 +103,31 @@ export function Navbar() {
     const locale = (params?.locale as string) || "es"
     const t = useTranslations("home.navbar")
 
+    // Lock scroll when mobile overlay is open
+    useEffect(() => {
+        if (typeof window === "undefined") return
+        if (isOpen && window.innerWidth < 640) {
+            document.body.style.overflow = "hidden"
+        } else {
+            document.body.style.overflow = ""
+        }
+        return () => {
+            document.body.style.overflow = ""
+        }
+    }, [isOpen])
+
     const waitFrames = () =>
         new Promise<void>((resolve) =>
             requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
         )
 
     const openMenu = useCallback(async () => {
+        // Mobile: just open the overlay, no pill animation
+        if (typeof window !== "undefined" && window.innerWidth < 640) {
+            setIsOpen(true)
+            return
+        }
+        // Desktop: pill expansion animation
         if (busy.current) return
         busy.current = true
         setIsOpen(true)
@@ -117,7 +136,7 @@ export function Navbar() {
         const el = panelRef.current
         if (!el) { busy.current = false; return }
 
-        const targetW = Math.min(window.innerWidth < 640 ? window.innerWidth - 32 : window.innerWidth - 80, 1600)
+        const targetW = Math.min(window.innerWidth - 80, 1600)
         const targetH = Math.round(window.innerHeight * 0.72)
 
         try {
@@ -130,6 +149,12 @@ export function Navbar() {
     }, [])
 
     const closeMenu = useCallback(async () => {
+        // Mobile: just close overlay
+        if (typeof window !== "undefined" && window.innerWidth < 640) {
+            setIsOpen(false)
+            return
+        }
+        // Desktop: reverse pill animation
         if (busy.current) return
         busy.current = true
 
@@ -139,7 +164,7 @@ export function Navbar() {
         const el = panelRef.current
         if (!el) { busy.current = false; return }
 
-        const initW = Math.min(window.innerWidth < 640 ? window.innerWidth - 32 : window.innerWidth * 0.55, 600)
+        const initW = Math.min(window.innerWidth * 0.55, 600)
 
         try {
             await animate(el, { height: PILL_H, borderRadius: 16 }, { duration: 0.25, ease: EASE })
@@ -152,16 +177,16 @@ export function Navbar() {
 
     return (
         <>
-            {/* Header — siempre z-50, encima del panel */}
+            {/* ── Header pill — always on top ── */}
             <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-5 pointer-events-none">
                 <div className="relative flex items-center justify-between h-[56px] pl-4 sm:pl-8 md:pl-10 pr-2 sm:pr-3 w-[92%] sm:w-[55%] max-w-[600px] pointer-events-auto">
 
-                    {/* Fondo pill — solo cuando está cerrado */}
+                    {/* Pill background — hidden when open */}
                     {!isOpen && (
                         <div className="absolute inset-0 bg-[#111111] border border-white/[0.08] rounded-2xl backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]" />
                     )}
 
-                    {/* Botón Menu */}
+                    {/* Hamburger */}
                     <button
                         type="button"
                         aria-label={isOpen ? t("closeMenu") : t("openMenu")}
@@ -188,9 +213,10 @@ export function Navbar() {
                         </div>
                     </Link>
 
-                    {/* Log in + Join */}
+                    {/* Login + Join */}
                     <div className="relative z-10 flex items-center gap-2">
-                        <Link href={`/${locale}/auth/login`}>
+                        {/* Login — solo en desktop */}
+                        <Link href={`/${locale}/auth/login`} className="hidden sm:block">
                             <motion.div
                                 whileHover={{ scale: 1.04 }}
                                 whileTap={{ scale: 0.96 }}
@@ -203,20 +229,164 @@ export function Navbar() {
                                 <span className="text-[15px] font-semibold text-white/90">{t("login")}</span>
                             </motion.div>
                         </Link>
+                        {/* Join — siempre visible */}
                         <Link href={`/${locale}/auth/register`}>
                             <motion.div
                                 whileHover={{ scale: 1.04 }}
                                 whileTap={{ scale: 0.96 }}
-                                className="h-9 px-5 rounded-xl flex items-center cursor-pointer bg-[#ff5500] hover:bg-[#e04800] transition-colors duration-300"
+                                className="h-9 px-4 sm:px-5 rounded-xl flex items-center cursor-pointer bg-[#ff5500] hover:bg-[#e04800] transition-colors duration-300"
                             >
-                                <span className="text-[15px] font-semibold text-white">{t("join")}</span>
+                                <span className="text-[14px] sm:text-[15px] font-semibold text-white">{t("join")}</span>
                             </motion.div>
                         </Link>
                     </div>
                 </div>
             </header>
 
-            {/* Panel expandido */}
+            {/* ── Mobile overlay — full screen, sm:hidden ── */}
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        className="fixed inset-0 z-[60] sm:hidden flex flex-col"
+                        style={{
+                            background: "radial-gradient(ellipse 90% 35% at 50% 0%, rgba(255,85,0,0.10) 0%, transparent 60%), #111111",
+                        }}
+                        initial={{ opacity: 0, y: -32 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -24, transition: { duration: 0.38, ease: [0.4, 0, 0.6, 1] } }}
+                        transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                        {/* Top bar — mirrors the header pill */}
+                        <div className="relative flex items-center justify-between px-5 h-[60px] flex-shrink-0">
+                            <button
+                                onClick={closeMenu}
+                                aria-label={t("closeMenu")}
+                                className="flex items-center gap-3"
+                            >
+                                <HamburgerIcon open={true} />
+                                <span className="text-[15px] font-semibold text-white/70">
+                                    {t("menu")}
+                                </span>
+                            </button>
+
+                            <Link href={`/${locale}`} onClick={closeMenu} className="absolute left-1/2 -translate-x-1/2">
+                                <div className="relative h-8 w-[110px]">
+                                    <Image
+                                        src="/assets/logos/Velion-03.svg"
+                                        alt="Velion"
+                                        fill
+                                        className="object-contain brightness-0 invert"
+                                        unoptimized
+                                    />
+                                </div>
+                            </Link>
+
+                            <Link href={`/${locale}/auth/register`} onClick={closeMenu}>
+                                <div className="h-9 px-4 rounded-xl bg-[#ff5500] flex items-center">
+                                    <span className="text-[14px] font-semibold text-white">{t("join")}</span>
+                                </div>
+                            </Link>
+                        </div>
+
+                        {/* Scrollable main content */}
+                        <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-5">
+
+                            {/* Páginas — card */}
+                            <div
+                                className="rounded-2xl overflow-hidden"
+                                style={{
+                                    background: "rgba(255,255,255,0.04)",
+                                    border: "1px solid rgba(255,255,255,0.07)",
+                                }}
+                            >
+                                <div className="px-5 pt-4 pb-3">
+                                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/30">
+                                        {t("pagesLabel")}
+                                    </span>
+                                </div>
+                                {mainLinkKeys.map((link) => (
+                                    <Link
+                                        key={link.href}
+                                        href={`/${locale}${link.href}`}
+                                        onClick={closeMenu}
+                                        className="flex items-center justify-between px-5 py-[14px] border-t border-white/[0.06] group active:bg-white/[0.03]"
+                                    >
+                                        <span className="text-[1.65rem] font-title font-black tracking-[-0.03em] text-white/80 group-hover:text-white transition-colors duration-200 leading-tight">
+                                            {t(`mainLinks.${link.key}`)}
+                                        </span>
+                                        <ArrowUpRight
+                                            size={18}
+                                            className="text-white/20 group-hover:text-white/60 transition-colors duration-200 flex-shrink-0"
+                                        />
+                                    </Link>
+                                ))}
+                            </div>
+
+                            {/* Explorar — standalone con dividers */}
+                            <div className="flex flex-col border-t border-white/[0.06]">
+                                {exploreLinkKeys.map((link) => (
+                                    <Link
+                                        key={link.href}
+                                        href={`/${locale}${link.href}`}
+                                        onClick={closeMenu}
+                                        className="flex items-center justify-between py-[14px] border-b border-white/[0.06] group active:opacity-70"
+                                    >
+                                        <span className="text-[1.65rem] font-title font-black tracking-[-0.03em] text-white/38 group-hover:text-white/65 transition-colors duration-200 leading-tight">
+                                            {t(`exploreLinks.${link.key}`)}
+                                        </span>
+                                        <ArrowUpRight
+                                            size={16}
+                                            className="text-white/15 group-hover:text-white/40 transition-colors duration-200 flex-shrink-0"
+                                        />
+                                    </Link>
+                                ))}
+                            </div>
+
+                            {/* Social + Language */}
+                            <div className="flex items-center justify-between pt-1 pb-2">
+                                <div className="flex gap-4">
+                                    {socialLinks.map((s) => (
+                                        <a
+                                            key={s.label}
+                                            href={s.href}
+                                            aria-label={s.label}
+                                            className="text-white/30 hover:text-white/70 transition-colors duration-200"
+                                        >
+                                            {s.icon}
+                                        </a>
+                                    ))}
+                                </div>
+                                <LanguageSwitcher />
+                            </div>
+                        </div>
+
+                        {/* Bottom CTAs */}
+                        <div
+                            className="px-5 pt-4 pb-10 flex flex-col gap-3 flex-shrink-0"
+                            style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+                        >
+                            <Link href={`/${locale}/auth/login`} onClick={closeMenu} className="block">
+                                <div
+                                    className="w-full h-14 rounded-xl flex items-center justify-center text-white text-[15px] font-semibold transition-colors duration-200 active:opacity-80"
+                                    style={{
+                                        background: "rgba(255,255,255,0.07)",
+                                        border: "1px solid rgba(255,255,255,0.10)",
+                                    }}
+                                >
+                                    {t("login")}
+                                </div>
+                            </Link>
+                            <Link href={`/${locale}/auth/register`} onClick={closeMenu} className="block">
+                                <div className="w-full h-14 rounded-xl bg-[#ff5500] hover:bg-[#e04800] active:bg-[#cc4300] transition-colors duration-200 flex items-center justify-center text-white text-[15px] font-semibold">
+                                    {t("join")}
+                                </div>
+                            </Link>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {/* ── Desktop panel — hidden on mobile via CSS ── */}
             {isOpen && (
                 <>
                     {/* Backdrop */}
@@ -224,21 +394,21 @@ export function Navbar() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: showContent ? 1 : 0 }}
                         transition={{ duration: 0.3 }}
-                        className="fixed inset-0 z-[44] bg-black/50"
+                        className="fixed inset-0 z-[44] bg-black/50 hidden sm:block"
                         onClick={closeMenu}
                     />
 
-                    {/* Contenedor que se expande — inicia con el tamaño del pill */}
+                    {/* Expanding pill panel */}
                     <div
                         ref={panelRef}
-                        className="fixed z-[45] inset-x-0 mx-auto overflow-hidden"
+                        className="fixed z-[45] inset-x-0 mx-auto overflow-hidden hidden sm:block"
                         style={{
                             top: 20,
                             background: "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,85,0,0.18) 0%, transparent 60%), #1a1a1a",
                             border: "1px solid rgba(255,255,255,0.07)",
                             width: Math.min(
                                 typeof window !== "undefined"
-                                    ? (window.innerWidth < 640 ? window.innerWidth - 32 : window.innerWidth * 0.55)
+                                    ? window.innerWidth * 0.55
                                     : 600,
                                 600
                             ),
@@ -246,7 +416,7 @@ export function Navbar() {
                             borderRadius: 16,
                         }}
                     >
-                        {/* Contenido — Fase 3 */}
+                        {/* Content — shown after animation completes */}
                         <AnimatePresence>
                             {showContent && (
                                 <motion.div
@@ -254,7 +424,7 @@ export function Navbar() {
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0, transition: { duration: 0.1 } }}
                                     transition={{ duration: 0.2 }}
-                                    className="h-full px-5 sm:px-10 pb-8 grid grid-cols-1 sm:grid-cols-3 gap-4 overflow-y-auto"
+                                    className="h-full px-10 pb-8 grid grid-cols-3 gap-4 overflow-y-auto"
                                     style={{ paddingTop: PILL_H + 24 }}
                                 >
                                     {/* Col 1: Páginas */}
@@ -285,7 +455,7 @@ export function Navbar() {
                                         </nav>
                                     </div>
 
-                                    {/* Col 2: Explorar */}
+                                    {/* Col 2: Explorar + Social + Language */}
                                     <div className="flex flex-col justify-between">
                                         <div>
                                             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/30 mb-5 block">
@@ -314,7 +484,7 @@ export function Navbar() {
                                             </nav>
                                         </div>
 
-                                        {/* Social icons + Language switcher */}
+                                        {/* Social + Language */}
                                         <motion.div
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
@@ -337,7 +507,7 @@ export function Navbar() {
                                         </motion.div>
                                     </div>
 
-                                    {/* Col 3: Featured */}
+                                    {/* Col 3: Featured card */}
                                     <motion.div
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
@@ -351,8 +521,7 @@ export function Navbar() {
                                         <div
                                             className="absolute top-0 right-0 w-52 h-52 pointer-events-none"
                                             style={{
-                                                background:
-                                                    "radial-gradient(circle at top right, rgba(255,85,0,0.12) 0%, transparent 65%)",
+                                                background: "radial-gradient(circle at top right, rgba(255,85,0,0.12) 0%, transparent 65%)",
                                             }}
                                         />
                                         <div>
