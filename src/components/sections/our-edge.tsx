@@ -38,32 +38,32 @@ export function OurEdge() {
     ]
 
     return (
-        <section className="relative w-full bg-[#0d0d0d] py-24 lg:py-32">
-            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+        <section className="relative w-full bg-[#0d0d0d] py-12 lg:py-14">
+            <div className="max-w-5xl mx-auto px-6 md:px-12 lg:px-16">
 
-                {/* Header — sin animación de opacity para garantizar visibilidad */}
-                <div className="mb-16 lg:mb-20">
+                {/* Header */}
+                <div className="mb-8 lg:mb-10">
                     <motion.div
                         initial={{ opacity: 0, y: 16 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="w-5 h-[1px] bg-[#ff5500]" />
-                            <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
+                        <div className="flex items-center gap-2.5 mb-4">
+                            <div className="w-4 h-[1px] bg-[#ff5500]" />
+                            <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
                                 {t("eyebrow")}
                             </span>
                         </div>
                     </motion.div>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-14">
                         <motion.h2
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0 }}
                             transition={{ duration: 0.7, delay: 0.05 }}
                             className="font-title font-black leading-[0.9] tracking-[-0.04em] text-white"
-                            style={{ fontSize: "clamp(2.5rem, 5vw, 5rem)" }}
+                            style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}
                         >
                             {t("title")}
                         </motion.h2>
@@ -72,7 +72,7 @@ export function OurEdge() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0 }}
                             transition={{ duration: 0.7, delay: 0.15 }}
-                            className="text-white/40 text-base md:text-[17px] leading-relaxed lg:self-end"
+                            className="text-white/40 text-xs md:text-[13px] leading-relaxed lg:self-end"
                         >
                             {t("description")}
                         </motion.p>
@@ -80,7 +80,7 @@ export function OurEdge() {
                 </div>
 
                 {/* 3 tarjetas */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     {items.map((item, i) => {
                         const Icon = item.icon
                         const statusClass =
@@ -94,21 +94,21 @@ export function OurEdge() {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, amount: 0 }}
                                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                                className="bg-[#161616] border border-white/[0.09] rounded-2xl p-8 flex flex-col gap-6"
+                                className="bg-[#161616] border border-white/[0.09] rounded-xl p-5 flex flex-col gap-3"
                             >
-                                <div className="w-10 h-10 rounded-xl bg-[#ff5500]/10 border border-[#ff5500]/25 flex items-center justify-center">
-                                    <Icon size={18} className="text-[#ff5500]" />
+                                <div className="w-8 h-8 rounded-lg bg-[#ff5500]/10 border border-[#ff5500]/25 flex items-center justify-center">
+                                    <Icon size={14} className="text-[#ff5500]" />
                                 </div>
-                                <div className="flex flex-col gap-2 flex-1">
-                                    <h3 className="font-title font-bold text-white text-xl tracking-tight">
+                                <div className="flex flex-col gap-1.5 flex-1">
+                                    <h3 className="font-title font-bold text-white text-base tracking-tight">
                                         {item.title}
                                     </h3>
-                                    <p className="text-white/40 text-sm leading-relaxed">
+                                    <p className="text-white/40 text-xs leading-relaxed">
                                         {item.description}
                                     </p>
                                 </div>
                                 <span
-                                    className={`self-start text-[11px] font-bold tracking-[0.15em] uppercase px-3 py-1.5 rounded-full ${statusClass}`}
+                                    className={`self-start text-[10px] font-bold tracking-[0.15em] uppercase px-2.5 py-1 rounded-full ${statusClass}`}
                                 >
                                     {item.status}
                                 </span>

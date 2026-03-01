@@ -72,6 +72,7 @@ export function Demos() {
     const trackRef = useRef<HTMLDivElement>(null)
     const cardRefs = useRef<(HTMLDivElement | null)[]>([])
     const stRef = useRef<ScrollTrigger | null>(null)
+    const ctxRef = useRef<gsap.Context | null>(null)
     const [activeIndustry, setActiveIndustry] = useState<string>("all")
     const t = useTranslations("home.demos")
     const params = useParams()
@@ -83,30 +84,48 @@ export function Demos() {
         const track = trackRef.current
         if (!section || !track || !track.parentElement) return
 
-        const setHeight = () => {
-            const totalScroll = track.scrollWidth - track.parentElement!.offsetWidth
-            section.style.height = `${totalScroll + window.innerHeight}px`
+        // Reset track position and section height before recalculating
+        gsap.set(track, { x: 0 })
+        section.style.height = ""
+
+        // Wait a frame for DOM to settle after locale change
+        const rafId = requestAnimationFrame(() => {
+            const setHeight = () => {
+                const totalScroll = track.scrollWidth - track.parentElement!.offsetWidth
+                section.style.height = `${totalScroll + window.innerHeight}px`
+            }
+            setHeight()
+
+            const ctx = gsap.context(() => {
+                const tween = gsap.to(track, {
+                    x: () => -(track.scrollWidth - track.parentElement!.offsetWidth),
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top top",
+                        end: "bottom bottom",
+                        scrub: 1,
+                        invalidateOnRefresh: true,
+                        onRefresh: () => setHeight(),
+                    },
+                })
+
+                stRef.current = tween.scrollTrigger ?? null
+            }, section)
+
+            ctxRef.current = ctx
+        })
+
+        return () => {
+            cancelAnimationFrame(rafId)
+            if (ctxRef.current) {
+                ctxRef.current.revert()
+                ctxRef.current = null
+            }
+            stRef.current = null
+            gsap.set(track, { clearProps: "x" })
+            ScrollTrigger.refresh()
         }
-        setHeight()
-
-        const ctx = gsap.context(() => {
-            const tween = gsap.to(track, {
-                x: () => -(track.scrollWidth - track.parentElement!.offsetWidth),
-                ease: "none",
-                scrollTrigger: {
-                    trigger: section,
-                    start: "top top",
-                    end: "bottom bottom",
-                    scrub: 1,
-                    invalidateOnRefresh: true,
-                    onRefresh: () => setHeight(),
-                },
-            })
-
-            stRef.current = tween.scrollTrigger ?? null
-        }, section)
-
-        return () => ctx.revert()
     }, [locale])
 
     /* ── Category click → scroll to card ── */

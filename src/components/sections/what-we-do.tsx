@@ -2,6 +2,7 @@
 
 import React, { useLayoutEffect, useRef, useState, useMemo, memo } from "react"
 import { useTranslations } from "next-intl"
+import { useParams } from "next/navigation"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { motion } from "framer-motion"
@@ -61,6 +62,8 @@ interface Labels {
 
 export function WhatWeDo() {
     const t = useTranslations("home.whatWeDo")
+    const params = useParams()
+    const locale = (params?.locale as string) || "es"
 
     const services = useMemo(() => t.raw("services") as ServiceItem[], [t])
     const labels = useMemo<Labels>(
@@ -77,6 +80,8 @@ export function WhatWeDo() {
 
     useLayoutEffect(() => {
         gsap.registerPlugin(ScrollTrigger)
+
+        setActiveService(0)
 
         const ctx = gsap.context(() => {
             ScrollTrigger.matchMedia({
@@ -100,7 +105,7 @@ export function WhatWeDo() {
         }, containerRef)
 
         return () => ctx.revert()
-    }, [])
+    }, [locale])
 
     const ActiveIcon = SERVICES_META[activeService]?.icon ?? Code2
     const activeTitle = services[activeService]?.title ?? ""

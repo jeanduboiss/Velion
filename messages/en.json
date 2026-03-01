@@ -24,7 +24,8 @@
         "item_backend_description": "Robust and scalable infrastructure designed to handle millions of requests with minimal latency."
     },
     "Projects": {
-        "title": "Featured Projects",
+        "title": "Featured",
+        "titleAccent": "Projects",
         "subtitle": "Software solutions that transform businesses. Every project is a story of elite engineering.",
         "headingGray": "How",
         "headingWhite": "we helped",
@@ -42,8 +43,9 @@
     "home": {
         "hero": {
             "eyebrow": "digital product studio",
-            "headline": "software that drives",
-            "headlineLine2": "real growth",
+            "headlineLine1": "software that",
+            "headlineLine2": "drives",
+            "headlineLine3": "real growth",
             "subheadline": "We're not a traditional agency. We build SaaS platforms, apps and scalable systems that deliver metrics and measurable results from the first sprint.",
             "ctaPrimary": "view demos",
             "ctaSecondary": "book a consultation"
@@ -51,6 +53,7 @@
         "navbar": {
             "menu": "Menu",
             "login": "Log in",
+            "join": "Join",
             "openMenu": "Open menu",
             "closeMenu": "Close menu",
             "pagesLabel": "Pages",
@@ -251,6 +254,7 @@
             }
         },
         "techStack": {
+            "eyebrow": "Tech Stack",
             "title": "Digital",
             "titleAccent": "weaponry",
             "subtitle": "Raw power. Surgical precision. The tools that build tomorrow."
@@ -412,6 +416,7 @@
             "eyebrow": "Testimonials",
             "title": "What our",
             "titleAccent": "clients say",
+            "socialProof": "happy clients",
             "items": [
                 {
                     "name": "Martina Ruiz",

@@ -24,7 +24,8 @@
         "item_backend_description": "Infraestructura robusta y escalable diseñada para soportar millones de peticiones con latencia mínima."
     },
     "Projects": {
-        "title": "Proyectos Destacados",
+        "title": "Proyectos",
+        "titleAccent": "Destacados",
         "subtitle": "Soluciones de software que transforman negocios. Cada proyecto es una historia de ingeniería de alto nivel.",
         "headingGray": "Cómo ayudamos",
         "headingWhite": "a otros a",
@@ -42,8 +43,9 @@
     "home": {
         "hero": {
             "eyebrow": "digital product studio",
-            "headline": "software que genera",
-            "headlineLine2": "crecimiento real",
+            "headlineLine1": "software que",
+            "headlineLine2": "genera",
+            "headlineLine3": "crecimiento real",
             "subheadline": "No somos una agencia tradicional. Construimos plataformas SaaS, apps y sistemas escalables que entregan métricas y resultados medibles desde el primer sprint.",
             "ctaPrimary": "ver demos",
             "ctaSecondary": "agendar consultoría"
@@ -51,6 +53,7 @@
         "navbar": {
             "menu": "Menu",
             "login": "Log in",
+            "join": "Unirse",
             "openMenu": "Abrir menú",
             "closeMenu": "Cerrar menú",
             "pagesLabel": "Páginas",
@@ -251,6 +254,7 @@
             }
         },
         "techStack": {
+            "eyebrow": "Tech Stack",
             "title": "Armamento",
             "titleAccent": "digital",
             "subtitle": "Poder bruto. Precisión quirúrgica. Las herramientas que construyen el mañana."
@@ -412,6 +416,7 @@
             "eyebrow": "Testimonios",
             "title": "Lo que dicen",
             "titleAccent": "nuestros clientes",
+            "socialProof": "clientes satisfechos",
             "items": [
                 {
                     "name": "Martina Ruiz",

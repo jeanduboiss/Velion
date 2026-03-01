@@ -74,7 +74,7 @@ const socialLinks = [
 ]
 
 const EASE = [0.16, 1, 0.3, 1] as const
-const PILL_H = 72
+const PILL_H = 56
 
 function HamburgerIcon({ open }: { open: boolean }) {
     return (
@@ -121,8 +121,8 @@ export function Navbar() {
         const targetH = Math.round(window.innerHeight * 0.72)
 
         try {
-            await animate(el, { width: targetW, borderRadius: 14 }, { duration: 0.6, ease: EASE })
-            await animate(el, { height: targetH, borderRadius: 22 }, { duration: 0.65, ease: EASE })
+            await animate(el, { width: targetW, borderRadius: 14 }, { duration: 0.3, ease: EASE })
+            await animate(el, { height: targetH, borderRadius: 18 }, { duration: 0.35, ease: EASE })
             setShowContent(true)
         } finally {
             busy.current = false
@@ -142,8 +142,8 @@ export function Navbar() {
         const initW = Math.min(window.innerWidth < 640 ? window.innerWidth - 32 : window.innerWidth * 0.55, 600)
 
         try {
-            await animate(el, { height: PILL_H, borderRadius: 32 }, { duration: 0.45, ease: EASE })
-            await animate(el, { width: initW, borderRadius: 9999 }, { duration: 0.4, ease: EASE })
+            await animate(el, { height: PILL_H, borderRadius: 16 }, { duration: 0.25, ease: EASE })
+            await animate(el, { width: initW, borderRadius: 16 }, { duration: 0.2, ease: EASE })
             setIsOpen(false)
         } finally {
             busy.current = false
@@ -154,11 +154,11 @@ export function Navbar() {
         <>
             {/* Header — siempre z-50, encima del panel */}
             <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-5 pointer-events-none">
-                <div className="relative flex items-center justify-between h-[72px] px-4 sm:px-8 md:px-10 w-[92%] sm:w-[55%] max-w-[600px] pointer-events-auto">
+                <div className="relative flex items-center justify-between h-[56px] pl-4 sm:pl-8 md:pl-10 pr-2 sm:pr-3 w-[92%] sm:w-[55%] max-w-[600px] pointer-events-auto">
 
                     {/* Fondo pill — solo cuando está cerrado */}
                     {!isOpen && (
-                        <div className="absolute inset-0 bg-[#111111] border border-white/[0.08] rounded-full backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]" />
+                        <div className="absolute inset-0 bg-[#111111] border border-white/[0.08] rounded-2xl backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]" />
                     )}
 
                     {/* Botón Menu */}
@@ -188,20 +188,28 @@ export function Navbar() {
                         </div>
                     </Link>
 
-                    {/* Language Switcher + Log in */}
+                    {/* Log in + Join */}
                     <div className="relative z-10 flex items-center gap-2">
-                        <LanguageSwitcher />
                         <Link href={`/${locale}/auth/login`}>
                             <motion.div
                                 whileHover={{ scale: 1.04 }}
                                 whileTap={{ scale: 0.96 }}
-                                className={`h-10 px-6 rounded-full flex items-center cursor-pointer transition-all duration-300 ${
+                                className={`h-9 px-5 rounded-xl flex items-center cursor-pointer transition-all duration-300 ${
                                     isOpen
                                         ? "bg-[rgba(50,10,2,0.6)] border border-white/[0.1] hover:bg-[rgba(70,15,3,0.75)]"
                                         : "bg-white/10 border border-white/[0.08] hover:bg-white/15 hover:border-white/15"
                                 }`}
                             >
                                 <span className="text-[15px] font-semibold text-white/90">{t("login")}</span>
+                            </motion.div>
+                        </Link>
+                        <Link href={`/${locale}/auth/register`}>
+                            <motion.div
+                                whileHover={{ scale: 1.04 }}
+                                whileTap={{ scale: 0.96 }}
+                                className="h-9 px-5 rounded-xl flex items-center cursor-pointer bg-[#ff5500] hover:bg-[#e04800] transition-colors duration-300"
+                            >
+                                <span className="text-[15px] font-semibold text-white">{t("join")}</span>
                             </motion.div>
                         </Link>
                     </div>
@@ -235,7 +243,7 @@ export function Navbar() {
                                 600
                             ),
                             height: PILL_H,
-                            borderRadius: 9999,
+                            borderRadius: 16,
                         }}
                     >
                         {/* Contenido — Fase 3 */}
@@ -306,23 +314,26 @@ export function Navbar() {
                                             </nav>
                                         </div>
 
-                                        {/* Social icons */}
+                                        {/* Social icons + Language switcher */}
                                         <motion.div
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
                                             transition={{ delay: 0.28, duration: 0.3 }}
-                                            className="flex gap-4"
+                                            className="flex flex-col gap-5"
                                         >
-                                            {socialLinks.map((s) => (
-                                                <a
-                                                    key={s.label}
-                                                    href={s.href}
-                                                    aria-label={s.label}
-                                                    className="text-white/40 hover:text-white transition-colors duration-200"
-                                                >
-                                                    {s.icon}
-                                                </a>
-                                            ))}
+                                            <div className="flex gap-4">
+                                                {socialLinks.map((s) => (
+                                                    <a
+                                                        key={s.label}
+                                                        href={s.href}
+                                                        aria-label={s.label}
+                                                        className="text-white/40 hover:text-white transition-colors duration-200"
+                                                    >
+                                                        {s.icon}
+                                                    </a>
+                                                ))}
+                                            </div>
+                                            <LanguageSwitcher />
                                         </motion.div>
                                     </div>
 

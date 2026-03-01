@@ -1,10 +1,11 @@
 "use client"
 
-import React, { useState, useCallback, useMemo, memo } from "react"
+import React, { useState, useCallback, useMemo, useRef, memo } from "react"
 import {
     motion,
     useMotionValue,
     useTransform,
+    useSpring,
     animate as fmAnimate,
     type PanInfo,
 } from "framer-motion"
@@ -56,6 +57,19 @@ const wrap = (i: number) => ((i % TOTAL) + TOTAL) % TOTAL
 export function ProjectStack() {
     const t = useTranslations("Projects")
     const [centerIdx, setCenterIdx] = useState(0)
+    const [cursorVisible, setCursorVisible] = useState(false)
+    const cursorX = useMotionValue(0)
+    const cursorY = useMotionValue(0)
+    const springX = useSpring(cursorX, { stiffness: 300, damping: 25 })
+    const springY = useSpring(cursorY, { stiffness: 300, damping: 25 })
+    const stackRef = useRef<HTMLDivElement>(null)
+
+    const handleMouseMove = useCallback((e: React.MouseEvent) => {
+        const rect = stackRef.current?.getBoundingClientRect()
+        if (!rect) return
+        cursorX.set(e.clientX - rect.left)
+        cursorY.set(e.clientY - rect.top)
+    }, [cursorX, cursorY])
 
     const cycleForward = useCallback(() => setCenterIdx((p) => wrap(p + 1)), [])
     const cycleBackward = useCallback(() => setCenterIdx((p) => wrap(p - 1)), [])
@@ -89,12 +103,40 @@ export function ProjectStack() {
                         </span>
                     </div>
                     <h2 className="font-title font-black text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
-                        {t("title")}
+                        {t("title")}{" "}
+                        <span className="font-serif italic font-normal text-[#ff5500]">
+                            {t("titleAccent")}
+                        </span>
                     </h2>
                 </motion.div>
             </div>
 
-            <div className="relative w-full px-4 sm:px-8 md:px-16 lg:px-24 mx-auto max-w-[1200px]">
+            <div
+                ref={stackRef}
+                className="relative w-full px-4 sm:px-8 md:px-16 lg:px-24 mx-auto max-w-[1200px]"
+                onMouseMove={handleMouseMove}
+                onMouseEnter={() => setCursorVisible(true)}
+                onMouseLeave={() => setCursorVisible(false)}
+            >
+                {/* Drag cursor */}
+                <motion.div
+                    className="absolute top-0 left-0 w-20 h-20 rounded-full flex items-center justify-center pointer-events-none z-[60] border border-white/15"
+                    style={{
+                        x: springX,
+                        y: springY,
+                        translateX: "-50%",
+                        translateY: "-50%",
+                        background: "rgba(255,255,255,0.08)",
+                        backdropFilter: "blur(16px) saturate(140%)",
+                        WebkitBackdropFilter: "blur(16px) saturate(140%)",
+                        boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.1), 0 8px 24px -8px rgba(0,0,0,0.3)",
+                    }}
+                    animate={{ scale: cursorVisible ? 1 : 0, opacity: cursorVisible ? 1 : 0 }}
+                    transition={{ duration: 0.2 }}
+                >
+                    <span className="text-white/80 text-[13px] font-bold tracking-[0.1em] uppercase">drag</span>
+                </motion.div>
+
                 <div className="relative w-full" style={{ paddingBottom: "60%" }}>
                     {visible.map(({ project, posIdx }) =>
                         posIdx === SPREAD ? (
@@ -116,11 +158,6 @@ export function ProjectStack() {
                     )}
                 </div>
 
-                <div className="mt-6 text-center">
-                    <span className="text-[12px] text-white/25 tracking-[0.15em] uppercase font-medium">
-                        {t("dragHint")}
-                    </span>
-                </div>
             </div>
         </section>
     )

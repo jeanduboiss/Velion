@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { ArrowUpRight } from "lucide-react"
+import { TypingAnimation } from "@/components/ui/typing-animation"
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -45,18 +46,43 @@ export function Hero() {
                         </span>
                     </motion.div>
 
-                    {/* Headline — resultado, no servicio */}
-                    <motion.h1
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.9, delay: 0.2, ease: EASE }}
-                        className="font-title font-black leading-[0.92] tracking-[-0.04em] text-white"
+                    {/* Headline — cada linea es un bloque independiente para evitar reflow */}
+                    <h1
+                        className="font-title font-black leading-[0.92] tracking-[-0.04em]"
                         style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
                     >
-                        {t("headline")}
-                        <br />
-                        {t("headlineLine2")}
-                    </motion.h1>
+                        <TypingAnimation
+                            as="span"
+                            className="block font-title font-black leading-[0.92] tracking-[-0.04em] text-white"
+                            duration={60}
+                            delay={600}
+                            showCursor={false}
+                            startOnView={false}
+                        >
+                            {t("headlineLine1")}
+                        </TypingAnimation>
+                        <TypingAnimation
+                            as="span"
+                            className="block font-title font-black leading-[0.92] tracking-[-0.04em] text-white"
+                            duration={60}
+                            delay={600 + t("headlineLine1").length * 60}
+                            showCursor={false}
+                            startOnView={false}
+                        >
+                            {t("headlineLine2")}
+                        </TypingAnimation>
+                        <TypingAnimation
+                            as="span"
+                            className="block font-title font-black leading-[0.92] tracking-[-0.04em] font-serif italic font-normal text-[#ff5500]"
+                            duration={60}
+                            delay={600 + (t("headlineLine1").length + t("headlineLine2").length) * 60}
+                            showCursor={true}
+                            cursorStyle="line"
+                            startOnView={false}
+                        >
+                            {t("headlineLine3")}
+                        </TypingAnimation>
+                    </h1>
                 </div>
 
                 {/* Derecha: subheadline + CTAs — alineado a la derecha */}
