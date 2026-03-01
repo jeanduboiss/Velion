@@ -133,6 +133,129 @@
                     "description": "Puesta en producción, monitoreo y soporte. Escalamos contigo cuando el mercado ya es tuyo."
                 }
             ]
+        },
+        "capabilities": {
+            "eyebrow": "Capacidades",
+            "title": "lo que construimos",
+            "description": "Desarrollamos productos digitales a lo largo del stack completo. Del concepto al deployment, del mantenimiento a la escala.",
+            "services": {
+                "software": {
+                    "title": "Software a medida",
+                    "description": "Sin templates. Tu lógica, tu marca, tu producto."
+                },
+                "mobile": {
+                    "title": "Apps móviles",
+                    "description": "Apps nativas para iOS y Android. Diseño performante, listo para producción."
+                },
+                "saas": {
+                    "title": "Plataformas SaaS",
+                    "description": "Multi-tenant, suscripciones, facturación, gestión de usuarios."
+                },
+                "automation": {
+                    "title": "Automatización",
+                    "description": "Workflows, integraciones y bots que eliminan trabajo manual repetitivo."
+                },
+                "web": {
+                    "title": "Aplicaciones web",
+                    "description": "Apps full-stack con React, dashboards, portales y marketplaces."
+                },
+                "discord": {
+                    "title": "Ecosistemas Discord",
+                    "description": "Bots, herramientas de comunidad y apps de analítica para Discord."
+                }
+            }
+        },
+        "demos": {
+            "industries": {
+                "all": "All",
+                "salud": "Salud",
+                "saas": "SaaS y Tecnología",
+                "ia": "Inteligencia Artificial",
+                "sostenibilidad": "Sostenibilidad",
+                "educacion": "Educación",
+                "creativas": "Industrias Creativas",
+                "consultoria": "Consultoría y Servicios",
+                "profesionales": "Profesionales",
+                "deporte": "Deporte"
+            },
+            "items": {
+                "restaurante": {
+                    "type": "RESTAURANTE",
+                    "title": "Gourmet Experience",
+                    "description": "Transforma la experiencia de tus comensales. Desde un menú digital interactivo con fotografías vibrantes hasta un sistema de reservas en tiempo real y gestión de envíos. Todo optimizado para vender más.",
+                    "features": ["Reservas Online", "Menú Digital", "Delivery", "SEO Local"]
+                },
+                "ecommerce": {
+                    "type": "TIENDAS",
+                    "title": "E-Commerce Inteligente",
+                    "description": "Una tienda online diseñada para convertir compradores. Gestión a medida, pasarelas de pago seguras y una experiencia fluida que invita a volver.",
+                    "features": ["Pagos Seguros", "Fidelización", "Catálogo IA", "Analytics"]
+                },
+                "ai-analytics": {
+                    "type": "PLATAFORMA IA",
+                    "title": "AI Analytics Hub",
+                    "description": "Plataforma de analítica potenciada por inteligencia artificial. Dashboards predictivos, procesamiento de lenguaje natural y automatización de insights para decisiones basadas en datos.",
+                    "features": ["Dashboards IA", "NLP", "Predicciones", "APIs"]
+                },
+                "ecotrack": {
+                    "type": "SOSTENIBILIDAD",
+                    "title": "EcoTrack Dashboard",
+                    "description": "Panel de control para medir, reportar y reducir la huella ambiental de tu empresa. Métricas ESG en tiempo real, reportes automatizados y cumplimiento normativo.",
+                    "features": ["Métricas ESG", "Reportes", "Huella CO2", "Compliance"]
+                },
+                "campus": {
+                    "type": "EDUCACIÓN",
+                    "title": "Campus Digital",
+                    "description": "Plataforma educativa completa con cursos interactivos, evaluaciones automatizadas y seguimiento del progreso del alumno. Experiencia de aprendizaje fluida y personalizada.",
+                    "features": ["Cursos Online", "Evaluaciones", "Progreso", "Certificados"]
+                },
+                "creative": {
+                    "type": "PORTAFOLIO",
+                    "title": "Creative Studio",
+                    "description": "Portafolio digital inmersivo para agencias y creativos. Galería de proyectos con transiciones cinematográficas, filtros inteligentes y experiencia visual de alto impacto.",
+                    "features": ["Galería 3D", "Filtros", "Animaciones", "CMS"]
+                },
+                "consultpro": {
+                    "type": "CONSULTORÍA",
+                    "title": "ConsultPro Suite",
+                    "description": "Suite integral para firmas de consultoría. Gestión de proyectos, time tracking, facturación automatizada y portal de cliente con reportes en tiempo real.",
+                    "features": ["Gestión", "Facturación", "Portal Cliente", "Reportes"]
+                },
+                "finanzas": {
+                    "type": "FINTECH",
+                    "title": "Finanzas 360",
+                    "description": "Aplicación fintech para profesionales independientes. Control de ingresos y gastos, proyecciones financieras, facturación electrónica y conexión bancaria automatizada.",
+                    "features": ["Control Gastos", "Proyecciones", "Facturación", "Open Banking"]
+                },
+                "sportclub": {
+                    "type": "DEPORTE",
+                    "title": "SportClub Manager",
+                    "description": "Sistema de gestión para clubes deportivos. Reserva de instalaciones, gestión de membresías, seguimiento de entrenamientos y comunicación con socios.",
+                    "features": ["Reservas", "Membresías", "Tracking", "Comunicación"]
+                }
+            }
+        },
+        "ourEdge": {
+            "eyebrow": "Built for the bold",
+            "title": "no solo construimos para clientes",
+            "description": "Los mejores ingenieros construyen sus propios productos. No solo entregamos y desaparecemos — construimos lo nuestro también.",
+            "items": {
+                "saas": {
+                    "title": "Nuestro propio SaaS",
+                    "description": "Una plataforma de analítica en desarrollo para escalar comunidades.",
+                    "status": "En desarrollo"
+                },
+                "mobile": {
+                    "title": "App móvil",
+                    "description": "App multiplataforma de rendimiento, finanzas y seguimiento personal.",
+                    "status": "Próximamente"
+                },
+                "discord": {
+                    "title": "Ecosistema Discord",
+                    "description": "Bots propios, dashboards de analítica y herramientas para comunidades.",
+                    "status": "Activo"
+                }
+            }
         }
     },
     "Auth": {

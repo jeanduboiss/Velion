@@ -1,19 +1,21 @@
 import { HeroCredoWrapper } from "@/components/sections/hero-credo-wrapper"
-import { ServicesClient } from "@/components/sections/services-client"
-import { Empathy } from "@/components/sections/empathy"
-import { TechStack } from "@/components/sections/tech-stack"
-import { Contact } from "@/components/sections/contact"
+import { Demos } from "@/components/sections/demos"
+import { Process } from "@/components/sections/process"
+import { OurEdge } from "@/components/sections/our-edge"
 import { Projects } from "@/components/sections/projects"
+import { TechStack } from "@/components/sections/tech-stack"
+import { Testimonials } from "@/components/sections/testimonials"
 
 export default function HomePage() {
     return (
         <main className="flex flex-col min-h-screen">
             <HeroCredoWrapper />
-            <ServicesClient />
-            <Empathy />
-            <TechStack />
+            <Demos />
+            <Process />
+            <OurEdge />
             <Projects />
-            <Contact />
+            <TechStack />
+            <Testimonials />
         </main>
     )
 }

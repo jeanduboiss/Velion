@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Outfit:wght@400;500;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -45,10 +43,7 @@ h3 {
   letter-spacing: -0.04em;
 }
 
-/* Smooth Scroll - Complementa Lenis and Global Zoom */
-html {
-  zoom: 0.9;
-}
+/* Smooth Scroll - Complementa Lenis */
 
 /* Custom Utilities */
 .content-auto {
@@ -197,6 +192,13 @@ html {
     inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
     0 16px 48px -12px rgba(0, 0, 0, 0.45);
   border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Demo cards: warm dark gradient with amber undertones */
+.demo-card-bg {
+  background:
+    radial-gradient(ellipse 80% 70% at 90% 10%, rgba(130, 60, 15, 0.22) 0%, transparent 55%),
+    linear-gradient(155deg, rgba(42, 22, 8, 0.6) 0%, rgba(14, 8, 3, 0.92) 50%, rgba(28, 15, 5, 0.5) 100%);
 }
 
 /* TechStack: ruido/grain como fondo tipo hero */

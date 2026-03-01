@@ -67,19 +67,24 @@ export function Projects() {
         >
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
-                <div className="mb-4">
-                    {/* Título */}
+                <div className="mb-8">
+                    <div className="flex items-center gap-3 mb-5">
+                        <div className="w-5 h-[1px] bg-[#ff5500]" />
+                        <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
+                            Portafolio
+                        </span>
+                    </div>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1]"
+                        className="font-title font-black text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white"
                     >
-                        <span className="text-zinc-600">{t("headingGray")} </span>
-                        <span className="text-white">{t("headingWhite")}</span>
-                        <br />
-                        <span className="text-white">{t("headingWhite2")}</span>
+                        Nuestros{" "}
+                        <span className="font-serif italic font-normal text-[#ff5500]">
+                            Proyectos
+                        </span>
                     </motion.h2>
                 </div>
 

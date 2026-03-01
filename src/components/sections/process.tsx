@@ -2,8 +2,10 @@
 
 import { useState, useRef, useEffect, useMemo, useCallback } from "react"
 import { useTranslations } from "next-intl"
+import { motion } from "framer-motion"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { RefreshCw } from "lucide-react"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -13,14 +15,13 @@ export function Process() {
     const sectionRef = useRef<HTMLElement>(null)
     const contentRef = useRef<HTMLDivElement>(null)
 
-    // Memoizar valores derivados para evitar recalculaciones
-    const steps = useMemo(() => t.raw("steps") as Array<{ mainHeading: string; subHeading: string; description: string }>, [t])
-    const titleUnderline = useMemo(() => t("titleUnderline"), [t])
-    const titleRest = useMemo(() => t("title").replace(new RegExp(`^${titleUnderline}\\s*`, "i"), "").trim() || t("title"), [t, titleUnderline])
+    const steps = useMemo(
+        () => t.raw("steps") as Array<{ mainHeading: string; subHeading: string; description: string }>,
+        [t]
+    )
 
     const activeIndex = hoveredIndex !== null ? hoveredIndex : 0
 
-    // Estabilizar callbacks
     const handleMouseEnter = useCallback((index: number) => setHoveredIndex(index), [])
     const handleMouseLeave = useCallback(() => setHoveredIndex(null), [])
 
@@ -29,11 +30,11 @@ export function Process() {
         const ctx = gsap.context(() => {
             gsap.fromTo(
                 contentRef.current,
-                { opacity: 0, y: -40 },
+                { opacity: 0, y: 30 },
                 {
                     opacity: 1,
                     y: 0,
-                    duration: 1,
+                    duration: 0.9,
                     ease: "power3.out",
                     scrollTrigger: {
                         trigger: sectionRef.current,
@@ -49,35 +50,41 @@ export function Process() {
     return (
         <section
             ref={sectionRef}
-            className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-24 md:px-8 md:py-28"
-            style={{
-                background: "linear-gradient(180deg, #3d2010 0%, #352018 18%, #2a1c18 38%, #231a18 60%, #1c171e 85%, #1c171e 100%)",
-            }}
+            className="relative overflow-hidden bg-[#0a0a0a] px-6 py-20 sm:px-8 sm:py-24 md:px-12 md:py-28"
             aria-labelledby="process-heading"
         >
+            {/* Ambient top glow */}
+            <div
+                className="absolute top-0 left-1/2 -translate-x-1/2 w-[50%] h-[25%] pointer-events-none"
+                style={{
+                    background: "radial-gradient(ellipse, rgba(255,85,0,0.06) 0%, transparent 70%)",
+                }}
+            />
+
             <div ref={contentRef} className="container mx-auto max-w-6xl">
-                <header className="mb-12 grid grid-cols-1 gap-6 md:mb-16 md:grid-cols-2 md:items-end md:gap-8">
-                    <div>
-                        <h2
-                            id="process-heading"
-                            className="font-title inline-block text-3xl font-normal uppercase tracking-tight text-white sm:text-4xl md:text-5xl"
-                            style={{ letterSpacing: "-0.04em" }}
-                        >
-                            <span className="relative inline-block uppercase">
-                                {titleUnderline}
-                                <span
-                                    className="absolute -bottom-1 left-0 h-px w-full bg-white/90"
-                                    aria-hidden
-                                />
-                            </span>{" "}
-                            <span className="uppercase text-white/95">{titleRest}</span>
-                        </h2>
+                {/* Header */}
+                <header className="mb-14">
+                    <div className="flex items-center gap-3 mb-5">
+                        <div className="w-5 h-[1px] bg-[#ff5500]" />
+                        <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
+                            Proceso
+                        </span>
                     </div>
-                    <p className="font-sans text-base font-light leading-relaxed text-white/70 md:text-right md:text-lg">
+                    <h2
+                        id="process-heading"
+                        className="font-title font-black text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white"
+                    >
+                        Nuestra{" "}
+                        <span className="font-serif italic font-normal text-[#ff5500]">
+                            Metodología
+                        </span>
+                    </h2>
+                    <p className="mt-5 font-sans text-base text-white/40 max-w-lg leading-relaxed">
                         {t("subtitle")}
                     </p>
                 </header>
 
+                {/* Steps */}
                 <div
                     className="flex gap-3 sm:gap-4"
                     role="list"
@@ -86,6 +93,8 @@ export function Process() {
                 >
                     {steps.map((step, index) => {
                         const isActive = activeIndex === index
+                        const stepNum = String(index + 1).padStart(2, "0")
+
                         return (
                             <div
                                 key={`${step.mainHeading}-${index}`}
@@ -93,55 +102,69 @@ export function Process() {
                                 onMouseEnter={() => handleMouseEnter(index)}
                                 className={`flex shrink-0 overflow-hidden rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                                     isActive
-                                        ? "min-w-0 flex-[1_1_48%] sm:flex-[1_1_50%]"
-                                        : "min-w-[72px] flex-[0_0_18%] sm:min-w-0 sm:flex-[0_0_calc(16.5%)]"
+                                        ? "min-w-0 flex-[1_1_50%]"
+                                        : "min-w-[68px] flex-[0_0_18%] sm:min-w-0 sm:flex-[0_0_calc(16%)]"
                                 }`}
-                                style={{ minHeight: "320px" }}
+                                style={{ minHeight: "300px" }}
                             >
                                 <div
-                                    className={`flex h-full w-full flex-col rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                                        isActive ? "bg-[#0d0d0d]" : "cursor-pointer bg-[#0a0a0a] hover:bg-[#0f0f0f]"
+                                    className={`flex h-full w-full flex-col rounded-2xl border transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                                        isActive
+                                            ? "bg-[#111111] border-white/[0.07]"
+                                            : "cursor-pointer bg-[#0d0d0d] border-white/[0.04] hover:bg-[#0f0f0f]"
                                     }`}
-                                    style={{
-                                        boxShadow: isActive
-                                            ? "inset 3px 3px 6px rgba(0,0,0,0.4), inset -3px -3px 6px rgba(255,255,255,0.02)"
-                                            : "inset 2px 2px 4px rgba(0,0,0,0.5), inset -2px -2px 4px rgba(255,255,255,0.015)",
-                                    }}
                                 >
-                                    <div className="flex items-center justify-between px-4 py-3 sm:px-5 sm:py-4">
+                                    {/* Top: number + icon */}
+                                    <div className="flex items-center justify-between px-4 py-4 sm:px-5">
                                         <span
-                                            className={`font-title text-xl font-normal uppercase tracking-tight transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-2xl ${
-                                                isActive ? "text-white" : "text-white/70"
+                                            className={`font-title text-lg font-black uppercase tracking-tight transition-colors duration-700 sm:text-2xl ${
+                                                isActive ? "text-white" : "text-white/40"
                                             }`}
                                             style={{ letterSpacing: "-0.04em" }}
                                         >
-                                            {String(index + 1).padStart(2, "0")}
+                                            {stepNum}
                                         </span>
+                                        {isActive && (
+                                            <motion.div
+                                                initial={{ opacity: 0, scale: 0.7, rotate: -90 }}
+                                                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                                                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                                                className="w-8 h-8 rounded-full bg-[#ff5500]/10 border border-[#ff5500]/20 flex items-center justify-center"
+                                            >
+                                                <RefreshCw size={13} className="text-[#ff5500]" />
+                                            </motion.div>
+                                        )}
                                     </div>
 
-                                    <div className="relative flex h-[calc(320px-3.5rem)] flex-col sm:h-[calc(320px-4rem)]">
+                                    {/* Body */}
+                                    <div className="relative flex flex-col flex-1 px-4 pb-5 sm:px-5">
                                         {isActive ? (
-                                            <div className="flex flex-1 flex-col p-4 sm:p-5">
+                                            <motion.div
+                                                initial={{ opacity: 0 }}
+                                                animate={{ opacity: 1 }}
+                                                transition={{ duration: 0.35, delay: 0.1 }}
+                                                className="flex flex-col gap-3"
+                                            >
                                                 <h3
-                                                    className="font-title text-lg font-normal uppercase tracking-tight text-white sm:text-xl md:text-2xl"
+                                                    className="font-title text-base font-black uppercase tracking-tight text-white sm:text-xl"
                                                     style={{ letterSpacing: "-0.04em" }}
                                                 >
                                                     {step.mainHeading}
                                                 </h3>
-                                                <p className="mt-1 font-sans text-sm font-semibold text-white/90 sm:text-base">
+                                                <p className="font-sans text-[13px] font-semibold text-[#ff5500]/80">
                                                     {step.subHeading}
                                                 </p>
-                                                <p className="mt-4 flex-1 font-sans text-sm font-light leading-relaxed text-white/80">
+                                                <p className="font-sans text-[13px] font-light leading-relaxed text-white/50">
                                                     {step.description}
                                                 </p>
-                                            </div>
+                                            </motion.div>
                                         ) : (
                                             <span
-                                                className="absolute inset-0 flex items-center justify-center font-title text-7xl font-normal uppercase tracking-tight text-white/[0.05] sm:text-8xl md:text-9xl"
+                                                className="absolute inset-0 flex items-center justify-center font-title text-[5rem] font-black uppercase tracking-tight text-white/[0.03] sm:text-[7rem] md:text-[8rem]"
                                                 style={{ letterSpacing: "-0.04em" }}
                                                 aria-hidden
                                             >
-                                                {String(index + 1).padStart(2, "0")}
+                                                {stepNum}
                                             </span>
                                         )}
                                     </div>
