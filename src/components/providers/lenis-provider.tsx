@@ -48,12 +48,17 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
         }
         gsap.ticker.add(onTicker)
 
-        const onResize = () => ScrollTrigger.refresh()
+        let resizeTimer: ReturnType<typeof setTimeout>
+        const onResize = () => {
+            clearTimeout(resizeTimer)
+            resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 150)
+        }
         window.addEventListener("resize", onResize)
 
         const refreshTimeout = window.setTimeout(() => ScrollTrigger.refresh(), 150)
 
         return () => {
+            clearTimeout(resizeTimer)
             window.clearTimeout(refreshTimeout)
             window.removeEventListener("resize", onResize)
             gsap.ticker.remove(onTicker)

@@ -103,7 +103,7 @@ export function Process() {
                                 className={`flex shrink-0 overflow-hidden rounded-2xl transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                                     isActive
                                         ? "min-w-0 flex-[1_1_50%]"
-                                        : "min-w-[68px] flex-[0_0_18%] sm:min-w-0 sm:flex-[0_0_calc(16%)]"
+                                        : "min-w-[32px] flex-[0_0_11%] sm:min-w-0 sm:flex-[0_0_calc(16%)]"
                                 }`}
                                 style={{ minHeight: "300px" }}
                             >

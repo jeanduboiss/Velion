@@ -117,7 +117,7 @@ export function Navbar() {
         const el = panelRef.current
         if (!el) { busy.current = false; return }
 
-        const targetW = Math.min(window.innerWidth - 80, 1600)
+        const targetW = Math.min(window.innerWidth < 640 ? window.innerWidth - 32 : window.innerWidth - 80, 1600)
         const targetH = Math.round(window.innerHeight * 0.72)
 
         try {
@@ -139,7 +139,7 @@ export function Navbar() {
         const el = panelRef.current
         if (!el) { busy.current = false; return }
 
-        const initW = Math.min(window.innerWidth * 0.55, 600)
+        const initW = Math.min(window.innerWidth < 640 ? window.innerWidth - 32 : window.innerWidth * 0.55, 600)
 
         try {
             await animate(el, { height: PILL_H, borderRadius: 32 }, { duration: 0.45, ease: EASE })
@@ -154,7 +154,7 @@ export function Navbar() {
         <>
             {/* Header — siempre z-50, encima del panel */}
             <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-5 pointer-events-none">
-                <div className="relative flex items-center justify-between h-[72px] px-8 md:px-10 w-[55%] max-w-[600px] pointer-events-auto">
+                <div className="relative flex items-center justify-between h-[72px] px-4 sm:px-8 md:px-10 w-[92%] sm:w-[55%] max-w-[600px] pointer-events-auto">
 
                     {/* Fondo pill — solo cuando está cerrado */}
                     {!isOpen && (
@@ -229,7 +229,9 @@ export function Navbar() {
                             background: "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,85,0,0.18) 0%, transparent 60%), #1a1a1a",
                             border: "1px solid rgba(255,255,255,0.07)",
                             width: Math.min(
-                                typeof window !== "undefined" ? window.innerWidth * 0.55 : 600,
+                                typeof window !== "undefined"
+                                    ? (window.innerWidth < 640 ? window.innerWidth - 32 : window.innerWidth * 0.55)
+                                    : 600,
                                 600
                             ),
                             height: PILL_H,
@@ -244,7 +246,7 @@ export function Navbar() {
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0, transition: { duration: 0.1 } }}
                                     transition={{ duration: 0.2 }}
-                                    className="h-full px-10 pb-8 grid grid-cols-3 gap-4"
+                                    className="h-full px-5 sm:px-10 pb-8 grid grid-cols-1 sm:grid-cols-3 gap-4 overflow-y-auto"
                                     style={{ paddingTop: PILL_H + 24 }}
                                 >
                                     {/* Col 1: Páginas */}

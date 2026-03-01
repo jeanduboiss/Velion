@@ -53,7 +53,7 @@ export default async function RootLayout({
 
     return (
         <html lang={locale} className={`${outfit.variable} ${inter.variable}`} suppressHydrationWarning>
-            <body className="antialiased bg-background text-foreground" suppressHydrationWarning>
+            <body className="antialiased bg-background text-foreground overflow-x-clip" suppressHydrationWarning>
                 <NextIntlClientProvider messages={messages}>
                     <ThemeProvider
                         attribute="class"

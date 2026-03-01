@@ -243,7 +243,7 @@ function DemoCard({ demo, index, cardRef, t }: DemoCardProps) {
     return (
         <div
             ref={cardRef}
-            className="demo-card-bg flex-shrink-0 w-[340px] sm:w-[600px] lg:w-[850px] h-[440px] sm:h-[480px] lg:h-[540px] rounded-3xl border border-[#6b3a14]/25 overflow-hidden flex"
+            className="demo-card-bg flex-shrink-0 w-[calc(100vw-40px)] sm:w-[600px] lg:w-[850px] h-[440px] sm:h-[480px] lg:h-[540px] rounded-3xl border border-[#6b3a14]/25 overflow-hidden flex"
             style={{ contain: "layout paint" }}
         >
             {/* ── Text column ── */}
