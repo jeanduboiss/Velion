@@ -33,6 +33,32 @@
         "viewProject": "Ver Proyecto"
     },
     "home": {
+        "problem": {
+            "eyebrow": "EL PROBLEMA",
+            "headline": "El problema no es",
+            "headlineAccent": "tu marca.",
+            "subtext": "Es la ausencia de ingeniería real detrás de tu presencia digital. Sitios sin métricas, sin arquitectura escalable, sin soporte continuo. Te entregan un producto estático y desaparecen.",
+            "items": [
+                {
+                    "title": "Webs que no convierten",
+                    "description": "Diseño sin estrategia de conversión. Sin embudos optimizados, sin datos, sin intención medible detrás de cada interacción."
+                },
+                {
+                    "title": "Cero métricas reales",
+                    "description": "No puedes mejorar lo que no mides. Sin analytics avanzados, sin tracking de eventos, sin dashboards de rendimiento."
+                },
+                {
+                    "title": "Arquitectura frágil",
+                    "description": "Código parche sobre soluciones temporales. Todo se rompe cuando el negocio escala o necesita una integración crítica."
+                },
+                {
+                    "title": "Entregan y desaparecen",
+                    "description": "Sin soporte post-lanzamiento, sin iteraciones, sin evolución. Tu producto digital queda congelado en el tiempo."
+                }
+            ],
+            "bridge1": "El problema no es tu empresa.",
+            "bridge2": "Es cómo te han construido el producto digital."
+        },
         "credo": {
             "eyebrow": "NUESTRO CREDO",
             "title": "Donde la lógica se encuentra con la magia.",

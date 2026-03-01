@@ -33,6 +33,32 @@
         "viewProject": "View Project"
     },
     "home": {
+        "problem": {
+            "eyebrow": "THE PROBLEM",
+            "headline": "The problem isn't",
+            "headlineAccent": "your brand.",
+            "subtext": "It's the absence of real engineering behind your digital presence. Sites with no metrics, no scalable architecture, no ongoing support. They deliver a static product and vanish.",
+            "items": [
+                {
+                    "title": "Sites that don't convert",
+                    "description": "Design without conversion strategy. No optimized funnels, no data, no measurable intent behind every interaction."
+                },
+                {
+                    "title": "Zero real metrics",
+                    "description": "You can't improve what you don't measure. No advanced analytics, no event tracking, no performance dashboards."
+                },
+                {
+                    "title": "Fragile architecture",
+                    "description": "Patch code on top of temporary solutions. Everything breaks when the business scales or needs a critical integration."
+                },
+                {
+                    "title": "They deliver and vanish",
+                    "description": "No post-launch support, no iterations, no evolution. Your digital product stays frozen in time."
+                }
+            ],
+            "bridge1": "The problem isn't your company.",
+            "bridge2": "It's how they built your digital product."
+        },
         "credo": {
             "eyebrow": "OUR CREED",
             "title": "Where logic collides with magic.",
