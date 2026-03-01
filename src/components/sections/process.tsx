@@ -50,7 +50,7 @@ export function Process() {
     return (
         <section
             ref={sectionRef}
-            className="relative overflow-hidden bg-[#0a0a0a] px-6 py-20 sm:px-8 sm:py-24 md:px-12 md:py-28"
+            className="relative overflow-hidden bg-black px-6 py-20 sm:px-8 sm:py-24 md:px-12 md:py-28"
             aria-labelledby="process-heading"
         >
             {/* Ambient top glow */}
@@ -67,16 +67,16 @@ export function Process() {
                     <div className="flex items-center gap-3 mb-5">
                         <div className="w-5 h-[1px] bg-[#ff5500]" />
                         <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
-                            Proceso
+                            {t("eyebrow")}
                         </span>
                     </div>
                     <h2
                         id="process-heading"
                         className="font-title font-black text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white"
                     >
-                        Nuestra{" "}
+                        {t("titlePrefix")}{" "}
                         <span className="font-serif italic font-normal text-[#ff5500]">
-                            Metodología
+                            {t("titleAccent")}
                         </span>
                     </h2>
                     <p className="mt-5 font-sans text-base text-white/40 max-w-lg leading-relaxed">

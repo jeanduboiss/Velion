@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
         ],
     },
     images: {
-        domains: ['images.unsplash.com', 'source.unsplash.com'],
+        domains: ['images.unsplash.com', 'source.unsplash.com', 'picsum.photos'],
         remotePatterns: [
             {
                 protocol: 'https',
@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
             {
                 protocol: 'https',
                 hostname: 'source.unsplash.com',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'picsum.photos',
                 pathname: '/**',
             },
         ],

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react"
 import { useTranslations } from "next-intl"
+import { useParams } from "next/navigation"
 import Image from "next/image"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -73,6 +74,8 @@ export function Demos() {
     const stRef = useRef<ScrollTrigger | null>(null)
     const [activeIndustry, setActiveIndustry] = useState<string>("all")
     const t = useTranslations("home.demos")
+    const params = useParams()
+    const locale = (params?.locale as string) || "es"
 
     /* ── GSAP horizontal scroll (sticky + scrub, sin pin para compatibilidad con Lenis) ── */
     useEffect(() => {
@@ -104,7 +107,7 @@ export function Demos() {
         }, section)
 
         return () => ctx.revert()
-    }, [])
+    }, [locale])
 
     /* ── Category click → scroll to card ── */
     const scrollToIndustry = useCallback(

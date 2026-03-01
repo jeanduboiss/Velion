@@ -28,7 +28,9 @@ export async function middleware(request: NextRequest) {
 
         return response
     } catch (error) {
-        console.error('Critical middleware error:', error)
+        if (process.env.NODE_ENV === 'development') {
+            console.error('Critical middleware error:', error)
+        }
         // Devolver una respuesta básica de intl en caso de error crítico para evitar el 500
         return intlMiddleware(request)
     }

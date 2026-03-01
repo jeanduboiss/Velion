@@ -30,9 +30,69 @@
         "headingWhite": "a otros a",
         "headingWhite2": "triunfar",
         "seeAllProjects": "Ver todos los proyectos",
-        "viewProject": "Ver Proyecto"
+        "viewProject": "Ver Proyecto",
+        "eyebrow": "Portafolio",
+        "dragHint": "Arrastra para explorar",
+        "technologies": "tecnologías"
+    },
+    "metadata": {
+        "title": "Velion | Agencia Digital",
+        "description": "Construimos software de alto rendimiento que genera crecimiento real. Plataformas SaaS, apps y sistemas escalables."
     },
     "home": {
+        "hero": {
+            "eyebrow": "digital product studio",
+            "headline": "software que genera",
+            "headlineLine2": "crecimiento real",
+            "subheadline": "No somos una agencia tradicional. Construimos plataformas SaaS, apps y sistemas escalables que entregan métricas y resultados medibles desde el primer sprint.",
+            "ctaPrimary": "ver demos",
+            "ctaSecondary": "agendar consultoría"
+        },
+        "navbar": {
+            "menu": "Menu",
+            "login": "Log in",
+            "openMenu": "Abrir menú",
+            "closeMenu": "Cerrar menú",
+            "pagesLabel": "Páginas",
+            "exploreLabel": "Explorar",
+            "availableNow": "Disponible ahora",
+            "ctaTitle": "Hablemos de tu",
+            "ctaAccent": "proyecto",
+            "ctaSubtitle": "Comenzamos con una sesión introductoria sin costo.",
+            "ctaButton": "Iniciar proyecto →",
+            "mainLinks": {
+                "about": "Nosotros",
+                "services": "Servicios",
+                "projects": "Proyectos",
+                "process": "Proceso"
+            },
+            "exploreLinks": {
+                "portfolio": "Portfolio",
+                "blog": "Blog",
+                "contact": "Contacto"
+            }
+        },
+        "footer": {
+            "description": "Creamos experiencias digitales que distinguen marcas.",
+            "exploreTitle": "Explorar",
+            "exploreLinks": {
+                "about": "Nosotros",
+                "services": "Servicios",
+                "projects": "Proyectos",
+                "process": "Proceso"
+            },
+            "connectTitle": "Conectar",
+            "legalTitle": "Legal",
+            "legalLinks": {
+                "privacy": "Privacidad",
+                "terms": "Términos"
+            },
+            "ctaTitle": "¿Trabajamos",
+            "ctaAccent": "Juntos?",
+            "ctaButton": "Iniciar proyecto →",
+            "copyright": "Velion Agency. Todos los derechos reservados.",
+            "madeIn": "Diseñado y desarrollado en Chile."
+        },
         "whatWeDo": {
             "eyebrow": "QUE HACEMOS",
             "headline": "Construimos lo que",
@@ -198,6 +258,9 @@
         "process": {
             "title": "Nuestro Proceso",
             "titleUnderline": "Nuestro",
+            "eyebrow": "Proceso",
+            "titlePrefix": "Nuestra",
+            "titleAccent": "Metodología",
             "subtitle": "Un protocolo de ejecución de grado militar para transformar ideas abstractas en armamento digital.",
             "steps": [
                 {
@@ -344,6 +407,43 @@
                     "status": "Activo"
                 }
             }
+        },
+        "testimonials": {
+            "eyebrow": "Testimonios",
+            "title": "Lo que dicen",
+            "titleAccent": "nuestros clientes",
+            "items": [
+                {
+                    "name": "Martina Ruiz",
+                    "role": "CEO, StartupHub",
+                    "text": "El equipo de Velion transformó nuestra presencia digital completamente. Entregaron más de lo que prometieron y en tiempo récord."
+                },
+                {
+                    "name": "Diego Fernández",
+                    "role": "Fundador, EcoVentures",
+                    "text": "Profesionales de primer nivel. Entendieron nuestra visión desde el primer día y la ejecutaron con una precisión impresionante."
+                },
+                {
+                    "name": "Alejandra Torres",
+                    "role": "Directora de Marketing, Nexus",
+                    "text": "Nuestro sitio web pasó de ser una página básica a una herramienta de ventas real. Los resultados hablan por sí solos."
+                },
+                {
+                    "name": "Carlos Méndez",
+                    "role": "CTO, TechFlow",
+                    "text": "La calidad del código y del diseño es excepcional. Velion no solo construye sitios, construye experiencias que convierten."
+                },
+                {
+                    "name": "Sofía Navarro",
+                    "role": "COO, BrightPath",
+                    "text": "Desde la estrategia hasta la ejecución, todo fue impecable. Nuestro tráfico orgánico creció un 300% en tres meses."
+                },
+                {
+                    "name": "Andrés Quiroga",
+                    "role": "Fundador, DataPulse",
+                    "text": "Trabajar con Velion fue como tener un equipo técnico interno de élite. Comunicación clara, entregas puntuales y calidad superior."
+                }
+            ]
         }
     },
     "Auth": {

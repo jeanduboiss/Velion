@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import Link from "next/link"
 import { useParams } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { ArrowUpRight } from "lucide-react"
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -10,6 +11,7 @@ const EASE = [0.16, 1, 0.3, 1] as const
 export function Hero() {
     const params = useParams()
     const locale = (params?.locale as string) || "es"
+    const t = useTranslations("home.hero")
 
     return (
         <section
@@ -39,7 +41,7 @@ export function Hero() {
                     >
                         <div className="w-1.5 h-1.5 rounded-full bg-[#ff5500]" />
                         <span className="text-[11px] tracking-[0.18em] uppercase text-white/55">
-                            digital product studio
+                            {t("eyebrow")}
                         </span>
                     </motion.div>
 
@@ -51,9 +53,9 @@ export function Hero() {
                         className="font-title font-black leading-[0.92] tracking-[-0.04em] text-white"
                         style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
                     >
-                        software que genera
+                        {t("headline")}
                         <br />
-                        crecimiento real
+                        {t("headlineLine2")}
                     </motion.h1>
                 </div>
 
@@ -65,9 +67,7 @@ export function Hero() {
                         transition={{ duration: 0.8, delay: 0.4 }}
                         className="text-white/40 text-[15px] leading-relaxed max-w-[340px] lg:text-right"
                     >
-                        No somos una agencia tradicional. Construimos plataformas SaaS,
-                        apps y sistemas escalables que entregan métricas y resultados
-                        medibles desde el primer sprint.
+                        {t("subheadline")}
                     </motion.p>
 
                     <motion.div
@@ -83,7 +83,7 @@ export function Hero() {
                                 whileTap={{ scale: 0.98 }}
                                 className="h-11 px-5 rounded-lg bg-[#ff5500] text-white text-[13px] font-semibold flex items-center gap-2 transition-colors hover:bg-[#e04800]"
                             >
-                                ver demos
+                                {t("ctaPrimary")}
                                 <ArrowUpRight size={14} />
                             </motion.button>
                         </a>
@@ -95,7 +95,7 @@ export function Hero() {
                                 whileTap={{ scale: 0.98 }}
                                 className="h-11 px-5 rounded-lg bg-white/[0.05] border border-white/[0.12] text-white text-[13px] font-semibold flex items-center gap-2 transition-colors hover:bg-white/[0.08] hover:border-white/20"
                             >
-                                agendar consultoría
+                                {t("ctaSecondary")}
                             </motion.button>
                         </Link>
                     </motion.div>

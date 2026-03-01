@@ -3,8 +3,7 @@ import { Demos } from "@/components/sections/demos"
 import { Problem } from "@/components/sections/problem"
 import { WhatWeDo } from "@/components/sections/what-we-do"
 import { Process } from "@/components/sections/process"
-import { OurEdge } from "@/components/sections/our-edge"
-import { Projects } from "@/components/sections/projects"
+import { ProjectStack } from "@/components/sections/project-stack"
 import { TechStack } from "@/components/sections/tech-stack"
 import { Testimonials } from "@/components/sections/testimonials"
 
@@ -15,9 +14,8 @@ export default function HomePage() {
             <Demos />
             <Problem />
             <WhatWeDo />
+            <ProjectStack />
             <Process />
-            <OurEdge />
-            <Projects />
             <TechStack />
             <Testimonials />
         </main>

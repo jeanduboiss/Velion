@@ -1,0 +1,48 @@
+import { test, expect } from "@playwright/test"
+
+test.describe("Home page", () => {
+    test("loads without critical console errors", async ({ page }) => {
+        const errors: string[] = []
+        page.on("console", (msg) => {
+            if (msg.type() === "error") errors.push(msg.text())
+        })
+
+        await page.goto("/es")
+        await page.waitForLoadState("networkidle")
+
+        // Wait for dynamic hero to render
+        await page.waitForTimeout(2000)
+
+        // Footer should exist in DOM
+        await expect(page.locator("footer")).toBeAttached()
+
+        // Filter out benign errors (favicon, HMR, etc.)
+        const criticalErrors = errors.filter(
+            (e) =>
+                !e.includes("favicon") &&
+                !e.includes("404") &&
+                !e.includes("400") &&
+                !e.includes("Failed to load resource") &&
+                !e.includes("HMR") &&
+                !e.includes("WebSocket") &&
+                !e.includes("hydration")
+        )
+        expect(criticalErrors).toHaveLength(0)
+    })
+
+    test("hero section renders after dynamic load", async ({ page }) => {
+        await page.goto("/es")
+
+        // Hero uses dynamic import with ssr: false, wait for it
+        const h1 = page.locator("h1")
+        await expect(h1).toBeVisible({ timeout: 10000 })
+    })
+
+    test("navbar is present", async ({ page }) => {
+        await page.goto("/es")
+        await page.waitForLoadState("domcontentloaded")
+
+        const header = page.locator("header").first()
+        await expect(header).toBeVisible()
+    })
+})

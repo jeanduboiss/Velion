@@ -3,7 +3,7 @@ import { Outfit, Inter } from "next/font/google"
 import { LenisProvider } from "@/components/providers/lenis-provider"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { NextIntlClientProvider } from "next-intl"
-import { getMessages } from "next-intl/server"
+import { getMessages, getTranslations } from "next-intl/server"
 import "../globals.css"
 
 const outfit = Outfit({
@@ -20,12 +20,21 @@ const inter = Inter({
     display: "swap",
 })
 
-export const metadata: Metadata = {
-    title: "Velion | Digital Agency",
-    description: "Velion is a digital agency that specializes in creating premium digital experiences.",
-    icons: {
-        icon: '/icon.svg',
-    },
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+    const { locale } = await params
+    const t = await getTranslations({ locale, namespace: "metadata" })
+
+    return {
+        title: t("title"),
+        description: t("description"),
+        icons: {
+            icon: "/icon.svg",
+        },
+    }
 }
 
 import { GlobalBackground } from "@/components/layout/global-background"

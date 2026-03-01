@@ -24,6 +24,9 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
             orientation: "vertical",
             gestureOrientation: "vertical",
             smoothWheel: true,
+            wheelMultiplier: 0.8,
+            touchMultiplier: 1.5,
+            lerp: 0.08,
         })
 
         lenisRef.current = lenis
