@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useLayoutEffect, useEffect, useRef, useState, useMemo, useCallback, memo } from "react"
+import React, { useLayoutEffect, useRef, useState, useMemo, memo } from "react"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
 import gsap from "gsap"
@@ -18,7 +18,7 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
-/* ───────────────── Constants (module-level, zero re-alloc) ───────────────── */
+/* ───────────────── Constants ───────────────── */
 
 const SERVICES_META: { icon: LucideIcon; color: string }[] = [
     { icon: Code2, color: "from-orange-500 to-amber-400" },
@@ -75,48 +75,44 @@ export function WhatWeDo() {
 
     const containerRef = useRef<HTMLDivElement>(null)
     const [activeService, setActiveService] = useState(0)
-
-    /* ── Mobile carousel tracking ── */
-    const mobileScrollRef = useRef<HTMLDivElement>(null)
     const [activeMobileSlide, setActiveMobileSlide] = useState(0)
+    const activeMobileRef = useRef(0)
 
-    const trackActiveSlide = useCallback(() => {
-        const el = mobileScrollRef.current
-        if (!el) return
-        const cards = el.querySelectorAll<HTMLElement>("[data-service-card]")
-        if (!cards.length) return
-
-        const containerRect = el.getBoundingClientRect()
-        const center = containerRect.left + containerRect.width / 2
-        let closest = 0
-        let minDist = Infinity
-
-        cards.forEach((card, i) => {
-            const r = card.getBoundingClientRect()
-            const d = Math.abs(r.left + r.width / 2 - center)
-            if (d < minDist) {
-                minDist = d
-                closest = i
-            }
-        })
-        setActiveMobileSlide(closest)
-    }, [])
-
-    useEffect(() => {
-        const el = mobileScrollRef.current
-        if (!el) return
-        el.addEventListener("scroll", trackActiveSlide, { passive: true })
-        return () => el.removeEventListener("scroll", trackActiveSlide)
-    }, [trackActiveSlide])
-
-    /* ── Desktop scroll-trigger ── */
     useLayoutEffect(() => {
         gsap.registerPlugin(ScrollTrigger)
-
         setActiveService(0)
+        setActiveMobileSlide(0)
+        activeMobileRef.current = 0
 
         const ctx = gsap.context(() => {
             ScrollTrigger.matchMedia({
+                /* ── Mobile: scroll-driven showcase ── */
+                "(max-width: 767px)": function () {
+                    const scrollZone = containerRef.current?.querySelector(
+                        ".mobile-service-scroll",
+                    )
+                    if (!scrollZone) return
+
+                    const count = SERVICES_META.length
+
+                    ScrollTrigger.create({
+                        trigger: scrollZone,
+                        start: "top top",
+                        end: "bottom bottom",
+                        scrub: 0.3,
+                        onUpdate: (self) => {
+                            const idx = Math.min(
+                                Math.floor(self.progress * count),
+                                count - 1,
+                            )
+                            if (idx !== activeMobileRef.current) {
+                                activeMobileRef.current = idx
+                                setActiveMobileSlide(idx)
+                            }
+                        },
+                    })
+                },
+                /* ── Desktop: per-section toggle ── */
                 "(min-width: 768px)": function () {
                     const sections = gsap.utils.toArray<HTMLElement>(
                         ".service-item-desktop",
@@ -145,70 +141,163 @@ export function WhatWeDo() {
 
     return (
         <section ref={containerRef} className="relative bg-black">
-            {/* ══════════════ Mobile: horizontal swipe carousel ══════════════ */}
-            <div className="md:hidden py-20">
-                {/* Header */}
-                <div className="px-6 mb-12">
-                    <div className="flex items-center gap-3 mb-6">
-                        <div className="w-5 h-[1px] bg-[#ff5500]" />
-                        <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
-                            {t("eyebrow")}
-                        </span>
-                    </div>
-                    <h2 className="font-title font-black text-[clamp(2rem,6vw,3rem)] leading-[0.95] tracking-[-0.04em] text-white">
-                        {t("headline")}
-                        <br />
-                        <span className="font-serif italic font-normal text-[#ff5500]">
-                            {t("headlineAccent")}
-                        </span>
-                    </h2>
-                    <p className="mt-5 text-[14px] text-white/40 leading-relaxed">
-                        {t("subtitle")}
-                    </p>
-                </div>
-
-                {/* Carousel track */}
+            {/* ══════════════ Mobile: scroll-driven vertical showcase ══════════════ */}
+            <div className="md:hidden">
+                {/* Tall scroll zone — drives the showcase */}
                 <div
-                    ref={mobileScrollRef}
-                    className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pl-6"
-                    style={{ paddingRight: "18vw" }}
+                    className="mobile-service-scroll relative"
+                    style={{ height: `${services.length * 60}vh` }}
                 >
-                    {services.map((service, i) => (
-                        <MobileServiceSlide
-                            key={i}
-                            service={service}
-                            index={i}
-                            isActive={activeMobileSlide === i}
-                            total={services.length}
-                        />
-                    ))}
-                </div>
+                    <div className="sticky top-[68px] flex flex-col overflow-hidden">
+                        {/* ── Header inside sticky ── */}
+                        <div className="pt-6 pb-3 px-6">
+                            <div className="flex items-center gap-3 mb-4">
+                                <div className="w-5 h-[1px] bg-[#ff5500]" />
+                                <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+                                    {t("eyebrow")}
+                                </span>
+                            </div>
+                            <h2 className="font-title font-black text-[clamp(2rem,6vw,3rem)] leading-[0.95] tracking-[-0.04em] text-white">
+                                {t("headline")}
+                                <br />
+                                <span className="font-serif italic font-normal text-[#ff5500]">
+                                    {t("headlineAccent")}
+                                </span>
+                            </h2>
+                            <p className="mt-4 text-[14px] text-white/40 leading-relaxed">
+                                {t("subtitle")}
+                            </p>
+                        </div>
 
-                {/* Progress dots */}
-                <div className="flex justify-center items-center gap-[6px] mt-8">
-                    {services.map((_, i) => (
-                        <div
-                            key={i}
-                            className="rounded-full"
-                            style={{
-                                width: activeMobileSlide === i ? 22 : 6,
-                                height: 6,
-                                backgroundColor:
-                                    activeMobileSlide === i
-                                        ? "#ff5500"
-                                        : "rgba(255,255,255,0.10)",
-                                transition: "all 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
-                            }}
-                        />
-                    ))}
+                        {/* ── Main viewport: service slides ── */}
+                        <div className="relative h-[420px]">
+                            {/* Background glow */}
+                            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                                <div
+                                    className="absolute top-[28%] left-[15%] w-[280px] h-[280px] rounded-full blur-[110px] opacity-[0.06]"
+                                    style={{
+                                        background:
+                                            "radial-gradient(circle, rgba(255,85,0,0.7), transparent)",
+                                    }}
+                                />
+                            </div>
+
+                            {/* Noise texture */}
+                            <div
+                                className="absolute inset-0 opacity-[0.025] pointer-events-none"
+                                style={NOISE_STYLE}
+                            />
+
+                            {/* Slides — all rendered, only active visible */}
+                            {services.map((service, i) => {
+                                const Icon = SERVICES_META[i]?.icon ?? Code2
+                                const num = String(i + 1).padStart(2, "0")
+                                const isActive = activeMobileSlide === i
+
+                                return (
+                                    <div
+                                        key={i}
+                                        className="absolute inset-0 flex flex-col justify-start px-7 pt-4"
+                                        style={{
+                                            opacity: isActive ? 1 : 0,
+                                            transition:
+                                                "opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                                            pointerEvents: isActive
+                                                ? "auto"
+                                                : "none",
+                                        }}
+                                    >
+                                        {/* Ghost number watermark */}
+                                        <span
+                                            className="absolute top-2 right-4 font-title font-black select-none pointer-events-none leading-none"
+                                            style={{
+                                                fontSize: "9rem",
+                                                color: "rgba(255,85,0,0.025)",
+                                            }}
+                                        >
+                                            {num}
+                                        </span>
+
+                                        {/* Icon badge */}
+                                        <div
+                                            className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5"
+                                            style={{
+                                                background: "rgba(255,85,0,0.08)",
+                                                border: "1px solid rgba(255,85,0,0.15)",
+                                                boxShadow:
+                                                    "0 0 32px rgba(255,85,0,0.06)",
+                                            }}
+                                        >
+                                            <Icon className="w-6 h-6 text-[#ff5500]" />
+                                        </div>
+
+                                        {/* Title */}
+                                        <h3 className="font-title font-black text-[2.1rem] leading-[1.02] tracking-[-0.035em] text-white mb-4 max-w-[320px]">
+                                            {service.title}
+                                        </h3>
+
+                                        {/* Accent divider */}
+                                        <div className="w-9 h-[2px] bg-[#ff5500]/45 mb-4" />
+
+                                        {/* Description */}
+                                        <p className="text-[15px] text-white/40 leading-[1.75] max-w-[300px]">
+                                            {service.description}
+                                        </p>
+
+                                        {/* Key details */}
+                                        <div className="mt-5 flex flex-col gap-3">
+                                            <div className="flex items-start gap-3">
+                                                <ArrowRight className="w-4 h-4 mt-[3px] text-[#ff5500]/60 flex-shrink-0" />
+                                                <p className="text-[13px] text-white/28 leading-relaxed">
+                                                    {service.solves}
+                                                </p>
+                                            </div>
+                                            <div className="flex items-start gap-3">
+                                                <ArrowRight className="w-4 h-4 mt-[3px] text-[#ff5500]/60 flex-shrink-0" />
+                                                <p className="text-[13px] text-white/28 leading-relaxed">
+                                                    {service.forWhom}
+                                                </p>
+                                            </div>
+                                            <div className="flex items-start gap-3">
+                                                <ArrowRight className="w-4 h-4 mt-[3px] text-[#ff5500]/60 flex-shrink-0" />
+                                                <p className="text-[13px] text-white/28 leading-relaxed">
+                                                    {service.impact}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )
+                            })}
+                        </div>
+
+                        {/* ── Bottom: morphing dots ── */}
+                        <div className="flex justify-center items-center gap-[6px] pb-6 pt-3 flex-shrink-0">
+                            {services.map((_, i) => (
+                                <div
+                                    key={i}
+                                    className="rounded-full"
+                                    style={{
+                                        width:
+                                            activeMobileSlide === i ? 22 : 6,
+                                        height: 6,
+                                        backgroundColor:
+                                            activeMobileSlide === i
+                                                ? "#ff5500"
+                                                : "rgba(255,255,255,0.10)",
+                                        transition:
+                                            "all 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            {/* ══════════════ Desktop: sticky split-screen ══════════════ */}
+            {/* ══════════════ Desktop: sticky split-screen (unchanged) ══════════════ */}
             <div className="hidden md:flex min-h-screen">
                 {/* Sticky Left Panel */}
                 <div className="w-1/2 h-screen sticky top-0 flex items-start bg-black border-r border-white/[0.06] z-10 overflow-hidden relative">
-                    {/* Gradient glow */}
                     <div className="absolute inset-0 pointer-events-none">
                         <div
                             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full blur-[120px] opacity-15 will-change-transform"
@@ -216,7 +305,6 @@ export function WhatWeDo() {
                         />
                     </div>
 
-                    {/* Content — left-aligned, vertically centered */}
                     <div className="relative z-10 w-full h-full flex flex-col justify-center pl-16 lg:pl-20 pr-12 lg:pr-16">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="w-5 h-[1px] bg-[#ff5500]" />
@@ -234,7 +322,6 @@ export function WhatWeDo() {
 
                         <div className="h-px bg-white/[0.06] my-8 max-w-[200px]" />
 
-                        {/* Skewed icon */}
                         <div
                             key={`icon-${activeService}`}
                             className="service-animate-scale origin-left"
@@ -245,7 +332,6 @@ export function WhatWeDo() {
                         </div>
                     </div>
 
-                    {/* Noise texture */}
                     <div
                         className="absolute inset-0 opacity-[0.04] pointer-events-none"
                         style={NOISE_STYLE}
@@ -270,136 +356,6 @@ export function WhatWeDo() {
     )
 }
 
-/* ───────────────────────── Mobile Service Slide ───────────────────────── */
-
-const MobileServiceSlide = memo(function MobileServiceSlide({
-    service,
-    index,
-    isActive,
-    total,
-}: {
-    service: ServiceItem
-    index: number
-    isActive: boolean
-    total: number
-}) {
-    const meta = SERVICES_META[index]
-    const Icon = meta?.icon ?? Code2
-    const num = String(index + 1).padStart(2, "0")
-
-    return (
-        <div
-            data-service-card
-            className="snap-center flex-shrink-0 w-[80vw] relative overflow-hidden rounded-3xl flex flex-col"
-            style={{
-                height: 430,
-                background: isActive
-                    ? "linear-gradient(168deg, rgba(255,85,0,0.05) 0%, rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.008) 100%)"
-                    : "linear-gradient(168deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.008) 100%)",
-                border: isActive
-                    ? "1px solid rgba(255,85,0,0.15)"
-                    : "1px solid rgba(255,255,255,0.05)",
-                opacity: isActive ? 1 : 0.4,
-                transform: isActive ? "scale(1)" : "scale(0.95)",
-                transition: "all 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
-        >
-            {/* Noise texture */}
-            <div
-                className="absolute inset-0 opacity-[0.025] pointer-events-none"
-                style={NOISE_STYLE}
-            />
-
-            {/* Top glow line — active only */}
-            <div
-                className="absolute top-0 left-0 right-0 h-[1px]"
-                style={{
-                    background: isActive
-                        ? "linear-gradient(90deg, transparent 5%, rgba(255,85,0,0.6) 35%, rgba(255,138,51,0.4) 65%, transparent 95%)"
-                        : "transparent",
-                    transition: "background 0.5s ease",
-                }}
-            />
-
-            {/* Ghost number watermark */}
-            <span
-                className="absolute -bottom-6 -right-2 font-title font-black select-none pointer-events-none leading-none"
-                style={{
-                    fontSize: "11rem",
-                    color: isActive ? "rgba(255,85,0,0.035)" : "rgba(255,255,255,0.015)",
-                    transition: "color 0.5s ease",
-                }}
-            >
-                {num}
-            </span>
-
-            {/* Content */}
-            <div className="relative z-10 p-7 flex flex-col h-full">
-                {/* Top row: icon + counter */}
-                <div className="flex items-center justify-between">
-                    <div
-                        className="w-12 h-12 rounded-2xl flex items-center justify-center"
-                        style={{
-                            background: isActive
-                                ? "rgba(255,85,0,0.10)"
-                                : "rgba(255,255,255,0.03)",
-                            border: isActive
-                                ? "1px solid rgba(255,85,0,0.20)"
-                                : "1px solid rgba(255,255,255,0.06)",
-                            boxShadow: isActive
-                                ? "0 0 24px rgba(255,85,0,0.08)"
-                                : "none",
-                            transition: "all 0.5s ease",
-                        }}
-                    >
-                        <Icon
-                            className="w-5 h-5"
-                            style={{
-                                color: isActive ? "#ff5500" : "rgba(255,255,255,0.25)",
-                                transition: "color 0.5s ease",
-                            }}
-                        />
-                    </div>
-                    <span
-                        className="text-[12px] font-mono tracking-[0.15em]"
-                        style={{
-                            color: isActive
-                                ? "rgba(255,85,0,0.45)"
-                                : "rgba(255,255,255,0.12)",
-                            transition: "color 0.5s ease",
-                        }}
-                    >
-                        {num}/{String(total).padStart(2, "0")}
-                    </span>
-                </div>
-
-                {/* Bottom: title + description */}
-                <div className="mt-auto">
-                    <h3 className="font-title font-black text-[1.65rem] leading-[1.05] tracking-[-0.03em] text-white mb-4">
-                        {service.title}
-                    </h3>
-
-                    {/* Accent line */}
-                    <div
-                        className="h-[2px] mb-4"
-                        style={{
-                            width: isActive ? 32 : 20,
-                            background: isActive
-                                ? "rgba(255,85,0,0.50)"
-                                : "rgba(255,255,255,0.08)",
-                            transition: "all 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
-                        }}
-                    />
-
-                    <p className="text-[13.5px] text-white/38 leading-[1.72]">
-                        {service.description}
-                    </p>
-                </div>
-            </div>
-        </div>
-    )
-})
-
 /* ───────────────────────── Desktop Item ───────────────────────── */
 
 const DesktopServiceItem = memo(function DesktopServiceItem({
@@ -417,7 +373,6 @@ const DesktopServiceItem = memo(function DesktopServiceItem({
 
     return (
         <div className="service-item-desktop min-h-screen flex flex-col justify-center pl-12 lg:pl-16 pr-12 lg:pr-16 py-20 border-b border-white/[0.06] group transition-colors duration-700 hover:bg-white/[0.015]">
-            {/* Number */}
             <span
                 className={`font-title text-[13px] tracking-[0.2em] mb-4 transition-colors duration-500 ${
                     isActive ? "text-[#ff5500]" : "text-white/15"
@@ -426,7 +381,6 @@ const DesktopServiceItem = memo(function DesktopServiceItem({
                 {String(index + 1).padStart(2, "0")}
             </span>
 
-            {/* Title */}
             <h3
                 className={`font-title font-black text-[clamp(2rem,3.5vw,3.5rem)] leading-[0.95] tracking-[-0.03em] mb-6 transition-all duration-500 ${
                     isActive
@@ -437,7 +391,6 @@ const DesktopServiceItem = memo(function DesktopServiceItem({
                 {service.title}
             </h3>
 
-            {/* Description */}
             <p
                 className={`text-[17px] lg:text-[18px] leading-[1.7] max-w-xl mb-8 transition-all duration-500 ${
                     isActive
@@ -448,14 +401,12 @@ const DesktopServiceItem = memo(function DesktopServiceItem({
                 {service.description}
             </p>
 
-            {/* Separator */}
             <div
                 className={`h-px mb-5 transition-colors duration-500 ${
                     isActive ? "bg-white/[0.08]" : "bg-white/[0.04]"
                 }`}
             />
 
-            {/* Details */}
             <div className="flex flex-col gap-0">
                 <DetailRow
                     label={labels.solves}
