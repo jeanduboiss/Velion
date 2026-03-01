@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useLayoutEffect, useRef, useState, useMemo, memo } from "react"
+import React, { useLayoutEffect, useEffect, useRef, useState, useMemo, useCallback, memo } from "react"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
 import gsap from "gsap"
@@ -42,8 +42,6 @@ const NOISE_STYLE = {
     backgroundSize: "180px 180px",
 } as const
 
-const MOBILE_EASE = [0.25, 0.1, 0.25, 1] as const
-
 interface ServiceItem {
     title: string
     description: string
@@ -78,6 +76,40 @@ export function WhatWeDo() {
     const containerRef = useRef<HTMLDivElement>(null)
     const [activeService, setActiveService] = useState(0)
 
+    /* ── Mobile carousel tracking ── */
+    const mobileScrollRef = useRef<HTMLDivElement>(null)
+    const [activeMobileSlide, setActiveMobileSlide] = useState(0)
+
+    const trackActiveSlide = useCallback(() => {
+        const el = mobileScrollRef.current
+        if (!el) return
+        const cards = el.querySelectorAll<HTMLElement>("[data-service-card]")
+        if (!cards.length) return
+
+        const containerRect = el.getBoundingClientRect()
+        const center = containerRect.left + containerRect.width / 2
+        let closest = 0
+        let minDist = Infinity
+
+        cards.forEach((card, i) => {
+            const r = card.getBoundingClientRect()
+            const d = Math.abs(r.left + r.width / 2 - center)
+            if (d < minDist) {
+                minDist = d
+                closest = i
+            }
+        })
+        setActiveMobileSlide(closest)
+    }, [])
+
+    useEffect(() => {
+        const el = mobileScrollRef.current
+        if (!el) return
+        el.addEventListener("scroll", trackActiveSlide, { passive: true })
+        return () => el.removeEventListener("scroll", trackActiveSlide)
+    }, [trackActiveSlide])
+
+    /* ── Desktop scroll-trigger ── */
     useLayoutEffect(() => {
         gsap.registerPlugin(ScrollTrigger)
 
@@ -113,9 +145,10 @@ export function WhatWeDo() {
 
     return (
         <section ref={containerRef} className="relative bg-black">
-            {/* ── Mobile ── */}
-            <div className="md:hidden py-20 px-6">
-                <div className="mb-12">
+            {/* ══════════════ Mobile: horizontal swipe carousel ══════════════ */}
+            <div className="md:hidden py-20">
+                {/* Header */}
+                <div className="px-6 mb-12">
                     <div className="flex items-center gap-3 mb-6">
                         <div className="w-5 h-[1px] bg-[#ff5500]" />
                         <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
@@ -129,24 +162,49 @@ export function WhatWeDo() {
                             {t("headlineAccent")}
                         </span>
                     </h2>
-                    <p className="mt-5 text-[14px] text-white/40 leading-relaxed max-w-sm">
+                    <p className="mt-5 text-[14px] text-white/40 leading-relaxed">
                         {t("subtitle")}
                     </p>
                 </div>
 
-                <div className="flex flex-col gap-6">
+                {/* Carousel track */}
+                <div
+                    ref={mobileScrollRef}
+                    className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pl-6"
+                    style={{ paddingRight: "18vw" }}
+                >
                     {services.map((service, i) => (
-                        <MobileServiceCard
+                        <MobileServiceSlide
                             key={i}
                             service={service}
                             index={i}
-                            labels={labels}
+                            isActive={activeMobileSlide === i}
+                            total={services.length}
+                        />
+                    ))}
+                </div>
+
+                {/* Progress dots */}
+                <div className="flex justify-center items-center gap-[6px] mt-8">
+                    {services.map((_, i) => (
+                        <div
+                            key={i}
+                            className="rounded-full"
+                            style={{
+                                width: activeMobileSlide === i ? 22 : 6,
+                                height: 6,
+                                backgroundColor:
+                                    activeMobileSlide === i
+                                        ? "#ff5500"
+                                        : "rgba(255,255,255,0.10)",
+                                transition: "all 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
+                            }}
                         />
                     ))}
                 </div>
             </div>
 
-            {/* ── Desktop: sticky split-screen ── */}
+            {/* ══════════════ Desktop: sticky split-screen ══════════════ */}
             <div className="hidden md:flex min-h-screen">
                 {/* Sticky Left Panel */}
                 <div className="w-1/2 h-screen sticky top-0 flex items-start bg-black border-r border-white/[0.06] z-10 overflow-hidden relative">
@@ -211,6 +269,136 @@ export function WhatWeDo() {
         </section>
     )
 }
+
+/* ───────────────────────── Mobile Service Slide ───────────────────────── */
+
+const MobileServiceSlide = memo(function MobileServiceSlide({
+    service,
+    index,
+    isActive,
+    total,
+}: {
+    service: ServiceItem
+    index: number
+    isActive: boolean
+    total: number
+}) {
+    const meta = SERVICES_META[index]
+    const Icon = meta?.icon ?? Code2
+    const num = String(index + 1).padStart(2, "0")
+
+    return (
+        <div
+            data-service-card
+            className="snap-center flex-shrink-0 w-[80vw] relative overflow-hidden rounded-3xl flex flex-col"
+            style={{
+                height: 430,
+                background: isActive
+                    ? "linear-gradient(168deg, rgba(255,85,0,0.05) 0%, rgba(255,255,255,0.02) 40%, rgba(255,255,255,0.008) 100%)"
+                    : "linear-gradient(168deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.008) 100%)",
+                border: isActive
+                    ? "1px solid rgba(255,85,0,0.15)"
+                    : "1px solid rgba(255,255,255,0.05)",
+                opacity: isActive ? 1 : 0.4,
+                transform: isActive ? "scale(1)" : "scale(0.95)",
+                transition: "all 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+        >
+            {/* Noise texture */}
+            <div
+                className="absolute inset-0 opacity-[0.025] pointer-events-none"
+                style={NOISE_STYLE}
+            />
+
+            {/* Top glow line — active only */}
+            <div
+                className="absolute top-0 left-0 right-0 h-[1px]"
+                style={{
+                    background: isActive
+                        ? "linear-gradient(90deg, transparent 5%, rgba(255,85,0,0.6) 35%, rgba(255,138,51,0.4) 65%, transparent 95%)"
+                        : "transparent",
+                    transition: "background 0.5s ease",
+                }}
+            />
+
+            {/* Ghost number watermark */}
+            <span
+                className="absolute -bottom-6 -right-2 font-title font-black select-none pointer-events-none leading-none"
+                style={{
+                    fontSize: "11rem",
+                    color: isActive ? "rgba(255,85,0,0.035)" : "rgba(255,255,255,0.015)",
+                    transition: "color 0.5s ease",
+                }}
+            >
+                {num}
+            </span>
+
+            {/* Content */}
+            <div className="relative z-10 p-7 flex flex-col h-full">
+                {/* Top row: icon + counter */}
+                <div className="flex items-center justify-between">
+                    <div
+                        className="w-12 h-12 rounded-2xl flex items-center justify-center"
+                        style={{
+                            background: isActive
+                                ? "rgba(255,85,0,0.10)"
+                                : "rgba(255,255,255,0.03)",
+                            border: isActive
+                                ? "1px solid rgba(255,85,0,0.20)"
+                                : "1px solid rgba(255,255,255,0.06)",
+                            boxShadow: isActive
+                                ? "0 0 24px rgba(255,85,0,0.08)"
+                                : "none",
+                            transition: "all 0.5s ease",
+                        }}
+                    >
+                        <Icon
+                            className="w-5 h-5"
+                            style={{
+                                color: isActive ? "#ff5500" : "rgba(255,255,255,0.25)",
+                                transition: "color 0.5s ease",
+                            }}
+                        />
+                    </div>
+                    <span
+                        className="text-[12px] font-mono tracking-[0.15em]"
+                        style={{
+                            color: isActive
+                                ? "rgba(255,85,0,0.45)"
+                                : "rgba(255,255,255,0.12)",
+                            transition: "color 0.5s ease",
+                        }}
+                    >
+                        {num}/{String(total).padStart(2, "0")}
+                    </span>
+                </div>
+
+                {/* Bottom: title + description */}
+                <div className="mt-auto">
+                    <h3 className="font-title font-black text-[1.65rem] leading-[1.05] tracking-[-0.03em] text-white mb-4">
+                        {service.title}
+                    </h3>
+
+                    {/* Accent line */}
+                    <div
+                        className="h-[2px] mb-4"
+                        style={{
+                            width: isActive ? 32 : 20,
+                            background: isActive
+                                ? "rgba(255,85,0,0.50)"
+                                : "rgba(255,255,255,0.08)",
+                            transition: "all 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+                        }}
+                    />
+
+                    <p className="text-[13.5px] text-white/38 leading-[1.72]">
+                        {service.description}
+                    </p>
+                </div>
+            </div>
+        </div>
+    )
+})
 
 /* ───────────────────────── Desktop Item ───────────────────────── */
 
@@ -346,83 +534,6 @@ const DetailRow = memo(function DetailRow({
                     {value}
                 </p>
             </div>
-        </div>
-    )
-})
-
-/* ───────────────────────── Mobile Card ───────────────────────── */
-
-const MobileServiceCard = memo(function MobileServiceCard({
-    service,
-    index,
-    labels,
-}: {
-    service: ServiceItem
-    index: number
-    labels: Labels
-}) {
-    const meta = SERVICES_META[index]
-    const Icon = meta.icon
-    const num = String(index + 1).padStart(2, "0")
-
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-30px" }}
-            transition={{
-                duration: 0.4,
-                delay: index * 0.05,
-                ease: MOBILE_EASE,
-            }}
-            className="will-change-transform"
-        >
-            <div className="relative overflow-hidden p-6 rounded-2xl border border-white/[0.06] bg-white/[0.02]">
-                <div className="flex justify-between items-start mb-5 relative z-10">
-                    <div
-                        className={`p-3 rounded-xl bg-gradient-to-br ${meta.color} bg-opacity-20 border border-white/[0.08]`}
-                    >
-                        <Icon className="w-6 h-6 text-white" />
-                    </div>
-                    <span className="font-title text-4xl text-white/[0.04] select-none tracking-tighter">
-                        {num}
-                    </span>
-                </div>
-
-                <div className="relative z-10">
-                    <h3 className="font-title font-black text-[1.2rem] leading-tight tracking-[-0.02em] text-white mb-2">
-                        {service.title}
-                    </h3>
-                    <p className="text-[13.5px] text-white/35 leading-relaxed mb-5">
-                        {service.description}
-                    </p>
-
-                    <div className="flex flex-col gap-2">
-                        <MobileDetail label={labels.solves} value={service.solves} />
-                        <MobileDetail label={labels.forWhom} value={service.forWhom} />
-                        <MobileDetail label={labels.impact} value={service.impact} />
-                    </div>
-                </div>
-            </div>
-        </motion.div>
-    )
-})
-
-/* ───────────────────────── Mobile Detail ───────────────────────── */
-
-const MobileDetail = memo(function MobileDetail({
-    label,
-    value,
-}: {
-    label: string
-    value: string
-}) {
-    return (
-        <div>
-            <span className="text-[9px] font-medium tracking-[0.2em] uppercase text-[#ff5500]/60">
-                {label}
-            </span>
-            <p className="text-[12px] text-white/40 leading-snug">{value}</p>
         </div>
     )
 })
