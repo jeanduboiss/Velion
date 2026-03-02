@@ -5,15 +5,11 @@ import dynamic from "next/dynamic"
 import Image from "next/image"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { Hero } from "./hero"
 
 gsap.registerPlugin(ScrollTrigger)
 
-const Hero = dynamic(
-    () => import("./hero").then((m) => ({ default: m.Hero })),
-    { ssr: false, loading: () => <div className="min-h-[100dvh] w-full" aria-hidden /> }
-)
-
-// Importa Demos para incluirla dentro del mismo contenedor
+// Solo Demos se carga lazy — Hero se renderiza inmediatamente
 const Demos = dynamic(
     () => import("./demos").then((m) => ({ default: m.Demos })),
     { ssr: false }
@@ -47,14 +43,20 @@ export function HeroCredoWrapper() {
     return (
         <div ref={containerRef} className="relative w-full">
             {/* Imagen de fondo fija que cubre hero + demos */}
-            <div className="fixed top-0 left-0 w-full h-screen pointer-events-none" style={{ zIndex: 0 }}>
+            <div
+                className="fixed top-0 left-0 w-full h-screen pointer-events-none"
+                style={{
+                    zIndex: 0,
+                    background: "radial-gradient(ellipse 80% 60% at 50% 30%, #3a1a0a 0%, #1a0a04 40%, #050505 100%)",
+                }}
+            >
                 <Image
-                    src="/assets/backgrounds/hero-bg.png"
+                    src="/assets/backgrounds/hero-bg.jpg"
                     alt=""
                     fill
                     className="object-cover"
                     priority
-                    quality={90}
+                    quality={80}
                 />
                 {/* Overlay de legibilidad */}
                 <div
