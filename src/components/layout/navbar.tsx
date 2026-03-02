@@ -103,16 +103,24 @@ export function Navbar() {
     const locale = (params?.locale as string) || "es"
     const t = useTranslations("home.navbar")
 
-    // Lock scroll when mobile overlay is open
+    // Lock scroll when mobile overlay is open (robust iOS Safari fix)
     useEffect(() => {
         if (typeof window === "undefined") return
         if (isOpen && window.innerWidth < 640) {
+            const scrollY = window.scrollY
+            document.body.style.position = "fixed"
+            document.body.style.top = `-${scrollY}px`
+            document.body.style.left = "0"
+            document.body.style.right = "0"
             document.body.style.overflow = "hidden"
-        } else {
-            document.body.style.overflow = ""
-        }
-        return () => {
-            document.body.style.overflow = ""
+            return () => {
+                document.body.style.position = ""
+                document.body.style.top = ""
+                document.body.style.left = ""
+                document.body.style.right = ""
+                document.body.style.overflow = ""
+                window.scrollTo(0, scrollY)
+            }
         }
     }, [isOpen])
 
@@ -247,9 +255,12 @@ export function Navbar() {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        className="fixed inset-0 z-[60] sm:hidden flex flex-col"
+                        className="fixed top-0 left-0 right-0 z-[60] sm:hidden flex flex-col"
                         style={{
+                            height: "100dvh",
                             background: "radial-gradient(ellipse 90% 35% at 50% 0%, rgba(255,85,0,0.10) 0%, transparent 60%), #111111",
+                            overscrollBehavior: "none",
+                            touchAction: "none",
                         }}
                         initial={{ opacity: 0, y: -32 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -289,7 +300,7 @@ export function Navbar() {
                         </div>
 
                         {/* Scrollable main content */}
-                        <div className="flex-1 overflow-y-auto px-5 py-5 flex flex-col gap-5">
+                        <div className="flex-1 overflow-hidden px-5 py-3 flex flex-col gap-3">
 
                             {/* Páginas — card */}
                             <div
@@ -299,7 +310,7 @@ export function Navbar() {
                                     border: "1px solid rgba(255,255,255,0.07)",
                                 }}
                             >
-                                <div className="px-5 pt-4 pb-3">
+                                <div className="px-5 pt-3 pb-2">
                                     <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/30">
                                         {t("pagesLabel")}
                                     </span>
@@ -309,9 +320,9 @@ export function Navbar() {
                                         key={link.href}
                                         href={`/${locale}${link.href}`}
                                         onClick={closeMenu}
-                                        className="flex items-center justify-between px-5 py-[14px] border-t border-white/[0.06] group active:bg-white/[0.03]"
+                                        className="flex items-center justify-between px-5 py-[8px] border-t border-white/[0.06] group active:bg-white/[0.03]"
                                     >
-                                        <span className="text-[1.65rem] font-title font-medium tracking-[-0.03em] text-white/80 group-hover:text-white transition-colors duration-200 leading-tight">
+                                        <span className="text-[1.15rem] font-title font-medium tracking-[-0.02em] text-white/80 group-hover:text-white transition-colors duration-200 leading-tight">
                                             {t(`mainLinks.${link.key}`)}
                                         </span>
                                         <ArrowUpRight
@@ -329,9 +340,9 @@ export function Navbar() {
                                         key={link.href}
                                         href={`/${locale}${link.href}`}
                                         onClick={closeMenu}
-                                        className="flex items-center justify-between py-[14px] border-b border-white/[0.06] group active:opacity-70"
+                                        className="flex items-center justify-between py-[8px] border-b border-white/[0.06] group active:opacity-70"
                                     >
-                                        <span className="text-[1.65rem] font-title font-medium tracking-[-0.03em] text-white/38 group-hover:text-white/65 transition-colors duration-200 leading-tight">
+                                        <span className="text-[1.15rem] font-title font-medium tracking-[-0.02em] text-white/38 group-hover:text-white/65 transition-colors duration-200 leading-tight">
                                             {t(`exploreLinks.${link.key}`)}
                                         </span>
                                         <ArrowUpRight
@@ -343,7 +354,7 @@ export function Navbar() {
                             </div>
 
                             {/* Social + Language */}
-                            <div className="flex items-center justify-between pt-1 pb-2">
+                            <div className="flex items-center justify-between pt-0 pb-1">
                                 <div className="flex gap-4">
                                     {socialLinks.map((s) => (
                                         <a
@@ -362,12 +373,12 @@ export function Navbar() {
 
                         {/* Bottom CTAs */}
                         <div
-                            className="px-5 pt-4 pb-10 flex flex-col gap-3 flex-shrink-0"
+                            className="px-5 pt-3 pb-7 flex flex-col gap-2.5 flex-shrink-0"
                             style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
                         >
                             <Link href={`/${locale}/auth/login`} onClick={closeMenu} className="block">
                                 <div
-                                    className="w-full h-14 rounded-xl flex items-center justify-center text-white text-[15px] font-medium transition-colors duration-200 active:opacity-80"
+                                    className="w-full h-11 rounded-xl flex items-center justify-center text-white text-[14px] font-medium transition-colors duration-200 active:opacity-80"
                                     style={{
                                         background: "rgba(255,255,255,0.07)",
                                         border: "1px solid rgba(255,255,255,0.10)",
@@ -377,7 +388,7 @@ export function Navbar() {
                                 </div>
                             </Link>
                             <Link href={`/${locale}/auth/register`} onClick={closeMenu} className="block">
-                                <div className="w-full h-14 rounded-xl bg-[#ff5500] hover:bg-[#e04800] active:bg-[#cc4300] transition-colors duration-200 flex items-center justify-center text-white text-[15px] font-medium">
+                                <div className="w-full h-11 rounded-xl bg-[#ff5500] hover:bg-[#e04800] active:bg-[#cc4300] transition-colors duration-200 flex items-center justify-center text-white text-[14px] font-medium">
                                     {t("join")}
                                 </div>
                             </Link>

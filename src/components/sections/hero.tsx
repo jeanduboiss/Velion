@@ -17,28 +17,14 @@ export function Hero() {
 
     return (
         <section
-            className="relative overflow-hidden flex flex-col justify-end"
+            className="relative overflow-visible flex flex-col justify-center"
             style={{ minHeight: "100vh" }}
         >
-            {/* Contenido anclado al fondo */}
-            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 px-8 md:px-12 lg:px-16 pb-16 lg:pb-20" style={{ zIndex: 2 }}>
+            {/* Contenido centrado */}
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 px-8 md:px-12 lg:px-16 pt-24 md:pt-16 lg:pt-0 pb-32 lg:pb-40" style={{ zIndex: 2 }}>
 
                 {/* Izquierda: eyebrow badge + heading */}
                 <div className="flex flex-col gap-6">
-                    {/* Eyebrow badge */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.1 }}
-                        className="self-start flex items-center gap-2 border border-white/20 rounded-full px-3 py-1.5"
-                        style={{ background: "rgba(0,0,0,0.3)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}
-                    >
-                        <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                        <span className="text-[11px] tracking-[0.18em] uppercase text-white/70">
-                            {t("eyebrow")}
-                        </span>
-                    </motion.div>
-
                     {/* Headline */}
                     <h1
                         className="font-title font-medium leading-[0.92] tracking-[-0.04em]"
@@ -113,6 +99,16 @@ export function Hero() {
                         </Link>
                     </motion.div>
                 </div>
+            </div>
+
+            {/* velion watermark */}
+            <div className="absolute bottom-0 left-0 right-0 flex justify-center pointer-events-none select-none" style={{ zIndex: 50 }}>
+                <span
+                    className="font-title text-[34vw] leading-[0.75] tracking-[-0.04em] text-white/[0.07] translate-y-[25%] whitespace-nowrap"
+                    style={{ filter: "blur(2px)" }}
+                >
+                    velion
+                </span>
             </div>
         </section>
     )

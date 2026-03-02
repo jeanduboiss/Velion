@@ -14,7 +14,7 @@ export function Footer() {
     const locale = (params?.locale as string) || "es"
 
     return (
-        <footer className="w-full pt-16 pb-10 px-6 md:px-12 border-t border-zinc-800/40 bg-[#050505] overflow-hidden">
+        <footer className="relative z-10 w-full pt-16 pb-10 px-6 md:px-12 border-t border-zinc-800/40 bg-[#050505] overflow-hidden">
             <div className="container mx-auto max-w-7xl">
                 {/* Main footer grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800/30">
