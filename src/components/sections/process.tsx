@@ -1,8 +1,30 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useCallback } from "react"
 import { useTranslations } from "next-intl"
 import { motion, AnimatePresence } from "framer-motion"
+
+/* ── Module-level constants (stable references, no re-creation per render) ── */
+
+// Ambient glow background style
+const AMBIENT_GLOW_STYLE: React.CSSProperties = {
+    background: "radial-gradient(ellipse, rgba(255,85,0,0.06) 0%, transparent 70%)",
+}
+
+// Shared letter-spacing style used on step numbers, watermark, and heading
+const LETTER_SPACING_TIGHT: React.CSSProperties = { letterSpacing: "-0.04em" }
+
+// Card background styles keyed by active state
+const BG_ACTIVE: React.CSSProperties = { backgroundColor: "#111" }
+const BG_INACTIVE: React.CSSProperties = { backgroundColor: "#0a0a0a" }
+
+// Motion animation configs for the active-content reveal
+const CONTENT_INITIAL = { opacity: 0, y: 20 } as const
+const CONTENT_ANIMATE = { opacity: 1, y: 0 } as const
+const CONTENT_EXIT = { opacity: 0, y: 10, transition: { duration: 0.2 } } as const
+const CONTENT_TRANSITION = { duration: 0.4, delay: 0.1 } as const
+
+/* ── Component ─────────────────────────────────────────────────────────────── */
 
 export function Process() {
     const t = useTranslations("home.process")
@@ -13,6 +35,15 @@ export function Process() {
         [t]
     )
 
+    const handleStepClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+        const index = Number(e.currentTarget.dataset.index)
+        setActiveStep(index)
+    }, [])
+
+    const handleStepHover = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+        const index = Number(e.currentTarget.dataset.index)
+        setActiveStep(index)
+    }, [])
 
     return (
         <section
@@ -22,9 +53,7 @@ export function Process() {
             {/* Ambient top glow */}
             <div
                 className="absolute top-0 left-1/2 -translate-x-1/2 w-[50%] h-[25%] pointer-events-none"
-                style={{
-                    background: "radial-gradient(ellipse, rgba(255,85,0,0.06) 0%, transparent 70%)",
-                }}
+                style={AMBIENT_GLOW_STYLE}
             />
 
             <div className="container mx-auto max-w-6xl">
@@ -65,14 +94,13 @@ export function Process() {
                                 key={`${step.mainHeading}-${index}`}
                                 layout
                                 role="listitem"
-                                onClick={() => setActiveStep(index)}
-                                onMouseEnter={() => setActiveStep(index)}
+                                data-index={index}
+                                onClick={handleStepClick}
+                                onMouseEnter={handleStepHover}
                                 className={`relative rounded-3xl overflow-hidden cursor-pointer border border-white/10 transition-all duration-500 ease-out flex-shrink-0 ${
                                     isActive ? "md:flex-[3] flex-[4]" : "md:flex-1 flex-1"
                                 }`}
-                                style={{
-                                    backgroundColor: isActive ? "#111" : "#0a0a0a",
-                                }}
+                                style={isActive ? BG_ACTIVE : BG_INACTIVE}
                             >
                                 <div className="relative h-full w-full p-6 sm:p-8 flex flex-col justify-between z-20">
                                     {/* Top: number + arrow */}
@@ -81,7 +109,7 @@ export function Process() {
                                             className={`font-title text-xl font-medium uppercase tracking-tight transition-colors duration-300 ${
                                                 isActive ? "text-[#ff5500]" : "text-white/40"
                                             }`}
-                                            style={{ letterSpacing: "-0.04em" }}
+                                            style={LETTER_SPACING_TIGHT}
                                         >
                                             {stepNum}
                                         </span>
@@ -114,7 +142,7 @@ export function Process() {
                                                     ? "opacity-0 scale-90 blur-sm"
                                                     : "opacity-100 scale-100 blur-0"
                                             }`}
-                                            style={{ letterSpacing: "-0.04em" }}
+                                            style={LETTER_SPACING_TIGHT}
                                             aria-hidden
                                         >
                                             {stepNum}
@@ -125,15 +153,15 @@ export function Process() {
                                     <AnimatePresence mode="wait">
                                         {isActive && (
                                             <motion.div
-                                                initial={{ opacity: 0, y: 20 }}
-                                                animate={{ opacity: 1, y: 0 }}
-                                                exit={{ opacity: 0, y: 10, transition: { duration: 0.2 } }}
-                                                transition={{ duration: 0.4, delay: 0.1 }}
+                                                initial={CONTENT_INITIAL}
+                                                animate={CONTENT_ANIMATE}
+                                                exit={CONTENT_EXIT}
+                                                transition={CONTENT_TRANSITION}
                                                 className="relative z-30"
                                             >
                                                 <h3
                                                     className="font-title text-lg sm:text-2xl md:text-3xl font-medium uppercase text-white leading-none mb-3"
-                                                    style={{ letterSpacing: "-0.04em" }}
+                                                    style={LETTER_SPACING_TIGHT}
                                                 >
                                                     {step.mainHeading}
                                                 </h3>

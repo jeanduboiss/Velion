@@ -1,8 +1,11 @@
 "use client"
 
+import { useMemo } from "react"
 import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Layers, Smartphone, MessageSquare } from "lucide-react"
+
+/* ───────────────── Constants ───────────────── */
 
 const STATUS_STYLES: Record<string, string> = {
     "En desarrollo": "bg-[#ff5500]/10 text-[#ff5500] border border-[#ff5500]/30",
@@ -13,10 +16,30 @@ const STATUS_STYLES: Record<string, string> = {
     "Active":        "bg-emerald-500/10 text-emerald-400 border border-emerald-500/25",
 }
 
+const EYEBROW_INITIAL = { opacity: 0, y: 16 }
+const EYEBROW_ANIMATE = { opacity: 1, y: 0 }
+const VIEWPORT_ONCE = { once: true, amount: 0 } as const
+const EYEBROW_TRANSITION = { duration: 0.6 }
+
+const HEADING_INITIAL = { opacity: 0, y: 20 }
+const HEADING_ANIMATE = { opacity: 1, y: 0 }
+const HEADING_TRANSITION = { duration: 0.7, delay: 0.05 }
+
+const DESCRIPTION_INITIAL = { opacity: 0, y: 20 }
+const DESCRIPTION_ANIMATE = { opacity: 1, y: 0 }
+const DESCRIPTION_TRANSITION = { duration: 0.7, delay: 0.15 }
+
+const CARD_INITIAL = { opacity: 0, y: 20 }
+const CARD_ANIMATE = { opacity: 1, y: 0 }
+
+const HEADING_STYLE = { fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }
+
+const DEFAULT_STATUS_CLASS = "bg-white/[0.06] text-white/50 border border-white/[0.12]"
+
 export function OurEdge() {
     const t = useTranslations("home.ourEdge")
 
-    const items = [
+    const items = useMemo(() => [
         {
             icon: Layers,
             title: t("items.saas.title"),
@@ -35,7 +58,7 @@ export function OurEdge() {
             description: t("items.discord.description"),
             status: t("items.discord.status"),
         },
-    ]
+    ], [t])
 
     return (
         <section className="relative w-full bg-[#0d0d0d] py-12 lg:py-14">
@@ -44,10 +67,10 @@ export function OurEdge() {
                 {/* Header */}
                 <div className="mb-8 lg:mb-10">
                     <motion.div
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0 }}
-                        transition={{ duration: 0.6 }}
+                        initial={EYEBROW_INITIAL}
+                        whileInView={EYEBROW_ANIMATE}
+                        viewport={VIEWPORT_ONCE}
+                        transition={EYEBROW_TRANSITION}
                     >
                         <div className="flex items-center gap-2.5 mb-4">
                             <div className="w-4 h-[1px] bg-[#ff5500]" />
@@ -58,20 +81,20 @@ export function OurEdge() {
                     </motion.div>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-14">
                         <motion.h2
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0 }}
-                            transition={{ duration: 0.7, delay: 0.05 }}
+                            initial={HEADING_INITIAL}
+                            whileInView={HEADING_ANIMATE}
+                            viewport={VIEWPORT_ONCE}
+                            transition={HEADING_TRANSITION}
                             className="font-title font-medium leading-[0.9] tracking-[-0.04em] text-white"
-                            style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}
+                            style={HEADING_STYLE}
                         >
                             {t("title")}
                         </motion.h2>
                         <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0 }}
-                            transition={{ duration: 0.7, delay: 0.15 }}
+                            initial={DESCRIPTION_INITIAL}
+                            whileInView={DESCRIPTION_ANIMATE}
+                            viewport={VIEWPORT_ONCE}
+                            transition={DESCRIPTION_TRANSITION}
                             className="text-white/40 text-xs md:text-[13px] leading-relaxed lg:self-end"
                         >
                             {t("description")}
@@ -84,15 +107,14 @@ export function OurEdge() {
                     {items.map((item, i) => {
                         const Icon = item.icon
                         const statusClass =
-                            STATUS_STYLES[item.status] ??
-                            "bg-white/[0.06] text-white/50 border border-white/[0.12]"
+                            STATUS_STYLES[item.status] ?? DEFAULT_STATUS_CLASS
 
                         return (
                             <motion.div
                                 key={i}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0 }}
+                                initial={CARD_INITIAL}
+                                whileInView={CARD_ANIMATE}
+                                viewport={VIEWPORT_ONCE}
                                 transition={{ duration: 0.5, delay: i * 0.1 }}
                                 className="bg-[#161616] border border-white/[0.09] rounded-xl p-5 flex flex-col gap-3"
                             >

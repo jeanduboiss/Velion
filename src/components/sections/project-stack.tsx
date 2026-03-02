@@ -50,6 +50,33 @@ const HEADER_INITIAL = { opacity: 0, y: 20 }
 const HEADER_ANIMATE = { opacity: 1, y: 0 }
 const VIEWPORT_ONCE = { once: true }
 
+/* ───────────────── Inline style constants ───────────────── */
+
+const CURSOR_STYLE = {
+    translateX: "-50%",
+    translateY: "-50%",
+    background: "rgba(255,255,255,0.08)",
+    backdropFilter: "blur(16px) saturate(140%)",
+    WebkitBackdropFilter: "blur(16px) saturate(140%)",
+    boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.1), 0 8px 24px -8px rgba(0,0,0,0.3)",
+} as const
+
+const DESKTOP_STACK_PADDING = { paddingBottom: "60%" } as const
+const MOBILE_STACK_PADDING = { paddingBottom: "100%" } as const
+
+const FRONT_CARD_INNER_STYLE = {
+    border: "1px solid rgba(255,255,255,0.08)",
+    boxShadow: "0 30px 60px -20px rgba(0,0,0,0.7)",
+} as const
+
+const BACK_CARD_BORDER_STYLE = {
+    border: "1px solid rgba(255,255,255,0.04)",
+} as const
+
+const MOBILE_FRONT_SHADOW_STYLE = {
+    boxShadow: "0 30px 60px -20px rgba(0,0,0,0.7)",
+} as const
+
 const wrap = (i: number) => ((i % TOTAL) + TOTAL) % TOTAL
 
 /* ═══════════════════════════ Main ═══════════════════════════ */
@@ -73,6 +100,9 @@ export function ProjectStack() {
 
     const cycleForward = useCallback(() => setCenterIdx((p) => wrap(p + 1)), [])
     const cycleBackward = useCallback(() => setCenterIdx((p) => wrap(p - 1)), [])
+
+    const showCursor = useCallback(() => setCursorVisible(true), [])
+    const hideCursor = useCallback(() => setCursorVisible(false), [])
 
     const technologiesLabel = t("technologies")
 
@@ -115,7 +145,7 @@ export function ProjectStack() {
 
             {/* ══════════ Mobile: Osmo-style orange card + drag stack ══════════ */}
             <div className="lg:hidden relative w-full px-5">
-                <div className="relative w-full" style={{ paddingBottom: "100%" }}>
+                <div className="relative w-full" style={MOBILE_STACK_PADDING}>
                     {visible.map(({ project, posIdx }) =>
                         posIdx === SPREAD ? (
                             <MobileFrontCard
@@ -140,8 +170,8 @@ export function ProjectStack() {
                 ref={stackRef}
                 className="relative w-full px-4 sm:px-8 md:px-16 lg:px-24 mx-auto max-w-[1200px] hidden lg:block"
                 onMouseMove={handleMouseMove}
-                onMouseEnter={() => setCursorVisible(true)}
-                onMouseLeave={() => setCursorVisible(false)}
+                onMouseEnter={showCursor}
+                onMouseLeave={hideCursor}
             >
                 {/* Drag cursor */}
                 <motion.div
@@ -149,12 +179,7 @@ export function ProjectStack() {
                     style={{
                         x: springX,
                         y: springY,
-                        translateX: "-50%",
-                        translateY: "-50%",
-                        background: "rgba(255,255,255,0.08)",
-                        backdropFilter: "blur(16px) saturate(140%)",
-                        WebkitBackdropFilter: "blur(16px) saturate(140%)",
-                        boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.1), 0 8px 24px -8px rgba(0,0,0,0.3)",
+                        ...CURSOR_STYLE,
                     }}
                     animate={{ scale: cursorVisible ? 1 : 0, opacity: cursorVisible ? 1 : 0 }}
                     transition={{ duration: 0.2 }}
@@ -162,7 +187,7 @@ export function ProjectStack() {
                     <span className="text-white/80 text-[13px] font-medium tracking-[0.1em] uppercase">drag</span>
                 </motion.div>
 
-                <div className="relative w-full" style={{ paddingBottom: "60%" }}>
+                <div className="relative w-full" style={DESKTOP_STACK_PADDING}>
                     {visible.map(({ project, posIdx }) =>
                         posIdx === SPREAD ? (
                             <FrontCard
@@ -229,8 +254,7 @@ const FrontCard = memo(function FrontCard({
                 style={{
                     x: dragX,
                     rotate: dragRotate,
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    boxShadow: "0 30px 60px -20px rgba(0,0,0,0.7)",
+                    ...FRONT_CARD_INNER_STYLE,
                 }}
                 drag="x"
                 dragConstraints={DRAG_CONSTRAINTS}
@@ -246,7 +270,6 @@ const FrontCard = memo(function FrontCard({
                         quality={80}
                         draggable={false}
                         sizes="(max-width: 768px) 92vw, 1100px"
-                        priority
                     />
                 </div>
                 <CardFooter title={project.title} techCount={project.techCount} isFront technologiesLabel={technologiesLabel} />
@@ -279,7 +302,7 @@ const BackCard = memo(function BackCard({
                 className="w-full h-full rounded-[1.25rem] lg:rounded-[1.75rem] flex flex-col p-5 lg:p-6 demo-card-bg"
                 style={{
                     opacity: pos.opacity,
-                    border: "1px solid rgba(255,255,255,0.04)",
+                    ...BACK_CARD_BORDER_STYLE,
                 }}
             >
                 <div className="relative flex-1 rounded-xl lg:rounded-2xl overflow-hidden bg-zinc-900">
@@ -340,7 +363,7 @@ const MobileFrontCard = memo(function MobileFrontCard({
                 style={{
                     x: dragX,
                     rotate: dragRotate,
-                    boxShadow: "0 30px 60px -20px rgba(0,0,0,0.7)",
+                    ...MOBILE_FRONT_SHADOW_STYLE,
                 }}
                 drag="x"
                 dragConstraints={DRAG_CONSTRAINTS}
@@ -357,7 +380,6 @@ const MobileFrontCard = memo(function MobileFrontCard({
                         quality={80}
                         draggable={false}
                         sizes="(max-width: 768px) 92vw, 600px"
-                        priority
                     />
                 </div>
                 {/* Title centered */}

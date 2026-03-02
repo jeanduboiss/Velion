@@ -8,12 +8,12 @@ const nextConfig: NextConfig = {
         optimizePackageImports: [
             'lucide-react',
             'framer-motion',
+            'gsap',
             '@radix-ui/react-checkbox',
             '@radix-ui/react-slot',
         ],
     },
     images: {
-        domains: ['images.unsplash.com', 'source.unsplash.com', 'picsum.photos'],
         remotePatterns: [
             {
                 protocol: 'https',

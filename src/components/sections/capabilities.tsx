@@ -1,13 +1,30 @@
 "use client"
 
+import { useMemo } from "react"
 import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Code2, Smartphone, Layers, Workflow, Globe, MessageSquare } from "lucide-react"
 
+/* ───────────────── Constants ───────────────── */
+
+const HEADER_INITIAL = { opacity: 0, y: 20 }
+const HEADER_ANIMATE = { opacity: 1, y: 0 }
+const VIEWPORT_ONCE = { once: true } as const
+const HEADER_TRANSITION = { duration: 0.7 }
+
+const DESCRIPTION_INITIAL = { opacity: 0, y: 20 }
+const DESCRIPTION_ANIMATE = { opacity: 1, y: 0 }
+const DESCRIPTION_TRANSITION = { duration: 0.7, delay: 0.15 }
+
+const CARD_INITIAL = { opacity: 0, y: 16 }
+const CARD_ANIMATE = { opacity: 1, y: 0 }
+
+const HEADING_STYLE = { fontSize: "clamp(2.5rem, 5vw, 5rem)" }
+
 export function Capabilities() {
     const t = useTranslations("home.capabilities")
 
-    const services = [
+    const services = useMemo(() => [
         {
             icon: Code2,
             title: t("services.software.title"),
@@ -38,7 +55,7 @@ export function Capabilities() {
             title: t("services.discord.title"),
             description: t("services.discord.description"),
         },
-    ]
+    ], [t])
 
     return (
         <section className="relative w-full py-24 lg:py-32 overflow-hidden bg-[#f5f3ef]">
@@ -48,10 +65,10 @@ export function Capabilities() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 mb-16 lg:mb-20">
                     {/* Izquierda: eyebrow + heading */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7 }}
+                        initial={HEADER_INITIAL}
+                        whileInView={HEADER_ANIMATE}
+                        viewport={VIEWPORT_ONCE}
+                        transition={HEADER_TRANSITION}
                     >
                         <div className="flex items-center gap-3 mb-5">
                             <div className="w-5 h-[1px] bg-[#ff5500]" />
@@ -61,7 +78,7 @@ export function Capabilities() {
                         </div>
                         <h2
                             className="font-title font-medium leading-[0.9] tracking-[-0.04em] text-zinc-900"
-                            style={{ fontSize: "clamp(2.5rem, 5vw, 5rem)" }}
+                            style={HEADING_STYLE}
                         >
                             {t("title")}
                         </h2>
@@ -69,10 +86,10 @@ export function Capabilities() {
 
                     {/* Derecha: descripción */}
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7, delay: 0.15 }}
+                        initial={DESCRIPTION_INITIAL}
+                        whileInView={DESCRIPTION_ANIMATE}
+                        viewport={VIEWPORT_ONCE}
+                        transition={DESCRIPTION_TRANSITION}
                         className="text-zinc-500 text-base md:text-[17px] leading-relaxed lg:self-end"
                     >
                         {t("description")}
@@ -86,9 +103,9 @@ export function Capabilities() {
                         return (
                             <motion.div
                                 key={i}
-                                initial={{ opacity: 0, y: 16 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
+                                initial={CARD_INITIAL}
+                                whileInView={CARD_ANIMATE}
+                                viewport={VIEWPORT_ONCE}
                                 transition={{ duration: 0.5, delay: i * 0.07 }}
                                 className="bg-[#f5f3ef] p-8 lg:p-10 flex flex-col gap-5 group"
                             >

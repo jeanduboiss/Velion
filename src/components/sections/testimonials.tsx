@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React, { useMemo, memo } from "react"
 import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Quote } from "lucide-react"
@@ -13,6 +13,9 @@ const HEADER_ANIMATE = { opacity: 1, y: 0 }
 const VIEWPORT_ONCE = { once: true, margin: "-40px" } as const
 const HEADER_TRANSITION = { duration: 0.6 }
 
+const MARQUEE_ROW1_STYLE = { "--duration": "45s", "--gap": "1rem" } as React.CSSProperties
+const MARQUEE_ROW2_STYLE = { "--duration": "50s", "--gap": "1rem" } as React.CSSProperties
+
 interface TestimonialItem {
     name: string
     role: string
@@ -21,7 +24,7 @@ interface TestimonialItem {
 
 /* ───────────────────────── Card ───────────────────────── */
 
-function TestimonialCard({ item }: { item: TestimonialItem }) {
+const TestimonialCard = memo(function TestimonialCard({ item }: { item: TestimonialItem }) {
     const initials = item.name
         .split(" ")
         .map((w) => w[0])
@@ -52,7 +55,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
             </div>
         </div>
     )
-}
+})
 
 /* ═══════════════════════════ Main ═══════════════════════════ */
 
@@ -64,8 +67,9 @@ export function Testimonials() {
     }, [t])
 
     const half = Math.ceil(items.length / 2)
-    const row1 = items.slice(0, half)
-    const row2 = items.slice(half)
+    const row1 = useMemo(() => items.slice(0, half), [items, half])
+    const row2 = useMemo(() => items.slice(half), [items, half])
+    const avatarItems = useMemo(() => items.slice(0, 5), [items])
 
     return (
         <section className="relative bg-black py-20 lg:py-28 overflow-hidden">
@@ -94,7 +98,7 @@ export function Testimonials() {
                     {/* Social proof — avatar circles */}
                     <div className="flex items-center gap-4">
                         <div className="flex -space-x-3">
-                            {items.slice(0, 5).map((item) => {
+                            {avatarItems.map((item) => {
                                 const initials = item.name
                                     .split(" ")
                                     .map((w) => w[0])
@@ -130,7 +134,7 @@ export function Testimonials() {
                 <div className="relative">
                     <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 md:w-40 z-10 bg-gradient-to-r from-black to-transparent" />
                     <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 md:w-40 z-10 bg-gradient-to-l from-black to-transparent" />
-                    <Marquee reverse pauseOnHover style={{ "--duration": "45s", "--gap": "1rem" } as React.CSSProperties}>
+                    <Marquee reverse pauseOnHover style={MARQUEE_ROW1_STYLE}>
                         {row1.map((item) => (
                             <TestimonialCard key={item.name} item={item} />
                         ))}
@@ -140,7 +144,7 @@ export function Testimonials() {
                 <div className="relative">
                     <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 md:w-40 z-10 bg-gradient-to-r from-black to-transparent" />
                     <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 md:w-40 z-10 bg-gradient-to-l from-black to-transparent" />
-                    <Marquee pauseOnHover style={{ "--duration": "50s", "--gap": "1rem" } as React.CSSProperties}>
+                    <Marquee pauseOnHover style={MARQUEE_ROW2_STYLE}>
                         {row2.map((item) => (
                             <TestimonialCard key={item.name} item={item} />
                         ))}

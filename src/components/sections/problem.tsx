@@ -5,12 +5,21 @@ import { motion } from "framer-motion"
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
+// -- Motion animation constants --
+const FADE_UP_INITIAL = { opacity: 0, y: 20 } as const
+const FADE_UP_ANIMATE = { opacity: 1, y: 0 } as const
+const FADE_UP_VIEWPORT = { once: true, margin: "-80px" } as const
+const BRIDGE_INITIAL = { opacity: 0, x: -16 } as const
+const BRIDGE_ANIMATE = { opacity: 1, x: 0 } as const
+const BRIDGE_VIEWPORT_DESKTOP = { once: true, margin: "-60px" } as const
+const BRIDGE_VIEWPORT_MOBILE = { once: true } as const
+
 function FadeUp({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
+            initial={FADE_UP_INITIAL}
+            whileInView={FADE_UP_ANIMATE}
+            viewport={FADE_UP_VIEWPORT}
             transition={{ duration: 0.6, delay, ease: EASE }}
             className={className}
         >
@@ -62,9 +71,9 @@ export function Problem() {
 
                         {/* Bridge quote — desktop */}
                         <motion.div
-                            initial={{ opacity: 0, x: -16 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, margin: "-60px" }}
+                            initial={BRIDGE_INITIAL}
+                            whileInView={BRIDGE_ANIMATE}
+                            viewport={BRIDGE_VIEWPORT_DESKTOP}
                             transition={{ duration: 0.7, delay: 0.4, ease: EASE }}
                             className="border-l-2 border-[#ff5500]/40 pl-6 py-1 hidden lg:block"
                         >
@@ -105,9 +114,9 @@ export function Problem() {
 
                     {/* Bridge quote — mobile */}
                     <motion.div
-                        initial={{ opacity: 0, x: -16 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
+                        initial={BRIDGE_INITIAL}
+                        whileInView={BRIDGE_ANIMATE}
+                        viewport={BRIDGE_VIEWPORT_MOBILE}
                         transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
                         className="border-l-2 border-[#ff5500]/40 pl-6 py-1 lg:hidden"
                     >

@@ -7,13 +7,28 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Hero } from "./hero"
 
-gsap.registerPlugin(ScrollTrigger)
+if (typeof window !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger)
+}
 
 // Solo Demos se carga lazy — Hero se renderiza inmediatamente
 const Demos = dynamic(
     () => import("./demos").then((m) => ({ default: m.Demos })),
     { ssr: false }
 )
+
+// -- Static style constants --
+const BG_STYLE = {
+    zIndex: 0,
+    background: "radial-gradient(ellipse 80% 60% at 50% 30%, #3a1a0a 0%, #1a0a04 40%, #050505 100%)",
+} as const
+
+const OVERLAY_GRADIENT = {
+    background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.1) 100%)",
+} as const
+
+const MORPH_INITIAL = { backgroundColor: "#050505", opacity: 0 } as const
+const CONTENT_Z = { zIndex: 1 } as const
 
 export function HeroCredoWrapper() {
     const containerRef = useRef<HTMLDivElement>(null)
@@ -45,10 +60,7 @@ export function HeroCredoWrapper() {
             {/* Imagen de fondo fija que cubre hero + demos */}
             <div
                 className="fixed top-0 left-0 w-full h-screen pointer-events-none"
-                style={{
-                    zIndex: 0,
-                    background: "radial-gradient(ellipse 80% 60% at 50% 30%, #3a1a0a 0%, #1a0a04 40%, #050505 100%)",
-                }}
+                style={BG_STYLE}
             >
                 <Image
                     src="/assets/backgrounds/hero-bg.jpg"
@@ -59,22 +71,13 @@ export function HeroCredoWrapper() {
                     quality={80}
                 />
                 {/* Overlay de legibilidad */}
-                <div
-                    className="absolute inset-0"
-                    style={{
-                        background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.1) 100%)",
-                    }}
-                />
+                <div className="absolute inset-0" style={OVERLAY_GRADIENT} />
                 {/* Overlay morph — de transparente a #050505 */}
-                <div
-                    ref={overlayRef}
-                    className="absolute inset-0"
-                    style={{ backgroundColor: "#050505", opacity: 0 }}
-                />
+                <div ref={overlayRef} className="absolute inset-0" style={MORPH_INITIAL} />
             </div>
 
-            {/* Contenido: Hero + Demos — ambos transparentes sobre la imagen */}
-            <div className="relative" style={{ zIndex: 1 }}>
+            {/* Contenido: Hero + Demos */}
+            <div className="relative" style={CONTENT_Z}>
                 <Hero />
                 <Demos />
             </div>

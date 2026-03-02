@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useLayoutEffect, useRef } from "react"
+import React, { useLayoutEffect, useRef, useMemo } from "react"
 import gsap from "gsap"
 import { useTranslations } from "next-intl"
 
@@ -56,6 +56,42 @@ const row3Icons: TechIcon[] = [
   { name: "Premiere", src: `${DEVICONS}/premierepro/premierepro-original.svg`, useImg: true },
 ]
 
+// Pre-computed quadrupled arrays (avoid re-creation on every render)
+const row1Quadrupled = [...row1Icons, ...row1Icons, ...row1Icons, ...row1Icons]
+const row2Quadrupled = [...row2Icons, ...row2Icons, ...row2Icons, ...row2Icons]
+const row3Quadrupled = [...row3Icons, ...row3Icons, ...row3Icons, ...row3Icons]
+
+// Extracted inline style constants
+const BAND1_BORDER_STYLE: React.CSSProperties = {
+  background: "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.08) 100%)",
+  boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03)",
+}
+const BAND1_INNER_STYLE: React.CSSProperties = {
+  background: "linear-gradient(180deg, rgba(28,23,30,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(24,20,28,0.82) 100%)",
+  boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
+}
+
+const BAND2_BORDER_STYLE: React.CSSProperties = {
+  background: "linear-gradient(90deg, rgba(200,90,50,0.35) 0%, rgba(232,113,33,0.45) 25%, rgba(255,140,80,0.4) 50%, rgba(232,113,33,0.45) 75%, rgba(194,34,15,0.35) 100%)",
+  boxShadow: "0 0 40px rgba(232,113,33,0.12), 0 25px 50px -12px rgba(0,0,0,0.4)",
+}
+const BAND2_INNER_STYLE: React.CSSProperties = {
+  background: "linear-gradient(180deg, rgba(40,22,18,0.88) 0%, rgba(60,28,20,0.9) 30%, rgba(80,35,22,0.92) 50%, rgba(60,28,20,0.9) 70%, rgba(40,22,18,0.88) 100%)",
+  boxShadow: "inset 0 1px 0 0 rgba(255,200,160,0.08), inset 0 -1px 0 0 rgba(0,0,0,0.25)",
+}
+
+const BAND3_BORDER_STYLE: React.CSSProperties = {
+  background: "linear-gradient(315deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.12) 100%)",
+  boxShadow: "0 -25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03)",
+}
+const BAND3_INNER_STYLE: React.CSSProperties = {
+  background: "linear-gradient(180deg, rgba(24,20,28,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(24,20,28,0.82) 100%)",
+  boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
+}
+
+const FADE_LEFT_STYLE: React.CSSProperties = { background: "linear-gradient(to right, black, transparent)" }
+const FADE_RIGHT_STYLE: React.CSSProperties = { background: "linear-gradient(to left, black, transparent)" }
+
 interface ColoredIconProps {
   src: string
   color?: string
@@ -64,7 +100,19 @@ interface ColoredIconProps {
   useImg?: boolean
 }
 
-function ColoredIcon({ src, color, name, size = "h-14 md:h-16", useImg = false }: ColoredIconProps) {
+const ColoredIcon = React.memo(function ColoredIcon({ src, color, name, size = "h-14 md:h-16", useImg = false }: ColoredIconProps) {
+  const maskStyle = useMemo<React.CSSProperties>(() => ({
+    backgroundColor: color ?? "#FFFFFF",
+    WebkitMaskImage: `url(${src})`,
+    maskImage: `url(${src})`,
+    WebkitMaskSize: "contain",
+    maskSize: "contain",
+    WebkitMaskRepeat: "no-repeat",
+    maskRepeat: "no-repeat",
+    WebkitMaskPosition: "center",
+    maskPosition: "center",
+  }), [src, color])
+
   if (useImg) {
     return (
       <img
@@ -79,22 +127,12 @@ function ColoredIcon({ src, color, name, size = "h-14 md:h-16", useImg = false }
   return (
     <div
       className={`${size} aspect-square`}
-      style={{
-        backgroundColor: color ?? "#FFFFFF",
-        WebkitMaskImage: `url(${src})`,
-        maskImage: `url(${src})`,
-        WebkitMaskSize: "contain",
-        maskSize: "contain",
-        WebkitMaskRepeat: "no-repeat",
-        maskRepeat: "no-repeat",
-        WebkitMaskPosition: "center",
-        maskPosition: "center",
-      }}
+      style={maskStyle}
       role="img"
       aria-label={name}
     />
   )
-}
+})
 
 function animateTrack(el: HTMLDivElement | null, dir: "left" | "right", dur: number) {
   if (!el) return
@@ -151,24 +189,18 @@ export function TechStack() {
       </div>
 
       {/* Banda 1: gradiente oscuro + blur + borde en gradiente */}
-      <div className="relative z-20 w-full flex justify-center -rotate-3 translate-y-2 md:translate-y-8 w-[calc(100%+4rem)] -ml-8">
+      <div className="relative z-20 flex justify-center -rotate-3 translate-y-2 md:translate-y-8 w-[calc(100%+4rem)] -ml-8">
         <div
           className="w-full rounded-xl p-[1px]"
-          style={{
-            background: "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.08) 100%)",
-            boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03)",
-          }}
+          style={BAND1_BORDER_STYLE}
         >
           <div
             className="w-full py-4 md:py-6 rounded-xl overflow-hidden backdrop-blur-xl"
-            style={{
-              background: "linear-gradient(180deg, rgba(28,23,30,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(24,20,28,0.82) 100%)",
-              boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
-            }}
+            style={BAND1_INNER_STYLE}
           >
             <div className="overflow-hidden">
               <div ref={track1} className="flex w-max items-center gap-6 md:gap-14 will-change-transform">
-                {[...row1Icons, ...row1Icons, ...row1Icons, ...row1Icons].map((icon, i) => (
+                {row1Quadrupled.map((icon, i) => (
                   <div key={`row1-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
                   </div>
@@ -180,24 +212,18 @@ export function TechStack() {
       </div>
 
       {/* Banda 2: acento cálido (sin azul), gradiente + blur + borde en gradiente */}
-      <div className="relative z-10 w-full flex justify-center rotate-3 w-[calc(100%+4rem)] -ml-8">
+      <div className="relative z-10 flex justify-center rotate-3 w-[calc(100%+4rem)] -ml-8">
         <div
           className="w-full rounded-xl p-[1px]"
-          style={{
-            background: "linear-gradient(90deg, rgba(200,90,50,0.35) 0%, rgba(232,113,33,0.45) 25%, rgba(255,140,80,0.4) 50%, rgba(232,113,33,0.45) 75%, rgba(194,34,15,0.35) 100%)",
-            boxShadow: "0 0 40px rgba(232,113,33,0.12), 0 25px 50px -12px rgba(0,0,0,0.4)",
-          }}
+          style={BAND2_BORDER_STYLE}
         >
           <div
             className="w-full py-4 md:py-8 rounded-xl overflow-hidden backdrop-blur-xl"
-            style={{
-              background: "linear-gradient(180deg, rgba(40,22,18,0.88) 0%, rgba(60,28,20,0.9) 30%, rgba(80,35,22,0.92) 50%, rgba(60,28,20,0.9) 70%, rgba(40,22,18,0.88) 100%)",
-              boxShadow: "inset 0 1px 0 0 rgba(255,200,160,0.08), inset 0 -1px 0 0 rgba(0,0,0,0.25)",
-            }}
+            style={BAND2_INNER_STYLE}
           >
             <div className="overflow-hidden">
               <div ref={track2} className="flex w-max items-center gap-6 md:gap-18 will-change-transform">
-                {[...row2Icons, ...row2Icons, ...row2Icons, ...row2Icons].map((icon, i) => (
+                {row2Quadrupled.map((icon, i) => (
                   <div key={`row2-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-20" useImg={icon.useImg} />
                   </div>
@@ -209,24 +235,18 @@ export function TechStack() {
       </div>
 
       {/* Banda 3: mismo tratamiento que banda 1 */}
-      <div className="relative z-20 w-full flex justify-center -rotate-3 -translate-y-2 md:-translate-y-8 w-[calc(100%+4rem)] -ml-8">
+      <div className="relative z-20 flex justify-center -rotate-3 -translate-y-2 md:-translate-y-8 w-[calc(100%+4rem)] -ml-8">
         <div
           className="w-full rounded-xl p-[1px]"
-          style={{
-            background: "linear-gradient(315deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.12) 100%)",
-            boxShadow: "0 -25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03)",
-          }}
+          style={BAND3_BORDER_STYLE}
         >
           <div
             className="w-full py-4 md:py-6 rounded-xl overflow-hidden backdrop-blur-xl"
-            style={{
-              background: "linear-gradient(180deg, rgba(24,20,28,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(24,20,28,0.82) 100%)",
-              boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
-            }}
+            style={BAND3_INNER_STYLE}
           >
             <div className="overflow-hidden">
               <div ref={track3} className="flex w-max items-center gap-6 md:gap-14 will-change-transform">
-                {[...row3Icons, ...row3Icons, ...row3Icons, ...row3Icons].map((icon, i) => (
+                {row3Quadrupled.map((icon, i) => (
                   <div key={`row3-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
                   </div>
@@ -238,8 +258,8 @@ export function TechStack() {
       </div>
 
       {/* Edge fades */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-24 z-30" style={{ background: "linear-gradient(to right, black, transparent)" }} />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-24 z-30" style={{ background: "linear-gradient(to left, black, transparent)" }} />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-24 z-30" style={FADE_LEFT_STYLE} />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-24 z-30" style={FADE_RIGHT_STYLE} />
     </section>
   )
 }
