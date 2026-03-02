@@ -32,7 +32,7 @@ export async function generateMetadata({
         title: t("title"),
         description: t("description"),
         icons: {
-            icon: "/icon.svg",
+            icon: "/favicon.svg",
         },
     }
 }
