@@ -204,7 +204,7 @@ export function WhatWeDo() {
                 </div>
 
                 {/* ── Swipeable service slides ── */}
-                <div className="relative min-h-[460px] overflow-hidden">
+                <div className="relative min-h-[400px] overflow-hidden">
                     {/* Background glow */}
                     <div className="absolute inset-0 pointer-events-none overflow-hidden">
                         <div
