@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useLayoutEffect, useRef, useState, useMemo, useCallback, memo } from "react"
+import React, { useLayoutEffect, useRef, useState, useMemo, memo } from "react"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
 import gsap from "gsap"
@@ -73,23 +73,67 @@ export function WhatWeDo() {
     )
 
     const containerRef = useRef<HTMLDivElement>(null)
+    const mobileSwipeRef = useRef<HTMLDivElement>(null)
     const [activeService, setActiveService] = useState(0)
     const [activeMobileSlide, setActiveMobileSlide] = useState(0)
-    const touchStartX = useRef(0)
+    const activeMobileRef = useRef(0)
 
-    // Mobile swipe handlers
-    const handleTouchStart = useCallback((e: React.TouchEvent) => {
-        touchStartX.current = e.touches[0].clientX
-    }, [])
+    // Keep ref in sync for use inside native listeners
+    activeMobileRef.current = activeMobileSlide
 
-    const handleTouchEnd = useCallback((e: React.TouchEvent) => {
-        const delta = touchStartX.current - e.changedTouches[0].clientX
+    // Mobile swipe: native listeners with { passive: false } to allow preventDefault
+    useLayoutEffect(() => {
+        const el = mobileSwipeRef.current
+        if (!el) return
+
+        let startX = 0
+        let startY = 0
+        let direction: "h" | "v" | null = null
+        const LOCK_THRESHOLD = 8
         const SWIPE_MIN = 50
-        if (Math.abs(delta) < SWIPE_MIN) return
-        setActiveMobileSlide((prev) => {
-            if (delta > 0) return Math.min(prev + 1, services.length - 1)
-            return Math.max(prev - 1, 0)
-        })
+
+        const onTouchStart = (e: TouchEvent) => {
+            startX = e.touches[0].clientX
+            startY = e.touches[0].clientY
+            direction = null
+        }
+
+        const onTouchMove = (e: TouchEvent) => {
+            if (direction === "v") return // vertical — let browser scroll
+            const dx = Math.abs(e.touches[0].clientX - startX)
+            const dy = Math.abs(e.touches[0].clientY - startY)
+
+            if (!direction && (dx > LOCK_THRESHOLD || dy > LOCK_THRESHOLD)) {
+                direction = dx > dy ? "h" : "v"
+            }
+
+            if (direction === "h") {
+                e.preventDefault() // block vertical scroll during horizontal swipe
+            }
+        }
+
+        const onTouchEnd = (e: TouchEvent) => {
+            if (direction !== "h") return
+            const delta = startX - e.changedTouches[0].clientX
+            if (Math.abs(delta) < SWIPE_MIN) return
+
+            const count = services.length
+            const prev = activeMobileRef.current
+            const next = delta > 0
+                ? Math.min(prev + 1, count - 1)
+                : Math.max(prev - 1, 0)
+            if (next !== prev) setActiveMobileSlide(next)
+        }
+
+        el.addEventListener("touchstart", onTouchStart, { passive: true })
+        el.addEventListener("touchmove", onTouchMove, { passive: false })
+        el.addEventListener("touchend", onTouchEnd, { passive: true })
+
+        return () => {
+            el.removeEventListener("touchstart", onTouchStart)
+            el.removeEventListener("touchmove", onTouchMove)
+            el.removeEventListener("touchend", onTouchEnd)
+        }
     }, [services.length])
 
     // Desktop: ScrollTrigger per-section toggle
@@ -136,9 +180,8 @@ export function WhatWeDo() {
         <section ref={containerRef} className="relative bg-black">
             {/* ══════════════ Mobile: horizontal swipe showcase ══════════════ */}
             <div
+                ref={mobileSwipeRef}
                 className="md:hidden"
-                onTouchStart={handleTouchStart}
-                onTouchEnd={handleTouchEnd}
             >
                 {/* ── Header ── */}
                 <div className="pt-6 pb-3 px-6">

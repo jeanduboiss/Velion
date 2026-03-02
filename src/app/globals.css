@@ -57,14 +57,6 @@ h3 {
   color: var(--foreground);
 }
 
-/* Ocultar cursor nativo — solo cuando el cursor custom esta activo */
-.custom-cursor-active,
-.custom-cursor-active *,
-.custom-cursor-active *::before,
-.custom-cursor-active *::after {
-  cursor: none !important;
-}
-
 /* Respetar prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -74,13 +66,6 @@ h3 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .custom-cursor-active,
-  .custom-cursor-active *,
-  .custom-cursor-active *::before,
-  .custom-cursor-active *::after {
-    cursor: auto !important;
   }
 }
 

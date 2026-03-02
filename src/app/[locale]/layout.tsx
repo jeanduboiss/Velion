@@ -38,7 +38,6 @@ export async function generateMetadata({
 }
 
 import { GlobalBackground } from "@/components/layout/global-background"
-import { SmoothCursorWrapper } from "@/components/ui/smooth-cursor-wrapper"
 
 export default async function RootLayout({
     children,
@@ -64,7 +63,6 @@ export default async function RootLayout({
                     >
                         <LenisProvider>
                             <GlobalBackground />
-                            <SmoothCursorWrapper />
                             {children}
                         </LenisProvider>
                     </ThemeProvider>
