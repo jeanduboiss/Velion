@@ -1,11 +1,10 @@
 "use client"
 
-import React, { useLayoutEffect, useRef, useState, useMemo, memo } from "react"
+import React, { useLayoutEffect, useRef, useState, useMemo, useCallback, memo } from "react"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { motion } from "framer-motion"
 import {
     Code2,
     Cloud,
@@ -76,69 +75,54 @@ export function WhatWeDo() {
     const containerRef = useRef<HTMLDivElement>(null)
     const [activeService, setActiveService] = useState(0)
     const [activeMobileSlide, setActiveMobileSlide] = useState(0)
-    const activeMobileRef = useRef(0)
+    const touchStartX = useRef(0)
 
+    // Mobile swipe handlers
+    const handleTouchStart = useCallback((e: React.TouchEvent) => {
+        touchStartX.current = e.touches[0].clientX
+    }, [])
+
+    const handleTouchEnd = useCallback((e: React.TouchEvent) => {
+        const delta = touchStartX.current - e.changedTouches[0].clientX
+        const SWIPE_MIN = 50
+        if (Math.abs(delta) < SWIPE_MIN) return
+        setActiveMobileSlide((prev) => {
+            if (delta > 0) return Math.min(prev + 1, services.length - 1)
+            return Math.max(prev - 1, 0)
+        })
+    }, [services.length])
+
+    // Desktop: ScrollTrigger per-section toggle
     useLayoutEffect(() => {
         gsap.registerPlugin(ScrollTrigger)
         setActiveService(0)
-        setActiveMobileSlide(0)
-        activeMobileRef.current = 0
+
+        const mm = window.matchMedia("(min-width: 768px)")
+        if (!mm.matches) return
 
         const ctx = gsap.context(() => {
-            ScrollTrigger.matchMedia({
-                /* ── Mobile: scroll-driven showcase ── */
-                "(max-width: 767px)": function () {
-                    const scrollZone = containerRef.current?.querySelector(
-                        ".mobile-service-scroll",
-                    )
-                    if (!scrollZone) return
-
-                    const count = SERVICES_META.length
-
-                    ScrollTrigger.create({
-                        trigger: scrollZone,
-                        start: "top top",
-                        end: "bottom bottom",
-                        scrub: 0.3,
-                        onUpdate: (self) => {
-                            const idx = Math.min(
-                                Math.floor(self.progress * count),
-                                count - 1,
-                            )
-                            if (idx !== activeMobileRef.current) {
-                                activeMobileRef.current = idx
-                                setActiveMobileSlide(idx)
-                            }
-                        },
-                    })
-                },
-                /* ── Desktop: per-section toggle ── */
-                "(min-width: 768px)": function () {
-                    // Refresh triggers when section enters viewport (handles layout shifts)
-                    ScrollTrigger.create({
-                        trigger: containerRef.current,
-                        start: "top bottom",
-                        onEnter: () => ScrollTrigger.refresh(),
-                        onEnterBack: () => ScrollTrigger.refresh(),
-                    })
-
-                    const sections = gsap.utils.toArray<HTMLElement>(
-                        ".service-item-desktop",
-                    )
-                    sections.forEach((section, i) => {
-                        ScrollTrigger.create({
-                            trigger: section,
-                            start: "top 50%",
-                            end: "bottom 50%",
-                            invalidateOnRefresh: true,
-                            onToggle: (self) => {
-                                if (self.isActive) setActiveService(i)
-                            },
-                        })
-                    })
-                    setTimeout(() => ScrollTrigger.refresh(), 100)
-                },
+            ScrollTrigger.create({
+                trigger: containerRef.current,
+                start: "top bottom",
+                onEnter: () => ScrollTrigger.refresh(),
+                onEnterBack: () => ScrollTrigger.refresh(),
             })
+
+            const sections = gsap.utils.toArray<HTMLElement>(
+                ".service-item-desktop",
+            )
+            sections.forEach((section, i) => {
+                ScrollTrigger.create({
+                    trigger: section,
+                    start: "top 50%",
+                    end: "bottom 50%",
+                    invalidateOnRefresh: true,
+                    onToggle: (self) => {
+                        if (self.isActive) setActiveService(i)
+                    },
+                })
+            })
+            setTimeout(() => ScrollTrigger.refresh(), 100)
         }, containerRef)
 
         return () => ctx.revert()
@@ -150,156 +134,160 @@ export function WhatWeDo() {
 
     return (
         <section ref={containerRef} className="relative bg-black">
-            {/* ══════════════ Mobile: scroll-driven vertical showcase ══════════════ */}
-            <div className="md:hidden">
-                {/* Tall scroll zone — drives the showcase */}
-                <div
-                    className="mobile-service-scroll relative"
-                    style={{ height: `${services.length * 60}vh` }}
-                >
-                    <div className="sticky top-[68px] flex flex-col overflow-hidden">
-                        {/* ── Header inside sticky ── */}
-                        <div className="pt-6 pb-3 px-6">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="w-5 h-[1px] bg-[#ff5500]" />
-                                <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
-                                    {t("eyebrow")}
-                                </span>
-                            </div>
-                            <h2 className="font-title font-medium text-[clamp(2rem,6vw,3rem)] leading-[0.95] tracking-[-0.04em] text-white">
-                                {t("headline")}
-                                <br />
-                                <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
-                                    {t("headlineAccent")}
-                                </span>
-                            </h2>
-                            <p className="mt-4 text-[14px] text-white/40 leading-relaxed">
-                                {t("subtitle")}
-                            </p>
-                        </div>
-
-                        {/* ── Main viewport: service slides ── */}
-                        <div className="relative h-[420px]">
-                            {/* Background glow */}
-                            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                                <div
-                                    className="absolute top-[28%] left-[15%] w-[280px] h-[280px] rounded-full blur-[110px] opacity-[0.06]"
-                                    style={{
-                                        background:
-                                            "radial-gradient(circle, rgba(255,85,0,0.7), transparent)",
-                                    }}
-                                />
-                            </div>
-
-                            {/* Noise texture */}
-                            <div
-                                className="absolute inset-0 opacity-[0.025] pointer-events-none"
-                                style={NOISE_STYLE}
-                            />
-
-                            {/* Slides — all rendered, only active visible */}
-                            {services.map((service, i) => {
-                                const Icon = SERVICES_META[i]?.icon ?? Code2
-                                const num = String(i + 1).padStart(2, "0")
-                                const isActive = activeMobileSlide === i
-
-                                return (
-                                    <div
-                                        key={i}
-                                        className="absolute inset-0 flex flex-col justify-start px-7 pt-4"
-                                        style={{
-                                            opacity: isActive ? 1 : 0,
-                                            transition:
-                                                "opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
-                                            pointerEvents: isActive
-                                                ? "auto"
-                                                : "none",
-                                        }}
-                                    >
-                                        {/* Ghost number watermark */}
-                                        <span
-                                            className="absolute top-2 right-4 font-title font-medium select-none pointer-events-none leading-none"
-                                            style={{
-                                                fontSize: "9rem",
-                                                color: "rgba(255,85,0,0.025)",
-                                            }}
-                                        >
-                                            {num}
-                                        </span>
-
-                                        {/* Icon badge */}
-                                        <div
-                                            className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5"
-                                            style={{
-                                                background: "rgba(255,85,0,0.08)",
-                                                border: "1px solid rgba(255,85,0,0.15)",
-                                                boxShadow:
-                                                    "0 0 32px rgba(255,85,0,0.06)",
-                                            }}
-                                        >
-                                            <Icon className="w-6 h-6 text-[#ff5500]" />
-                                        </div>
-
-                                        {/* Title */}
-                                        <h3 className="font-title font-medium text-[2.1rem] leading-[1.02] tracking-[-0.035em] text-white mb-4 max-w-[320px]">
-                                            {service.title}
-                                        </h3>
-
-                                        {/* Accent divider */}
-                                        <div className="w-9 h-[2px] bg-[#ff5500]/45 mb-4" />
-
-                                        {/* Description */}
-                                        <p className="text-[15px] text-white/40 leading-[1.75] max-w-[300px]">
-                                            {service.description}
-                                        </p>
-
-                                        {/* Key details */}
-                                        <div className="mt-5 flex flex-col gap-3">
-                                            <div className="flex items-start gap-3">
-                                                <ArrowRight className="w-4 h-4 mt-[3px] text-[#ff5500]/60 flex-shrink-0" />
-                                                <p className="text-[13px] text-white/28 leading-relaxed">
-                                                    {service.solves}
-                                                </p>
-                                            </div>
-                                            <div className="flex items-start gap-3">
-                                                <ArrowRight className="w-4 h-4 mt-[3px] text-[#ff5500]/60 flex-shrink-0" />
-                                                <p className="text-[13px] text-white/28 leading-relaxed">
-                                                    {service.forWhom}
-                                                </p>
-                                            </div>
-                                            <div className="flex items-start gap-3">
-                                                <ArrowRight className="w-4 h-4 mt-[3px] text-[#ff5500]/60 flex-shrink-0" />
-                                                <p className="text-[13px] text-white/28 leading-relaxed">
-                                                    {service.impact}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                )
-                            })}
-                        </div>
-
-                        {/* ── Bottom: morphing dots ── */}
-                        <div className="flex justify-center items-center gap-[6px] pb-6 pt-3 flex-shrink-0">
-                            {services.map((_, i) => (
-                                <div
-                                    key={i}
-                                    className="rounded-full"
-                                    style={{
-                                        width:
-                                            activeMobileSlide === i ? 22 : 6,
-                                        height: 6,
-                                        backgroundColor:
-                                            activeMobileSlide === i
-                                                ? "#ff5500"
-                                                : "rgba(255,255,255,0.10)",
-                                        transition:
-                                            "all 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
-                                    }}
-                                />
-                            ))}
-                        </div>
+            {/* ══════════════ Mobile: horizontal swipe showcase ══════════════ */}
+            <div
+                className="md:hidden"
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+            >
+                {/* ── Header ── */}
+                <div className="pt-6 pb-3 px-6">
+                    <div className="flex items-center gap-3 mb-4">
+                        <div className="w-5 h-[1px] bg-[#ff5500]" />
+                        <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+                            {t("eyebrow")}
+                        </span>
                     </div>
+                    <h2 className="font-title font-medium text-[clamp(2rem,6vw,3rem)] leading-[0.95] tracking-[-0.04em] text-white">
+                        {t("headline")}
+                        <br />
+                        <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                            {t("headlineAccent")}
+                        </span>
+                    </h2>
+                    <p className="mt-4 text-[14px] text-white/40 leading-relaxed">
+                        {t("subtitle")}
+                    </p>
+                </div>
+
+                {/* ── Swipeable service slides ── */}
+                <div className="relative min-h-[460px] overflow-hidden">
+                    {/* Background glow */}
+                    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                        <div
+                            className="absolute top-[28%] left-[15%] w-[280px] h-[280px] rounded-full blur-[110px] opacity-[0.06]"
+                            style={{
+                                background:
+                                    "radial-gradient(circle, rgba(255,85,0,0.7), transparent)",
+                            }}
+                        />
+                    </div>
+
+                    {/* Noise texture */}
+                    <div
+                        className="absolute inset-0 opacity-[0.025] pointer-events-none"
+                        style={NOISE_STYLE}
+                    />
+
+                    {/* Slides — all rendered, only active visible */}
+                    {services.map((service, i) => {
+                        const Icon = SERVICES_META[i]?.icon ?? Code2
+                        const num = String(i + 1).padStart(2, "0")
+                        const isActive = activeMobileSlide === i
+
+                        return (
+                            <div
+                                key={i}
+                                className="absolute inset-0 flex flex-col justify-start px-7 pt-4"
+                                style={{
+                                    opacity: isActive ? 1 : 0,
+                                    transform: isActive
+                                        ? "translateX(0)"
+                                        : i > activeMobileSlide
+                                          ? "translateX(40px)"
+                                          : "translateX(-40px)",
+                                    transition:
+                                        "opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
+                                    pointerEvents: isActive
+                                        ? "auto"
+                                        : "none",
+                                }}
+                            >
+                                {/* Ghost number watermark */}
+                                <span
+                                    className="absolute top-2 right-4 font-title font-medium select-none pointer-events-none leading-none"
+                                    style={{
+                                        fontSize: "9rem",
+                                        color: "rgba(255,85,0,0.025)",
+                                    }}
+                                >
+                                    {num}
+                                </span>
+
+                                {/* Icon badge */}
+                                <div
+                                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5"
+                                    style={{
+                                        background: "rgba(255,85,0,0.08)",
+                                        border: "1px solid rgba(255,85,0,0.15)",
+                                        boxShadow:
+                                            "0 0 32px rgba(255,85,0,0.06)",
+                                    }}
+                                >
+                                    <Icon className="w-6 h-6 text-[#ff5500]" />
+                                </div>
+
+                                {/* Title */}
+                                <h3 className="font-title font-medium text-[2.1rem] leading-[1.02] tracking-[-0.035em] text-white mb-4 max-w-[320px]">
+                                    {service.title}
+                                </h3>
+
+                                {/* Accent divider */}
+                                <div className="w-9 h-[2px] bg-[#ff5500]/45 mb-4" />
+
+                                {/* Description */}
+                                <p className="text-[15px] text-white/40 leading-[1.75] max-w-[300px]">
+                                    {service.description}
+                                </p>
+
+                                {/* Key details */}
+                                <div className="mt-5 flex flex-col gap-3">
+                                    <div className="flex items-start gap-3">
+                                        <ArrowRight className="w-4 h-4 mt-[3px] text-[#ff5500]/60 flex-shrink-0" />
+                                        <p className="text-[13px] text-white/28 leading-relaxed">
+                                            {service.solves}
+                                        </p>
+                                    </div>
+                                    <div className="flex items-start gap-3">
+                                        <ArrowRight className="w-4 h-4 mt-[3px] text-[#ff5500]/60 flex-shrink-0" />
+                                        <p className="text-[13px] text-white/28 leading-relaxed">
+                                            {service.forWhom}
+                                        </p>
+                                    </div>
+                                    <div className="flex items-start gap-3">
+                                        <ArrowRight className="w-4 h-4 mt-[3px] text-[#ff5500]/60 flex-shrink-0" />
+                                        <p className="text-[13px] text-white/28 leading-relaxed">
+                                            {service.impact}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        )
+                    })}
+                </div>
+
+                {/* ── Bottom: morphing dots (tappable) ── */}
+                <div className="flex justify-center items-center gap-[6px] pb-8 pt-3">
+                    {services.map((_, i) => (
+                        <button
+                            key={i}
+                            type="button"
+                            aria-label={`Servicio ${i + 1}`}
+                            className="rounded-full p-0 border-0 bg-transparent"
+                            style={{
+                                width:
+                                    activeMobileSlide === i ? 22 : 6,
+                                height: 6,
+                                backgroundColor:
+                                    activeMobileSlide === i
+                                        ? "#ff5500"
+                                        : "rgba(255,255,255,0.10)",
+                                transition:
+                                    "all 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                            }}
+                            onClick={() => setActiveMobileSlide(i)}
+                        />
+                    ))}
                 </div>
             </div>
 
