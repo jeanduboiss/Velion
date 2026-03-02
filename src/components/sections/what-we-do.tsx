@@ -157,7 +157,7 @@ export function WhatWeDo() {
                                     {t("eyebrow")}
                                 </span>
                             </div>
-                            <h2 className="font-title font-black text-[clamp(2rem,6vw,3rem)] leading-[0.95] tracking-[-0.04em] text-white">
+                            <h2 className="font-title font-medium text-[clamp(2rem,6vw,3rem)] leading-[0.95] tracking-[-0.04em] text-white">
                                 {t("headline")}
                                 <br />
                                 <span className="font-serif italic font-normal text-[#ff5500]">
@@ -209,7 +209,7 @@ export function WhatWeDo() {
                                     >
                                         {/* Ghost number watermark */}
                                         <span
-                                            className="absolute top-2 right-4 font-title font-black select-none pointer-events-none leading-none"
+                                            className="absolute top-2 right-4 font-title font-medium select-none pointer-events-none leading-none"
                                             style={{
                                                 fontSize: "9rem",
                                                 color: "rgba(255,85,0,0.025)",
@@ -232,7 +232,7 @@ export function WhatWeDo() {
                                         </div>
 
                                         {/* Title */}
-                                        <h3 className="font-title font-black text-[2.1rem] leading-[1.02] tracking-[-0.035em] text-white mb-4 max-w-[320px]">
+                                        <h3 className="font-title font-medium text-[2.1rem] leading-[1.02] tracking-[-0.035em] text-white mb-4 max-w-[320px]">
                                             {service.title}
                                         </h3>
 
@@ -315,7 +315,7 @@ export function WhatWeDo() {
 
                         <h2
                             key={activeService}
-                            className="font-title font-black text-[clamp(2.5rem,4vw,4.5rem)] leading-[0.92] tracking-[-0.04em] text-white service-animate-up"
+                            className="font-title font-medium text-[clamp(2.5rem,4vw,4.5rem)] leading-[0.92] tracking-[-0.04em] text-white service-animate-up"
                         >
                             {activeTitle}
                         </h2>
@@ -382,7 +382,7 @@ const DesktopServiceItem = memo(function DesktopServiceItem({
             </span>
 
             <h3
-                className={`font-title font-black text-[clamp(2rem,3.5vw,3.5rem)] leading-[0.95] tracking-[-0.03em] mb-6 transition-all duration-500 ${
+                className={`font-title font-medium text-[clamp(2rem,3.5vw,3.5rem)] leading-[0.95] tracking-[-0.03em] mb-6 transition-all duration-500 ${
                     isActive
                         ? "text-white translate-x-0"
                         : "text-white/25 -translate-x-3"

@@ -104,11 +104,11 @@ export function Empathy() {
                 >
                     <div className="flex items-center gap-3 mb-5">
                         <div className="w-5 h-[1px] bg-[#ff5500]" />
-                        <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
+                        <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
                             Servicios
                         </span>
                     </div>
-                    <h2 className="font-title font-black text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
+                    <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
                         Lo que{" "}
                         <span className="font-serif italic font-normal text-[#ff5500]">
                             construimos
@@ -126,7 +126,7 @@ export function Empathy() {
                         transition={{ duration: 0.7, delay: 0.1 }}
                         className="flex flex-col gap-1"
                     >
-                        <div className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/25 mb-4 flex items-center gap-2">
+                        <div className="text-[10px] font-medium tracking-[0.3em] uppercase text-white/25 mb-4 flex items-center gap-2">
                             <span>Industria</span>
                             <span className="text-[#ff5500]">→</span>
                         </div>
@@ -199,7 +199,7 @@ export function Empathy() {
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                                     <div className="absolute top-3 left-3">
-                                        <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#ff5500] bg-black/50 border border-[#ff5500]/20 px-3 py-1 rounded-full backdrop-blur-sm">
+                                        <span className="text-[10px] font-medium tracking-[0.2em] uppercase text-[#ff5500] bg-black/50 border border-[#ff5500]/20 px-3 py-1 rounded-full backdrop-blur-sm">
                                             {project.category}
                                         </span>
                                     </div>
@@ -207,7 +207,7 @@ export function Empathy() {
                                 {/* Info */}
                                 <div className="p-5 flex items-center justify-between gap-3">
                                     <div>
-                                        <h3 className="text-white font-title font-bold text-lg leading-tight">
+                                        <h3 className="text-white font-title font-medium text-lg leading-tight">
                                             {project.title}
                                         </h3>
                                         <p className="text-white/35 text-sm mt-0.5">{project.description}</p>

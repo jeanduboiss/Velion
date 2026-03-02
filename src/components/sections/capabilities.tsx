@@ -55,12 +55,12 @@ export function Capabilities() {
                     >
                         <div className="flex items-center gap-3 mb-5">
                             <div className="w-5 h-[1px] bg-[#ff5500]" />
-                            <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
+                            <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
                                 {t("eyebrow")}
                             </span>
                         </div>
                         <h2
-                            className="font-title font-black leading-[0.9] tracking-[-0.04em] text-zinc-900"
+                            className="font-title font-medium leading-[0.9] tracking-[-0.04em] text-zinc-900"
                             style={{ fontSize: "clamp(2.5rem, 5vw, 5rem)" }}
                         >
                             {t("title")}
@@ -97,7 +97,7 @@ export function Capabilities() {
                                     className="text-zinc-400 group-hover:text-[#ff5500] transition-colors duration-300"
                                 />
                                 <div className="flex flex-col gap-2">
-                                    <h3 className="font-title font-bold text-zinc-900 text-[1.05rem] tracking-tight">
+                                    <h3 className="font-title font-medium text-zinc-900 text-[1.05rem] tracking-tight">
                                         {service.title}
                                     </h3>
                                     <p className="text-zinc-500 text-sm leading-relaxed">

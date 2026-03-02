@@ -36,7 +36,7 @@ export function Footer() {
 
                     {/* Explorar */}
                     <div>
-                        <h4 className="text-white/25 text-[10px] uppercase tracking-[0.25em] font-bold mb-5">
+                        <h4 className="text-white/25 text-[10px] uppercase tracking-[0.25em] font-medium mb-5">
                             {t("exploreTitle")}
                         </h4>
                         <ul className="space-y-3">
@@ -55,7 +55,7 @@ export function Footer() {
 
                     {/* Conectar */}
                     <div>
-                        <h4 className="text-white/25 text-[10px] uppercase tracking-[0.25em] font-bold mb-5">
+                        <h4 className="text-white/25 text-[10px] uppercase tracking-[0.25em] font-medium mb-5">
                             {t("connectTitle")}
                         </h4>
                         <ul className="space-y-3">
@@ -74,7 +74,7 @@ export function Footer() {
 
                     {/* Legal + CTA */}
                     <div>
-                        <h4 className="text-white/25 text-[10px] uppercase tracking-[0.25em] font-bold mb-5">
+                        <h4 className="text-white/25 text-[10px] uppercase tracking-[0.25em] font-medium mb-5">
                             {t("legalTitle")}
                         </h4>
                         <ul className="space-y-3 mb-10">
@@ -90,7 +90,7 @@ export function Footer() {
                             ))}
                         </ul>
                         <div>
-                            <p className="font-title font-black text-white text-2xl leading-tight tracking-[-0.04em]">
+                            <p className="font-title font-medium text-white text-2xl leading-tight tracking-[-0.04em]">
                                 {t("ctaTitle")}{" "}
                                 <span className="font-serif italic font-normal text-[#ff5500]">
                                     {t("ctaAccent")}

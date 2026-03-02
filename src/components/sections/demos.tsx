@@ -92,7 +92,8 @@ export function Demos() {
         const rafId = requestAnimationFrame(() => {
             const setHeight = () => {
                 const totalScroll = track.scrollWidth - track.parentElement!.offsetWidth
-                section.style.height = `${totalScroll + window.innerHeight}px`
+                const isMobile = window.innerWidth < 768
+                section.style.height = `${totalScroll + (isMobile ? 0 : window.innerHeight)}px`
             }
             setHeight()
 
@@ -163,7 +164,7 @@ export function Demos() {
             ref={sectionRef}
             className="relative"
         >
-            <div className="sticky top-0 h-screen flex items-center overflow-hidden">
+            <div className="sticky top-[50px] md:top-0 h-[82vh] md:h-screen flex items-center overflow-hidden">
                 {/* ── Sidebar: desktop ── */}
                 <aside className="hidden md:flex flex-col flex-shrink-0 w-[240px] lg:w-[300px] xl:w-[340px] pl-10 lg:pl-16 xl:pl-20 gap-0.5">
                     {INDUSTRIES.map((ind) => {
@@ -197,7 +198,7 @@ export function Demos() {
                 </aside>
 
                 {/* ── Sidebar: mobile (horizontal pills) ── */}
-                <div className="md:hidden absolute top-8 left-0 right-0 z-10 px-5 overflow-x-auto scrollbar-none">
+                <div className="md:hidden absolute top-[74px] left-0 right-0 z-10 px-5 overflow-x-auto scrollbar-none">
                     <div className="flex gap-2.5 whitespace-nowrap pb-2">
                         {INDUSTRIES.map((ind) => {
                             const isActive = activeIndustry === ind.id
@@ -223,7 +224,7 @@ export function Demos() {
                 </div>
 
                 {/* ── Horizontal track ── */}
-                <div className="flex-1 overflow-hidden h-full flex items-center">
+                <div className="flex-1 overflow-hidden h-full flex items-start md:items-center pt-[140px] md:pt-0">
                     <div
                         ref={trackRef}
                         className="flex gap-7 pl-10 md:pl-12 pr-[25vw] will-change-transform"
@@ -272,13 +273,13 @@ function DemoCard({ demo, index, cardRef, t }: DemoCardProps) {
                     <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-full border border-[#ff5500]/25 bg-[#ff5500]/10 flex items-center justify-center">
                         {Icon && <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#ff5500]" />}
                     </div>
-                    <span className="text-[10px] lg:text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
+                    <span className="text-[10px] lg:text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
                         {t(`items.${demo.id}.type`)}
                     </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="font-title text-[1.6rem] sm:text-[2rem] lg:text-[2.4rem] font-bold leading-[1.05] text-white">
+                <h3 className="font-title text-[1.6rem] sm:text-[2rem] lg:text-[2.4rem] font-medium leading-[1.05] text-white">
                     {t(`items.${demo.id}.title`)}
                 </h3>
 

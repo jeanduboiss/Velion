@@ -24,7 +24,7 @@ export function Problem() {
     const items = t.raw("items") as Array<{ title: string; description: string }>
 
     return (
-        <section className="relative bg-[#050505] py-24 lg:py-32 overflow-hidden">
+        <section className="relative bg-[#050505] pt-20 pb-24 lg:py-32 overflow-hidden">
             <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-16 lg:gap-24">
 
@@ -43,7 +43,7 @@ export function Problem() {
 
                             {/* Headline */}
                             <FadeUp delay={0.1}>
-                                <h2 className="font-title font-black text-[clamp(2.2rem,4.5vw,4.2rem)] leading-[0.95] tracking-[-0.04em] text-white">
+                                <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.2rem)] leading-[0.95] tracking-[-0.04em] text-white">
                                     {t("headline")}
                                     <br />
                                     <span className="font-serif italic font-normal text-[#ff5500]">
@@ -89,7 +89,7 @@ export function Problem() {
                                             {num}
                                         </span>
                                         <div className="flex-1 min-w-0">
-                                            <h3 className="font-title font-black text-[1.1rem] lg:text-[1.25rem] leading-tight tracking-[-0.02em] text-white mb-2.5">
+                                            <h3 className="font-title font-medium text-[1.1rem] lg:text-[1.25rem] leading-tight tracking-[-0.02em] text-white mb-2.5">
                                                 {item.title}
                                             </h3>
                                             <p className="text-[14px] text-white/35 leading-relaxed">

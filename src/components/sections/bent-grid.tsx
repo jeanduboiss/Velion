@@ -307,7 +307,7 @@ export function Showcase() {
                         className="inline-flex items-center gap-3 px-5 py-2 border border-white/10 bg-white/[0.03] backdrop-blur-md rounded-full shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] mb-8"
                     >
                         <span className="h-1.5 w-1.5 rounded-full bg-[#ff5500] animate-pulse shadow-[0_0_10px_#ff5500]" />
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-white">Ingeniería & Diseño</span>
+                        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-white">Ingeniería & Diseño</span>
                     </motion.div>
 
                     <motion.h2

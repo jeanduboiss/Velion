@@ -37,12 +37,12 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
             <div className="h-px bg-white/[0.06] mb-4" />
             <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full bg-[#ff5500]/10 border border-[#ff5500]/20 flex items-center justify-center flex-shrink-0">
-                    <span className="text-[11px] font-bold text-[#ff5500]/70 tracking-wide">
+                    <span className="text-[11px] font-medium text-[#ff5500]/70 tracking-wide">
                         {initials}
                     </span>
                 </div>
                 <div>
-                    <p className="text-[13px] font-semibold text-white leading-tight">
+                    <p className="text-[13px] font-medium text-white leading-tight">
                         {item.name}
                     </p>
                     <p className="text-[11px] text-white/30 mt-0.5">
@@ -84,7 +84,7 @@ export function Testimonials() {
                             {t("eyebrow")}
                         </span>
                     </div>
-                    <h2 className="font-title font-black text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white mb-8">
+                    <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white mb-8">
                         {t("title")}{" "}
                         <span className="font-serif italic font-normal text-[#ff5500]">
                             {t("titleAccent")}
@@ -105,20 +105,20 @@ export function Testimonials() {
                                         key={item.name}
                                         className="w-10 h-10 rounded-full bg-[#ff5500]/10 border-2 border-black flex items-center justify-center"
                                     >
-                                        <span className="text-[11px] font-bold text-[#ff5500]/70 tracking-wide">
+                                        <span className="text-[11px] font-medium text-[#ff5500]/70 tracking-wide">
                                             {initials}
                                         </span>
                                     </div>
                                 )
                             })}
                             <div className="w-10 h-10 rounded-full bg-[#ff5500]/20 border-2 border-black flex items-center justify-center">
-                                <span className="text-[10px] font-bold text-[#ff5500]">
+                                <span className="text-[10px] font-medium text-[#ff5500]">
                                     +50
                                 </span>
                             </div>
                         </div>
                         <p className="text-[13px] text-white/40">
-                            <span className="text-white/70 font-semibold">50+</span>{" "}
+                            <span className="text-white/70 font-medium">50+</span>{" "}
                             {t("socialProof")}
                         </p>
                     </div>

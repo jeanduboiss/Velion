@@ -194,7 +194,7 @@ export function Navbar() {
                         className="relative z-10 flex items-center gap-3 group"
                     >
                         <HamburgerIcon open={isOpen} />
-                        <span className="text-[15px] font-semibold tracking-[0.04em] text-white/80 group-hover:text-white transition-colors duration-200">
+                        <span className="text-[15px] font-medium tracking-[0.04em] text-white/80 group-hover:text-white transition-colors duration-200">
                             {t("menu")}
                         </span>
                     </button>
@@ -226,7 +226,7 @@ export function Navbar() {
                                         : "bg-white/10 border border-white/[0.08] hover:bg-white/15 hover:border-white/15"
                                 }`}
                             >
-                                <span className="text-[15px] font-semibold text-white/90">{t("login")}</span>
+                                <span className="text-[15px] font-medium text-white/90">{t("login")}</span>
                             </motion.div>
                         </Link>
                         {/* Join — siempre visible */}
@@ -236,7 +236,7 @@ export function Navbar() {
                                 whileTap={{ scale: 0.96 }}
                                 className="h-9 px-4 sm:px-5 rounded-xl flex items-center cursor-pointer bg-[#ff5500] hover:bg-[#e04800] transition-colors duration-300"
                             >
-                                <span className="text-[14px] sm:text-[15px] font-semibold text-white">{t("join")}</span>
+                                <span className="text-[14px] sm:text-[15px] font-medium text-white">{t("join")}</span>
                             </motion.div>
                         </Link>
                     </div>
@@ -264,7 +264,7 @@ export function Navbar() {
                                 className="flex items-center gap-3"
                             >
                                 <HamburgerIcon open={true} />
-                                <span className="text-[15px] font-semibold text-white/70">
+                                <span className="text-[15px] font-medium text-white/70">
                                     {t("menu")}
                                 </span>
                             </button>
@@ -283,7 +283,7 @@ export function Navbar() {
 
                             <Link href={`/${locale}/auth/register`} onClick={closeMenu}>
                                 <div className="h-9 px-4 rounded-xl bg-[#ff5500] flex items-center">
-                                    <span className="text-[14px] font-semibold text-white">{t("join")}</span>
+                                    <span className="text-[14px] font-medium text-white">{t("join")}</span>
                                 </div>
                             </Link>
                         </div>
@@ -300,7 +300,7 @@ export function Navbar() {
                                 }}
                             >
                                 <div className="px-5 pt-4 pb-3">
-                                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/30">
+                                    <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/30">
                                         {t("pagesLabel")}
                                     </span>
                                 </div>
@@ -311,7 +311,7 @@ export function Navbar() {
                                         onClick={closeMenu}
                                         className="flex items-center justify-between px-5 py-[14px] border-t border-white/[0.06] group active:bg-white/[0.03]"
                                     >
-                                        <span className="text-[1.65rem] font-title font-black tracking-[-0.03em] text-white/80 group-hover:text-white transition-colors duration-200 leading-tight">
+                                        <span className="text-[1.65rem] font-title font-medium tracking-[-0.03em] text-white/80 group-hover:text-white transition-colors duration-200 leading-tight">
                                             {t(`mainLinks.${link.key}`)}
                                         </span>
                                         <ArrowUpRight
@@ -331,7 +331,7 @@ export function Navbar() {
                                         onClick={closeMenu}
                                         className="flex items-center justify-between py-[14px] border-b border-white/[0.06] group active:opacity-70"
                                     >
-                                        <span className="text-[1.65rem] font-title font-black tracking-[-0.03em] text-white/38 group-hover:text-white/65 transition-colors duration-200 leading-tight">
+                                        <span className="text-[1.65rem] font-title font-medium tracking-[-0.03em] text-white/38 group-hover:text-white/65 transition-colors duration-200 leading-tight">
                                             {t(`exploreLinks.${link.key}`)}
                                         </span>
                                         <ArrowUpRight
@@ -367,7 +367,7 @@ export function Navbar() {
                         >
                             <Link href={`/${locale}/auth/login`} onClick={closeMenu} className="block">
                                 <div
-                                    className="w-full h-14 rounded-xl flex items-center justify-center text-white text-[15px] font-semibold transition-colors duration-200 active:opacity-80"
+                                    className="w-full h-14 rounded-xl flex items-center justify-center text-white text-[15px] font-medium transition-colors duration-200 active:opacity-80"
                                     style={{
                                         background: "rgba(255,255,255,0.07)",
                                         border: "1px solid rgba(255,255,255,0.10)",
@@ -377,7 +377,7 @@ export function Navbar() {
                                 </div>
                             </Link>
                             <Link href={`/${locale}/auth/register`} onClick={closeMenu} className="block">
-                                <div className="w-full h-14 rounded-xl bg-[#ff5500] hover:bg-[#e04800] active:bg-[#cc4300] transition-colors duration-200 flex items-center justify-center text-white text-[15px] font-semibold">
+                                <div className="w-full h-14 rounded-xl bg-[#ff5500] hover:bg-[#e04800] active:bg-[#cc4300] transition-colors duration-200 flex items-center justify-center text-white text-[15px] font-medium">
                                     {t("join")}
                                 </div>
                             </Link>
@@ -429,7 +429,7 @@ export function Navbar() {
                                 >
                                     {/* Col 1: Páginas */}
                                     <div className="flex flex-col">
-                                        <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/30 mb-5">
+                                        <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/30 mb-5">
                                             {t("pagesLabel")}
                                         </span>
                                         <nav className="flex flex-col">
@@ -445,7 +445,7 @@ export function Navbar() {
                                                         onClick={closeMenu}
                                                         className="group flex items-center justify-between py-4 border-b border-white/[0.07] last:border-0 hover:pl-1.5 transition-all duration-200"
                                                     >
-                                                        <span className="text-[2.2rem] font-title font-black tracking-[-0.03em] text-white/70 group-hover:text-white transition-colors duration-200 leading-tight">
+                                                        <span className="text-[2.2rem] font-title font-medium tracking-[-0.03em] text-white/70 group-hover:text-white transition-colors duration-200 leading-tight">
                                                             {t(`mainLinks.${link.key}`)}
                                                         </span>
                                                         <ArrowUpRight size={18} className="text-white/20 group-hover:text-white/60 transition-colors duration-200 flex-shrink-0" />
@@ -458,7 +458,7 @@ export function Navbar() {
                                     {/* Col 2: Explorar + Social + Language */}
                                     <div className="flex flex-col justify-between">
                                         <div>
-                                            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/30 mb-5 block">
+                                            <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/30 mb-5 block">
                                                 {t("exploreLabel")}
                                             </span>
                                             <nav className="flex flex-col">
@@ -474,7 +474,7 @@ export function Navbar() {
                                                             onClick={closeMenu}
                                                             className="group flex items-center justify-between py-4 border-b border-white/[0.07] last:border-0 hover:pl-1.5 transition-all duration-200"
                                                         >
-                                                            <span className="text-[2.2rem] font-title font-black tracking-[-0.03em] text-white/70 group-hover:text-white transition-colors duration-200 leading-tight">
+                                                            <span className="text-[2.2rem] font-title font-medium tracking-[-0.03em] text-white/70 group-hover:text-white transition-colors duration-200 leading-tight">
                                                                 {t(`exploreLinks.${link.key}`)}
                                                             </span>
                                                             <ArrowUpRight size={18} className="text-white/20 group-hover:text-white/60 transition-colors duration-200 flex-shrink-0" />
@@ -527,11 +527,11 @@ export function Navbar() {
                                         <div>
                                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 mb-5">
                                                 <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                                                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/80">
+                                                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/80">
                                                     {t("availableNow")}
                                                 </span>
                                             </div>
-                                            <h3 className="font-title font-black text-[2.4rem] leading-[1.05] tracking-[-0.04em] text-white mb-3">
+                                            <h3 className="font-title font-medium text-[2.4rem] leading-[1.05] tracking-[-0.04em] text-white mb-3">
                                                 {t("ctaTitle")}{" "}
                                                 <span className="font-serif italic font-normal text-white/60">
                                                     {t("ctaAccent")}
@@ -545,7 +545,7 @@ export function Navbar() {
                                             <motion.div
                                                 whileHover={{ scale: 1.02 }}
                                                 whileTap={{ scale: 0.98 }}
-                                                className="h-12 rounded-xl bg-white flex items-center justify-center text-black text-[14px] font-bold hover:bg-zinc-100 transition-colors duration-200 cursor-pointer"
+                                                className="h-12 rounded-xl bg-white flex items-center justify-center text-black text-[14px] font-medium hover:bg-zinc-100 transition-colors duration-200 cursor-pointer"
                                             >
                                                 {t("ctaButton")}
                                             </motion.div>

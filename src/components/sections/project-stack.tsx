@@ -87,9 +87,11 @@ export function ProjectStack() {
         return items
     }, [centerIdx])
 
+    const currentProject = PROJECTS[centerIdx]
+
     return (
         <section className="relative bg-black py-20 lg:py-28 overflow-hidden content-auto">
-            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 mb-14 lg:mb-20">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 mb-10 lg:mb-20">
                 <motion.div
                     initial={HEADER_INITIAL}
                     whileInView={HEADER_ANIMATE}
@@ -102,7 +104,7 @@ export function ProjectStack() {
                             {t("eyebrow")}
                         </span>
                     </div>
-                    <h2 className="font-title font-black text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
+                    <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
                         {t("title")}{" "}
                         <span className="font-serif italic font-normal text-[#ff5500]">
                             {t("titleAccent")}
@@ -111,9 +113,32 @@ export function ProjectStack() {
                 </motion.div>
             </div>
 
+            {/* ══════════ Mobile: Osmo-style orange card + drag stack ══════════ */}
+            <div className="lg:hidden relative w-full px-5">
+                <div className="relative w-full" style={{ paddingBottom: "100%" }}>
+                    {visible.map(({ project, posIdx }) =>
+                        posIdx === SPREAD ? (
+                            <MobileFrontCard
+                                key={project.id}
+                                project={project}
+                                onSwipeLeft={cycleForward}
+                                onSwipeRight={cycleBackward}
+                            />
+                        ) : (
+                            <MobileBackCard
+                                key={project.id}
+                                project={project}
+                                posIdx={posIdx}
+                            />
+                        ),
+                    )}
+                </div>
+            </div>
+
+            {/* ══════════ Desktop: stacked cards ══════════ */}
             <div
                 ref={stackRef}
-                className="relative w-full px-4 sm:px-8 md:px-16 lg:px-24 mx-auto max-w-[1200px]"
+                className="relative w-full px-4 sm:px-8 md:px-16 lg:px-24 mx-auto max-w-[1200px] hidden lg:block"
                 onMouseMove={handleMouseMove}
                 onMouseEnter={() => setCursorVisible(true)}
                 onMouseLeave={() => setCursorVisible(false)}
@@ -134,7 +159,7 @@ export function ProjectStack() {
                     animate={{ scale: cursorVisible ? 1 : 0, opacity: cursorVisible ? 1 : 0 }}
                     transition={{ duration: 0.2 }}
                 >
-                    <span className="text-white/80 text-[13px] font-bold tracking-[0.1em] uppercase">drag</span>
+                    <span className="text-white/80 text-[13px] font-medium tracking-[0.1em] uppercase">drag</span>
                 </motion.div>
 
                 <div className="relative w-full" style={{ paddingBottom: "60%" }}>
@@ -157,7 +182,6 @@ export function ProjectStack() {
                         ),
                     )}
                 </div>
-
             </div>
         </section>
     )
@@ -276,6 +300,121 @@ const BackCard = memo(function BackCard({
     )
 })
 
+/* ───────────────────────── Mobile Front Card (Osmo orange) ───────────────────────── */
+
+const MobileFrontCard = memo(function MobileFrontCard({
+    project,
+    onSwipeLeft,
+    onSwipeRight,
+}: {
+    project: ProjectItem
+    onSwipeLeft: () => void
+    onSwipeRight: () => void
+}) {
+    const pos = POSITIONS[SPREAD]
+    const dragX = useMotionValue(0)
+    const dragRotate = useTransform(dragX, [-500, 500], [-6, 6])
+
+    const handleDragEnd = useCallback(
+        (_: unknown, info: PanInfo) => {
+            if (Math.abs(info.offset.x) > SWIPE_THRESHOLD) {
+                fmAnimate(dragX, 0, DRAG_SNAP)
+                if (info.offset.x > 0) onSwipeRight()
+                else onSwipeLeft()
+            } else {
+                fmAnimate(dragX, 0, DRAG_RETURN)
+            }
+        },
+        [dragX, onSwipeLeft, onSwipeRight],
+    )
+
+    return (
+        <motion.div
+            className="absolute inset-0 will-change-transform"
+            style={{ zIndex: pos.z }}
+            animate={{ x: pos.x, rotate: pos.rotate, scale: pos.scale }}
+            transition={CARD_SPRING}
+        >
+            <motion.div
+                className="w-full h-full rounded-lg overflow-hidden bg-[#ff5500] flex flex-col cursor-grab active:cursor-grabbing"
+                style={{
+                    x: dragX,
+                    rotate: dragRotate,
+                    boxShadow: "0 30px 60px -20px rgba(0,0,0,0.7)",
+                }}
+                drag="x"
+                dragConstraints={DRAG_CONSTRAINTS}
+                dragElastic={0.25}
+                onDragEnd={handleDragEnd}
+            >
+                {/* Image */}
+                <div className="relative flex-1 mx-2.5 mt-2.5 rounded-md overflow-hidden">
+                    <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover pointer-events-none select-none"
+                        quality={80}
+                        draggable={false}
+                        sizes="(max-width: 768px) 92vw, 600px"
+                        priority
+                    />
+                </div>
+                {/* Title centered */}
+                <div className="px-5 py-4 flex items-center justify-center">
+                    <h3 className="font-title font-normal text-[1.2rem] leading-[1.15] tracking-[-0.01em] text-black/70 text-center">
+                        {project.title}
+                    </h3>
+                </div>
+            </motion.div>
+        </motion.div>
+    )
+})
+
+/* ───────────────────────── Mobile Back Card (Osmo orange) ───────────────────────── */
+
+const MobileBackCard = memo(function MobileBackCard({
+    project,
+    posIdx,
+}: {
+    project: ProjectItem
+    posIdx: number
+}) {
+    const pos = POSITIONS[posIdx]
+
+    return (
+        <motion.div
+            className="absolute inset-0 will-change-transform pointer-events-none"
+            style={{ zIndex: pos.z }}
+            animate={{ x: pos.x, rotate: pos.rotate, scale: pos.scale }}
+            transition={CARD_SPRING}
+        >
+            <div
+                className="w-full h-full rounded-lg overflow-hidden bg-[#ff5500] flex flex-col"
+                style={{ opacity: pos.opacity }}
+            >
+                <div className="relative flex-1 mx-2.5 mt-2.5 rounded-md overflow-hidden">
+                    <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover pointer-events-none select-none"
+                        quality={40}
+                        draggable={false}
+                        sizes="400px"
+                        loading="lazy"
+                    />
+                </div>
+                <div className="px-5 py-4 flex items-center justify-center">
+                    <h3 className="font-title font-normal text-[1.2rem] leading-[1.15] tracking-[-0.01em] text-black/30 text-center">
+                        {project.title}
+                    </h3>
+                </div>
+            </div>
+        </motion.div>
+    )
+})
+
 /* ───────────────────────── Card Footer ───────────────────────── */
 
 const CardFooter = memo(function CardFooter({
@@ -292,7 +431,7 @@ const CardFooter = memo(function CardFooter({
     return (
         <div className="flex items-center justify-between px-2 lg:px-3 pt-3 lg:pt-3.5 pb-0.5">
             <h3
-                className={`font-title font-black text-[1rem] lg:text-[1.2rem] tracking-[-0.02em] truncate ${
+                className={`font-title font-medium text-[1rem] lg:text-[1.2rem] tracking-[-0.02em] truncate ${
                     isFront ? "text-white" : "text-white/40"
                 }`}
             >

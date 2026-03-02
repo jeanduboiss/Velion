@@ -111,7 +111,7 @@ function CodeMotivation({ isVisible }: { isVisible: boolean }) {
                     <span className="h-3 w-3 rounded-full bg-[#ffbd2e] shadow-[0_0_8px_rgba(255,189,46,0.4)]" />
                     <span className="h-3 w-3 rounded-full bg-[#28c840] shadow-[0_0_8px_rgba(40,200,64,0.4)]" />
                 </div>
-                <div className="flex-1 text-center font-mono text-[11px] uppercase tracking-widest text-[#ff5500]/80 font-semibold flex items-center justify-center gap-2">
+                <div className="flex-1 text-center font-mono text-[11px] uppercase tracking-widest text-[#ff5500]/80 font-medium flex items-center justify-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500] animate-pulse shadow-[0_0_10px_#ff5500]" />
                     {t("code.title", { fallback: "vision_script.ts" })}
                 </div>
@@ -185,7 +185,7 @@ export function CredoSection() {
                             >
                                 <div className="inline-flex items-center gap-3 px-4 py-2 bg-gradient-to-r from-white/[0.05] to-transparent border border-white/5 rounded-full shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] mb-8">
                                     <div className="h-1.5 w-1.5 rounded-full bg-[#ff5500] animate-pulse shadow-[0_0_10px_#ff5500]" />
-                                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-[#ff5500]/90">
+                                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-[#ff5500]/90">
                                         {t("eyebrow")}
                                     </span>
                                 </div>

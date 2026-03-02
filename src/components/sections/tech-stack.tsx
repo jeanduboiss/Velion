@@ -8,8 +8,10 @@ const CDN_BASE = "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons"
 const DEVICONS = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons"
 const ICONS_BASE = "/assets/icons"
 
+type TechIcon = { name: string; src: string; color?: string; useImg?: boolean }
+
 // Fila 1 — Código & Desarrollo
-const row1Icons = [
+const row1Icons: TechIcon[] = [
   { name: "HTML5", src: `${DEVICONS}/html5/html5-original.svg`, useImg: true },
   { name: "CSS3", src: `${DEVICONS}/css3/css3-original.svg`, useImg: true },
   { name: "JavaScript", src: `${DEVICONS}/javascript/javascript-original.svg`, useImg: true },
@@ -36,7 +38,7 @@ const row1Icons = [
 ]
 
 // Fila 2 — Marketing & Plataformas
-const row2Icons = [
+const row2Icons: TechIcon[] = [
   { name: "Shopify", src: `${CDN_BASE}/shopify.svg`, color: "#7AB55C" },
   { name: "Stripe", src: `${CDN_BASE}/stripe.svg`, color: "#635BFF" },
   { name: "PayPal", src: `${CDN_BASE}/paypal.svg`, color: "#003087" },
@@ -46,7 +48,7 @@ const row2Icons = [
 ]
 
 // Fila 3 — Diseño Gráfico & Audiovisual
-const row3Icons = [
+const row3Icons: TechIcon[] = [
   { name: "Figma", src: `${DEVICONS}/figma/figma-original.svg`, useImg: true },
   { name: "Photoshop", src: `${DEVICONS}/photoshop/photoshop-original.svg`, useImg: true },
   { name: "Illustrator", src: `${DEVICONS}/illustrator/illustrator-original.svg`, useImg: true },
@@ -124,19 +126,19 @@ export function TechStack() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full py-16 lg:py-20 overflow-x-hidden flex flex-col z-10 bg-black"
+      className="relative w-full py-16 lg:py-20 overflow-x-clip flex flex-col z-10 bg-black"
       aria-labelledby="techstack-heading"
     >
       <div className="z-40 w-full relative mb-8 md:mb-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         <div className="flex items-center gap-3 mb-5">
           <div className="w-5 h-[1px] bg-[#ff5500]" />
-          <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
+          <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
             {t("eyebrow")}
           </span>
         </div>
         <h2
           id="techstack-heading"
-          className="font-title font-black text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white mb-4"
+          className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white mb-4"
         >
           {t("title")}{" "}
           <span className="font-serif italic font-normal text-[#ff5500]">
@@ -149,7 +151,7 @@ export function TechStack() {
       </div>
 
       {/* Banda 1: gradiente oscuro + blur + borde en gradiente */}
-      <div className="relative z-20 w-full flex justify-center -rotate-3 translate-y-8 px-2">
+      <div className="relative z-20 w-full flex justify-center -rotate-3 translate-y-2 md:translate-y-8 w-[calc(100%+4rem)] -ml-8">
         <div
           className="w-full rounded-xl p-[1px]"
           style={{
@@ -158,17 +160,17 @@ export function TechStack() {
           }}
         >
           <div
-            className="w-full py-5 md:py-6 rounded-xl overflow-hidden backdrop-blur-xl"
+            className="w-full py-4 md:py-6 rounded-xl overflow-hidden backdrop-blur-xl"
             style={{
               background: "linear-gradient(180deg, rgba(28,23,30,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(24,20,28,0.82) 100%)",
               boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
             }}
           >
             <div className="overflow-hidden">
-              <div ref={track1} className="flex w-max items-center gap-8 md:gap-14 will-change-transform">
+              <div ref={track1} className="flex w-max items-center gap-6 md:gap-14 will-change-transform">
                 {[...row1Icons, ...row1Icons, ...row1Icons, ...row1Icons].map((icon, i) => (
                   <div key={`row1-${icon.name}-${i}`} className="flex-shrink-0">
-                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} useImg={icon.useImg} />
+                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
                   </div>
                 ))}
               </div>
@@ -178,7 +180,7 @@ export function TechStack() {
       </div>
 
       {/* Banda 2: acento cálido (sin azul), gradiente + blur + borde en gradiente */}
-      <div className="relative z-10 w-full flex justify-center rotate-3 px-2">
+      <div className="relative z-10 w-full flex justify-center rotate-3 w-[calc(100%+4rem)] -ml-8">
         <div
           className="w-full rounded-xl p-[1px]"
           style={{
@@ -187,17 +189,17 @@ export function TechStack() {
           }}
         >
           <div
-            className="w-full py-7 md:py-8 rounded-xl overflow-hidden backdrop-blur-xl"
+            className="w-full py-4 md:py-8 rounded-xl overflow-hidden backdrop-blur-xl"
             style={{
               background: "linear-gradient(180deg, rgba(40,22,18,0.88) 0%, rgba(60,28,20,0.9) 30%, rgba(80,35,22,0.92) 50%, rgba(60,28,20,0.9) 70%, rgba(40,22,18,0.88) 100%)",
               boxShadow: "inset 0 1px 0 0 rgba(255,200,160,0.08), inset 0 -1px 0 0 rgba(0,0,0,0.25)",
             }}
           >
             <div className="overflow-hidden">
-              <div ref={track2} className="flex w-max items-center gap-10 md:gap-18 will-change-transform">
+              <div ref={track2} className="flex w-max items-center gap-6 md:gap-18 will-change-transform">
                 {[...row2Icons, ...row2Icons, ...row2Icons, ...row2Icons].map((icon, i) => (
                   <div key={`row2-${icon.name}-${i}`} className="flex-shrink-0">
-                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-16 md:h-20" useImg={icon.useImg} />
+                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-20" useImg={icon.useImg} />
                   </div>
                 ))}
               </div>
@@ -207,7 +209,7 @@ export function TechStack() {
       </div>
 
       {/* Banda 3: mismo tratamiento que banda 1 */}
-      <div className="relative z-20 w-full flex justify-center -rotate-3 -translate-y-8 px-2">
+      <div className="relative z-20 w-full flex justify-center -rotate-3 -translate-y-2 md:-translate-y-8 w-[calc(100%+4rem)] -ml-8">
         <div
           className="w-full rounded-xl p-[1px]"
           style={{
@@ -216,17 +218,17 @@ export function TechStack() {
           }}
         >
           <div
-            className="w-full py-5 md:py-6 rounded-xl overflow-hidden backdrop-blur-xl"
+            className="w-full py-4 md:py-6 rounded-xl overflow-hidden backdrop-blur-xl"
             style={{
               background: "linear-gradient(180deg, rgba(24,20,28,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(24,20,28,0.82) 100%)",
               boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
             }}
           >
             <div className="overflow-hidden">
-              <div ref={track3} className="flex w-max items-center gap-8 md:gap-14 will-change-transform">
+              <div ref={track3} className="flex w-max items-center gap-6 md:gap-14 will-change-transform">
                 {[...row3Icons, ...row3Icons, ...row3Icons, ...row3Icons].map((icon, i) => (
                   <div key={`row3-${icon.name}-${i}`} className="flex-shrink-0">
-                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} useImg={icon.useImg} />
+                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
                   </div>
                 ))}
               </div>
@@ -234,6 +236,10 @@ export function TechStack() {
           </div>
         </div>
       </div>
+
+      {/* Edge fades */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-24 z-30" style={{ background: "linear-gradient(to right, black, transparent)" }} />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-24 z-30" style={{ background: "linear-gradient(to left, black, transparent)" }} />
     </section>
   )
 }

@@ -51,7 +51,7 @@ export function OurEdge() {
                     >
                         <div className="flex items-center gap-2.5 mb-4">
                             <div className="w-4 h-[1px] bg-[#ff5500]" />
-                            <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
+                            <span className="text-[10px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
                                 {t("eyebrow")}
                             </span>
                         </div>
@@ -62,7 +62,7 @@ export function OurEdge() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, amount: 0 }}
                             transition={{ duration: 0.7, delay: 0.05 }}
-                            className="font-title font-black leading-[0.9] tracking-[-0.04em] text-white"
+                            className="font-title font-medium leading-[0.9] tracking-[-0.04em] text-white"
                             style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}
                         >
                             {t("title")}
@@ -100,7 +100,7 @@ export function OurEdge() {
                                     <Icon size={14} className="text-[#ff5500]" />
                                 </div>
                                 <div className="flex flex-col gap-1.5 flex-1">
-                                    <h3 className="font-title font-bold text-white text-base tracking-tight">
+                                    <h3 className="font-title font-medium text-white text-base tracking-tight">
                                         {item.title}
                                     </h3>
                                     <p className="text-white/40 text-xs leading-relaxed">
@@ -108,7 +108,7 @@ export function OurEdge() {
                                     </p>
                                 </div>
                                 <span
-                                    className={`self-start text-[10px] font-bold tracking-[0.15em] uppercase px-2.5 py-1 rounded-full ${statusClass}`}
+                                    className={`self-start text-[10px] font-medium tracking-[0.15em] uppercase px-2.5 py-1 rounded-full ${statusClass}`}
                                 >
                                     {item.status}
                                 </span>

@@ -41,12 +41,12 @@ export function Hero() {
 
                     {/* Headline */}
                     <h1
-                        className="font-title font-black leading-[0.92] tracking-[-0.04em]"
+                        className="font-title font-medium leading-[0.92] tracking-[-0.04em]"
                         style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
                     >
                         <TypingAnimation
                             as="span"
-                            className="block font-title font-black leading-[0.92] tracking-[-0.04em] text-white"
+                            className="block font-title font-medium leading-[0.92] tracking-[-0.04em] text-white"
                             duration={60}
                             delay={600}
                             showCursor={false}
@@ -56,7 +56,7 @@ export function Hero() {
                         </TypingAnimation>
                         <TypingAnimation
                             as="span"
-                            className="block font-title font-black leading-[0.92] tracking-[-0.04em] text-white"
+                            className="block font-title font-medium leading-[0.92] tracking-[-0.04em] text-white"
                             duration={60}
                             delay={600 + t("headlineLine1").length * 60}
                             showCursor={false}
@@ -66,7 +66,7 @@ export function Hero() {
                         </TypingAnimation>
                         <TypingAnimation
                             as="span"
-                            className="block font-title font-black leading-[0.92] tracking-[-0.04em] font-serif italic font-normal text-white/90"
+                            className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-serif italic font-normal text-white/90"
                             duration={60}
                             delay={600 + (t("headlineLine1").length + t("headlineLine2").length) * 60}
                             showCursor={true}
@@ -80,16 +80,9 @@ export function Hero() {
 
                 {/* Derecha: subheadline + CTAs */}
                 <div className="flex flex-col gap-8 lg:justify-end lg:items-end lg:pb-1">
-                    <HyperText
-                        as="p"
-                        className="text-white/55 text-[15px] leading-relaxed max-w-[340px] lg:text-right font-sans"
-                        duration={1200}
-                        delay={800}
-                        startOnView={false}
-                        animateOnHover={false}
-                    >
+                    <p className="text-white/55 text-[15px] leading-relaxed max-w-[340px] lg:text-right font-sans">
                         {t("subheadline")}
-                    </HyperText>
+                    </p>
 
                     <motion.div
                         initial={{ opacity: 0, y: 14 }}
@@ -101,7 +94,7 @@ export function Hero() {
                             <motion.button
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
-                                className="h-11 px-5 rounded-lg bg-white text-black text-[13px] font-semibold flex items-center gap-2 transition-colors hover:bg-white/90"
+                                className="h-11 px-5 rounded-lg bg-white text-black text-[13px] font-medium flex items-center gap-2 transition-colors hover:bg-white/90"
                             >
                                 {t("ctaPrimary")}
                                 <ArrowUpRight size={14} />
@@ -112,7 +105,7 @@ export function Hero() {
                             <motion.button
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}
-                                className="h-11 px-5 rounded-lg border border-white/25 text-white text-[13px] font-semibold flex items-center gap-2 transition-colors hover:bg-white/10 hover:border-white/40"
+                                className="h-11 px-5 rounded-lg border border-white/25 text-white text-[13px] font-medium flex items-center gap-2 transition-colors hover:bg-white/10 hover:border-white/40"
                                 style={{ background: "rgba(0,0,0,0.2)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
                             >
                                 {t("ctaSecondary")}

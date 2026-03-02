@@ -95,7 +95,7 @@ export function AuthPage({
         <div className="px-8 py-6 flex justify-center">
         <div className="w-full max-w-md">
           <div className={`flex flex-col ${isLogin ? 'gap-6' : 'gap-4'}`}>
-            <h1 className="animate-element animate-delay-100 text-4xl md:text-5xl font-semibold leading-tight font-title">
+            <h1 className="animate-element animate-delay-100 text-4xl md:text-5xl font-medium leading-tight font-title">
               {title ?? <span className="font-light text-white tracking-tighter">{t(titleKey)}</span>}
             </h1>
             <p className="animate-element animate-delay-200 text-zinc-400">
@@ -189,7 +189,7 @@ export function AuthPage({
                         className="mt-0.5 border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                       />
                       <span className="flex flex-col gap-0.5">
-                        <span className="text-sm font-semibold text-white group-hover:text-white/95">
+                        <span className="text-sm font-medium text-white group-hover:text-white/95">
                           {t('acceptTerms')}
                         </span>
                         <span className="text-xs text-zinc-500">
@@ -206,7 +206,7 @@ export function AuthPage({
                           className="mt-0.5 border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                         />
                         <span className="flex flex-col gap-0.5">
-                          <span className="text-sm font-semibold text-white group-hover:text-white/95">
+                          <span className="text-sm font-medium text-white group-hover:text-white/95">
                             {t('enableNotifications')}
                           </span>
                           <span className="text-xs text-zinc-500">
@@ -242,7 +242,7 @@ export function AuthPage({
               <button
                 type="submit"
                 disabled={loading || (!isLogin && !acceptTerms)}
-                className="animate-element animate-delay-600 w-full rounded-2xl bg-gradient-to-r from-brand-accent to-primary py-4 font-semibold text-white shadow-lg shadow-brand-accent/20 hover:shadow-brand-accent/40 hover:brightness-110 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
+                className="animate-element animate-delay-600 w-full rounded-2xl bg-gradient-to-r from-brand-accent to-primary py-4 font-medium text-white shadow-lg shadow-brand-accent/20 hover:shadow-brand-accent/40 hover:brightness-110 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
               >
                 {loading ? t(loadingKey) : t(submitKey)}
               </button>

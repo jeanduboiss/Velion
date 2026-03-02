@@ -39,7 +39,7 @@ export function LanguageSwitcher() {
                 <button
                     key={lang}
                     onClick={() => switchLanguage(lang)}
-                    className="relative flex-1 h-full flex items-center justify-center text-[11px] font-bold tracking-[0.1em] uppercase z-10 rounded-full"
+                    className="relative flex-1 h-full flex items-center justify-center text-[11px] font-medium tracking-[0.1em] uppercase z-10 rounded-full"
                 >
                     <motion.span
                         animate={{

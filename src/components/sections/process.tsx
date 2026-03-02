@@ -1,49 +1,21 @@
 "use client"
 
-import { useState, useRef, useEffect, useMemo } from "react"
+import { useState, useMemo } from "react"
 import { useTranslations } from "next-intl"
 import { motion, AnimatePresence } from "framer-motion"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-
-gsap.registerPlugin(ScrollTrigger)
 
 export function Process() {
     const t = useTranslations("home.process")
     const [activeStep, setActiveStep] = useState<number>(0)
-    const sectionRef = useRef<HTMLElement>(null)
-    const contentRef = useRef<HTMLDivElement>(null)
 
     const steps = useMemo(
         () => t.raw("steps") as Array<{ mainHeading: string; subHeading: string; description: string }>,
         [t]
     )
 
-    useEffect(() => {
-        if (!sectionRef.current || !contentRef.current) return
-        const ctx = gsap.context(() => {
-            gsap.fromTo(
-                contentRef.current,
-                { opacity: 0, y: 30 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.9,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: sectionRef.current,
-                        start: "top 85%",
-                        once: true,
-                    },
-                }
-            )
-        }, sectionRef)
-        return () => ctx.revert()
-    }, [])
 
     return (
         <section
-            ref={sectionRef}
             className="relative overflow-hidden bg-black px-6 py-20 sm:px-8 sm:py-24 md:px-12 md:py-28"
             aria-labelledby="process-heading"
         >
@@ -55,18 +27,18 @@ export function Process() {
                 }}
             />
 
-            <div ref={contentRef} className="container mx-auto max-w-6xl">
+            <div className="container mx-auto max-w-6xl">
                 {/* Header */}
                 <header className="mb-14">
                     <div className="flex items-center gap-3 mb-5">
                         <div className="w-5 h-[1px] bg-[#ff5500]" />
-                        <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-[#ff5500]">
+                        <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
                             {t("eyebrow")}
                         </span>
                     </div>
                     <h2
                         id="process-heading"
-                        className="font-title font-black text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white"
+                        className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white"
                     >
                         {t("titlePrefix")}{" "}
                         <span className="font-serif italic font-normal text-[#ff5500]">
@@ -106,7 +78,7 @@ export function Process() {
                                     {/* Top: number + arrow */}
                                     <div className="flex justify-between items-start">
                                         <span
-                                            className={`font-title text-xl font-black uppercase tracking-tight transition-colors duration-300 ${
+                                            className={`font-title text-xl font-medium uppercase tracking-tight transition-colors duration-300 ${
                                                 isActive ? "text-[#ff5500]" : "text-white/40"
                                             }`}
                                             style={{ letterSpacing: "-0.04em" }}
@@ -137,7 +109,7 @@ export function Process() {
                                     {/* Giant watermark number */}
                                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
                                         <span
-                                            className={`font-title text-[100px] md:text-[150px] font-black text-white/[0.04] leading-none select-none transition-all duration-500 ${
+                                            className={`font-title text-[100px] md:text-[150px] font-medium text-white/[0.04] leading-none select-none transition-all duration-500 ${
                                                 isActive
                                                     ? "opacity-0 scale-90 blur-sm"
                                                     : "opacity-100 scale-100 blur-0"
@@ -160,12 +132,12 @@ export function Process() {
                                                 className="relative z-30"
                                             >
                                                 <h3
-                                                    className="font-title text-lg sm:text-2xl md:text-3xl font-black uppercase text-white leading-none mb-3"
+                                                    className="font-title text-lg sm:text-2xl md:text-3xl font-medium uppercase text-white leading-none mb-3"
                                                     style={{ letterSpacing: "-0.04em" }}
                                                 >
                                                     {step.mainHeading}
                                                 </h3>
-                                                <p className="font-sans text-xs font-semibold tracking-widest uppercase text-[#ff5500]/80 mb-3">
+                                                <p className="font-sans text-xs font-medium tracking-widest uppercase text-[#ff5500]/80 mb-3">
                                                     {step.subHeading}
                                                 </p>
                                                 <p className="font-sans text-[13px] font-light leading-relaxed text-white/50 max-w-md">
