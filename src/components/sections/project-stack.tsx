@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useCallback, useMemo, useRef, memo } from "react"
+import React, { useState, useCallback, useMemo, useRef, useEffect, memo } from "react"
 import {
     motion,
     useMotionValue,
@@ -14,16 +14,19 @@ import { useTranslations } from "next-intl"
 
 /* ───────────────── Project data ───────────────── */
 
-const PROJECTS = [
-    { id: "liga-sports", title: "Liga Deportiva", techCount: 5, image: "https://picsum.photos/seed/velion1/1200/750" },
-    { id: "erp-corporativo", title: "ERP Corporativo", techCount: 4, image: "https://picsum.photos/seed/velion2/1200/750" },
-    { id: "fintech-dashboard", title: "Dashboard Fintech", techCount: 4, image: "https://picsum.photos/seed/velion3/1200/750" },
-    { id: "saas-booking", title: "SaaS Booking", techCount: 5, image: "https://picsum.photos/seed/velion4/1200/750" },
-    { id: "ecommerce-premium", title: "E-commerce Premium", techCount: 4, image: "https://picsum.photos/seed/velion5/1200/750" },
-    { id: "fitness-app", title: "Fitness App", techCount: 4, image: "https://picsum.photos/seed/velion6/1200/750" },
-] as const
+interface ProjectItem {
+    id: string
+    title: string
+    techCount: number
+    image: string
+    video?: string
+}
 
-type ProjectItem = (typeof PROJECTS)[number]
+const PROJECTS: ProjectItem[] = [
+    { id: "victoria-highlanders", title: "Victoria Highlanders", techCount: 5, image: "/projects/victoria-highlanders.jpg", video: "/projects/victoria-highlanders-tour.mp4" },
+    { id: "sweet-franny", title: "Sweet Franny", techCount: 4, image: "/projects/sweetfranny.jpg", video: "/projects/sweetfranny-tour.mp4" },
+    { id: "jabg-portfolio", title: "JABG Portfolio", techCount: 4, image: "/projects/jabg.jpg", video: "/projects/jabg-tour.mp4" },
+]
 
 /* ───────────────── Constants ───────────────── */
 
@@ -69,6 +72,26 @@ const FRONT_SHADOW_STYLE = {
 
 const wrap = (i: number) => ((i % TOTAL) + TOTAL) % TOTAL
 
+/* ───────────────── Hook: section visibility ───────────────── */
+
+function useSectionVisible() {
+    const ref = useRef<HTMLElement>(null)
+    const [visible, setVisible] = useState(false)
+
+    useEffect(() => {
+        const el = ref.current
+        if (!el) return
+        const obs = new IntersectionObserver(
+            ([entry]) => setVisible(entry.isIntersecting),
+            { threshold: 0.1 },
+        )
+        obs.observe(el)
+        return () => obs.disconnect()
+    }, [])
+
+    return { ref, visible }
+}
+
 /* ═══════════════════════════ Main ═══════════════════════════ */
 
 export function ProjectStack() {
@@ -80,6 +103,7 @@ export function ProjectStack() {
     const springX = useSpring(cursorX, { stiffness: 300, damping: 25 })
     const springY = useSpring(cursorY, { stiffness: 300, damping: 25 })
     const stackRef = useRef<HTMLDivElement>(null)
+    const { ref: sectionRef, visible: sectionVisible } = useSectionVisible()
 
     const handleMouseMove = useCallback((e: React.MouseEvent) => {
         const rect = stackRef.current?.getBoundingClientRect()
@@ -106,7 +130,7 @@ export function ProjectStack() {
     }, [centerIdx])
 
     return (
-        <section className="relative bg-black py-20 lg:py-28 overflow-hidden content-auto">
+        <section ref={sectionRef} className="relative bg-black py-20 lg:py-28 overflow-hidden content-auto">
             <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 mb-10 lg:mb-20">
                 <motion.div
                     initial={HEADER_INITIAL}
@@ -129,22 +153,24 @@ export function ProjectStack() {
                 </motion.div>
             </div>
 
-            {/* ══════════ Mobile: Osmo-style orange card + drag stack ══════════ */}
+            {/* ══════════ Mobile: drag stack ══════════ */}
             <div className="lg:hidden relative w-full px-5">
                 <div className="relative w-full" style={MOBILE_STACK_PADDING}>
                     {visible.map(({ project, posIdx }) =>
                         posIdx === SPREAD ? (
                             <MobileFrontCard
-                                key={project.id}
+                                key={`${project.id}-${posIdx}`}
                                 project={project}
                                 onSwipeLeft={cycleForward}
                                 onSwipeRight={cycleBackward}
+                                sectionVisible={sectionVisible}
                             />
                         ) : (
-                            <MobileBackCard
-                                key={project.id}
+                            <BackCard
+                                key={`${project.id}-${posIdx}`}
                                 project={project}
                                 posIdx={posIdx}
+                                mobile
                             />
                         ),
                     )}
@@ -177,14 +203,15 @@ export function ProjectStack() {
                     {visible.map(({ project, posIdx }) =>
                         posIdx === SPREAD ? (
                             <FrontCard
-                                key={project.id}
+                                key={`${project.id}-${posIdx}`}
                                 project={project}
                                 onSwipeLeft={cycleForward}
                                 onSwipeRight={cycleBackward}
+                                sectionVisible={sectionVisible}
                             />
                         ) : (
                             <BackCard
-                                key={project.id}
+                                key={`${project.id}-${posIdx}`}
                                 project={project}
                                 posIdx={posIdx}
                             />
@@ -202,14 +229,27 @@ const FrontCard = memo(function FrontCard({
     project,
     onSwipeLeft,
     onSwipeRight,
+    sectionVisible,
 }: {
     project: ProjectItem
     onSwipeLeft: () => void
     onSwipeRight: () => void
+    sectionVisible: boolean
 }) {
     const pos = POSITIONS[SPREAD]
     const dragX = useMotionValue(0)
     const dragRotate = useTransform(dragX, [-500, 500], [-6, 6])
+    const videoRef = useRef<HTMLVideoElement>(null)
+
+    useEffect(() => {
+        const v = videoRef.current
+        if (!v) return
+        if (sectionVisible) {
+            v.play().catch(() => {})
+        } else {
+            v.pause()
+        }
+    }, [sectionVisible, project.id])
 
     const handleDragEnd = useCallback(
         (_: unknown, info: PanInfo) => {
@@ -232,7 +272,7 @@ const FrontCard = memo(function FrontCard({
             transition={CARD_SPRING}
         >
             <motion.div
-                className="w-full h-full rounded-xl lg:rounded-2xl overflow-hidden bg-[#ff5500] flex flex-col cursor-grab active:cursor-grabbing"
+                className="w-full h-full rounded-xl lg:rounded-2xl overflow-hidden bg-black/60 backdrop-blur-xl border border-white/[0.08] flex flex-col cursor-grab active:cursor-grabbing"
                 style={{
                     x: dragX,
                     rotate: dragRotate,
@@ -244,18 +284,31 @@ const FrontCard = memo(function FrontCard({
                 onDragEnd={handleDragEnd}
             >
                 <div className="relative flex-1 mx-3 mt-3 rounded-lg overflow-hidden">
-                    <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover pointer-events-none select-none"
-                        quality={80}
-                        draggable={false}
-                        sizes="(max-width: 768px) 92vw, 1100px"
-                    />
+                    {project.video ? (
+                        <video
+                            ref={videoRef}
+                            src={project.video}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="auto"
+                            className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+                        />
+                    ) : (
+                        <Image
+                            src={project.image}
+                            alt={project.title}
+                            fill
+                            className="object-cover pointer-events-none select-none"
+                            quality={80}
+                            draggable={false}
+                            sizes="(max-width: 768px) 92vw, 1100px"
+                        />
+                    )}
                 </div>
                 <div className="px-5 py-4 flex items-center justify-center">
-                    <h3 className="font-title font-normal text-[1.2rem] lg:text-[1.4rem] leading-[1.15] tracking-[-0.01em] text-black/70 text-center">
+                    <h3 className="font-title font-normal text-[1.2rem] lg:text-[1.4rem] leading-[1.15] tracking-[-0.01em] text-white/80 text-center">
                         {project.title}
                     </h3>
                 </div>
@@ -264,16 +317,24 @@ const FrontCard = memo(function FrontCard({
     )
 })
 
-/* ───────────────────────── Back Card (no drag, no inner motion) ───────────────────────── */
+/* ───────────────────────── Back Card (no video, image only) ───────────────────────── */
 
 const BackCard = memo(function BackCard({
     project,
     posIdx,
+    mobile,
 }: {
     project: ProjectItem
     posIdx: number
+    mobile?: boolean
 }) {
     const pos = POSITIONS[posIdx]
+    const rounded = mobile ? "rounded-lg" : "rounded-xl lg:rounded-2xl"
+    const innerRound = mobile ? "rounded-md" : "rounded-lg"
+    const mx = mobile ? "mx-2.5 mt-2.5" : "mx-3 mt-3"
+    const titleSize = mobile
+        ? "text-[1.2rem] leading-[1.15]"
+        : "text-[1.2rem] lg:text-[1.4rem] leading-[1.15]"
 
     return (
         <motion.div
@@ -283,10 +344,10 @@ const BackCard = memo(function BackCard({
             transition={CARD_SPRING}
         >
             <div
-                className="w-full h-full rounded-xl lg:rounded-2xl overflow-hidden bg-[#ff5500] flex flex-col"
+                className={`w-full h-full ${rounded} overflow-hidden bg-black/60 backdrop-blur-xl border border-white/[0.08] flex flex-col`}
                 style={{ opacity: pos.opacity }}
             >
-                <div className="relative flex-1 mx-3 mt-3 rounded-lg overflow-hidden">
+                <div className={`relative flex-1 ${mx} ${innerRound} overflow-hidden`}>
                     <Image
                         src={project.image}
                         alt={project.title}
@@ -294,12 +355,12 @@ const BackCard = memo(function BackCard({
                         className="object-cover pointer-events-none select-none"
                         quality={40}
                         draggable={false}
-                        sizes="600px"
+                        sizes={mobile ? "400px" : "600px"}
                         loading="lazy"
                     />
                 </div>
                 <div className="px-5 py-4 flex items-center justify-center">
-                    <h3 className="font-title font-normal text-[1.2rem] lg:text-[1.4rem] leading-[1.15] tracking-[-0.01em] text-black/30 text-center">
+                    <h3 className={`font-title font-normal ${titleSize} tracking-[-0.01em] text-white/30 text-center`}>
                         {project.title}
                     </h3>
                 </div>
@@ -308,20 +369,33 @@ const BackCard = memo(function BackCard({
     )
 })
 
-/* ───────────────────────── Mobile Front Card (Osmo orange) ───────────────────────── */
+/* ───────────────────────── Mobile Front Card ───────────────────────── */
 
 const MobileFrontCard = memo(function MobileFrontCard({
     project,
     onSwipeLeft,
     onSwipeRight,
+    sectionVisible,
 }: {
     project: ProjectItem
     onSwipeLeft: () => void
     onSwipeRight: () => void
+    sectionVisible: boolean
 }) {
     const pos = POSITIONS[SPREAD]
     const dragX = useMotionValue(0)
     const dragRotate = useTransform(dragX, [-500, 500], [-6, 6])
+    const videoRef = useRef<HTMLVideoElement>(null)
+
+    useEffect(() => {
+        const v = videoRef.current
+        if (!v) return
+        if (sectionVisible) {
+            v.play().catch(() => {})
+        } else {
+            v.pause()
+        }
+    }, [sectionVisible, project.id])
 
     const handleDragEnd = useCallback(
         (_: unknown, info: PanInfo) => {
@@ -344,7 +418,7 @@ const MobileFrontCard = memo(function MobileFrontCard({
             transition={CARD_SPRING}
         >
             <motion.div
-                className="w-full h-full rounded-lg overflow-hidden bg-[#ff5500] flex flex-col cursor-grab active:cursor-grabbing"
+                className="w-full h-full rounded-lg overflow-hidden bg-black/60 backdrop-blur-xl border border-white/[0.08] flex flex-col cursor-grab active:cursor-grabbing"
                 style={{
                     x: dragX,
                     rotate: dragRotate,
@@ -355,21 +429,32 @@ const MobileFrontCard = memo(function MobileFrontCard({
                 dragElastic={0.25}
                 onDragEnd={handleDragEnd}
             >
-                {/* Image */}
                 <div className="relative flex-1 mx-2.5 mt-2.5 rounded-md overflow-hidden">
-                    <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover pointer-events-none select-none"
-                        quality={80}
-                        draggable={false}
-                        sizes="(max-width: 768px) 92vw, 600px"
-                    />
+                    {project.video ? (
+                        <video
+                            ref={videoRef}
+                            src={project.video}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="auto"
+                            className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+                        />
+                    ) : (
+                        <Image
+                            src={project.image}
+                            alt={project.title}
+                            fill
+                            className="object-cover pointer-events-none select-none"
+                            quality={80}
+                            draggable={false}
+                            sizes="(max-width: 768px) 92vw, 600px"
+                        />
+                    )}
                 </div>
-                {/* Title centered */}
                 <div className="px-5 py-4 flex items-center justify-center">
-                    <h3 className="font-title font-normal text-[1.2rem] leading-[1.15] tracking-[-0.01em] text-black/70 text-center">
+                    <h3 className="font-title font-normal text-[1.2rem] leading-[1.15] tracking-[-0.01em] text-white/80 text-center">
                         {project.title}
                     </h3>
                 </div>
@@ -377,48 +462,3 @@ const MobileFrontCard = memo(function MobileFrontCard({
         </motion.div>
     )
 })
-
-/* ───────────────────────── Mobile Back Card (Osmo orange) ───────────────────────── */
-
-const MobileBackCard = memo(function MobileBackCard({
-    project,
-    posIdx,
-}: {
-    project: ProjectItem
-    posIdx: number
-}) {
-    const pos = POSITIONS[posIdx]
-
-    return (
-        <motion.div
-            className="absolute inset-0 will-change-transform pointer-events-none"
-            style={{ zIndex: pos.z }}
-            animate={{ x: pos.x, rotate: pos.rotate, scale: pos.scale }}
-            transition={CARD_SPRING}
-        >
-            <div
-                className="w-full h-full rounded-lg overflow-hidden bg-[#ff5500] flex flex-col"
-                style={{ opacity: pos.opacity }}
-            >
-                <div className="relative flex-1 mx-2.5 mt-2.5 rounded-md overflow-hidden">
-                    <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover pointer-events-none select-none"
-                        quality={40}
-                        draggable={false}
-                        sizes="400px"
-                        loading="lazy"
-                    />
-                </div>
-                <div className="px-5 py-4 flex items-center justify-center">
-                    <h3 className="font-title font-normal text-[1.2rem] leading-[1.15] tracking-[-0.01em] text-black/30 text-center">
-                        {project.title}
-                    </h3>
-                </div>
-            </div>
-        </motion.div>
-    )
-})
-

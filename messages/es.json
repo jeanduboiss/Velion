@@ -413,14 +413,14 @@
           ]
         },
         "finanzas": {
-          "type": "FINTECH",
-          "title": "Finanzas 360",
-          "description": "Aplicación fintech para profesionales independientes. Control de ingresos y gastos, proyecciones financieras, facturación electrónica y conexión bancaria automatizada.",
+          "type": "TELECOMUNICACIONES",
+          "title": "InfraNet",
+          "description": "Plataforma de servicios de mantenimiento de infraestructura de telecomunicaciones. Supervisión preventiva y correctiva, monitoreo remoto 24/7 con IA y gestión de proyectos de despliegue.",
           "features": [
-            "Control Gastos",
-            "Proyecciones",
-            "Facturación",
-            "Open Banking"
+            "Mantenimiento",
+            "Monitoreo 24/7",
+            "Despliegue",
+            "Consultoría"
           ]
         },
         "sportclub": {

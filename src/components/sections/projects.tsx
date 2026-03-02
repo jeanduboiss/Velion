@@ -107,16 +107,27 @@ export function Projects() {
                                 else if (swipe > swipeConfidenceThreshold) paginate(-1)
                             }}
                         >
-                            {/* Image */}
+                            {/* Image / Video */}
                             <div className="relative aspect-[3/2] mx-4 mt-4 rounded-2xl overflow-hidden">
-                                <Image
-                                    src={currentProject.image}
-                                    alt={currentProject.title}
-                                    fill
-                                    className="object-cover"
-                                    priority
-                                    quality={90}
-                                />
+                                {currentProject.video ? (
+                                    <video
+                                        src={currentProject.video}
+                                        autoPlay
+                                        loop
+                                        muted
+                                        playsInline
+                                        className="absolute inset-0 w-full h-full object-cover"
+                                    />
+                                ) : (
+                                    <Image
+                                        src={currentProject.image}
+                                        alt={currentProject.title}
+                                        fill
+                                        className="object-cover"
+                                        priority
+                                        quality={90}
+                                    />
+                                )}
                             </div>
 
                             {/* Title + info */}
@@ -261,14 +272,25 @@ export function Projects() {
                                         }}
                                         className="absolute inset-0 cursor-pointer"
                                     >
-                                        <Image
-                                            src={currentProject.image}
-                                            alt={currentProject.title}
-                                            fill
-                                            className="object-cover"
-                                            priority
-                                            quality={90}
-                                        />
+                                        {currentProject.video ? (
+                                            <video
+                                                src={currentProject.video}
+                                                autoPlay
+                                                loop
+                                                muted
+                                                playsInline
+                                                className="absolute inset-0 w-full h-full object-cover"
+                                            />
+                                        ) : (
+                                            <Image
+                                                src={currentProject.image}
+                                                alt={currentProject.title}
+                                                fill
+                                                className="object-cover"
+                                                priority
+                                                quality={90}
+                                            />
+                                        )}
                                         {isHovering && (
                                             <motion.div
                                                 className="absolute pointer-events-none z-50 px-6 py-3 bg-white text-black text-sm font-medium rounded-full shadow-2xl"

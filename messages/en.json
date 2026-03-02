@@ -413,14 +413,14 @@
           ]
         },
         "finanzas": {
-          "type": "FINTECH",
-          "title": "Finance 360",
-          "description": "Fintech application for independent professionals. Income and expense tracking, financial projections, electronic invoicing, and automated banking connection.",
+          "type": "TELECOM",
+          "title": "InfraNet",
+          "description": "Telecom infrastructure maintenance services platform. Preventive and corrective maintenance, 24/7 remote monitoring with AI, and deployment project management.",
           "features": [
-            "Expense Control",
-            "Projections",
-            "Invoicing",
-            "Open Banking"
+            "Maintenance",
+            "24/7 Monitoring",
+            "Deployment",
+            "Consulting"
           ]
         },
         "sportclub": {

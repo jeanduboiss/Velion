@@ -11,6 +11,7 @@ export interface Project {
     description: string
     type: ProjectType
     image: string
+    video?: string
     technologies: string[]
     metrics?: ProjectMetrics
     link?: string

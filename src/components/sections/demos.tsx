@@ -34,6 +34,7 @@ interface Demo {
     id: string
     industry: string
     image: string
+    url?: string
 }
 
 const INDUSTRIES: Industry[] = [
@@ -50,14 +51,14 @@ const INDUSTRIES: Industry[] = [
 ]
 
 const DEMOS: Demo[] = [
-    { id: "restaurante", industry: "salud", image: "/projects/booking-mockup.png" },
+    { id: "finanzas", industry: "profesionales", image: "/projects/infraneet-mockup.png", url: "https://infraneet.netlify.app/" },
     { id: "ecommerce", industry: "saas", image: "/projects/ecommerce-screenshot.png" },
     { id: "ai-analytics", industry: "ia", image: "/projects/erp-screenshot.png" },
     { id: "ecotrack", industry: "sostenibilidad", image: "/projects/realestate-mockup.png" },
     { id: "campus", industry: "educacion", image: "/projects/lms-screenshot.png" },
     { id: "creative", industry: "creativas", image: "/projects/liga-mockup.png" },
     { id: "consultpro", industry: "consultoria", image: "/projects/victoria-highlanders.png" },
-    { id: "finanzas", industry: "profesionales", image: "/projects/fintech-screenshot.png" },
+    { id: "restaurante", industry: "salud", image: "/projects/booking-mockup.png" },
     { id: "sportclub", industry: "deporte", image: "/projects/fitness-screenshot.png" },
 ]
 
@@ -259,10 +260,13 @@ interface DemoCardProps {
 function DemoCard({ demo, index, cardRef, t }: DemoCardProps) {
     const Icon = ICON_MAP[demo.industry]
     const features = t.raw(`items.${demo.id}.features`) as string[]
+    const Wrapper = demo.url ? "a" : "div"
+    const wrapperProps = demo.url ? { href: demo.url, target: "_blank", rel: "noopener noreferrer" } : {}
 
     return (
-        <div
-            ref={cardRef}
+        <Wrapper
+            {...wrapperProps}
+            ref={cardRef as React.Ref<HTMLDivElement & HTMLAnchorElement>}
             className="demo-card-bg flex-shrink-0 w-[calc(100vw-40px)] sm:w-[600px] lg:w-[850px] h-[440px] sm:h-[480px] lg:h-[540px] rounded-3xl border border-[#6b3a14]/25 overflow-hidden flex"
             style={{ contain: "layout paint" }}
         >
@@ -308,12 +312,12 @@ function DemoCard({ demo, index, cardRef, t }: DemoCardProps) {
                         src={demo.image}
                         alt={t(`items.${demo.id}.title`)}
                         fill
-                        className="object-cover"
+                        className="object-contain"
                         sizes="(max-width: 640px) 0px, (max-width: 1024px) 320px, 470px"
                         loading={index < 2 ? "eager" : "lazy"}
                     />
                 </div>
             </div>
-        </div>
+        </Wrapper>
     )
 }
