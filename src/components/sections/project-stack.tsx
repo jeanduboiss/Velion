@@ -11,7 +11,6 @@ import {
 } from "framer-motion"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
-import { ArrowUpRight } from "lucide-react"
 
 /* ───────────────── Project data ───────────────── */
 
@@ -64,16 +63,7 @@ const CURSOR_STYLE = {
 const DESKTOP_STACK_PADDING = { paddingBottom: "60%" } as const
 const MOBILE_STACK_PADDING = { paddingBottom: "100%" } as const
 
-const FRONT_CARD_INNER_STYLE = {
-    border: "1px solid rgba(255,255,255,0.08)",
-    boxShadow: "0 30px 60px -20px rgba(0,0,0,0.7)",
-} as const
-
-const BACK_CARD_BORDER_STYLE = {
-    border: "1px solid rgba(255,255,255,0.04)",
-} as const
-
-const MOBILE_FRONT_SHADOW_STYLE = {
+const FRONT_SHADOW_STYLE = {
     boxShadow: "0 30px 60px -20px rgba(0,0,0,0.7)",
 } as const
 
@@ -104,8 +94,6 @@ export function ProjectStack() {
     const showCursor = useCallback(() => setCursorVisible(true), [])
     const hideCursor = useCallback(() => setCursorVisible(false), [])
 
-    const technologiesLabel = t("technologies")
-
     const visible = useMemo(() => {
         const items: { project: ProjectItem; posIdx: number }[] = []
         for (let offset = -SPREAD; offset <= SPREAD; offset++) {
@@ -116,8 +104,6 @@ export function ProjectStack() {
         }
         return items
     }, [centerIdx])
-
-    const currentProject = PROJECTS[centerIdx]
 
     return (
         <section className="relative bg-black py-20 lg:py-28 overflow-hidden content-auto">
@@ -136,7 +122,7 @@ export function ProjectStack() {
                     </div>
                     <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
                         {t("title")}{" "}
-                        <span className="font-serif italic font-normal text-[#ff5500]">
+                        <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
                             {t("titleAccent")}
                         </span>
                     </h2>
@@ -195,14 +181,12 @@ export function ProjectStack() {
                                 project={project}
                                 onSwipeLeft={cycleForward}
                                 onSwipeRight={cycleBackward}
-                                technologiesLabel={technologiesLabel}
                             />
                         ) : (
                             <BackCard
                                 key={project.id}
                                 project={project}
                                 posIdx={posIdx}
-                                technologiesLabel={technologiesLabel}
                             />
                         ),
                     )}
@@ -218,12 +202,10 @@ const FrontCard = memo(function FrontCard({
     project,
     onSwipeLeft,
     onSwipeRight,
-    technologiesLabel,
 }: {
     project: ProjectItem
     onSwipeLeft: () => void
     onSwipeRight: () => void
-    technologiesLabel: string
 }) {
     const pos = POSITIONS[SPREAD]
     const dragX = useMotionValue(0)
@@ -250,18 +232,18 @@ const FrontCard = memo(function FrontCard({
             transition={CARD_SPRING}
         >
             <motion.div
-                className="w-full h-full rounded-[1.25rem] lg:rounded-[1.75rem] flex flex-col p-5 lg:p-6 demo-card-bg cursor-grab active:cursor-grabbing"
+                className="w-full h-full rounded-xl lg:rounded-2xl overflow-hidden bg-[#ff5500] flex flex-col cursor-grab active:cursor-grabbing"
                 style={{
                     x: dragX,
                     rotate: dragRotate,
-                    ...FRONT_CARD_INNER_STYLE,
+                    ...FRONT_SHADOW_STYLE,
                 }}
                 drag="x"
                 dragConstraints={DRAG_CONSTRAINTS}
                 dragElastic={0.25}
                 onDragEnd={handleDragEnd}
             >
-                <div className="relative flex-1 rounded-xl lg:rounded-2xl overflow-hidden bg-zinc-900">
+                <div className="relative flex-1 mx-3 mt-3 rounded-lg overflow-hidden">
                     <Image
                         src={project.image}
                         alt={project.title}
@@ -272,7 +254,11 @@ const FrontCard = memo(function FrontCard({
                         sizes="(max-width: 768px) 92vw, 1100px"
                     />
                 </div>
-                <CardFooter title={project.title} techCount={project.techCount} isFront technologiesLabel={technologiesLabel} />
+                <div className="px-5 py-4 flex items-center justify-center">
+                    <h3 className="font-title font-normal text-[1.2rem] lg:text-[1.4rem] leading-[1.15] tracking-[-0.01em] text-black/70 text-center">
+                        {project.title}
+                    </h3>
+                </div>
             </motion.div>
         </motion.div>
     )
@@ -283,11 +269,9 @@ const FrontCard = memo(function FrontCard({
 const BackCard = memo(function BackCard({
     project,
     posIdx,
-    technologiesLabel,
 }: {
     project: ProjectItem
     posIdx: number
-    technologiesLabel: string
 }) {
     const pos = POSITIONS[posIdx]
 
@@ -299,13 +283,10 @@ const BackCard = memo(function BackCard({
             transition={CARD_SPRING}
         >
             <div
-                className="w-full h-full rounded-[1.25rem] lg:rounded-[1.75rem] flex flex-col p-5 lg:p-6 demo-card-bg"
-                style={{
-                    opacity: pos.opacity,
-                    ...BACK_CARD_BORDER_STYLE,
-                }}
+                className="w-full h-full rounded-xl lg:rounded-2xl overflow-hidden bg-[#ff5500] flex flex-col"
+                style={{ opacity: pos.opacity }}
             >
-                <div className="relative flex-1 rounded-xl lg:rounded-2xl overflow-hidden bg-zinc-900">
+                <div className="relative flex-1 mx-3 mt-3 rounded-lg overflow-hidden">
                     <Image
                         src={project.image}
                         alt={project.title}
@@ -317,7 +298,11 @@ const BackCard = memo(function BackCard({
                         loading="lazy"
                     />
                 </div>
-                <CardFooter title={project.title} techCount={project.techCount} isFront={false} technologiesLabel={technologiesLabel} />
+                <div className="px-5 py-4 flex items-center justify-center">
+                    <h3 className="font-title font-normal text-[1.2rem] lg:text-[1.4rem] leading-[1.15] tracking-[-0.01em] text-black/30 text-center">
+                        {project.title}
+                    </h3>
+                </div>
             </div>
         </motion.div>
     )
@@ -363,7 +348,7 @@ const MobileFrontCard = memo(function MobileFrontCard({
                 style={{
                     x: dragX,
                     rotate: dragRotate,
-                    ...MOBILE_FRONT_SHADOW_STYLE,
+                    ...FRONT_SHADOW_STYLE,
                 }}
                 drag="x"
                 dragConstraints={DRAG_CONSTRAINTS}
@@ -437,44 +422,3 @@ const MobileBackCard = memo(function MobileBackCard({
     )
 })
 
-/* ───────────────────────── Card Footer ───────────────────────── */
-
-const CardFooter = memo(function CardFooter({
-    title,
-    techCount,
-    isFront,
-    technologiesLabel,
-}: {
-    title: string
-    techCount: number
-    isFront: boolean
-    technologiesLabel: string
-}) {
-    return (
-        <div className="flex items-center justify-between px-2 lg:px-3 pt-3 lg:pt-3.5 pb-0.5">
-            <h3
-                className={`font-title font-medium text-[1rem] lg:text-[1.2rem] tracking-[-0.02em] truncate ${
-                    isFront ? "text-white" : "text-white/40"
-                }`}
-            >
-                {title}
-            </h3>
-            <div className="flex items-center gap-3 flex-shrink-0">
-                <span
-                    className={`text-[10px] lg:text-[11px] font-medium tracking-[0.12em] uppercase hidden sm:block ${
-                        isFront ? "text-white/50" : "text-white/20"
-                    }`}
-                >
-                    {techCount} {technologiesLabel}
-                </span>
-                <div
-                    className={`w-7 h-7 lg:w-8 lg:h-8 rounded-full flex items-center justify-center ${
-                        isFront ? "bg-white/10 text-white/70" : "bg-white/5 text-white/20"
-                    }`}
-                >
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                </div>
-            </div>
-        </div>
-    )
-})

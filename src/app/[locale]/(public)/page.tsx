@@ -17,12 +17,8 @@ export default function HomePage() {
     return (
         <main className="flex flex-col min-h-screen bg-[#050505]">
             <HeroCredoWrapper />
-            <div className="content-auto">
-                <Problem />
-            </div>
-            <div className="content-auto">
-                <WhatWeDo />
-            </div>
+            <Problem />
+            <WhatWeDo />
             <div className="content-auto">
                 <ProjectStack />
             </div>

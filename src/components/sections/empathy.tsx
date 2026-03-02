@@ -110,7 +110,7 @@ export function Empathy() {
                     </div>
                     <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
                         Lo que{" "}
-                        <span className="font-serif italic font-normal text-[#ff5500]">
+                        <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
                             construimos
                         </span>
                     </h2>

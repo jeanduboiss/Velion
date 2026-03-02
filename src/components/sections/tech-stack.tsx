@@ -56,13 +56,11 @@ const row3Icons: TechIcon[] = [
   { name: "Premiere", src: `${DEVICONS}/premierepro/premierepro-original.svg`, useImg: true },
 ]
 
-// Pre-computed arrays: 4x for desktop (smooth infinite scroll), 2x for mobile (less DOM)
-const row1x4 = [...row1Icons, ...row1Icons, ...row1Icons, ...row1Icons]
-const row2x4 = [...row2Icons, ...row2Icons, ...row2Icons, ...row2Icons]
-const row3x4 = [...row3Icons, ...row3Icons, ...row3Icons, ...row3Icons]
-const row1x2 = [...row1Icons, ...row1Icons]
-const row2x2 = [...row2Icons, ...row2Icons]
-const row3x2 = [...row3Icons, ...row3Icons]
+// Pre-computed arrays: enough repetitions so half track > max viewport for seamless loop
+const row1x4 = [...row1Icons, ...row1Icons, ...row1Icons, ...row1Icons] // 23×4=92
+const row1x2 = [...row1Icons, ...row1Icons] // 23×2=46 (mobile)
+const row2x8 = Array(8).fill(row2Icons).flat() // 6×8=48
+const row3x8 = Array(8).fill(row3Icons).flat() // 5×8=40
 
 // Extracted inline style constants
 const BAND1_BORDER_STYLE: React.CSSProperties = {
@@ -92,8 +90,11 @@ const BAND3_INNER_STYLE: React.CSSProperties = {
   boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
 }
 
-const FADE_LEFT_STYLE: React.CSSProperties = { background: "linear-gradient(to right, black, transparent)" }
-const FADE_RIGHT_STYLE: React.CSSProperties = { background: "linear-gradient(to left, black, transparent)" }
+// Edge fade via CSS mask — avoids z-index issues with overlay divs
+const BAND_FADE_MASK: React.CSSProperties = {
+  maskImage: "linear-gradient(to right, transparent, black max(6rem, 10vw), black calc(100% - max(6rem, 10vw)), transparent)",
+  WebkitMaskImage: "linear-gradient(to right, transparent, black max(6rem, 10vw), black calc(100% - max(6rem, 10vw)), transparent)",
+}
 
 interface ColoredIconProps {
   src: string
@@ -121,7 +122,7 @@ const ColoredIcon = React.memo(function ColoredIcon({ src, color, name, size = "
       <img
         src={src}
         alt={name}
-        className={`${size} w-auto`}
+        className={`${size} aspect-square object-contain`}
         loading="lazy"
         decoding="async"
       />
@@ -137,14 +138,22 @@ const ColoredIcon = React.memo(function ColoredIcon({ src, color, name, size = "
   )
 })
 
-function animateTrack(el: HTMLDivElement | null, dir: "left" | "right", dur: number) {
+function animateTrack(el: HTMLDivElement | null, dir: "left" | "right", dur: number, baseCount: number) {
   if (!el) return
+  const children = Array.from(el.children) as HTMLElement[]
+  if (children.length <= baseCount) return
+
+  // Measure exact cycle width: distance from first icon to the (baseCount+1)th icon
+  // This gives pixel-perfect loop alignment regardless of icon sizes or gap values
+  const setPixels = children[baseCount].offsetLeft - children[0].offsetLeft
+  if (setPixels <= 0) return
+
   if (dir === "left") {
-    gsap.set(el, { xPercent: 0 })
-    gsap.to(el, { xPercent: -50, duration: dur, ease: "none", repeat: -1 })
+    gsap.set(el, { x: 0 })
+    gsap.to(el, { x: -setPixels, duration: dur, ease: "none", repeat: -1 })
   } else {
-    gsap.set(el, { xPercent: -50 })
-    gsap.to(el, { xPercent: 0, duration: dur, ease: "none", repeat: -1 })
+    gsap.set(el, { x: -setPixels })
+    gsap.to(el, { x: 0, duration: dur, ease: "none", repeat: -1 })
   }
 }
 
@@ -161,17 +170,17 @@ export function TechStack() {
     setIsMobile(window.matchMedia("(max-width: 767px)").matches)
   }, [])
   const row1 = isMobile ? row1x2 : row1x4
-  const row2 = isMobile ? row2x2 : row2x4
-  const row3 = isMobile ? row3x2 : row3x4
+  const row2 = row2x8
+  const row3 = row3x8
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      animateTrack(track1.current, "left", 110)
-      animateTrack(track2.current, "right", 125)
-      animateTrack(track3.current, "left", 115)
+      animateTrack(track1.current, "left", 110, row1Icons.length)
+      animateTrack(track2.current, "right", 125, row2Icons.length)
+      animateTrack(track3.current, "left", 115, row3Icons.length)
     }, containerRef)
     return () => ctx.revert()
-  }, [])
+  }, [isMobile])
 
   return (
     <section
@@ -191,7 +200,7 @@ export function TechStack() {
           className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white mb-4"
         >
           {t("title")}{" "}
-          <span className="font-serif italic font-normal text-[#ff5500]">
+          <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
             {t("titleAccent")}
           </span>
         </h2>
@@ -201,7 +210,7 @@ export function TechStack() {
       </div>
 
       {/* Banda 1: gradiente oscuro + blur + borde en gradiente */}
-      <div className="relative z-20 flex justify-center -rotate-3 translate-y-2 md:translate-y-8 w-[calc(100%+4rem)] -ml-8">
+      <div className="relative z-20 flex justify-center -rotate-3 -translate-y-2 md:-translate-y-4 w-[calc(100%+4rem)] -ml-8" style={BAND_FADE_MASK}>
         <div
           className="w-full rounded-xl p-[1px]"
           style={BAND1_BORDER_STYLE}
@@ -211,7 +220,7 @@ export function TechStack() {
             style={BAND1_INNER_STYLE}
           >
             <div className="overflow-hidden">
-              <div ref={track1} className="flex w-max items-center gap-6 md:gap-14 will-change-transform">
+              <div ref={track1} className="flex w-max items-center gap-10 md:gap-16 will-change-transform">
                 {row1.map((icon, i) => (
                   <div key={`row1-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
@@ -224,20 +233,20 @@ export function TechStack() {
       </div>
 
       {/* Banda 2: acento cálido (sin azul), gradiente + blur + borde en gradiente */}
-      <div className="relative z-10 flex justify-center rotate-3 w-[calc(100%+4rem)] -ml-8">
+      <div className="relative z-30 flex justify-center rotate-3 w-[calc(100%+4rem)] -ml-8" style={BAND_FADE_MASK}>
         <div
           className="w-full rounded-xl p-[1px]"
           style={BAND2_BORDER_STYLE}
         >
           <div
-            className="w-full py-4 md:py-8 rounded-xl overflow-hidden md:backdrop-blur-xl"
+            className="w-full py-4 md:py-6 rounded-xl overflow-hidden md:backdrop-blur-xl"
             style={BAND2_INNER_STYLE}
           >
             <div className="overflow-hidden">
-              <div ref={track2} className="flex w-max items-center gap-6 md:gap-18 will-change-transform">
+              <div ref={track2} className="flex w-max items-center gap-12 md:gap-24 will-change-transform">
                 {row2.map((icon, i) => (
                   <div key={`row2-${icon.name}-${i}`} className="flex-shrink-0">
-                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-20" useImg={icon.useImg} />
+                    <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
                   </div>
                 ))}
               </div>
@@ -247,7 +256,7 @@ export function TechStack() {
       </div>
 
       {/* Banda 3: mismo tratamiento que banda 1 */}
-      <div className="relative z-20 flex justify-center -rotate-3 -translate-y-2 md:-translate-y-8 w-[calc(100%+4rem)] -ml-8">
+      <div className="relative z-20 flex justify-center -rotate-3 translate-y-2 md:translate-y-4 w-[calc(100%+4rem)] -ml-8" style={BAND_FADE_MASK}>
         <div
           className="w-full rounded-xl p-[1px]"
           style={BAND3_BORDER_STYLE}
@@ -257,7 +266,7 @@ export function TechStack() {
             style={BAND3_INNER_STYLE}
           >
             <div className="overflow-hidden">
-              <div ref={track3} className="flex w-max items-center gap-6 md:gap-14 will-change-transform">
+              <div ref={track3} className="flex w-max items-center gap-10 md:gap-16 will-change-transform">
                 {row3.map((icon, i) => (
                   <div key={`row3-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
@@ -269,9 +278,7 @@ export function TechStack() {
         </div>
       </div>
 
-      {/* Edge fades */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-24 z-30" style={FADE_LEFT_STYLE} />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-24 z-30" style={FADE_RIGHT_STYLE} />
+      {/* Edge fades handled via mask-image on each band */}
     </section>
   )
 }
