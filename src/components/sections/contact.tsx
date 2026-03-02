@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react"
 import { motion, useMotionValue, useSpring, useInView } from "framer-motion"
+import { useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react"
 
@@ -157,6 +158,7 @@ function ContactInfoItem({
 
 /* ─── Main Contact Section ─── */
 export function Contact() {
+    const t = useTranslations("home.contact")
     const sectionRef = useRef<HTMLElement>(null)
     const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
 
@@ -220,7 +222,7 @@ export function Contact() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                         />
                         <span className="text-[11px] font-sans uppercase tracking-[0.3em] text-brand-accent">
-                            Contacto
+                            {t("eyebrow")}
                         </span>
                     </motion.div>
 
@@ -232,7 +234,7 @@ export function Contact() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        Hablemos de{" "}
+                        {t("heading")}{" "}
                         <motion.span
                             className="bg-gradient-to-r from-brand-primary via-brand-accent to-brand-tech-light bg-clip-text text-transparent"
                             initial={{ backgroundPosition: "0% 50%" }}
@@ -240,7 +242,7 @@ export function Contact() {
                             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                             style={{ backgroundSize: "200% 200%" }}
                         >
-                            tu proyecto
+                            {t("headingAccent")}
                         </motion.span>
                     </motion.h2>
 
@@ -251,7 +253,7 @@ export function Contact() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        Transformamos ideas en experiencias digitales excepcionales. Comencemos a construir algo extraordinario juntos.
+                        {t("description")}
                     </motion.p>
                 </div>
 
@@ -261,11 +263,11 @@ export function Contact() {
                     <div className="lg:col-span-3">
                         <form className="space-y-10" onSubmit={(e) => e.preventDefault()}>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                                <AnimatedInput label="Nombre" name="name" required delay={0.1} />
-                                <AnimatedInput label="Email" type="email" name="email" required delay={0.2} />
+                                <AnimatedInput label={t("form.name")} name="name" required delay={0.1} />
+                                <AnimatedInput label={t("form.email")} type="email" name="email" required delay={0.2} />
                             </div>
-                            <AnimatedInput label="Empresa / Organización" name="company" delay={0.3} />
-                            <AnimatedInput label="Cuéntanos sobre tu proyecto..." name="message" isTextarea required delay={0.4} />
+                            <AnimatedInput label={t("form.company")} name="company" delay={0.3} />
+                            <AnimatedInput label={t("form.message")} name="message" isTextarea required delay={0.4} />
 
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
@@ -286,7 +288,7 @@ export function Contact() {
                                         className="absolute inset-0 bg-gradient-to-r from-brand-primary to-brand-accent rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                                     />
                                     <span className="relative z-10 group-hover:text-white transition-colors duration-500">
-                                        Enviar mensaje
+                                        {t("form.submit")}
                                     </span>
                                     <motion.div
                                         className="relative z-10"
@@ -305,22 +307,22 @@ export function Contact() {
                         <div className="space-y-8">
                             <ContactInfoItem
                                 icon={Mail}
-                                label="Email"
+                                label={t("info.email")}
                                 value="hello@velion.dev"
                                 href="mailto:hello@velion.dev"
                                 delay={0.2}
                             />
                             <ContactInfoItem
                                 icon={Phone}
-                                label="Teléfono"
-                                value="+56 9 1234 5678"
+                                label={t("info.phone")}
+                                value={t("info.phoneValue")}
                                 href="tel:+56912345678"
                                 delay={0.3}
                             />
                             <ContactInfoItem
                                 icon={MapPin}
-                                label="Ubicación"
-                                value="Santiago, Chile"
+                                label={t("info.location")}
+                                value={t("info.locationValue")}
                                 delay={0.4}
                             />
                         </div>
@@ -341,13 +343,13 @@ export function Contact() {
                                     transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                                 />
                                 <p className="font-sans text-[13px] text-white/30 leading-relaxed italic">
-                                    &ldquo;Cada gran proyecto comienza con una conversación. La nuestra podría ser el inicio de algo extraordinario.&rdquo;
+                                    &ldquo;{t("quote")}&rdquo;
                                 </p>
                                 <div className="mt-4 flex items-center gap-3">
                                     <div className="h-8 w-8 rounded-full bg-gradient-to-br from-brand-primary to-brand-accent" />
                                     <div>
-                                        <p className="font-sans text-[12px] text-white/50 font-medium">Equipo Velion</p>
-                                        <p className="font-sans text-[11px] text-white/25">Diseño & Desarrollo</p>
+                                        <p className="font-sans text-[12px] text-white/50 font-medium">{t("team")}</p>
+                                        <p className="font-sans text-[11px] text-white/25">{t("teamRole")}</p>
                                     </div>
                                 </div>
                             </div>

@@ -2,6 +2,7 @@
 
 import { forwardRef, useRef } from "react"
 import Image from "next/image"
+import { useTranslations } from "next-intl"
 import { AnimatedBeam } from "@/components/ui/animated-beam"
 import { cn } from "@/lib/utils"
 
@@ -31,6 +32,7 @@ const Circle = forwardRef<
 Circle.displayName = "Circle"
 
 export function IntegrationsBeam() {
+  const t = useTranslations("home.integrations")
   const containerRef = useRef<HTMLDivElement>(null)
   const centerRef = useRef<HTMLDivElement>(null)
 
@@ -46,10 +48,10 @@ export function IntegrationsBeam() {
       <div className="container relative z-10 mx-auto px-4">
         <div className="mb-20 text-center">
           <h2 className="font-title mb-6 text-4xl font-normal tracking-tight text-black md:text-5xl lg:text-7xl" style={{ letterSpacing: "-0.04em" }}>
-            Manejamos todas las integraciones
+            {t("heading")}
           </h2>
           <p className="font-sans mx-auto max-w-xl text-lg font-light text-zinc-600 md:text-xl">
-            Conectamos su ecosistema digital de forma fluida y escalable.
+            {t("description")}
           </p>
         </div>
 

@@ -7,6 +7,7 @@ import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { useState } from "react"
 import { useParams } from "next/navigation"
+import { useTranslations } from "next-intl"
 
 type SignOutAction = (localeOrFormData?: string | FormData) => Promise<void>
 
@@ -20,31 +21,32 @@ export function AdminLayoutClient({
   const [open, setOpen] = useState(false)
   const params = useParams()
   const locale = (params?.locale as string) || "es"
+  const t = useTranslations("admin")
 
   const links = [
     {
-      label: "Dashboard",
+      label: t("sidebar.dashboard"),
       href: `/${locale}/admin`,
       icon: (
         <LayoutDashboard className="text-neutral-700 dark:text-neutral-200 h-5 w-5 flex-shrink-0" />
       ),
     },
     {
-      label: "Usuarios",
+      label: t("sidebar.users"),
       href: `/${locale}/admin/users`,
       icon: (
         <Users className="text-neutral-700 dark:text-neutral-200 h-5 w-5 flex-shrink-0" />
       ),
     },
     {
-      label: "Configuración",
+      label: t("sidebar.settings"),
       href: `/${locale}/admin/settings`,
       icon: (
         <Settings className="text-neutral-700 dark:text-neutral-200 h-5 w-5 flex-shrink-0" />
       ),
     },
     {
-      label: "Volver al sitio",
+      label: t("sidebar.backToSite"),
       href: `/${locale}`,
       icon: (
         <Home className="text-neutral-700 dark:text-neutral-200 h-5 w-5 flex-shrink-0" />
@@ -79,7 +81,7 @@ export function AdminLayoutClient({
                   }}
                   className="text-neutral-700 dark:text-neutral-200 text-sm group-hover/sidebar:translate-x-1 transition duration-150 whitespace-pre inline-block !p-0 !m-0"
                 >
-                  Cerrar Sesión
+                  {t("sidebar.signOut")}
                 </motion.span>
               </button>
             </form>

@@ -71,7 +71,7 @@ export function Projects() {
                     <div className="flex items-center gap-3 mb-5">
                         <div className="w-5 h-[1px] bg-[#ff5500]" />
                         <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
-                            Portafolio
+                            {t("eyebrow")}
                         </span>
                     </div>
                     <motion.h2
@@ -81,9 +81,9 @@ export function Projects() {
                         transition={{ duration: 0.6, delay: 0.1 }}
                         className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white"
                     >
-                        Nuestros{" "}
+                        {t("carouselHeading")}{" "}
                         <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
-                            Proyectos
+                            {t("carouselAccent")}
                         </span>
                     </motion.h2>
                 </div>
@@ -147,7 +147,7 @@ export function Projects() {
                         <button
                             onClick={() => paginate(-1)}
                             className="w-11 h-11 rounded-full border border-zinc-700 flex items-center justify-center text-white hover:bg-white/10 transition-all"
-                            aria-label="Previous project"
+                            aria-label={t("previousProject")}
                         >
                             <ChevronLeft className="w-5 h-5" />
                         </button>
@@ -157,7 +157,7 @@ export function Projects() {
                         <button
                             onClick={() => paginate(1)}
                             className="w-11 h-11 rounded-full border border-zinc-700 flex items-center justify-center text-white hover:bg-white/10 transition-all"
-                            aria-label="Next project"
+                            aria-label={t("nextProject")}
                         >
                             <ChevronRight className="w-5 h-5" />
                         </button>
@@ -214,7 +214,7 @@ export function Projects() {
                                         <div className="flex items-center gap-2 mb-3">
                                             <div className="w-2 h-2 rounded-full bg-[#C8B888]" />
                                             <span className="text-xs text-[#C8B888] uppercase tracking-[0.2em] font-medium">
-                                                {currentProject.category || "DEVELOPMENT"}
+                                                {currentProject.category || t("defaultCategory")}
                                             </span>
                                         </div>
                                         <h3 className="text-5xl lg:text-6xl font-medium text-white leading-tight">
@@ -314,14 +314,14 @@ export function Projects() {
                         <button
                             onClick={() => paginate(-1)}
                             className="w-12 h-12 rounded-full border border-zinc-700 flex items-center justify-center text-white hover:bg-white/10 transition-all hover:border-zinc-500"
-                            aria-label="Previous project"
+                            aria-label={t("previousProject")}
                         >
                             <ChevronLeft className="w-5 h-5" />
                         </button>
                         <button
                             onClick={() => paginate(1)}
                             className="w-12 h-12 rounded-full border border-zinc-700 flex items-center justify-center text-white hover:bg-white/10 transition-all hover:border-zinc-500"
-                            aria-label="Next project"
+                            aria-label={t("nextProject")}
                         >
                             <ChevronRight className="w-5 h-5" />
                         </button>

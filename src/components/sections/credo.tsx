@@ -4,22 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { motion, useScroll, useTransform, useInView } from "framer-motion"
 import { useTranslations } from "next-intl"
 
-const CODE_SNIPPET = `// Velion Codegen v1.0
-const config = { misión: "DOMINAR", límite: null };
-
-function generarMensaje() {
-  const lineas = [
-    "No escribimos código, escribimos destinos.",
-    "Transformamos la entropía digital",
-    "en sistemas que dominan mercados",
-    "y perduran en el tiempo.",
-    "",
-    "🚀 Operaciones a máximo rendimiento."
-  ];
-
-  return lineas.join("\\n");
-}`
-
 /* ─── Syntax Highlighter ─── */
 function renderHighlightedCode(code: string) {
     const lines = code.split("\n")
@@ -62,7 +46,8 @@ function renderHighlightedCode(code: string) {
 /* ─── Code Editor con re-escritura en Entry ─── */
 function CodeMotivation({ isVisible }: { isVisible: boolean }) {
     const t = useTranslations("home.credo")
-    const codeLines = useMemo(() => CODE_SNIPPET.split("\n"), [])
+    const codeSnippet = t("codeSnippet")
+    const codeLines = useMemo(() => codeSnippet.split("\n"), [codeSnippet])
     const [visibleChars, setVisibleChars] = useState(0)
     const [isTyping, setIsTyping] = useState(false)
 
@@ -82,7 +67,7 @@ function CodeMotivation({ isVisible }: { isVisible: boolean }) {
         if (!isTyping) return
         const interval = setInterval(() => {
             setVisibleChars((prev) => {
-                if (prev >= CODE_SNIPPET.length) {
+                if (prev >= codeSnippet.length) {
                     clearInterval(interval)
                     return prev
                 }
@@ -90,9 +75,9 @@ function CodeMotivation({ isVisible }: { isVisible: boolean }) {
             })
         }, 18) // Velocidad de escritura
         return () => clearInterval(interval)
-    }, [isTyping])
+    }, [isTyping, codeSnippet])
 
-    const displayText = isTyping ? CODE_SNIPPET.slice(0, visibleChars || 1) : ""
+    const displayText = isTyping ? codeSnippet.slice(0, visibleChars || 1) : ""
 
     return (
         <motion.div
@@ -135,7 +120,7 @@ function CodeMotivation({ isVisible }: { isVisible: boolean }) {
                         {isTyping ? (
                             <>
                                 {renderHighlightedCode(displayText)}
-                                {visibleChars < CODE_SNIPPET.length && (
+                                {visibleChars < codeSnippet.length && (
                                     <span className="inline-block w-[2px] h-[1em] align-middle bg-[#ff5500] ml-[2px] shadow-[0_0_8px_#ff5500] animate-pulse" />
                                 )}
                             </>
@@ -191,9 +176,9 @@ export function CredoSection() {
                                 </div>
 
                                 <h2 className="font-title text-[clamp(2.5rem,5vw,5rem)] leading-[0.95] tracking-tighter text-white">
-                                    Código de <br />
+                                    {t("heading")}{" "}<br />
                                     <span className="italic font-serif font-light text-white/40 bg-clip-text text-transparent bg-gradient-to-r from-white to-white/30 drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
-                                        honor.
+                                        {t("headingAccent")}
                                     </span>
                                 </h2>
                             </motion.div>
@@ -208,11 +193,11 @@ export function CredoSection() {
                                 <div className="absolute left-0 top-0 w-[2px] h-full bg-gradient-to-b from-[#ff5500] to-transparent" />
 
                                 <p className="font-sans text-xl md:text-2xl text-white/90 leading-tight font-medium tracking-tight pl-8 pt-1">
-                                    Arquitectamos legados digitales que trascienden la pantalla.
+                                    {t("mainText")}
                                 </p>
 
                                 <p className="font-sans text-base md:text-lg text-white/40 leading-relaxed font-light pl-8">
-                                    {t("subtitle")} Construimos infraestructuras maestras para los que exigen dominar su categoría. No dejamos nada al azar.
+                                    {t("supportText")}
                                 </p>
                             </motion.div>
                         </div>

@@ -1,5 +1,10 @@
 "use client"
 
+// NOTE: global-error.tsx renders outside the [locale] layout and has no access
+// to NextIntlClientProvider, so useTranslations cannot be used here.
+// Text is hardcoded as a fallback. If i18n is needed in the future, a manual
+// locale detection + dictionary lookup would be required.
+
 export default function GlobalError({
     error,
     reset,

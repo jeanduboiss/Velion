@@ -196,7 +196,7 @@ export function ProjectStack() {
                     animate={{ scale: cursorVisible ? 1 : 0, opacity: cursorVisible ? 1 : 0 }}
                     transition={{ duration: 0.2 }}
                 >
-                    <span className="text-white/80 text-[13px] font-medium tracking-[0.1em] uppercase">drag</span>
+                    <span className="text-white/80 text-[13px] font-medium tracking-[0.1em] uppercase">{t("dragLabel")}</span>
                 </motion.div>
 
                 <div className="relative w-full" style={DESKTOP_STACK_PADDING}>

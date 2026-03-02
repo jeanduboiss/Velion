@@ -4,6 +4,7 @@ import { useFormState } from "react-dom"
 import { updateProfileWithState } from "@/lib/actions/auth"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { useTranslations, useLocale } from "next-intl"
 
 type Profile = {
   email: string | null
@@ -16,6 +17,8 @@ type Profile = {
 
 export function ProfileForm({ profile }: { profile: Profile }) {
   const [state, formAction] = useFormState(updateProfileWithState, {})
+  const t = useTranslations("profile")
+  const locale = useLocale()
 
   return (
     <div className="border rounded-lg p-6">
@@ -27,13 +30,13 @@ export function ProfileForm({ profile }: { profile: Profile }) {
         )}
         {state?.success && (
           <div className="bg-green-50 text-green-800 px-4 py-3 rounded-md text-sm">
-            Perfil actualizado correctamente
+            {t("form.success")}
           </div>
         )}
 
         <div className="space-y-2">
           <label htmlFor="email" className="text-sm font-medium">
-            Email
+            {t("form.email")}
           </label>
           <Input
             id="email"
@@ -44,63 +47,63 @@ export function ProfileForm({ profile }: { profile: Profile }) {
             className="bg-muted"
           />
           <p className="text-xs text-muted-foreground">
-            El email no se puede cambiar
+            {t("form.emailHint")}
           </p>
         </div>
 
         <div className="space-y-2">
           <label htmlFor="full_name" className="text-sm font-medium">
-            Nombre Completo
+            {t("form.fullName")}
           </label>
           <Input
             id="full_name"
             name="full_name"
             type="text"
             defaultValue={profile.full_name || ""}
-            placeholder="Tu nombre completo"
+            placeholder={t("form.fullNamePlaceholder")}
           />
         </div>
 
         <div className="space-y-2">
           <label htmlFor="bio" className="text-sm font-medium">
-            Biografía
+            {t("form.bio")}
           </label>
           <textarea
             id="bio"
             name="bio"
             rows={4}
             defaultValue={profile.bio || ""}
-            placeholder="Cuéntanos sobre ti..."
+            placeholder={t("form.bioPlaceholder")}
             className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           />
         </div>
 
         <div className="space-y-2">
           <label htmlFor="website" className="text-sm font-medium">
-            Sitio Web
+            {t("form.website")}
           </label>
           <Input
             id="website"
             name="website"
             type="url"
             defaultValue={profile.website || ""}
-            placeholder="https://tusitio.com"
+            placeholder={t("form.websitePlaceholder")}
           />
         </div>
 
         <Button type="submit" className="w-full">
-          Guardar Cambios
+          {t("form.save")}
         </Button>
       </form>
 
       <div className="mt-6 pt-6 border-t">
         <p className="text-sm text-muted-foreground mb-2">
-          Cuenta creada:{" "}
-          {new Date(profile.created_at).toLocaleDateString("es-ES")}
+          {t("form.createdAt")}
+          {new Date(profile.created_at).toLocaleDateString(locale === "es" ? "es-ES" : "en-US")}
         </p>
         <p className="text-sm text-muted-foreground">
-          Última actualización:{" "}
-          {new Date(profile.updated_at).toLocaleDateString("es-ES")}
+          {t("form.updatedAt")}
+          {new Date(profile.updated_at).toLocaleDateString(locale === "es" ? "es-ES" : "en-US")}
         </p>
       </div>
     </div>

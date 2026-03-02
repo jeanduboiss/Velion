@@ -4,6 +4,7 @@ import { updateUserRole } from '@/lib/actions/admin'
 import type { UserRole } from '@/lib/auth/types'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 
 interface UserRoleToggleProps {
   userId: string
@@ -14,6 +15,7 @@ export function UserRoleToggle({ userId, currentRole }: UserRoleToggleProps) {
   const [role, setRole] = useState<UserRole>(currentRole)
   const [loading, setLoading] = useState(false)
   const router = useRouter()
+  const t = useTranslations("admin")
 
   async function handleRoleChange(newRole: UserRole) {
     if (newRole === role) return
@@ -26,7 +28,7 @@ export function UserRoleToggle({ userId, currentRole }: UserRoleToggleProps) {
       setRole(newRole)
       router.refresh()
     } else {
-      alert(result.error || 'Error al cambiar el rol')
+      alert(result.error || t("roleToggle.error"))
     }
 
     setLoading(false)
@@ -43,7 +45,7 @@ export function UserRoleToggle({ userId, currentRole }: UserRoleToggleProps) {
             : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400'
         } ${loading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
       >
-        User
+        {t("roleToggle.user")}
       </button>
       <button
         onClick={() => handleRoleChange('admin')}
@@ -54,7 +56,7 @@ export function UserRoleToggle({ userId, currentRole }: UserRoleToggleProps) {
             : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400'
         } ${loading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
       >
-        Admin
+        {t("roleToggle.admin")}
       </button>
     </div>
   )

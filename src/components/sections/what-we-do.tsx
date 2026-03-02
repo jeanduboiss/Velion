@@ -320,7 +320,7 @@ export function WhatWeDo() {
                         <button
                             key={i}
                             type="button"
-                            aria-label={`Servicio ${i + 1}`}
+                            aria-label={t("serviceAriaLabel", { number: i + 1 })}
                             className="rounded-full p-0 border-0 bg-transparent"
                             style={{
                                 width:

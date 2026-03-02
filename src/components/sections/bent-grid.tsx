@@ -3,6 +3,7 @@
 import React, { useState } from "react"
 import { motion } from "framer-motion"
 import { ArrowRight, Code2, LineChart, Sparkles, Layers } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 /* ─── Premium Noise Filter ─── */
 const NoiseFilter = () => (
@@ -170,6 +171,7 @@ function RadarChart() {
 
 /* ─── 4. Branding e Identidad: Fluid Organic Orbs ─── */
 function OrganicBlobs() {
+    const t = useTranslations("home.showcase")
     return (
         <div className="w-full h-full relative overflow-hidden flex items-center justify-center group/blobs bg-[#020202]">
             {/* CSS Filter for Gooey Effect */}
@@ -220,7 +222,7 @@ function OrganicBlobs() {
             {/* Branding Text Overlay */}
             <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center opacity-0 group-hover/blobs:opacity-100 transition-opacity duration-700">
                 <div className="border border-white/20 px-6 py-2 rounded-full backdrop-blur-md bg-white/5 shadow-2xl">
-                    <span className="text-white text-[10px] font-mono tracking-[0.3em] uppercase">Identity System</span>
+                    <span className="text-white text-[10px] font-mono tracking-[0.3em] uppercase">{t("identitySystem")}</span>
                 </div>
             </div>
         </div>
@@ -290,6 +292,7 @@ function PremiumBento({ title, subtitle, icon: Icon, delay, className = "", chil
 
 /* ─── Main Section Wrapper: Soluciones Core Rediseñada ─── */
 export function Showcase() {
+    const t = useTranslations("home.showcase")
     return (
         <section
             className="relative bg-transparent text-white pt-24 pb-32 lg:pt-32 lg:pb-48 overflow-hidden"
@@ -307,7 +310,7 @@ export function Showcase() {
                         className="inline-flex items-center gap-3 px-5 py-2 border border-white/10 bg-white/[0.03] backdrop-blur-md rounded-full shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] mb-8"
                     >
                         <span className="h-1.5 w-1.5 rounded-full bg-[#ff5500] animate-pulse shadow-[0_0_10px_#ff5500]" />
-                        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-white">Ingeniería & Diseño</span>
+                        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-white">{t("eyebrow")}</span>
                     </motion.div>
 
                     <motion.h2
@@ -317,8 +320,8 @@ export function Showcase() {
                         transition={{ delay: 0.1, duration: 1, ease: "easeOut" }}
                         className="text-[clamp(3.5rem,8vw,7rem)] font-title tracking-tighter leading-[0.9] mb-8 drop-shadow-2xl"
                     >
-                        Ecosistema <br />
-                        <span className="italic font-serif font-light text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#ffaa00] to-white pb-2 block">Core.</span>
+                        {t("heading")} <br />
+                        <span className="italic font-serif font-light text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#ffaa00] to-white pb-2 block">{t("headingAccent")}</span>
                     </motion.h2>
 
                     <motion.p
@@ -328,7 +331,7 @@ export function Showcase() {
                         transition={{ delay: 0.2, duration: 1 }}
                         className="max-w-3xl mx-auto text-white/50 font-light text-xl lg:text-2xl leading-relaxed"
                     >
-                        Desarrollamos armas digitales. Un arsenal asimétrico de código impecable, interfaces inmersivas y arquitecturas diseñadas para la dominancia absoluta en el mercado.
+                        {t("description")}
                     </motion.p>
                 </div>
 
@@ -339,8 +342,8 @@ export function Showcase() {
                     <PremiumBento
                         delay={0.1}
                         className="md:col-span-12 lg:col-span-7"
-                        title="Desarrollo Backend & Frontend"
-                        subtitle="Arquitecturas ultra-escalables, performance cero-latencia y sistemas robustos a prueba de balas desarrollados a medida."
+                        title={t("cards.development.title")}
+                        subtitle={t("cards.development.subtitle")}
                         icon={Code2}
                     >
                         <DevNodes />
@@ -350,8 +353,8 @@ export function Showcase() {
                     <PremiumBento
                         delay={0.2}
                         className="md:col-span-12 lg:col-span-5"
-                        title="Diseño de Experiencia UI/UX"
-                        subtitle="Interfaces de lujo y retentivas que hackean mediante la psicología neuronal la forma en la que el usuario percibe tu sitio."
+                        title={t("cards.design.title")}
+                        subtitle={t("cards.design.subtitle")}
                         icon={Layers}
                     >
                         <IsometricUI />
@@ -361,8 +364,8 @@ export function Showcase() {
                     <PremiumBento
                         delay={0.3}
                         className="md:col-span-12 lg:col-span-5"
-                        title="Marketing de Datos"
-                        subtitle="Estrategias de adquisición quirúrgicas propulsadas y calculadas por inteligencia y volumen."
+                        title={t("cards.marketing.title")}
+                        subtitle={t("cards.marketing.subtitle")}
                         icon={LineChart}
                     >
                         <RadarChart />
@@ -372,8 +375,8 @@ export function Showcase() {
                     <PremiumBento
                         delay={0.4}
                         className="md:col-span-12 lg:col-span-7"
-                        title="Identidad y Branding"
-                        subtitle="Creamos ecosistemas de marca fluidos, memorables y con un estatus visual inalcanzable, asimétrico y dominante."
+                        title={t("cards.branding.title")}
+                        subtitle={t("cards.branding.subtitle")}
                         icon={Sparkles}
                     >
                         <OrganicBlobs />
