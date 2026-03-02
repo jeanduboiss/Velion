@@ -191,7 +191,7 @@ export function Navbar() {
 
                     {/* Pill background — hidden when open */}
                     {!isOpen && (
-                        <div className="absolute inset-0 bg-[#111111] border border-white/[0.08] rounded-2xl md:backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]" />
+                        <div className="absolute inset-0 bg-white/[0.06] backdrop-blur-xl border border-white/[0.1] rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]" />
                     )}
 
                     {/* Hamburger */}
@@ -251,24 +251,38 @@ export function Navbar() {
                 </div>
             </header>
 
-            {/* ── Mobile overlay — full screen, sm:hidden ── */}
+            {/* ── Mobile backdrop ── */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        className="fixed top-0 left-0 right-0 z-[60] sm:hidden flex flex-col"
+                        className="fixed inset-0 z-[59] bg-black/50 sm:hidden"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0, transition: { duration: 0.25 } }}
+                        transition={{ duration: 0.3 }}
+                        onClick={closeMenu}
+                    />
+                )}
+            </AnimatePresence>
+
+            {/* ── Mobile panel — pill expansion ── */}
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        className="fixed z-[60] sm:hidden flex flex-col overflow-hidden"
                         style={{
-                            height: "100dvh",
+                            top: 20,
+                            left: "4%",
+                            right: "4%",
                             background: "linear-gradient(145deg, #e04500 0%, #a82800 40%, #3a0e00 80%, #1a0500 100%)",
-                            overscrollBehavior: "none",
-                            touchAction: "none",
                         }}
-                        initial={{ opacity: 0, y: -32 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -24, transition: { duration: 0.38, ease: [0.4, 0, 0.6, 1] } }}
-                        transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                        initial={{ height: PILL_H, borderRadius: 16, opacity: 0.6 }}
+                        animate={{ height: "auto", borderRadius: 24, opacity: 1 }}
+                        exit={{ height: PILL_H, borderRadius: 16, opacity: 0, transition: { duration: 0.35, ease: [0.4, 0, 0.6, 1] } }}
+                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        {/* Top bar — mirrors the header pill */}
-                        <div className="relative flex items-center justify-between px-5 h-[60px] flex-shrink-0">
+                        {/* Top bar */}
+                        <div className="relative flex items-center justify-between px-5 h-[56px] flex-shrink-0 mx-2 mt-2 rounded-2xl bg-white/[0.08] backdrop-blur-xl border border-white/[0.08]">
                             <button
                                 onClick={closeMenu}
                                 aria-label={t("closeMenu")}
@@ -299,9 +313,14 @@ export function Navbar() {
                             </Link>
                         </div>
 
-                        {/* Scrollable main content */}
-                        <div className="flex-1 overflow-hidden px-5 py-3 flex flex-col gap-3">
-
+                        {/* Content */}
+                        <motion.div
+                            className="px-5 pb-2 flex flex-col gap-3"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                            transition={{ delay: 0.2, duration: 0.3 }}
+                        >
                             {/* Páginas — card */}
                             <div
                                 className="rounded-2xl overflow-hidden"
@@ -333,7 +352,7 @@ export function Navbar() {
                                 ))}
                             </div>
 
-                            {/* Explorar — standalone con dividers */}
+                            {/* Explorar */}
                             <div className="flex flex-col border-t border-white/[0.06]">
                                 {exploreLinkKeys.map((link) => (
                                     <Link
@@ -354,7 +373,7 @@ export function Navbar() {
                             </div>
 
                             {/* Social + Language */}
-                            <div className="flex items-center justify-between pt-0 pb-1">
+                            <div className="flex items-center justify-between">
                                 <div className="flex gap-4">
                                     {socialLinks.map((s) => (
                                         <a
@@ -369,30 +388,27 @@ export function Navbar() {
                                 </div>
                                 <LanguageSwitcher />
                             </div>
-                        </div>
 
-                        {/* Bottom CTAs */}
-                        <div
-                            className="px-5 pt-3 pb-7 flex flex-col gap-2.5 flex-shrink-0"
-                            style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
-                        >
-                            <Link href={`/${locale}/auth/login`} onClick={closeMenu} className="block">
-                                <div
-                                    className="w-full h-11 rounded-xl flex items-center justify-center text-white text-[14px] font-medium transition-colors duration-200 active:opacity-80"
-                                    style={{
-                                        background: "rgba(255,255,255,0.07)",
-                                        border: "1px solid rgba(255,255,255,0.10)",
-                                    }}
-                                >
-                                    {t("login")}
-                                </div>
-                            </Link>
-                            <Link href={`/${locale}/auth/register`} onClick={closeMenu} className="block">
-                                <div className="w-full h-11 rounded-xl bg-[#ff5500] hover:bg-[#e04800] active:bg-[#cc4300] transition-colors duration-200 flex items-center justify-center text-white text-[14px] font-medium">
-                                    {t("join")}
-                                </div>
-                            </Link>
-                        </div>
+                            {/* CTAs */}
+                            <div className="flex flex-col gap-2 pt-1 pb-2" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                                <Link href={`/${locale}/auth/login`} onClick={closeMenu} className="block">
+                                    <div
+                                        className="w-full h-11 rounded-xl flex items-center justify-center text-white text-[14px] font-medium transition-colors duration-200 active:opacity-80"
+                                        style={{
+                                            background: "rgba(255,255,255,0.07)",
+                                            border: "1px solid rgba(255,255,255,0.10)",
+                                        }}
+                                    >
+                                        {t("login")}
+                                    </div>
+                                </Link>
+                                <Link href={`/${locale}/auth/register`} onClick={closeMenu} className="block">
+                                    <div className="w-full h-11 rounded-xl bg-[#ff5500] hover:bg-[#e04800] active:bg-[#cc4300] transition-colors duration-200 flex items-center justify-center text-white text-[14px] font-medium">
+                                        {t("join")}
+                                    </div>
+                                </Link>
+                            </div>
+                        </motion.div>
                     </motion.div>
                 )}
             </AnimatePresence>
