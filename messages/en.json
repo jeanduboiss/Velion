@@ -1,491 +1,537 @@
 {
-    "Navbar": {
+  "Navbar": {
+    "services": "Services",
+    "works": "Works",
+    "reviews": "About Us",
+    "bookCall": "Book a call"
+  },
+  "Hero": {
+    "title": "High-Performance Digital Authority Engineering.",
+    "subtext": "We build scalable architectures and mission-critical software. Elevating your vision with elite engineering, eliminating technical debt from the first commit.",
+    "startProject": "Start Project",
+    "explorePortfolio": "Explore Portfolio"
+  },
+  "Services": {
+    "title": "Core Solutions",
+    "subtitle": "High-fidelity design and development for brand-defining digital products.",
+    "item_product_design_title": "Product Design",
+    "item_product_design_description": "We create interfaces that don't just look good, but solve complex problems. UX based on data and user psychology.",
+    "item_systems_title": "Design Systems",
+    "item_systems_description": "Total visual scalability. We build atomic component libraries that ensure consistency and speed of development.",
+    "item_frontend_title": "Frontend Engineering",
+    "item_frontend_description": "High-performance implementations with Next.js and fluid animations that captivate your users in every interaction.",
+    "item_backend_title": "Architecture & Cloud",
+    "item_backend_description": "Robust and scalable infrastructure designed to handle millions of requests with minimal latency."
+  },
+  "Projects": {
+    "title": "Featured",
+    "titleAccent": "Projects",
+    "subtitle": "Software solutions that transform businesses. Every project is a story of elite engineering.",
+    "headingGray": "How",
+    "headingWhite": "we helped",
+    "headingWhite2": "other succeed",
+    "seeAllProjects": "See all projects",
+    "viewProject": "View Project",
+    "eyebrow": "Portfolio",
+    "dragHint": "Drag to explore",
+    "technologies": "technologies"
+  },
+  "metadata": {
+    "title": "Velion Studio",
+    "description": "We build high-performance software that drives real growth. SaaS platforms, apps and scalable systems."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "digital product studio",
+      "headlineLine1": "software that",
+      "headlineLine2": "drives",
+      "headlineLine3": "real growth",
+      "subheadline": "We're not a traditional agency. We build SaaS platforms, apps and scalable systems that deliver metrics and measurable results from the first sprint.",
+      "ctaPrimary": "view demos",
+      "ctaSecondary": "book a consultation"
+    },
+    "navbar": {
+      "menu": "Menu",
+      "login": "Log in",
+      "join": "Join",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "pagesLabel": "Pages",
+      "exploreLabel": "Explore",
+      "availableNow": "Available now",
+      "ctaTitle": "Let's talk about your",
+      "ctaAccent": "project",
+      "ctaSubtitle": "We start with a free introductory session.",
+      "ctaButton": "Start project →",
+      "mainLinks": {
+        "about": "About Us",
         "services": "Services",
-        "works": "Works",
-        "reviews": "About Us",
-        "bookCall": "Book a call"
+        "projects": "Projects",
+        "process": "Process"
+      },
+      "exploreLinks": {
+        "portfolio": "Portfolio",
+        "blog": "Blog",
+        "contact": "Contact"
+      }
     },
-    "Hero": {
-        "title": "High-Performance Digital Authority Engineering.",
-        "subtext": "We build scalable architectures and mission-critical software. Elevating your vision with elite engineering, eliminating technical debt from the first commit.",
-        "startProject": "Start Project",
-        "explorePortfolio": "Explore Portfolio"
+    "footer": {
+      "description": "We create digital experiences that distinguish brands.",
+      "exploreTitle": "Explore",
+      "exploreLinks": {
+        "about": "About Us",
+        "services": "Services",
+        "projects": "Projects",
+        "process": "Process"
+      },
+      "connectTitle": "Connect",
+      "legalTitle": "Legal",
+      "legalLinks": {
+        "privacy": "Privacy",
+        "terms": "Terms"
+      },
+      "ctaTitle": "Shall we work",
+      "ctaAccent": "together?",
+      "ctaButton": "Start project →",
+      "copyright": "Velion Agency. All rights reserved.",
+      "madeIn": "Designed and developed in Chile."
     },
-    "Services": {
-        "title": "Core Solutions",
-        "subtitle": "High-fidelity design and development for brand-defining digital products.",
-        "item_product_design_title": "Product Design",
-        "item_product_design_description": "We create interfaces that don't just look good, but solve complex problems. UX based on data and user psychology.",
-        "item_systems_title": "Design Systems",
-        "item_systems_description": "Total visual scalability. We build atomic component libraries that ensure consistency and speed of development.",
-        "item_frontend_title": "Frontend Engineering",
-        "item_frontend_description": "High-performance implementations with Next.js and fluid animations that captivate your users in every interaction.",
-        "item_backend_title": "Architecture & Cloud",
-        "item_backend_description": "Robust and scalable infrastructure designed to handle millions of requests with minimal latency."
-    },
-    "Projects": {
-        "title": "Featured",
-        "titleAccent": "Projects",
-        "subtitle": "Software solutions that transform businesses. Every project is a story of elite engineering.",
-        "headingGray": "How",
-        "headingWhite": "we helped",
-        "headingWhite2": "other succeed",
-        "seeAllProjects": "See all projects",
-        "viewProject": "View Project",
-        "eyebrow": "Portfolio",
-        "dragHint": "Drag to explore",
-        "technologies": "technologies"
-    },
-    "metadata": {
-        "title": "Velion Studio",
-        "description": "We build high-performance software that drives real growth. SaaS platforms, apps and scalable systems."
-    },
-    "home": {
-        "hero": {
-            "eyebrow": "digital product studio",
-            "headlineLine1": "software that",
-            "headlineLine2": "drives",
-            "headlineLine3": "real growth",
-            "subheadline": "We're not a traditional agency. We build SaaS platforms, apps and scalable systems that deliver metrics and measurable results from the first sprint.",
-            "ctaPrimary": "view demos",
-            "ctaSecondary": "book a consultation"
+    "whatWeDo": {
+      "eyebrow": "WHAT WE DO",
+      "headline": "We build what",
+      "headlineAccent": "others can't.",
+      "subtitle": "We're not a generalist agency. We're a product team that designs, builds and scales high-performance digital solutions.",
+      "labels": {
+        "solves": "Solves",
+        "forWhom": "For whom",
+        "impact": "Impact"
+      },
+      "services": [
+        {
+          "title": "Custom software",
+          "description": "Proprietary architectures built from scratch for your business logic. No templates, no limitations.",
+          "solves": "Unique needs that no template can cover",
+          "forWhom": "Companies with complex processes or unique products",
+          "impact": "Own digital product, scalable and dependency-free"
         },
-        "navbar": {
-            "menu": "Menu",
-            "login": "Log in",
-            "join": "Join",
-            "openMenu": "Open menu",
-            "closeMenu": "Close menu",
-            "pagesLabel": "Pages",
-            "exploreLabel": "Explore",
-            "availableNow": "Available now",
-            "ctaTitle": "Let's talk about your",
-            "ctaAccent": "project",
-            "ctaSubtitle": "We start with a free introductory session.",
-            "ctaButton": "Start project →",
-            "mainLinks": {
-                "about": "About Us",
-                "services": "Services",
-                "projects": "Projects",
-                "process": "Process"
-            },
-            "exploreLinks": {
-                "portfolio": "Portfolio",
-                "blog": "Blog",
-                "contact": "Contact"
-            }
+        {
+          "title": "SaaS & scalable platforms",
+          "description": "Multi-tenant, subscriptions, billing and user management. Everything ready to scale.",
+          "solves": "Monetizing software as a recurring service",
+          "forWhom": "Startups and companies launching their own platform",
+          "impact": "Recurring revenue and exponential growth"
         },
-        "footer": {
-            "description": "We create digital experiences that distinguish brands.",
-            "exploreTitle": "Explore",
-            "exploreLinks": {
-                "about": "About Us",
-                "services": "Services",
-                "projects": "Projects",
-                "process": "Process"
-            },
-            "connectTitle": "Connect",
-            "legalTitle": "Legal",
-            "legalLinks": {
-                "privacy": "Privacy",
-                "terms": "Terms"
-            },
-            "ctaTitle": "Shall we work",
-            "ctaAccent": "together?",
-            "ctaButton": "Start project →",
-            "copyright": "Velion Agency. All rights reserved.",
-            "madeIn": "Designed and developed in Chile."
+        {
+          "title": "Mobile apps iOS & Android",
+          "description": "High-performance native applications. Fluid design, production-ready from day one.",
+          "solves": "Mobile presence and direct user access",
+          "forWhom": "Companies that need to be in their client's pocket",
+          "impact": "Direct engagement and native experience"
         },
-        "whatWeDo": {
-            "eyebrow": "WHAT WE DO",
-            "headline": "We build what",
-            "headlineAccent": "others can't.",
-            "subtitle": "We're not a generalist agency. We're a product team that designs, builds and scales high-performance digital solutions.",
-            "labels": {
-                "solves": "Solves",
-                "forWhom": "For whom",
-                "impact": "Impact"
-            },
-            "services": [
-                {
-                    "title": "Custom software",
-                    "description": "Proprietary architectures built from scratch for your business logic. No templates, no limitations.",
-                    "solves": "Unique needs that no template can cover",
-                    "forWhom": "Companies with complex processes or unique products",
-                    "impact": "Own digital product, scalable and dependency-free"
-                },
-                {
-                    "title": "SaaS & scalable platforms",
-                    "description": "Multi-tenant, subscriptions, billing and user management. Everything ready to scale.",
-                    "solves": "Monetizing software as a recurring service",
-                    "forWhom": "Startups and companies launching their own platform",
-                    "impact": "Recurring revenue and exponential growth"
-                },
-                {
-                    "title": "Mobile apps iOS & Android",
-                    "description": "High-performance native applications. Fluid design, production-ready from day one.",
-                    "solves": "Mobile presence and direct user access",
-                    "forWhom": "Companies that need to be in their client's pocket",
-                    "impact": "Direct engagement and native experience"
-                },
-                {
-                    "title": "Discord ecosystems",
-                    "description": "Bots, analytics dashboards and community tools that transform servers into products.",
-                    "solves": "Managing and monetizing digital communities",
-                    "forWhom": "Creators and brands with active communities",
-                    "impact": "Automation, analytics and community engagement"
-                },
-                {
-                    "title": "Automation & internal systems",
-                    "description": "Workflows, integrations and bots that eliminate repetitive manual work from your operation.",
-                    "solves": "Manual processes consuming resources",
-                    "forWhom": "Ops teams that need to scale without hiring",
-                    "impact": "Fewer errors, more speed, efficient operations"
-                },
-                {
-                    "title": "Graphic design & branding",
-                    "description": "Complete visual identity, design systems and graphic pieces that communicate authority.",
-                    "solves": "Weak or inconsistent visual identity",
-                    "forWhom": "Brands that need to stand out with clarity",
-                    "impact": "Brand recognition and instant trust"
-                },
-                {
-                    "title": "Digital marketing",
-                    "description": "Acquisition strategy, technical SEO, campaigns and funnels designed to convert.",
-                    "solves": "Lack of visibility and online traction",
-                    "forWhom": "Companies that need to generate leads and position",
-                    "impact": "More qualified traffic, more conversions, measurable ROI"
-                }
-            ]
+        {
+          "title": "Discord ecosystems",
+          "description": "Bots, analytics dashboards and community tools that transform servers into products.",
+          "solves": "Managing and monetizing digital communities",
+          "forWhom": "Creators and brands with active communities",
+          "impact": "Automation, analytics and community engagement"
         },
-        "problem": {
-            "eyebrow": "THE PROBLEM",
-            "headline": "The problem isn't",
-            "headlineAccent": "your brand.",
-            "subtext": "It's the absence of real engineering behind your digital presence. Sites with no metrics, no scalable architecture, no ongoing support. They deliver a static product and vanish.",
-            "items": [
-                {
-                    "title": "Sites that don't convert",
-                    "description": "Design without conversion strategy. No optimized funnels, no data, no measurable intent behind every interaction."
-                },
-                {
-                    "title": "Zero real metrics",
-                    "description": "You can't improve what you don't measure. No advanced analytics, no event tracking, no performance dashboards."
-                },
-                {
-                    "title": "Fragile architecture",
-                    "description": "Patch code on top of temporary solutions. Everything breaks when the business scales or needs a critical integration."
-                },
-                {
-                    "title": "They deliver and vanish",
-                    "description": "No post-launch support, no iterations, no evolution. Your digital product stays frozen in time."
-                }
-            ],
-            "bridge1": "The problem isn't your company.",
-            "bridge2": "It's how they built your digital product."
+        {
+          "title": "Automation & internal systems",
+          "description": "Workflows, integrations and bots that eliminate repetitive manual work from your operation.",
+          "solves": "Manual processes consuming resources",
+          "forWhom": "Ops teams that need to scale without hiring",
+          "impact": "Fewer errors, more speed, efficient operations"
         },
-        "credo": {
-            "eyebrow": "OUR CREED",
-            "title": "Where logic collides with magic.",
-            "subtitle": "We don’t just build websites – we architect digital legacies. Living ecosystems that evolve, adapt and dominate their niche.",
-            "code": {
-                "title": "Generated by Velion • motivation.ts",
-                "header": "// Velion Codegen v1.0",
-                "config": "const config = { mission: \"DOMINATE\", limit: null };",
-                "fnSignature": "",
-                "linesStart": "function generateMessage() {",
-                "line1": "  const lines = [",
-                "line2": "    \"We don't write code, we write destinies.\",",
-                "line3": "    \"Domesticating digital entropy\",",
-                "line4": "    \"into systems that dominate markets\",",
-                "linesEnd": "    \"and endure over time.\"",
-                "return": "  ];",
-                "line6": "  return lines.join(\"\\n\");",
-                "fnEnd": "}"
-            },
-            "items": {
-                "legacy": {
-                    "label": "DIGITAL LEGACIES",
-                    "title": "Not pages, but living systems.",
-                    "description": "Every delivery is designed to withstand years of growth, iteration, and scale without collapsing under business pressure."
-                },
-                "duality": {
-                    "label": "ART × ENGINEERING",
-                    "title": "Beautiful experiences on solid architecture.",
-                    "description": "Aesthetics never sacrifice performance. We design experiences people love, backed by infrastructures built to last."
-                },
-                "obsession": {
-                    "label": "PIXEL OBSESSION",
-                    "title": "Every detail is an intentional decision.",
-                    "description": "Animations, loading times, micro-copy, and flows: nothing is random. Everything is driven by strategy, data, and experience."
-                },
-                "allies": {
-                    "label": "STRATEGIC ALLIES",
-                    "title": "More than providers, we become your squad.",
-                    "description": "We stay for the launch, iterations, and evolution so your digital presence keeps moving forward instead of becoming obsolete."
-                }
-            }
+        {
+          "title": "Graphic design & branding",
+          "description": "Complete visual identity, design systems and graphic pieces that communicate authority.",
+          "solves": "Weak or inconsistent visual identity",
+          "forWhom": "Brands that need to stand out with clarity",
+          "impact": "Brand recognition and instant trust"
         },
-        "empathy": {
-            "sectionTitle": "Why do they trust us?",
-            "labels": {
-                "performance": "CRITICAL PERFORMANCE",
-                "techDebt": "TECHNICAL DEBT",
-                "scalability": "SCALABILITY",
-                "security": "SECURITY & COMPLIANCE"
-            },
-            "points": {
-                "performance": {
-                    "title": "Critical Performance",
-                    "description": "Slow or outdated software that slows down your operation. We optimize and modernize your stack so it performs on demand."
-                },
-                "techDebt": {
-                    "title": "Technical Debt",
-                    "description": "Legacy code and patch solutions that don't scale. We reduce debt and build solid foundations from the first commit."
-                },
-                "scalability": {
-                    "title": "Scalability",
-                    "description": "Lack of technical scalability when the business grows. We design architectures that grow with you without collapsing."
-                },
-                "security": {
-                    "title": "Security & Compliance",
-                    "description": "Security risks and regulations that require traceability. We implement best practices, auditing, and compliance from the design."
-                }
-            }
-        },
-        "techStack": {
-            "eyebrow": "Tech Stack",
-            "title": "Digital",
-            "titleAccent": "weaponry",
-            "subtitle": "Raw power. Surgical precision. The tools that build tomorrow."
-        },
-        "process": {
-            "title": "Our Process",
-            "titleUnderline": "Our",
-            "eyebrow": "Process",
-            "titlePrefix": "Our",
-            "titleAccent": "Methodology",
-            "subtitle": "A military-grade execution protocol to transform abstract ideas into digital weaponry.",
-            "steps": [
-                {
-                    "mainHeading": "Deep Immersion",
-                    "subHeading": "Decoding and Strategy",
-                    "description": "We don't assume, we investigate. We decode your brand's DNA and analyze the battlefield to trace an infallible attack route."
-                },
-                {
-                    "mainHeading": "Architecture and Design",
-                    "subHeading": "Technical Planning",
-                    "description": "We design the structure and the experience. Technical attack plan and designs ready to execute."
-                },
-                {
-                    "mainHeading": "Construction and Iteration",
-                    "subHeading": "Active Execution",
-                    "description": "Construction with iterative deliveries. Continuous feedback and real-time adjustments until victory is achieved."
-                },
-                {
-                    "mainHeading": "Deployment and Scale",
-                    "subHeading": "Deploy & Dominate",
-                    "description": "Production rollout, monitoring, and support. We scale with you when the market is already yours."
-                }
-            ]
-        },
-        "capabilities": {
-            "eyebrow": "Capabilities",
-            "title": "what we build",
-            "description": "We develop digital products across the full stack. From concept to deployment, from maintenance to scale.",
-            "services": {
-                "software": {
-                    "title": "Custom software",
-                    "description": "No templates. Your logic, your brand, your product."
-                },
-                "mobile": {
-                    "title": "Mobile apps",
-                    "description": "Native apps for iOS and Android. Performant design, production-ready."
-                },
-                "saas": {
-                    "title": "SaaS platforms",
-                    "description": "Multi-tenant, subscriptions, billing, user management."
-                },
-                "automation": {
-                    "title": "Automation",
-                    "description": "Workflows, integrations, and bots that eliminate repetitive manual work."
-                },
-                "web": {
-                    "title": "Web applications",
-                    "description": "Full-stack apps with React, dashboards, portals, and marketplaces."
-                },
-                "discord": {
-                    "title": "Discord ecosystems",
-                    "description": "Bots, community tools, and analytics apps for Discord."
-                }
-            }
-        },
-        "demos": {
-            "industries": {
-                "all": "All",
-                "salud": "Health",
-                "saas": "SaaS & Technology",
-                "ia": "Artificial Intelligence",
-                "sostenibilidad": "Sustainability",
-                "educacion": "Education",
-                "creativas": "Creative Industries",
-                "consultoria": "Consulting & Services",
-                "profesionales": "Professionals",
-                "deporte": "Sports"
-            },
-            "items": {
-                "restaurante": {
-                    "type": "RESTAURANT",
-                    "title": "Gourmet Experience",
-                    "description": "Transform your diners' experience. From an interactive digital menu with vibrant photography to a real-time reservation system and delivery management. Everything optimized to sell more.",
-                    "features": ["Online Booking", "Digital Menu", "Delivery", "Local SEO"]
-                },
-                "ecommerce": {
-                    "type": "STORES",
-                    "title": "Smart E-Commerce",
-                    "description": "An online store designed to convert shoppers. Custom management, secure payment gateways, and a seamless experience that keeps customers coming back.",
-                    "features": ["Secure Payments", "Loyalty", "AI Catalog", "Analytics"]
-                },
-                "ai-analytics": {
-                    "type": "AI PLATFORM",
-                    "title": "AI Analytics Hub",
-                    "description": "AI-powered analytics platform. Predictive dashboards, natural language processing, and automated insights for data-driven decisions.",
-                    "features": ["AI Dashboards", "NLP", "Predictions", "APIs"]
-                },
-                "ecotrack": {
-                    "type": "SUSTAINABILITY",
-                    "title": "EcoTrack Dashboard",
-                    "description": "Control panel to measure, report, and reduce your company's environmental footprint. Real-time ESG metrics, automated reports, and regulatory compliance.",
-                    "features": ["ESG Metrics", "Reports", "CO2 Footprint", "Compliance"]
-                },
-                "campus": {
-                    "type": "EDUCATION",
-                    "title": "Digital Campus",
-                    "description": "Complete educational platform with interactive courses, automated assessments, and student progress tracking. A seamless and personalized learning experience.",
-                    "features": ["Online Courses", "Assessments", "Progress", "Certificates"]
-                },
-                "creative": {
-                    "type": "PORTFOLIO",
-                    "title": "Creative Studio",
-                    "description": "Immersive digital portfolio for agencies and creatives. Project gallery with cinematic transitions, smart filters, and high-impact visual experience.",
-                    "features": ["3D Gallery", "Filters", "Animations", "CMS"]
-                },
-                "consultpro": {
-                    "type": "CONSULTING",
-                    "title": "ConsultPro Suite",
-                    "description": "Comprehensive suite for consulting firms. Project management, time tracking, automated billing, and client portal with real-time reports.",
-                    "features": ["Management", "Billing", "Client Portal", "Reports"]
-                },
-                "finanzas": {
-                    "type": "FINTECH",
-                    "title": "Finance 360",
-                    "description": "Fintech application for independent professionals. Income and expense tracking, financial projections, electronic invoicing, and automated banking connection.",
-                    "features": ["Expense Control", "Projections", "Invoicing", "Open Banking"]
-                },
-                "sportclub": {
-                    "type": "SPORTS",
-                    "title": "SportClub Manager",
-                    "description": "Management system for sports clubs. Facility booking, membership management, workout tracking, and member communication.",
-                    "features": ["Bookings", "Memberships", "Tracking", "Communication"]
-                }
-            }
-        },
-        "ourEdge": {
-            "eyebrow": "Built for the bold",
-            "title": "we don't just build for clients",
-            "description": "The best engineers build their own products. We don't just deliver and disappear — we build our own too.",
-            "items": {
-                "saas": {
-                    "title": "Our own SaaS",
-                    "description": "An analytics platform in development to scale communities.",
-                    "status": "In progress"
-                },
-                "mobile": {
-                    "title": "Mobile app",
-                    "description": "Cross-platform app for performance, finance, and personal tracking.",
-                    "status": "Coming soon"
-                },
-                "discord": {
-                    "title": "Discord ecosystem",
-                    "description": "Own bots, analytics dashboards, and community tools.",
-                    "status": "Active"
-                }
-            }
-        },
-        "testimonials": {
-            "eyebrow": "Testimonials",
-            "title": "What our",
-            "titleAccent": "clients say",
-            "socialProof": "happy clients",
-            "items": [
-                {
-                    "name": "Martina Ruiz",
-                    "role": "CEO, StartupHub",
-                    "text": "The Velion team completely transformed our digital presence. They delivered more than promised, and in record time."
-                },
-                {
-                    "name": "Diego Fernández",
-                    "role": "Founder, EcoVentures",
-                    "text": "Top-tier professionals. They understood our vision from day one and executed it with impressive precision."
-                },
-                {
-                    "name": "Alejandra Torres",
-                    "role": "Marketing Director, Nexus",
-                    "text": "Our website went from a basic page to a real sales tool. The results speak for themselves."
-                },
-                {
-                    "name": "Carlos Méndez",
-                    "role": "CTO, TechFlow",
-                    "text": "The code and design quality is exceptional. Velion doesn't just build sites, they build experiences that convert."
-                },
-                {
-                    "name": "Sofía Navarro",
-                    "role": "COO, BrightPath",
-                    "text": "From strategy to execution, everything was flawless. Our organic traffic grew 300% in three months."
-                },
-                {
-                    "name": "Andrés Quiroga",
-                    "role": "Founder, DataPulse",
-                    "text": "Working with Velion was like having an elite in-house tech team. Clear communication, on-time deliveries, and superior quality."
-                }
-            ]
+        {
+          "title": "Digital marketing",
+          "description": "Acquisition strategy, technical SEO, campaigns and funnels designed to convert.",
+          "solves": "Lack of visibility and online traction",
+          "forWhom": "Companies that need to generate leads and position",
+          "impact": "More qualified traffic, more conversions, measurable ROI"
         }
+      ],
+      "swipeHint": "Swipe to explore"
     },
-    "Auth": {
-        "home": "Home",
-        "login": {
-            "title": "Welcome Back",
-            "description": "Login to your account to continue",
-            "submit": "Login",
-            "loading": "Logging in...",
-            "switchText": "New to our platform?",
-            "switchLink": "Create Account"
+    "problem": {
+      "eyebrow": "THE PROBLEM",
+      "headline": "The problem isn't",
+      "headlineAccent": "your brand.",
+      "subtext": "It's the absence of real engineering behind your digital presence. Sites with no metrics, no scalable architecture, no ongoing support. They deliver a static product and vanish.",
+      "items": [
+        {
+          "title": "Sites that don't convert",
+          "description": "Design without conversion strategy. No optimized funnels, no data, no measurable intent behind every interaction."
         },
-        "register": {
-            "title": "Create Account",
-            "description": "Join us and start your journey today",
-            "submit": "Register",
-            "loading": "Creating account...",
-            "switchText": "Already have an account?",
-            "switchLink": "Login"
+        {
+          "title": "Zero real metrics",
+          "description": "You can't improve what you don't measure. No advanced analytics, no event tracking, no performance dashboards."
         },
-        "labels": {
-            "fullName": "Full Name",
-            "email": "Email Address",
-            "password": "Password"
+        {
+          "title": "Fragile architecture",
+          "description": "Patch code on top of temporary solutions. Everything breaks when the business scales or needs a critical integration."
         },
-        "placeholders": {
-            "fullName": "Enter your full name",
-            "email": "Enter your email",
-            "password": "Enter your password"
+        {
+          "title": "They deliver and vanish",
+          "description": "No post-launch support, no iterations, no evolution. Your digital product stays frozen in time."
+        }
+      ],
+      "bridge1": "The problem isn't your company.",
+      "bridge2": "It's how they built your digital product."
+    },
+    "credo": {
+      "eyebrow": "OUR CREED",
+      "title": "Where logic collides with magic.",
+      "subtitle": "We don’t just build websites – we architect digital legacies. Living ecosystems that evolve, adapt and dominate their niche.",
+      "code": {
+        "title": "Generated by Velion • motivation.ts",
+        "header": "// Velion Codegen v1.0",
+        "config": "const config = { mission: \"DOMINATE\", limit: null };",
+        "fnSignature": "",
+        "linesStart": "function generateMessage() {",
+        "line1": "  const lines = [",
+        "line2": "    \"We don't write code, we write destinies.\",",
+        "line3": "    \"Domesticating digital entropy\",",
+        "line4": "    \"into systems that dominate markets\",",
+        "linesEnd": "    \"and endure over time.\"",
+        "return": "  ];",
+        "line6": "  return lines.join(\"\\n\");",
+        "fnEnd": "}"
+      },
+      "items": {
+        "legacy": {
+          "label": "DIGITAL LEGACIES",
+          "title": "Not pages, but living systems.",
+          "description": "Every delivery is designed to withstand years of growth, iteration, and scale without collapsing under business pressure."
         },
-        "rememberMe": "Remember me",
-        "resetPassword": "Reset password",
-        "orContinueWith": "Or continue with",
-        "continueWithGoogle": "Continue with Google",
-        "acceptTerms": "Accept terms and conditions",
-        "acceptTermsDescription": "By clicking this box, you accept the terms.",
-        "enableNotifications": "Enable notifications",
-        "enableNotificationsDescription": "You can enable or disable notifications at any time."
+        "duality": {
+          "label": "ART × ENGINEERING",
+          "title": "Beautiful experiences on solid architecture.",
+          "description": "Aesthetics never sacrifice performance. We design experiences people love, backed by infrastructures built to last."
+        },
+        "obsession": {
+          "label": "PIXEL OBSESSION",
+          "title": "Every detail is an intentional decision.",
+          "description": "Animations, loading times, micro-copy, and flows: nothing is random. Everything is driven by strategy, data, and experience."
+        },
+        "allies": {
+          "label": "STRATEGIC ALLIES",
+          "title": "More than providers, we become your squad.",
+          "description": "We stay for the launch, iterations, and evolution so your digital presence keeps moving forward instead of becoming obsolete."
+        }
+      }
+    },
+    "empathy": {
+      "sectionTitle": "Why do they trust us?",
+      "labels": {
+        "performance": "CRITICAL PERFORMANCE",
+        "techDebt": "TECHNICAL DEBT",
+        "scalability": "SCALABILITY",
+        "security": "SECURITY & COMPLIANCE"
+      },
+      "points": {
+        "performance": {
+          "title": "Critical Performance",
+          "description": "Slow or outdated software that slows down your operation. We optimize and modernize your stack so it performs on demand."
+        },
+        "techDebt": {
+          "title": "Technical Debt",
+          "description": "Legacy code and patch solutions that don't scale. We reduce debt and build solid foundations from the first commit."
+        },
+        "scalability": {
+          "title": "Scalability",
+          "description": "Lack of technical scalability when the business grows. We design architectures that grow with you without collapsing."
+        },
+        "security": {
+          "title": "Security & Compliance",
+          "description": "Security risks and regulations that require traceability. We implement best practices, auditing, and compliance from the design."
+        }
+      }
+    },
+    "techStack": {
+      "eyebrow": "Tech Stack",
+      "title": "Digital",
+      "titleAccent": "weaponry",
+      "subtitle": "Raw power. Surgical precision. The tools that build tomorrow."
+    },
+    "process": {
+      "title": "Our Process",
+      "titleUnderline": "Our",
+      "eyebrow": "Process",
+      "titlePrefix": "Our",
+      "titleAccent": "Methodology",
+      "subtitle": "A military-grade execution protocol to transform abstract ideas into digital weaponry.",
+      "steps": [
+        {
+          "mainHeading": "Deep Immersion",
+          "subHeading": "Decoding and Strategy",
+          "description": "We don't assume, we investigate. We decode your brand's DNA and analyze the battlefield to trace an infallible attack route."
+        },
+        {
+          "mainHeading": "Architecture and Design",
+          "subHeading": "Technical Planning",
+          "description": "We design the structure and the experience. Technical attack plan and designs ready to execute."
+        },
+        {
+          "mainHeading": "Construction and Iteration",
+          "subHeading": "Active Execution",
+          "description": "Construction with iterative deliveries. Continuous feedback and real-time adjustments until victory is achieved."
+        },
+        {
+          "mainHeading": "Deployment and Scale",
+          "subHeading": "Deploy & Dominate",
+          "description": "Production rollout, monitoring, and support. We scale with you when the market is already yours."
+        }
+      ]
+    },
+    "capabilities": {
+      "eyebrow": "Capabilities",
+      "title": "what we build",
+      "description": "We develop digital products across the full stack. From concept to deployment, from maintenance to scale.",
+      "services": {
+        "software": {
+          "title": "Custom software",
+          "description": "No templates. Your logic, your brand, your product."
+        },
+        "mobile": {
+          "title": "Mobile apps",
+          "description": "Native apps for iOS and Android. Performant design, production-ready."
+        },
+        "saas": {
+          "title": "SaaS platforms",
+          "description": "Multi-tenant, subscriptions, billing, user management."
+        },
+        "automation": {
+          "title": "Automation",
+          "description": "Workflows, integrations, and bots that eliminate repetitive manual work."
+        },
+        "web": {
+          "title": "Web applications",
+          "description": "Full-stack apps with React, dashboards, portals, and marketplaces."
+        },
+        "discord": {
+          "title": "Discord ecosystems",
+          "description": "Bots, community tools, and analytics apps for Discord."
+        }
+      }
+    },
+    "demos": {
+      "industries": {
+        "all": "All",
+        "salud": "Health",
+        "saas": "SaaS & Technology",
+        "ia": "Artificial Intelligence",
+        "sostenibilidad": "Sustainability",
+        "educacion": "Education",
+        "creativas": "Creative Industries",
+        "consultoria": "Consulting & Services",
+        "profesionales": "Professionals",
+        "deporte": "Sports"
+      },
+      "items": {
+        "restaurante": {
+          "type": "RESTAURANT",
+          "title": "Gourmet Experience",
+          "description": "Transform your diners' experience. From an interactive digital menu with vibrant photography to a real-time reservation system and delivery management. Everything optimized to sell more.",
+          "features": [
+            "Online Booking",
+            "Digital Menu",
+            "Delivery",
+            "Local SEO"
+          ]
+        },
+        "ecommerce": {
+          "type": "STORES",
+          "title": "Smart E-Commerce",
+          "description": "An online store designed to convert shoppers. Custom management, secure payment gateways, and a seamless experience that keeps customers coming back.",
+          "features": [
+            "Secure Payments",
+            "Loyalty",
+            "AI Catalog",
+            "Analytics"
+          ]
+        },
+        "ai-analytics": {
+          "type": "AI PLATFORM",
+          "title": "AI Analytics Hub",
+          "description": "AI-powered analytics platform. Predictive dashboards, natural language processing, and automated insights for data-driven decisions.",
+          "features": [
+            "AI Dashboards",
+            "NLP",
+            "Predictions",
+            "APIs"
+          ]
+        },
+        "ecotrack": {
+          "type": "SUSTAINABILITY",
+          "title": "EcoTrack Dashboard",
+          "description": "Control panel to measure, report, and reduce your company's environmental footprint. Real-time ESG metrics, automated reports, and regulatory compliance.",
+          "features": [
+            "ESG Metrics",
+            "Reports",
+            "CO2 Footprint",
+            "Compliance"
+          ]
+        },
+        "campus": {
+          "type": "EDUCATION",
+          "title": "Digital Campus",
+          "description": "Complete educational platform with interactive courses, automated assessments, and student progress tracking. A seamless and personalized learning experience.",
+          "features": [
+            "Online Courses",
+            "Assessments",
+            "Progress",
+            "Certificates"
+          ]
+        },
+        "creative": {
+          "type": "PORTFOLIO",
+          "title": "Creative Studio",
+          "description": "Immersive digital portfolio for agencies and creatives. Project gallery with cinematic transitions, smart filters, and high-impact visual experience.",
+          "features": [
+            "3D Gallery",
+            "Filters",
+            "Animations",
+            "CMS"
+          ]
+        },
+        "consultpro": {
+          "type": "CONSULTING",
+          "title": "ConsultPro Suite",
+          "description": "Comprehensive suite for consulting firms. Project management, time tracking, automated billing, and client portal with real-time reports.",
+          "features": [
+            "Management",
+            "Billing",
+            "Client Portal",
+            "Reports"
+          ]
+        },
+        "finanzas": {
+          "type": "FINTECH",
+          "title": "Finance 360",
+          "description": "Fintech application for independent professionals. Income and expense tracking, financial projections, electronic invoicing, and automated banking connection.",
+          "features": [
+            "Expense Control",
+            "Projections",
+            "Invoicing",
+            "Open Banking"
+          ]
+        },
+        "sportclub": {
+          "type": "SPORTS",
+          "title": "SportClub Manager",
+          "description": "Management system for sports clubs. Facility booking, membership management, workout tracking, and member communication.",
+          "features": [
+            "Bookings",
+            "Memberships",
+            "Tracking",
+            "Communication"
+          ]
+        }
+      }
+    },
+    "ourEdge": {
+      "eyebrow": "Built for the bold",
+      "title": "we don't just build for clients",
+      "description": "The best engineers build their own products. We don't just deliver and disappear — we build our own too.",
+      "items": {
+        "saas": {
+          "title": "Our own SaaS",
+          "description": "An analytics platform in development to scale communities.",
+          "status": "In progress"
+        },
+        "mobile": {
+          "title": "Mobile app",
+          "description": "Cross-platform app for performance, finance, and personal tracking.",
+          "status": "Coming soon"
+        },
+        "discord": {
+          "title": "Discord ecosystem",
+          "description": "Own bots, analytics dashboards, and community tools.",
+          "status": "Active"
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Testimonials",
+      "title": "What our",
+      "titleAccent": "clients say",
+      "socialProof": "happy clients",
+      "items": [
+        {
+          "name": "Martina Ruiz",
+          "role": "CEO, StartupHub",
+          "text": "The Velion team completely transformed our digital presence. They delivered more than promised, and in record time."
+        },
+        {
+          "name": "Diego Fernández",
+          "role": "Founder, EcoVentures",
+          "text": "Top-tier professionals. They understood our vision from day one and executed it with impressive precision."
+        },
+        {
+          "name": "Alejandra Torres",
+          "role": "Marketing Director, Nexus",
+          "text": "Our website went from a basic page to a real sales tool. The results speak for themselves."
+        },
+        {
+          "name": "Carlos Méndez",
+          "role": "CTO, TechFlow",
+          "text": "The code and design quality is exceptional. Velion doesn't just build sites, they build experiences that convert."
+        },
+        {
+          "name": "Sofía Navarro",
+          "role": "COO, BrightPath",
+          "text": "From strategy to execution, everything was flawless. Our organic traffic grew 300% in three months."
+        },
+        {
+          "name": "Andrés Quiroga",
+          "role": "Founder, DataPulse",
+          "text": "Working with Velion was like having an elite in-house tech team. Clear communication, on-time deliveries, and superior quality."
+        }
+      ]
     }
+  },
+  "Auth": {
+    "home": "Home",
+    "login": {
+      "title": "Welcome Back",
+      "description": "Login to your account to continue",
+      "submit": "Login",
+      "loading": "Logging in...",
+      "switchText": "New to our platform?",
+      "switchLink": "Create Account"
+    },
+    "register": {
+      "title": "Create Account",
+      "description": "Join us and start your journey today",
+      "submit": "Register",
+      "loading": "Creating account...",
+      "switchText": "Already have an account?",
+      "switchLink": "Login"
+    },
+    "labels": {
+      "fullName": "Full Name",
+      "email": "Email Address",
+      "password": "Password"
+    },
+    "placeholders": {
+      "fullName": "Enter your full name",
+      "email": "Enter your email",
+      "password": "Enter your password"
+    },
+    "rememberMe": "Remember me",
+    "resetPassword": "Reset password",
+    "orContinueWith": "Or continue with",
+    "continueWithGoogle": "Continue with Google",
+    "acceptTerms": "Accept terms and conditions",
+    "acceptTermsDescription": "By clicking this box, you accept the terms.",
+    "enableNotifications": "Enable notifications",
+    "enableNotificationsDescription": "You can enable or disable notifications at any time."
+  }
 }

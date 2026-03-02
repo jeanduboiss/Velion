@@ -309,8 +309,13 @@ export function WhatWeDo() {
                     })}
                 </div>
 
-                {/* ── Bottom: morphing dots (tappable) ── */}
-                <div className="flex justify-center items-center gap-[6px] pb-8 pt-3">
+                {/* ── Swipe hint + morphing dots ── */}
+                <div className="flex justify-center items-center gap-2 pt-3 pb-1">
+                    <span className="text-[11px] tracking-[0.15em] uppercase text-white/20">
+                        {t("swipeHint")}
+                    </span>
+                </div>
+                <div className="flex justify-center items-center gap-[6px] pb-8 pt-2">
                     {services.map((_, i) => (
                         <button
                             key={i}

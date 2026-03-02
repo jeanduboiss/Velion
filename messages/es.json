@@ -1,491 +1,537 @@
 {
-    "Navbar": {
+  "Navbar": {
+    "services": "Servicios",
+    "works": "Proyectos",
+    "reviews": "Nosotros",
+    "bookCall": "Agendar llamada"
+  },
+  "Hero": {
+    "title": "Ingeniería de Autoridad Digital de Alto Rendimiento.",
+    "subtext": "Construimos arquitecturas escalables y software de misión crítica. Elevamos tu visión con ingeniería de élite, eliminando la deuda técnica desde el primer commit.",
+    "startProject": "Iniciar Proyecto",
+    "explorePortfolio": "Explorar Portafolio"
+  },
+  "Services": {
+    "title": "Soluciones Core",
+    "subtitle": "Diseño y desarrollo de alta fidelidad para productos digitales que definen industrias.",
+    "item_product_design_title": "Product Design",
+    "item_product_design_description": "Creamos interfaces que no solo se ven bien, sino que resuelven problemas complejos. UX basada en datos y psicología del usuario.",
+    "item_systems_title": "Design Systems",
+    "item_systems_description": "Escalabilidad visual total. Construimos bibliotecas de componentes atómicos que garantizan coherencia y velocidad de desarrollo.",
+    "item_frontend_title": "Frontend Engineering",
+    "item_frontend_description": "Implementaciones de alta performance con Next.js y animaciones fluidas que cautivan a tus usuarios en cada interacción.",
+    "item_backend_title": "Architecture & Cloud",
+    "item_backend_description": "Infraestructura robusta y escalable diseñada para soportar millones de peticiones con latencia mínima."
+  },
+  "Projects": {
+    "title": "Proyectos",
+    "titleAccent": "Destacados",
+    "subtitle": "Soluciones de software que transforman negocios. Cada proyecto es una historia de ingeniería de alto nivel.",
+    "headingGray": "Cómo ayudamos",
+    "headingWhite": "a otros a",
+    "headingWhite2": "triunfar",
+    "seeAllProjects": "Ver todos los proyectos",
+    "viewProject": "Ver Proyecto",
+    "eyebrow": "Portafolio",
+    "dragHint": "Arrastra para explorar",
+    "technologies": "tecnologías"
+  },
+  "metadata": {
+    "title": "Velion Studio",
+    "description": "Construimos software de alto rendimiento que genera crecimiento real. Plataformas SaaS, apps y sistemas escalables."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "digital product studio",
+      "headlineLine1": "software que",
+      "headlineLine2": "genera",
+      "headlineLine3": "crecimiento real",
+      "subheadline": "No somos una agencia tradicional. Construimos plataformas SaaS, apps y sistemas escalables que entregan métricas y resultados medibles desde el primer sprint.",
+      "ctaPrimary": "ver demos",
+      "ctaSecondary": "agendar consultoría"
+    },
+    "navbar": {
+      "menu": "Menu",
+      "login": "Log in",
+      "join": "Unirse",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "pagesLabel": "Páginas",
+      "exploreLabel": "Explorar",
+      "availableNow": "Disponible ahora",
+      "ctaTitle": "Hablemos de tu",
+      "ctaAccent": "proyecto",
+      "ctaSubtitle": "Comenzamos con una sesión introductoria sin costo.",
+      "ctaButton": "Iniciar proyecto →",
+      "mainLinks": {
+        "about": "Nosotros",
         "services": "Servicios",
-        "works": "Proyectos",
-        "reviews": "Nosotros",
-        "bookCall": "Agendar llamada"
+        "projects": "Proyectos",
+        "process": "Proceso"
+      },
+      "exploreLinks": {
+        "portfolio": "Portfolio",
+        "blog": "Blog",
+        "contact": "Contacto"
+      }
     },
-    "Hero": {
-        "title": "Ingeniería de Autoridad Digital de Alto Rendimiento.",
-        "subtext": "Construimos arquitecturas escalables y software de misión crítica. Elevamos tu visión con ingeniería de élite, eliminando la deuda técnica desde el primer commit.",
-        "startProject": "Iniciar Proyecto",
-        "explorePortfolio": "Explorar Portafolio"
+    "footer": {
+      "description": "Creamos experiencias digitales que distinguen marcas.",
+      "exploreTitle": "Explorar",
+      "exploreLinks": {
+        "about": "Nosotros",
+        "services": "Servicios",
+        "projects": "Proyectos",
+        "process": "Proceso"
+      },
+      "connectTitle": "Conectar",
+      "legalTitle": "Legal",
+      "legalLinks": {
+        "privacy": "Privacidad",
+        "terms": "Términos"
+      },
+      "ctaTitle": "¿Trabajamos",
+      "ctaAccent": "Juntos?",
+      "ctaButton": "Iniciar proyecto →",
+      "copyright": "Velion Agency. Todos los derechos reservados.",
+      "madeIn": "Diseñado y desarrollado en Chile."
     },
-    "Services": {
-        "title": "Soluciones Core",
-        "subtitle": "Diseño y desarrollo de alta fidelidad para productos digitales que definen industrias.",
-        "item_product_design_title": "Product Design",
-        "item_product_design_description": "Creamos interfaces que no solo se ven bien, sino que resuelven problemas complejos. UX basada en datos y psicología del usuario.",
-        "item_systems_title": "Design Systems",
-        "item_systems_description": "Escalabilidad visual total. Construimos bibliotecas de componentes atómicos que garantizan coherencia y velocidad de desarrollo.",
-        "item_frontend_title": "Frontend Engineering",
-        "item_frontend_description": "Implementaciones de alta performance con Next.js y animaciones fluidas que cautivan a tus usuarios en cada interacción.",
-        "item_backend_title": "Architecture & Cloud",
-        "item_backend_description": "Infraestructura robusta y escalable diseñada para soportar millones de peticiones con latencia mínima."
-    },
-    "Projects": {
-        "title": "Proyectos",
-        "titleAccent": "Destacados",
-        "subtitle": "Soluciones de software que transforman negocios. Cada proyecto es una historia de ingeniería de alto nivel.",
-        "headingGray": "Cómo ayudamos",
-        "headingWhite": "a otros a",
-        "headingWhite2": "triunfar",
-        "seeAllProjects": "Ver todos los proyectos",
-        "viewProject": "Ver Proyecto",
-        "eyebrow": "Portafolio",
-        "dragHint": "Arrastra para explorar",
-        "technologies": "tecnologías"
-    },
-    "metadata": {
-        "title": "Velion Studio",
-        "description": "Construimos software de alto rendimiento que genera crecimiento real. Plataformas SaaS, apps y sistemas escalables."
-    },
-    "home": {
-        "hero": {
-            "eyebrow": "digital product studio",
-            "headlineLine1": "software que",
-            "headlineLine2": "genera",
-            "headlineLine3": "crecimiento real",
-            "subheadline": "No somos una agencia tradicional. Construimos plataformas SaaS, apps y sistemas escalables que entregan métricas y resultados medibles desde el primer sprint.",
-            "ctaPrimary": "ver demos",
-            "ctaSecondary": "agendar consultoría"
+    "whatWeDo": {
+      "eyebrow": "QUE HACEMOS",
+      "headline": "Construimos lo que",
+      "headlineAccent": "otros no pueden.",
+      "subtitle": "No somos una agencia generalista. Somos un equipo de producto que diseña, construye y escala soluciones digitales de alto rendimiento.",
+      "labels": {
+        "solves": "Resuelve",
+        "forWhom": "Para quién",
+        "impact": "Impacto"
+      },
+      "services": [
+        {
+          "title": "Software a medida",
+          "description": "Arquitecturas propias diseñadas desde cero para tu lógica de negocio. Sin templates, sin limitaciones.",
+          "solves": "Necesidades únicas que ningún template cubre",
+          "forWhom": "Empresas con procesos complejos o productos únicos",
+          "impact": "Producto digital propio, escalable y sin dependencias"
         },
-        "navbar": {
-            "menu": "Menu",
-            "login": "Log in",
-            "join": "Unirse",
-            "openMenu": "Abrir menú",
-            "closeMenu": "Cerrar menú",
-            "pagesLabel": "Páginas",
-            "exploreLabel": "Explorar",
-            "availableNow": "Disponible ahora",
-            "ctaTitle": "Hablemos de tu",
-            "ctaAccent": "proyecto",
-            "ctaSubtitle": "Comenzamos con una sesión introductoria sin costo.",
-            "ctaButton": "Iniciar proyecto →",
-            "mainLinks": {
-                "about": "Nosotros",
-                "services": "Servicios",
-                "projects": "Proyectos",
-                "process": "Proceso"
-            },
-            "exploreLinks": {
-                "portfolio": "Portfolio",
-                "blog": "Blog",
-                "contact": "Contacto"
-            }
+        {
+          "title": "SaaS y plataformas escalables",
+          "description": "Multi-tenant, suscripciones, facturación y gestión de usuarios. Todo listo para escalar.",
+          "solves": "Monetizar software como servicio recurrente",
+          "forWhom": "Startups y empresas lanzando su propia plataforma",
+          "impact": "Ingresos recurrentes y crecimiento exponencial"
         },
-        "footer": {
-            "description": "Creamos experiencias digitales que distinguen marcas.",
-            "exploreTitle": "Explorar",
-            "exploreLinks": {
-                "about": "Nosotros",
-                "services": "Servicios",
-                "projects": "Proyectos",
-                "process": "Proceso"
-            },
-            "connectTitle": "Conectar",
-            "legalTitle": "Legal",
-            "legalLinks": {
-                "privacy": "Privacidad",
-                "terms": "Términos"
-            },
-            "ctaTitle": "¿Trabajamos",
-            "ctaAccent": "Juntos?",
-            "ctaButton": "Iniciar proyecto →",
-            "copyright": "Velion Agency. Todos los derechos reservados.",
-            "madeIn": "Diseñado y desarrollado en Chile."
+        {
+          "title": "Apps móviles iOS & Android",
+          "description": "Aplicaciones nativas de alto rendimiento. Diseño fluido, listo para producción desde el día uno.",
+          "solves": "Presencia móvil y acceso directo al usuario",
+          "forWhom": "Empresas que necesitan estar en el bolsillo del cliente",
+          "impact": "Engagement directo y experiencia nativa"
         },
-        "whatWeDo": {
-            "eyebrow": "QUE HACEMOS",
-            "headline": "Construimos lo que",
-            "headlineAccent": "otros no pueden.",
-            "subtitle": "No somos una agencia generalista. Somos un equipo de producto que diseña, construye y escala soluciones digitales de alto rendimiento.",
-            "labels": {
-                "solves": "Resuelve",
-                "forWhom": "Para quién",
-                "impact": "Impacto"
-            },
-            "services": [
-                {
-                    "title": "Software a medida",
-                    "description": "Arquitecturas propias diseñadas desde cero para tu lógica de negocio. Sin templates, sin limitaciones.",
-                    "solves": "Necesidades únicas que ningún template cubre",
-                    "forWhom": "Empresas con procesos complejos o productos únicos",
-                    "impact": "Producto digital propio, escalable y sin dependencias"
-                },
-                {
-                    "title": "SaaS y plataformas escalables",
-                    "description": "Multi-tenant, suscripciones, facturación y gestión de usuarios. Todo listo para escalar.",
-                    "solves": "Monetizar software como servicio recurrente",
-                    "forWhom": "Startups y empresas lanzando su propia plataforma",
-                    "impact": "Ingresos recurrentes y crecimiento exponencial"
-                },
-                {
-                    "title": "Apps móviles iOS & Android",
-                    "description": "Aplicaciones nativas de alto rendimiento. Diseño fluido, listo para producción desde el día uno.",
-                    "solves": "Presencia móvil y acceso directo al usuario",
-                    "forWhom": "Empresas que necesitan estar en el bolsillo del cliente",
-                    "impact": "Engagement directo y experiencia nativa"
-                },
-                {
-                    "title": "Ecosistemas Discord",
-                    "description": "Bots, dashboards de analítica y herramientas de comunidad que transforman servidores en productos.",
-                    "solves": "Gestión y monetización de comunidades digitales",
-                    "forWhom": "Creadores y marcas con comunidades activas",
-                    "impact": "Automatización, analítica y engagement comunitario"
-                },
-                {
-                    "title": "Automatización y sistemas internos",
-                    "description": "Workflows, integraciones y bots que eliminan trabajo manual repetitivo de tu operación.",
-                    "solves": "Procesos manuales que consumen recursos",
-                    "forWhom": "Equipos operativos que necesitan escalar sin contratar",
-                    "impact": "Menos errores, más velocidad, operación eficiente"
-                },
-                {
-                    "title": "Diseño gráfico y branding",
-                    "description": "Identidad visual completa, sistemas de diseño y piezas gráficas que comunican autoridad.",
-                    "solves": "Identidad visual débil o inconsistente",
-                    "forWhom": "Marcas que necesitan diferenciarse con claridad",
-                    "impact": "Reconocimiento de marca y confianza inmediata"
-                },
-                {
-                    "title": "Marketing digital",
-                    "description": "Estrategia de adquisición, SEO técnico, campañas y funnels diseñados para convertir.",
-                    "solves": "Falta de visibilidad y tracción online",
-                    "forWhom": "Empresas que necesitan generar leads y posicionarse",
-                    "impact": "Más tráfico cualificado, más conversiones, ROI medible"
-                }
-            ]
+        {
+          "title": "Ecosistemas Discord",
+          "description": "Bots, dashboards de analítica y herramientas de comunidad que transforman servidores en productos.",
+          "solves": "Gestión y monetización de comunidades digitales",
+          "forWhom": "Creadores y marcas con comunidades activas",
+          "impact": "Automatización, analítica y engagement comunitario"
         },
-        "problem": {
-            "eyebrow": "EL PROBLEMA",
-            "headline": "El problema no es",
-            "headlineAccent": "tu marca.",
-            "subtext": "Es la ausencia de ingeniería real detrás de tu presencia digital. Sitios sin métricas, sin arquitectura escalable, sin soporte continuo. Te entregan un producto estático y desaparecen.",
-            "items": [
-                {
-                    "title": "Webs que no convierten",
-                    "description": "Diseño sin estrategia de conversión. Sin embudos optimizados, sin datos, sin intención medible detrás de cada interacción."
-                },
-                {
-                    "title": "Cero métricas reales",
-                    "description": "No puedes mejorar lo que no mides. Sin analytics avanzados, sin tracking de eventos, sin dashboards de rendimiento."
-                },
-                {
-                    "title": "Arquitectura frágil",
-                    "description": "Código parche sobre soluciones temporales. Todo se rompe cuando el negocio escala o necesita una integración crítica."
-                },
-                {
-                    "title": "Entregan y desaparecen",
-                    "description": "Sin soporte post-lanzamiento, sin iteraciones, sin evolución. Tu producto digital queda congelado en el tiempo."
-                }
-            ],
-            "bridge1": "El problema no es tu empresa.",
-            "bridge2": "Es cómo te han construido el producto digital."
+        {
+          "title": "Automatización y sistemas internos",
+          "description": "Workflows, integraciones y bots que eliminan trabajo manual repetitivo de tu operación.",
+          "solves": "Procesos manuales que consumen recursos",
+          "forWhom": "Equipos operativos que necesitan escalar sin contratar",
+          "impact": "Menos errores, más velocidad, operación eficiente"
         },
-        "credo": {
-            "eyebrow": "NUESTRO CREDO",
-            "title": "Donde la lógica se encuentra con la magia.",
-            "subtitle": "No construimos sitios web: arquitectamos legados digitales. Ecosistemas vivos que respiran, evolucionan y dominan su nicho.",
-            "code": {
-                "title": "Generated by Velion • motivation.ts",
-                "header": "// Velion Codegen v1.0",
-                "config": "const config = { misión: \"DOMINAR\", limite: null };",
-                "fnSignature": "",
-                "linesStart": "function generarMensaje() {",
-                "line1": "  const lineas = [",
-                "line2": "    \"No escribimos código, escribimos destinos.\",",
-                "line3": "    \"Domesticamos la entropía digital\",",
-                "line4": "    \"en sistemas que dominan mercados\",",
-                "linesEnd": "    \"y perduran en el tiempo.\"",
-                "return": "  ];",
-                "line6": "  return lineas.join(\"\\n\");",
-                "fnEnd": "}"
-            },
-            "items": {
-                "legacy": {
-                    "label": "LEGADOS DIGITALES",
-                    "title": "No páginas, sino sistemas vivos.",
-                    "description": "Cada entrega está diseñada para soportar años de crecimiento, iteración y escala sin colapsar bajo la presión del negocio."
-                },
-                "duality": {
-                    "label": "ARTE × INGENIERÍA",
-                    "title": "Experiencias bellas sobre arquitectura sólida.",
-                    "description": "La estética nunca sacrifica el rendimiento. Diseñamos experiencias que la gente ama, respaldadas por infraestructuras construidas para perdurar."
-                },
-                "obsession": {
-                    "label": "OBSESIÓN POR EL PÍXEL",
-                    "title": "Cada detalle es una decisión intencional.",
-                    "description": "Animaciones, tiempos de carga, microcopy y flujos: nada es azaroso. Todo está impulsado por la estrategia, los datos y la experiencia."
-                },
-                "allies": {
-                    "label": "ALIADOS ESTRATÉGICOS",
-                    "title": "Más que proveedores, nos volvemos tu squad.",
-                    "description": "Nos quedamos para el lanzamiento, las iteraciones y la evolución para que tu presencia digital siga avanzando en lugar de quedar obsoleta."
-                }
-            }
+        {
+          "title": "Diseño gráfico y branding",
+          "description": "Identidad visual completa, sistemas de diseño y piezas gráficas que comunican autoridad.",
+          "solves": "Identidad visual débil o inconsistente",
+          "forWhom": "Marcas que necesitan diferenciarse con claridad",
+          "impact": "Reconocimiento de marca y confianza inmediata"
         },
-        "empathy": {
-            "sectionTitle": "¿Por qué confían en nosotros?",
-            "labels": {
-                "performance": "RENDIMIENTO CRÍTICO",
-                "techDebt": "DEUDA TÉCNICA",
-                "scalability": "ESCALABILIDAD",
-                "security": "SEGURIDAD Y COMPLIANCE"
-            },
-            "points": {
-                "performance": {
-                    "title": "Rendimiento Crítico",
-                    "description": "Software lento o desfasado que frena tu operación. Optimizamos y modernizamos tu stack para que rinda bajo demanda."
-                },
-                "techDebt": {
-                    "title": "Deuda Técnica",
-                    "description": "Código legado y soluciones parche que no escalan. Reducimos la deuda y construimos bases sólidas desde el primer commit."
-                },
-                "scalability": {
-                    "title": "Escalabilidad",
-                    "description": "Falta de escalabilidad técnica cuando el negocio crece. Diseñamos arquitecturas que crecen contigo sin colapsar."
-                },
-                "security": {
-                    "title": "Seguridad y Compliance",
-                    "description": "Riesgos de seguridad y normativas que exigen trazabilidad. Implementamos mejores prácticas, auditoría y cumplimiento desde el diseño."
-                }
-            }
-        },
-        "techStack": {
-            "eyebrow": "Tech Stack",
-            "title": "Armamento",
-            "titleAccent": "digital",
-            "subtitle": "Poder bruto. Precisión quirúrgica. Las herramientas que construyen el mañana."
-        },
-        "process": {
-            "title": "Nuestro Proceso",
-            "titleUnderline": "Nuestro",
-            "eyebrow": "Proceso",
-            "titlePrefix": "Nuestra",
-            "titleAccent": "Metodología",
-            "subtitle": "Un protocolo de ejecución de grado militar para transformar ideas abstractas en armamento digital.",
-            "steps": [
-                {
-                    "mainHeading": "Inmersión Profunda",
-                    "subHeading": "Decodificación y Estrategia",
-                    "description": "No asumimos, investigamos. Decodificamos el ADN de tu marca y analizamos el campo de batalla para trazar una ruta de ataque infalible."
-                },
-                {
-                    "mainHeading": "Arquitectura y Diseño",
-                    "subHeading": "Planificación Técnica",
-                    "description": "Diseñamos la estructura y la experiencia. Plan de ataque técnico y diseños listos para ejecutar."
-                },
-                {
-                    "mainHeading": "Construcción e Iteración",
-                    "subHeading": "Ejecución Activa",
-                    "description": "Construcción con entregas iterativas. Feedback continuo y ajustes en tiempo real hasta lograr la victoria."
-                },
-                {
-                    "mainHeading": "Despliegue y Escala",
-                    "subHeading": "Deploy & Dominate",
-                    "description": "Puesta en producción, monitoreo y soporte. Escalamos contigo cuando el mercado ya es tuyo."
-                }
-            ]
-        },
-        "capabilities": {
-            "eyebrow": "Capacidades",
-            "title": "lo que construimos",
-            "description": "Desarrollamos productos digitales a lo largo del stack completo. Del concepto al deployment, del mantenimiento a la escala.",
-            "services": {
-                "software": {
-                    "title": "Software a medida",
-                    "description": "Sin templates. Tu lógica, tu marca, tu producto."
-                },
-                "mobile": {
-                    "title": "Apps móviles",
-                    "description": "Apps nativas para iOS y Android. Diseño performante, listo para producción."
-                },
-                "saas": {
-                    "title": "Plataformas SaaS",
-                    "description": "Multi-tenant, suscripciones, facturación, gestión de usuarios."
-                },
-                "automation": {
-                    "title": "Automatización",
-                    "description": "Workflows, integraciones y bots que eliminan trabajo manual repetitivo."
-                },
-                "web": {
-                    "title": "Aplicaciones web",
-                    "description": "Apps full-stack con React, dashboards, portales y marketplaces."
-                },
-                "discord": {
-                    "title": "Ecosistemas Discord",
-                    "description": "Bots, herramientas de comunidad y apps de analítica para Discord."
-                }
-            }
-        },
-        "demos": {
-            "industries": {
-                "all": "All",
-                "salud": "Salud",
-                "saas": "SaaS y Tecnología",
-                "ia": "Inteligencia Artificial",
-                "sostenibilidad": "Sostenibilidad",
-                "educacion": "Educación",
-                "creativas": "Industrias Creativas",
-                "consultoria": "Consultoría y Servicios",
-                "profesionales": "Profesionales",
-                "deporte": "Deporte"
-            },
-            "items": {
-                "restaurante": {
-                    "type": "RESTAURANTE",
-                    "title": "Gourmet Experience",
-                    "description": "Transforma la experiencia de tus comensales. Desde un menú digital interactivo con fotografías vibrantes hasta un sistema de reservas en tiempo real y gestión de envíos. Todo optimizado para vender más.",
-                    "features": ["Reservas Online", "Menú Digital", "Delivery", "SEO Local"]
-                },
-                "ecommerce": {
-                    "type": "TIENDAS",
-                    "title": "E-Commerce Inteligente",
-                    "description": "Una tienda online diseñada para convertir compradores. Gestión a medida, pasarelas de pago seguras y una experiencia fluida que invita a volver.",
-                    "features": ["Pagos Seguros", "Fidelización", "Catálogo IA", "Analytics"]
-                },
-                "ai-analytics": {
-                    "type": "PLATAFORMA IA",
-                    "title": "AI Analytics Hub",
-                    "description": "Plataforma de analítica potenciada por inteligencia artificial. Dashboards predictivos, procesamiento de lenguaje natural y automatización de insights para decisiones basadas en datos.",
-                    "features": ["Dashboards IA", "NLP", "Predicciones", "APIs"]
-                },
-                "ecotrack": {
-                    "type": "SOSTENIBILIDAD",
-                    "title": "EcoTrack Dashboard",
-                    "description": "Panel de control para medir, reportar y reducir la huella ambiental de tu empresa. Métricas ESG en tiempo real, reportes automatizados y cumplimiento normativo.",
-                    "features": ["Métricas ESG", "Reportes", "Huella CO2", "Compliance"]
-                },
-                "campus": {
-                    "type": "EDUCACIÓN",
-                    "title": "Campus Digital",
-                    "description": "Plataforma educativa completa con cursos interactivos, evaluaciones automatizadas y seguimiento del progreso del alumno. Experiencia de aprendizaje fluida y personalizada.",
-                    "features": ["Cursos Online", "Evaluaciones", "Progreso", "Certificados"]
-                },
-                "creative": {
-                    "type": "PORTAFOLIO",
-                    "title": "Creative Studio",
-                    "description": "Portafolio digital inmersivo para agencias y creativos. Galería de proyectos con transiciones cinematográficas, filtros inteligentes y experiencia visual de alto impacto.",
-                    "features": ["Galería 3D", "Filtros", "Animaciones", "CMS"]
-                },
-                "consultpro": {
-                    "type": "CONSULTORÍA",
-                    "title": "ConsultPro Suite",
-                    "description": "Suite integral para firmas de consultoría. Gestión de proyectos, time tracking, facturación automatizada y portal de cliente con reportes en tiempo real.",
-                    "features": ["Gestión", "Facturación", "Portal Cliente", "Reportes"]
-                },
-                "finanzas": {
-                    "type": "FINTECH",
-                    "title": "Finanzas 360",
-                    "description": "Aplicación fintech para profesionales independientes. Control de ingresos y gastos, proyecciones financieras, facturación electrónica y conexión bancaria automatizada.",
-                    "features": ["Control Gastos", "Proyecciones", "Facturación", "Open Banking"]
-                },
-                "sportclub": {
-                    "type": "DEPORTE",
-                    "title": "SportClub Manager",
-                    "description": "Sistema de gestión para clubes deportivos. Reserva de instalaciones, gestión de membresías, seguimiento de entrenamientos y comunicación con socios.",
-                    "features": ["Reservas", "Membresías", "Tracking", "Comunicación"]
-                }
-            }
-        },
-        "ourEdge": {
-            "eyebrow": "Built for the bold",
-            "title": "no solo construimos para clientes",
-            "description": "Los mejores ingenieros construyen sus propios productos. No solo entregamos y desaparecemos — construimos lo nuestro también.",
-            "items": {
-                "saas": {
-                    "title": "Nuestro propio SaaS",
-                    "description": "Una plataforma de analítica en desarrollo para escalar comunidades.",
-                    "status": "En desarrollo"
-                },
-                "mobile": {
-                    "title": "App móvil",
-                    "description": "App multiplataforma de rendimiento, finanzas y seguimiento personal.",
-                    "status": "Próximamente"
-                },
-                "discord": {
-                    "title": "Ecosistema Discord",
-                    "description": "Bots propios, dashboards de analítica y herramientas para comunidades.",
-                    "status": "Activo"
-                }
-            }
-        },
-        "testimonials": {
-            "eyebrow": "Testimonios",
-            "title": "Lo que dicen",
-            "titleAccent": "nuestros clientes",
-            "socialProof": "clientes satisfechos",
-            "items": [
-                {
-                    "name": "Martina Ruiz",
-                    "role": "CEO, StartupHub",
-                    "text": "El equipo de Velion transformó nuestra presencia digital completamente. Entregaron más de lo que prometieron y en tiempo récord."
-                },
-                {
-                    "name": "Diego Fernández",
-                    "role": "Fundador, EcoVentures",
-                    "text": "Profesionales de primer nivel. Entendieron nuestra visión desde el primer día y la ejecutaron con una precisión impresionante."
-                },
-                {
-                    "name": "Alejandra Torres",
-                    "role": "Directora de Marketing, Nexus",
-                    "text": "Nuestro sitio web pasó de ser una página básica a una herramienta de ventas real. Los resultados hablan por sí solos."
-                },
-                {
-                    "name": "Carlos Méndez",
-                    "role": "CTO, TechFlow",
-                    "text": "La calidad del código y del diseño es excepcional. Velion no solo construye sitios, construye experiencias que convierten."
-                },
-                {
-                    "name": "Sofía Navarro",
-                    "role": "COO, BrightPath",
-                    "text": "Desde la estrategia hasta la ejecución, todo fue impecable. Nuestro tráfico orgánico creció un 300% en tres meses."
-                },
-                {
-                    "name": "Andrés Quiroga",
-                    "role": "Fundador, DataPulse",
-                    "text": "Trabajar con Velion fue como tener un equipo técnico interno de élite. Comunicación clara, entregas puntuales y calidad superior."
-                }
-            ]
+        {
+          "title": "Marketing digital",
+          "description": "Estrategia de adquisición, SEO técnico, campañas y funnels diseñados para convertir.",
+          "solves": "Falta de visibilidad y tracción online",
+          "forWhom": "Empresas que necesitan generar leads y posicionarse",
+          "impact": "Más tráfico cualificado, más conversiones, ROI medible"
         }
+      ],
+      "swipeHint": "Desliza para explorar"
     },
-    "Auth": {
-        "home": "Inicio",
-        "login": {
-            "title": "Bienvenido",
-            "description": "Inicia sesión en tu cuenta para continuar",
-            "submit": "Iniciar Sesión",
-            "loading": "Iniciando sesión...",
-            "switchText": "¿Eres nuevo en nuestra plataforma?",
-            "switchLink": "Crear Cuenta"
+    "problem": {
+      "eyebrow": "EL PROBLEMA",
+      "headline": "El problema no es",
+      "headlineAccent": "tu marca.",
+      "subtext": "Es la ausencia de ingeniería real detrás de tu presencia digital. Sitios sin métricas, sin arquitectura escalable, sin soporte continuo. Te entregan un producto estático y desaparecen.",
+      "items": [
+        {
+          "title": "Webs que no convierten",
+          "description": "Diseño sin estrategia de conversión. Sin embudos optimizados, sin datos, sin intención medible detrás de cada interacción."
         },
-        "register": {
-            "title": "Crear Cuenta",
-            "description": "Únete a nosotros y comienza tu viaje hoy mismo",
-            "submit": "Crear Cuenta",
-            "loading": "Creando cuenta...",
-            "switchText": "¿Ya tienes una cuenta?",
-            "switchLink": "Iniciar Sesión"
+        {
+          "title": "Cero métricas reales",
+          "description": "No puedes mejorar lo que no mides. Sin analytics avanzados, sin tracking de eventos, sin dashboards de rendimiento."
         },
-        "labels": {
-            "fullName": "Nombre Completo",
-            "email": "Correo Electrónico",
-            "password": "Contraseña"
+        {
+          "title": "Arquitectura frágil",
+          "description": "Código parche sobre soluciones temporales. Todo se rompe cuando el negocio escala o necesita una integración crítica."
         },
-        "placeholders": {
-            "fullName": "Ingresa tu nombre completo",
-            "email": "Ingresa tu correo electrónico",
-            "password": "Ingresa tu contraseña"
+        {
+          "title": "Entregan y desaparecen",
+          "description": "Sin soporte post-lanzamiento, sin iteraciones, sin evolución. Tu producto digital queda congelado en el tiempo."
+        }
+      ],
+      "bridge1": "El problema no es tu empresa.",
+      "bridge2": "Es cómo te han construido el producto digital."
+    },
+    "credo": {
+      "eyebrow": "NUESTRO CREDO",
+      "title": "Donde la lógica se encuentra con la magia.",
+      "subtitle": "No construimos sitios web: arquitectamos legados digitales. Ecosistemas vivos que respiran, evolucionan y dominan su nicho.",
+      "code": {
+        "title": "Generated by Velion • motivation.ts",
+        "header": "// Velion Codegen v1.0",
+        "config": "const config = { misión: \"DOMINAR\", limite: null };",
+        "fnSignature": "",
+        "linesStart": "function generarMensaje() {",
+        "line1": "  const lineas = [",
+        "line2": "    \"No escribimos código, escribimos destinos.\",",
+        "line3": "    \"Domesticamos la entropía digital\",",
+        "line4": "    \"en sistemas que dominan mercados\",",
+        "linesEnd": "    \"y perduran en el tiempo.\"",
+        "return": "  ];",
+        "line6": "  return lineas.join(\"\\n\");",
+        "fnEnd": "}"
+      },
+      "items": {
+        "legacy": {
+          "label": "LEGADOS DIGITALES",
+          "title": "No páginas, sino sistemas vivos.",
+          "description": "Cada entrega está diseñada para soportar años de crecimiento, iteración y escala sin colapsar bajo la presión del negocio."
         },
-        "rememberMe": "Mantener sesión iniciada",
-        "resetPassword": "Restablecer contraseña",
-        "orContinueWith": "O continuar con",
-        "continueWithGoogle": "Continuar con Google",
-        "acceptTerms": "Aceptar términos y condiciones",
-        "acceptTermsDescription": "Al hacer clic en esta casilla, aceptas los términos.",
-        "enableNotifications": "Habilitar notificaciones",
-        "enableNotificationsDescription": "Puedes habilitar o deshabilitar las notificaciones en cualquier momento."
+        "duality": {
+          "label": "ARTE × INGENIERÍA",
+          "title": "Experiencias bellas sobre arquitectura sólida.",
+          "description": "La estética nunca sacrifica el rendimiento. Diseñamos experiencias que la gente ama, respaldadas por infraestructuras construidas para perdurar."
+        },
+        "obsession": {
+          "label": "OBSESIÓN POR EL PÍXEL",
+          "title": "Cada detalle es una decisión intencional.",
+          "description": "Animaciones, tiempos de carga, microcopy y flujos: nada es azaroso. Todo está impulsado por la estrategia, los datos y la experiencia."
+        },
+        "allies": {
+          "label": "ALIADOS ESTRATÉGICOS",
+          "title": "Más que proveedores, nos volvemos tu squad.",
+          "description": "Nos quedamos para el lanzamiento, las iteraciones y la evolución para que tu presencia digital siga avanzando en lugar de quedar obsoleta."
+        }
+      }
+    },
+    "empathy": {
+      "sectionTitle": "¿Por qué confían en nosotros?",
+      "labels": {
+        "performance": "RENDIMIENTO CRÍTICO",
+        "techDebt": "DEUDA TÉCNICA",
+        "scalability": "ESCALABILIDAD",
+        "security": "SEGURIDAD Y COMPLIANCE"
+      },
+      "points": {
+        "performance": {
+          "title": "Rendimiento Crítico",
+          "description": "Software lento o desfasado que frena tu operación. Optimizamos y modernizamos tu stack para que rinda bajo demanda."
+        },
+        "techDebt": {
+          "title": "Deuda Técnica",
+          "description": "Código legado y soluciones parche que no escalan. Reducimos la deuda y construimos bases sólidas desde el primer commit."
+        },
+        "scalability": {
+          "title": "Escalabilidad",
+          "description": "Falta de escalabilidad técnica cuando el negocio crece. Diseñamos arquitecturas que crecen contigo sin colapsar."
+        },
+        "security": {
+          "title": "Seguridad y Compliance",
+          "description": "Riesgos de seguridad y normativas que exigen trazabilidad. Implementamos mejores prácticas, auditoría y cumplimiento desde el diseño."
+        }
+      }
+    },
+    "techStack": {
+      "eyebrow": "Tech Stack",
+      "title": "Armamento",
+      "titleAccent": "digital",
+      "subtitle": "Poder bruto. Precisión quirúrgica. Las herramientas que construyen el mañana."
+    },
+    "process": {
+      "title": "Nuestro Proceso",
+      "titleUnderline": "Nuestro",
+      "eyebrow": "Proceso",
+      "titlePrefix": "Nuestra",
+      "titleAccent": "Metodología",
+      "subtitle": "Un protocolo de ejecución de grado militar para transformar ideas abstractas en armamento digital.",
+      "steps": [
+        {
+          "mainHeading": "Inmersión Profunda",
+          "subHeading": "Decodificación y Estrategia",
+          "description": "No asumimos, investigamos. Decodificamos el ADN de tu marca y analizamos el campo de batalla para trazar una ruta de ataque infalible."
+        },
+        {
+          "mainHeading": "Arquitectura y Diseño",
+          "subHeading": "Planificación Técnica",
+          "description": "Diseñamos la estructura y la experiencia. Plan de ataque técnico y diseños listos para ejecutar."
+        },
+        {
+          "mainHeading": "Construcción e Iteración",
+          "subHeading": "Ejecución Activa",
+          "description": "Construcción con entregas iterativas. Feedback continuo y ajustes en tiempo real hasta lograr la victoria."
+        },
+        {
+          "mainHeading": "Despliegue y Escala",
+          "subHeading": "Deploy & Dominate",
+          "description": "Puesta en producción, monitoreo y soporte. Escalamos contigo cuando el mercado ya es tuyo."
+        }
+      ]
+    },
+    "capabilities": {
+      "eyebrow": "Capacidades",
+      "title": "lo que construimos",
+      "description": "Desarrollamos productos digitales a lo largo del stack completo. Del concepto al deployment, del mantenimiento a la escala.",
+      "services": {
+        "software": {
+          "title": "Software a medida",
+          "description": "Sin templates. Tu lógica, tu marca, tu producto."
+        },
+        "mobile": {
+          "title": "Apps móviles",
+          "description": "Apps nativas para iOS y Android. Diseño performante, listo para producción."
+        },
+        "saas": {
+          "title": "Plataformas SaaS",
+          "description": "Multi-tenant, suscripciones, facturación, gestión de usuarios."
+        },
+        "automation": {
+          "title": "Automatización",
+          "description": "Workflows, integraciones y bots que eliminan trabajo manual repetitivo."
+        },
+        "web": {
+          "title": "Aplicaciones web",
+          "description": "Apps full-stack con React, dashboards, portales y marketplaces."
+        },
+        "discord": {
+          "title": "Ecosistemas Discord",
+          "description": "Bots, herramientas de comunidad y apps de analítica para Discord."
+        }
+      }
+    },
+    "demos": {
+      "industries": {
+        "all": "All",
+        "salud": "Salud",
+        "saas": "SaaS y Tecnología",
+        "ia": "Inteligencia Artificial",
+        "sostenibilidad": "Sostenibilidad",
+        "educacion": "Educación",
+        "creativas": "Industrias Creativas",
+        "consultoria": "Consultoría y Servicios",
+        "profesionales": "Profesionales",
+        "deporte": "Deporte"
+      },
+      "items": {
+        "restaurante": {
+          "type": "RESTAURANTE",
+          "title": "Gourmet Experience",
+          "description": "Transforma la experiencia de tus comensales. Desde un menú digital interactivo con fotografías vibrantes hasta un sistema de reservas en tiempo real y gestión de envíos. Todo optimizado para vender más.",
+          "features": [
+            "Reservas Online",
+            "Menú Digital",
+            "Delivery",
+            "SEO Local"
+          ]
+        },
+        "ecommerce": {
+          "type": "TIENDAS",
+          "title": "E-Commerce Inteligente",
+          "description": "Una tienda online diseñada para convertir compradores. Gestión a medida, pasarelas de pago seguras y una experiencia fluida que invita a volver.",
+          "features": [
+            "Pagos Seguros",
+            "Fidelización",
+            "Catálogo IA",
+            "Analytics"
+          ]
+        },
+        "ai-analytics": {
+          "type": "PLATAFORMA IA",
+          "title": "AI Analytics Hub",
+          "description": "Plataforma de analítica potenciada por inteligencia artificial. Dashboards predictivos, procesamiento de lenguaje natural y automatización de insights para decisiones basadas en datos.",
+          "features": [
+            "Dashboards IA",
+            "NLP",
+            "Predicciones",
+            "APIs"
+          ]
+        },
+        "ecotrack": {
+          "type": "SOSTENIBILIDAD",
+          "title": "EcoTrack Dashboard",
+          "description": "Panel de control para medir, reportar y reducir la huella ambiental de tu empresa. Métricas ESG en tiempo real, reportes automatizados y cumplimiento normativo.",
+          "features": [
+            "Métricas ESG",
+            "Reportes",
+            "Huella CO2",
+            "Compliance"
+          ]
+        },
+        "campus": {
+          "type": "EDUCACIÓN",
+          "title": "Campus Digital",
+          "description": "Plataforma educativa completa con cursos interactivos, evaluaciones automatizadas y seguimiento del progreso del alumno. Experiencia de aprendizaje fluida y personalizada.",
+          "features": [
+            "Cursos Online",
+            "Evaluaciones",
+            "Progreso",
+            "Certificados"
+          ]
+        },
+        "creative": {
+          "type": "PORTAFOLIO",
+          "title": "Creative Studio",
+          "description": "Portafolio digital inmersivo para agencias y creativos. Galería de proyectos con transiciones cinematográficas, filtros inteligentes y experiencia visual de alto impacto.",
+          "features": [
+            "Galería 3D",
+            "Filtros",
+            "Animaciones",
+            "CMS"
+          ]
+        },
+        "consultpro": {
+          "type": "CONSULTORÍA",
+          "title": "ConsultPro Suite",
+          "description": "Suite integral para firmas de consultoría. Gestión de proyectos, time tracking, facturación automatizada y portal de cliente con reportes en tiempo real.",
+          "features": [
+            "Gestión",
+            "Facturación",
+            "Portal Cliente",
+            "Reportes"
+          ]
+        },
+        "finanzas": {
+          "type": "FINTECH",
+          "title": "Finanzas 360",
+          "description": "Aplicación fintech para profesionales independientes. Control de ingresos y gastos, proyecciones financieras, facturación electrónica y conexión bancaria automatizada.",
+          "features": [
+            "Control Gastos",
+            "Proyecciones",
+            "Facturación",
+            "Open Banking"
+          ]
+        },
+        "sportclub": {
+          "type": "DEPORTE",
+          "title": "SportClub Manager",
+          "description": "Sistema de gestión para clubes deportivos. Reserva de instalaciones, gestión de membresías, seguimiento de entrenamientos y comunicación con socios.",
+          "features": [
+            "Reservas",
+            "Membresías",
+            "Tracking",
+            "Comunicación"
+          ]
+        }
+      }
+    },
+    "ourEdge": {
+      "eyebrow": "Built for the bold",
+      "title": "no solo construimos para clientes",
+      "description": "Los mejores ingenieros construyen sus propios productos. No solo entregamos y desaparecemos — construimos lo nuestro también.",
+      "items": {
+        "saas": {
+          "title": "Nuestro propio SaaS",
+          "description": "Una plataforma de analítica en desarrollo para escalar comunidades.",
+          "status": "En desarrollo"
+        },
+        "mobile": {
+          "title": "App móvil",
+          "description": "App multiplataforma de rendimiento, finanzas y seguimiento personal.",
+          "status": "Próximamente"
+        },
+        "discord": {
+          "title": "Ecosistema Discord",
+          "description": "Bots propios, dashboards de analítica y herramientas para comunidades.",
+          "status": "Activo"
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Testimonios",
+      "title": "Lo que dicen",
+      "titleAccent": "nuestros clientes",
+      "socialProof": "clientes satisfechos",
+      "items": [
+        {
+          "name": "Martina Ruiz",
+          "role": "CEO, StartupHub",
+          "text": "El equipo de Velion transformó nuestra presencia digital completamente. Entregaron más de lo que prometieron y en tiempo récord."
+        },
+        {
+          "name": "Diego Fernández",
+          "role": "Fundador, EcoVentures",
+          "text": "Profesionales de primer nivel. Entendieron nuestra visión desde el primer día y la ejecutaron con una precisión impresionante."
+        },
+        {
+          "name": "Alejandra Torres",
+          "role": "Directora de Marketing, Nexus",
+          "text": "Nuestro sitio web pasó de ser una página básica a una herramienta de ventas real. Los resultados hablan por sí solos."
+        },
+        {
+          "name": "Carlos Méndez",
+          "role": "CTO, TechFlow",
+          "text": "La calidad del código y del diseño es excepcional. Velion no solo construye sitios, construye experiencias que convierten."
+        },
+        {
+          "name": "Sofía Navarro",
+          "role": "COO, BrightPath",
+          "text": "Desde la estrategia hasta la ejecución, todo fue impecable. Nuestro tráfico orgánico creció un 300% en tres meses."
+        },
+        {
+          "name": "Andrés Quiroga",
+          "role": "Fundador, DataPulse",
+          "text": "Trabajar con Velion fue como tener un equipo técnico interno de élite. Comunicación clara, entregas puntuales y calidad superior."
+        }
+      ]
     }
+  },
+  "Auth": {
+    "home": "Inicio",
+    "login": {
+      "title": "Bienvenido",
+      "description": "Inicia sesión en tu cuenta para continuar",
+      "submit": "Iniciar Sesión",
+      "loading": "Iniciando sesión...",
+      "switchText": "¿Eres nuevo en nuestra plataforma?",
+      "switchLink": "Crear Cuenta"
+    },
+    "register": {
+      "title": "Crear Cuenta",
+      "description": "Únete a nosotros y comienza tu viaje hoy mismo",
+      "submit": "Crear Cuenta",
+      "loading": "Creando cuenta...",
+      "switchText": "¿Ya tienes una cuenta?",
+      "switchLink": "Iniciar Sesión"
+    },
+    "labels": {
+      "fullName": "Nombre Completo",
+      "email": "Correo Electrónico",
+      "password": "Contraseña"
+    },
+    "placeholders": {
+      "fullName": "Ingresa tu nombre completo",
+      "email": "Ingresa tu correo electrónico",
+      "password": "Ingresa tu contraseña"
+    },
+    "rememberMe": "Mantener sesión iniciada",
+    "resetPassword": "Restablecer contraseña",
+    "orContinueWith": "O continuar con",
+    "continueWithGoogle": "Continuar con Google",
+    "acceptTerms": "Aceptar términos y condiciones",
+    "acceptTermsDescription": "Al hacer clic en esta casilla, aceptas los términos.",
+    "enableNotifications": "Habilitar notificaciones",
+    "enableNotificationsDescription": "Puedes habilitar o deshabilitar las notificaciones en cualquier momento."
+  }
 }
