@@ -191,7 +191,7 @@ export function Navbar() {
 
                     {/* Pill background — hidden when open */}
                     {!isOpen && (
-                        <div className="absolute inset-0 bg-[#111111] border border-white/[0.08] rounded-2xl backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]" />
+                        <div className="absolute inset-0 bg-[#111111] border border-white/[0.08] rounded-2xl md:backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.35)]" />
                     )}
 
                     {/* Hamburger */}

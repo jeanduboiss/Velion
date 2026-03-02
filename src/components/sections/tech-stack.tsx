@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useLayoutEffect, useRef, useMemo } from "react"
+import React, { useLayoutEffect, useRef, useMemo, useState, useEffect } from "react"
 import gsap from "gsap"
 import { useTranslations } from "next-intl"
 
@@ -56,10 +56,13 @@ const row3Icons: TechIcon[] = [
   { name: "Premiere", src: `${DEVICONS}/premierepro/premierepro-original.svg`, useImg: true },
 ]
 
-// Pre-computed quadrupled arrays (avoid re-creation on every render)
-const row1Quadrupled = [...row1Icons, ...row1Icons, ...row1Icons, ...row1Icons]
-const row2Quadrupled = [...row2Icons, ...row2Icons, ...row2Icons, ...row2Icons]
-const row3Quadrupled = [...row3Icons, ...row3Icons, ...row3Icons, ...row3Icons]
+// Pre-computed arrays: 4x for desktop (smooth infinite scroll), 2x for mobile (less DOM)
+const row1x4 = [...row1Icons, ...row1Icons, ...row1Icons, ...row1Icons]
+const row2x4 = [...row2Icons, ...row2Icons, ...row2Icons, ...row2Icons]
+const row3x4 = [...row3Icons, ...row3Icons, ...row3Icons, ...row3Icons]
+const row1x2 = [...row1Icons, ...row1Icons]
+const row2x2 = [...row2Icons, ...row2Icons]
+const row3x2 = [...row3Icons, ...row3Icons]
 
 // Extracted inline style constants
 const BAND1_BORDER_STYLE: React.CSSProperties = {
@@ -152,6 +155,15 @@ export function TechStack() {
   const track3 = useRef<HTMLDivElement>(null)
   const t = useTranslations("home.techStack")
 
+  // Fewer DOM nodes on mobile (2x repeat vs 4x)
+  const [isMobile, setIsMobile] = useState(false)
+  useEffect(() => {
+    setIsMobile(window.matchMedia("(max-width: 767px)").matches)
+  }, [])
+  const row1 = isMobile ? row1x2 : row1x4
+  const row2 = isMobile ? row2x2 : row2x4
+  const row3 = isMobile ? row3x2 : row3x4
+
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       animateTrack(track1.current, "left", 110)
@@ -195,12 +207,12 @@ export function TechStack() {
           style={BAND1_BORDER_STYLE}
         >
           <div
-            className="w-full py-4 md:py-6 rounded-xl overflow-hidden backdrop-blur-xl"
+            className="w-full py-4 md:py-6 rounded-xl overflow-hidden md:backdrop-blur-xl"
             style={BAND1_INNER_STYLE}
           >
             <div className="overflow-hidden">
               <div ref={track1} className="flex w-max items-center gap-6 md:gap-14 will-change-transform">
-                {row1Quadrupled.map((icon, i) => (
+                {row1.map((icon, i) => (
                   <div key={`row1-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
                   </div>
@@ -218,12 +230,12 @@ export function TechStack() {
           style={BAND2_BORDER_STYLE}
         >
           <div
-            className="w-full py-4 md:py-8 rounded-xl overflow-hidden backdrop-blur-xl"
+            className="w-full py-4 md:py-8 rounded-xl overflow-hidden md:backdrop-blur-xl"
             style={BAND2_INNER_STYLE}
           >
             <div className="overflow-hidden">
               <div ref={track2} className="flex w-max items-center gap-6 md:gap-18 will-change-transform">
-                {row2Quadrupled.map((icon, i) => (
+                {row2.map((icon, i) => (
                   <div key={`row2-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-20" useImg={icon.useImg} />
                   </div>
@@ -241,12 +253,12 @@ export function TechStack() {
           style={BAND3_BORDER_STYLE}
         >
           <div
-            className="w-full py-4 md:py-6 rounded-xl overflow-hidden backdrop-blur-xl"
+            className="w-full py-4 md:py-6 rounded-xl overflow-hidden md:backdrop-blur-xl"
             style={BAND3_INNER_STYLE}
           >
             <div className="overflow-hidden">
               <div ref={track3} className="flex w-max items-center gap-6 md:gap-14 will-change-transform">
-                {row3Quadrupled.map((icon, i) => (
+                {row3.map((icon, i) => (
                   <div key={`row3-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
                   </div>

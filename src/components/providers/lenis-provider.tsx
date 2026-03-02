@@ -8,15 +8,23 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
-/** Proveedor de scroll suave (Lenis) sincronizado con GSAP ScrollTrigger. Se desactiva en /auth/. */
+/** Proveedor de scroll suave (Lenis) sincronizado con GSAP ScrollTrigger.
+ *  Se desactiva en /auth/ y en dispositivos moviles (< 768px). */
 export function LenisProvider({ children }: { children: React.ReactNode }) {
     const lenisRef = useRef<Lenis | null>(null)
     const pathname = usePathname()
     const isAuth = pathname?.includes('/auth')
 
     useEffect(() => {
-        // No activar Lenis en rutas de auth (login, register, etc.)
         if (isAuth) return
+
+        // Desactivar Lenis en movil — scroll nativo es mas eficiente en tactil
+        const isMobile = window.matchMedia("(max-width: 767px)").matches
+        if (isMobile) {
+            // Solo refrescar ScrollTrigger para que funcione con scroll nativo
+            ScrollTrigger.refresh()
+            return
+        }
 
         const lenis = new Lenis({
             duration: 1.2,
@@ -62,7 +70,6 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
             window.clearTimeout(refreshTimeout)
             window.removeEventListener("resize", onResize)
             gsap.ticker.remove(onTicker)
-            // clearScrollProxy existe en runtime; tipos de GSAP pueden no declararlo
             if ("clearScrollProxy" in ScrollTrigger && typeof (ScrollTrigger as { clearScrollProxy?: () => void }).clearScrollProxy === "function") {
                 (ScrollTrigger as { clearScrollProxy: () => void }).clearScrollProxy()
             }

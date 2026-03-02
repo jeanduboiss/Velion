@@ -65,8 +65,16 @@ h3 {
   cursor: none !important;
 }
 
-/* Respetar prefers-reduced-motion: restaurar cursor nativo */
+/* Respetar prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 
   .custom-cursor-active,
   .custom-cursor-active *,

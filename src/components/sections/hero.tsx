@@ -20,9 +20,7 @@ const CONTENT_Z = { zIndex: 2 } as const
 const WATERMARK_Z = { zIndex: 50 } as const
 const WATERMARK_BLUR = { filter: "blur(2px)" } as const
 const CTA_SECONDARY_STYLE = {
-    background: "rgba(0,0,0,0.2)",
-    backdropFilter: "blur(8px)",
-    WebkitBackdropFilter: "blur(8px)",
+    background: "rgba(0,0,0,0.35)",
 } as const
 const HEADLINE_FONT = { fontSize: "clamp(2.6rem, 5vw, 4.6rem)" } as const
 
@@ -106,7 +104,7 @@ export function Hero() {
                             <motion.button
                                 whileHover={HOVER_SCALE}
                                 whileTap={TAP_SCALE}
-                                className="h-11 px-5 rounded-lg border border-white/25 text-white text-[13px] font-medium flex items-center gap-2 transition-colors hover:bg-white/10 hover:border-white/40"
+                                className="h-11 px-5 rounded-lg border border-white/25 text-white text-[13px] font-medium flex items-center gap-2 transition-colors hover:bg-white/10 hover:border-white/40 md:backdrop-blur-sm"
                                 style={CTA_SECONDARY_STYLE}
                             >
                                 {t("ctaSecondary")}

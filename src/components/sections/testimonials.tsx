@@ -134,7 +134,7 @@ export function Testimonials() {
                 <div className="relative">
                     <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 md:w-40 z-10 bg-gradient-to-r from-black to-transparent" />
                     <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 md:w-40 z-10 bg-gradient-to-l from-black to-transparent" />
-                    <Marquee reverse pauseOnHover style={MARQUEE_ROW1_STYLE}>
+                    <Marquee reverse pauseOnHover repeat={2} style={MARQUEE_ROW1_STYLE}>
                         {row1.map((item) => (
                             <TestimonialCard key={item.name} item={item} />
                         ))}
@@ -144,7 +144,7 @@ export function Testimonials() {
                 <div className="relative">
                     <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 md:w-40 z-10 bg-gradient-to-r from-black to-transparent" />
                     <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 md:w-40 z-10 bg-gradient-to-l from-black to-transparent" />
-                    <Marquee pauseOnHover style={MARQUEE_ROW2_STYLE}>
+                    <Marquee pauseOnHover repeat={2} style={MARQUEE_ROW2_STYLE}>
                         {row2.map((item) => (
                             <TestimonialCard key={item.name} item={item} />
                         ))}
