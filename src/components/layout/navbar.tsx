@@ -258,7 +258,7 @@ export function Navbar() {
                         className="fixed top-0 left-0 right-0 z-[60] sm:hidden flex flex-col"
                         style={{
                             height: "100dvh",
-                            background: "radial-gradient(ellipse 90% 35% at 50% 0%, rgba(255,85,0,0.10) 0%, transparent 60%), #111111",
+                            background: "linear-gradient(145deg, #e04500 0%, #a82800 40%, #3a0e00 80%, #1a0500 100%)",
                             overscrollBehavior: "none",
                             touchAction: "none",
                         }}
@@ -415,8 +415,7 @@ export function Navbar() {
                         className="fixed z-[45] inset-x-0 mx-auto overflow-hidden hidden sm:block"
                         style={{
                             top: 20,
-                            background: "radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255,85,0,0.18) 0%, transparent 60%), #1a1a1a",
-                            border: "1px solid rgba(255,255,255,0.07)",
+                            background: "linear-gradient(145deg, #e04500 0%, #a82800 40%, #3a0e00 80%, #1a0500 100%)",
                             width: Math.min(
                                 typeof window !== "undefined"
                                     ? window.innerWidth * 0.55
