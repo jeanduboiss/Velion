@@ -1,9 +1,11 @@
 'use server'
 
+import { cache } from 'react'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
+import { prisma } from '@/lib/prisma/client'
 
 // --- Zod Schemas ---
 
@@ -113,15 +115,15 @@ export async function signInWithGoogle(locale = 'es') {
   return { error: 'Could not initiate Google sign-in' }
 }
 
-export async function getUser() {
+export const getUser = cache(async () => {
   const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()
   return user
-}
+})
 
-export async function getProfile() {
+export const getProfile = cache(async () => {
   const supabase = await createClient()
   const {
     data: { user },
@@ -129,14 +131,19 @@ export async function getProfile() {
 
   if (!user) return null
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
-    .single()
+  const profile = await prisma.profile.findUnique({
+    where: { id: user.id },
+  })
 
-  return profile
-}
+  if (!profile) return null
+
+  return {
+    ...profile,
+    created_at: profile.created_at.toISOString(),
+    updated_at: profile.updated_at.toISOString(),
+    last_sign_in_at: profile.last_sign_in_at?.toISOString() ?? null,
+  }
+})
 
 export async function updateProfile(formData: FormData) {
   const supabase = await createClient()
@@ -156,15 +163,25 @@ export async function updateProfile(formData: FormData) {
     return { error: parsed.error.issues[0]?.message ?? 'Invalid input' }
   }
 
-  const { error } = await supabase.from('profiles').upsert({
-    id: user.id,
-    full_name: parsed.data.full_name,
-    bio: parsed.data.bio,
-    website: parsed.data.website,
-    updated_at: new Date().toISOString(),
-  })
-
-  if (error) return { error: error.message }
+  try {
+    await prisma.profile.upsert({
+      where: { id: user.id },
+      update: {
+        full_name: parsed.data.full_name,
+        bio: parsed.data.bio,
+        website: parsed.data.website,
+      },
+      create: {
+        id: user.id,
+        email: user.email,
+        full_name: parsed.data.full_name,
+        bio: parsed.data.bio,
+        website: parsed.data.website,
+      },
+    })
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : 'Error updating profile' }
+  }
 
   revalidatePath('/profile')
   return { success: true }

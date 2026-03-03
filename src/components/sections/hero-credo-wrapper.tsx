@@ -6,6 +6,7 @@ import Image from "next/image"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Hero } from "./hero"
+import type { DemoData } from "./demos"
 
 if (typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger)
@@ -30,7 +31,7 @@ const OVERLAY_GRADIENT = {
 const MORPH_INITIAL = { backgroundColor: "#050505", opacity: 0 } as const
 const CONTENT_Z = { zIndex: 1 } as const
 
-export function HeroCredoWrapper() {
+export function HeroCredoWrapper({ demos }: { demos: DemoData[] }) {
     const containerRef = useRef<HTMLDivElement>(null)
     const overlayRef = useRef<HTMLDivElement>(null)
 
@@ -79,7 +80,7 @@ export function HeroCredoWrapper() {
             {/* Contenido: Hero + Demos */}
             <div className="relative" style={CONTENT_Z}>
                 <Hero />
-                <Demos />
+                <Demos demos={demos} />
             </div>
         </div>
     )

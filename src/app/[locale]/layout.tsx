@@ -1,9 +1,14 @@
 import type { Metadata } from "next"
-import { Outfit, Inter } from "next/font/google"
+import { Outfit, Inter, Poppins } from "next/font/google"
 import { LenisProvider } from "@/components/providers/lenis-provider"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations } from "next-intl/server"
+import { GlobalBackground } from "@/components/layout/global-background"
+import { Toaster } from "@/components/ui/sonner"
+import { getSiteConfig } from "@/lib/actions/config"
+import { ClarityScript } from "@/components/clarity-script"
+import { LoadingScreen } from "@/components/loading-screen"
 import "../globals.css"
 
 const outfit = Outfit({
@@ -17,6 +22,13 @@ const inter = Inter({
     subsets: ["latin"],
     weight: ["200", "300", "400", "500"],
     variable: "--font-neue-haas",
+    display: "swap",
+})
+
+const poppins = Poppins({
+    subsets: ["latin"],
+    weight: ["300", "400", "500", "600", "700", "800", "900"],
+    variable: "--font-poppins",
     display: "swap",
 })
 
@@ -37,8 +49,6 @@ export async function generateMetadata({
     }
 }
 
-import { GlobalBackground } from "@/components/layout/global-background"
-
 export default async function RootLayout({
     children,
     params,
@@ -46,13 +56,19 @@ export default async function RootLayout({
     children: React.ReactNode
     params: Promise<{ locale: string }>
 }) {
-    const [{ locale }, messages] = await Promise.all([
+    const [{ locale }, messages, config] = await Promise.all([
         params,
         getMessages().then((m) => m ?? {}),
+        getSiteConfig(),
     ])
 
+    const cssVars = `:root { --color-primary: ${config.primary_color}; --color-secondary: ${config.secondary_color}; --color-accent: ${config.accent_color}; }`
+
     return (
-        <html lang={locale} className={`${outfit.variable} ${inter.variable}`} suppressHydrationWarning>
+        <html lang={locale} className={`${outfit.variable} ${inter.variable} ${poppins.variable}`} suppressHydrationWarning>
+            <head>
+                <style dangerouslySetInnerHTML={{ __html: cssVars }} />
+            </head>
             <body className="antialiased bg-background text-foreground overflow-x-clip" suppressHydrationWarning>
                 <NextIntlClientProvider messages={messages}>
                     <ThemeProvider
@@ -62,9 +78,14 @@ export default async function RootLayout({
                         disableTransitionOnChange
                     >
                         <LenisProvider>
+                            <LoadingScreen />
                             <GlobalBackground />
                             {children}
                         </LenisProvider>
+                        <Toaster />
+                        {config.clarity_project_id && (
+                            <ClarityScript projectId={config.clarity_project_id} />
+                        )}
                     </ThemeProvider>
                 </NextIntlClientProvider>
             </body>

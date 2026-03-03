@@ -1,10 +1,23 @@
-import { getUser } from '@/lib/actions/auth'
-import { signOut } from '@/lib/actions/auth'
-import { isAdmin } from '@/lib/auth/permissions'
-import { Button } from '@/components/ui/button'
 import { redirect } from 'next/navigation'
-import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import Link from 'next/link'
+import {
+  Users,
+  UserPlus,
+  Building2,
+  Layers,
+  Compass,
+  Heart,
+  UserCog,
+  ShieldCheck,
+  Settings,
+  BarChart3,
+} from 'lucide-react'
+
+import { getCurrentUserProfile } from '@/lib/auth/permissions'
+import { getAdminStats } from '@/lib/actions/stats'
+import { WelcomeSection } from '@/components/dashboard/welcome-section'
+import { StatCard } from '@/components/dashboard/stat-card'
 
 export default async function DashboardPage({
   params,
@@ -12,72 +25,145 @@ export default async function DashboardPage({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  const user = await getUser()
+  const profile = await getCurrentUserProfile()
 
-  if (!user) {
+  if (!profile) {
     redirect(`/${locale}/auth/login`)
   }
 
-  const userIsAdmin = await isAdmin()
   const t = await getTranslations({ locale, namespace: 'dashboard' })
+  const isAdmin = profile.role === 'admin'
+
+  let stats: Awaited<ReturnType<typeof getAdminStats>> | null = null
+  if (isAdmin) {
+    try {
+      stats = await getAdminStats()
+    } catch {
+      // If stats fail, we still render the page without them
+      stats = null
+    }
+  }
+
+  const quickLinks = [
+    {
+      href: `/${locale}/dashboard/demos`,
+      icon: Compass,
+      title: t('sidebar.demos'),
+      description: t('overview.quickLinks.demos'),
+    },
+    {
+      href: `/${locale}/dashboard/my-demos`,
+      icon: Heart,
+      title: t('sidebar.myDemos'),
+      description: t('overview.quickLinks.myDemos'),
+    },
+    {
+      href: `/${locale}/dashboard/profile`,
+      icon: UserCog,
+      title: t('sidebar.profile'),
+      description: t('overview.quickLinks.profile'),
+    },
+  ]
+
+  const adminLinks = [
+    {
+      href: `/${locale}/dashboard/admin/users`,
+      icon: ShieldCheck,
+      title: t('sidebar.users'),
+      description: t('overview.quickLinks.users'),
+    },
+    {
+      href: `/${locale}/dashboard/admin/config`,
+      icon: Settings,
+      title: t('sidebar.config'),
+      description: t('overview.quickLinks.config'),
+    },
+    {
+      href: `/${locale}/dashboard/admin/stats`,
+      icon: BarChart3,
+      title: t('sidebar.stats'),
+      description: t('overview.quickLinks.stats'),
+    },
+  ]
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-4xl font-bold mb-2">{t('title')}</h1>
-            <p className="text-muted-foreground">
-              {t('welcome')}{user.email}
-            </p>
-          </div>
-          <form action={signOut}>
-            <input type="hidden" name="locale" value={locale} />
-            <Button variant="outline" type="submit">
-              {t('signOut')}
-            </Button>
-          </form>
-        </div>
+    <div className="space-y-8">
+      {/* Welcome */}
+      <WelcomeSection profile={profile} />
 
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="border rounded-lg p-6 space-y-4">
-            <h2 className="text-2xl font-semibold">{t('userInfo')}</h2>
-            <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">{t('email')}</p>
-              <p className="font-medium">{user.email}</p>
-            </div>
-            <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">{t('userId')}</p>
-              <p className="font-mono text-sm">{user.id}</p>
-            </div>
-            <Link href={`/${locale}/profile`}>
-              <Button className="w-full mt-4">{t('viewProfile')}</Button>
+      {/* Admin Stats */}
+      {isAdmin && stats && (
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatCard
+            title={t('overview.stats.totalUsers')}
+            value={stats.totalUsers}
+            icon={Users}
+          />
+          <StatCard
+            title={t('overview.stats.newThisMonth')}
+            value={stats.newThisMonth}
+            icon={UserPlus}
+          />
+          <StatCard
+            title={t('overview.stats.activeClients')}
+            value={stats.activeClients}
+            icon={Building2}
+          />
+          <StatCard
+            title={t('overview.stats.totalDemos')}
+            value={stats.totalDemos}
+            icon={Layers}
+          />
+        </section>
+      )}
+
+      {/* Quick Links */}
+      <section>
+        <h2 className="text-lg font-title font-bold text-white mb-4">
+          {t('overview.quickLinks.title')}
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {quickLinks.map((link) => (
+            <Link key={link.href} href={link.href}>
+              <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-5 hover:border-[#ff7a2e]/30 transition-colors group">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] group-hover:bg-[#ff7a2e]/10 transition-colors">
+                    <link.icon className="h-5 w-5 text-white/40 group-hover:text-[#ffaa33] transition-colors" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-white text-sm">
+                      {link.title}
+                    </p>
+                    <p className="text-xs text-white/30 mt-1 leading-relaxed">
+                      {link.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </Link>
-          </div>
-
-          <div className="border rounded-lg p-6 space-y-4">
-            <h2 className="text-2xl font-semibold">{t('quickActions')}</h2>
-            <div className="space-y-2">
-              {userIsAdmin && (
-                <Link href={`/${locale}/admin`}>
-                  <Button variant="default" className="w-full justify-start">
-                    {t('adminPanel')}
-                  </Button>
-                </Link>
-              )}
-              <Button variant="outline" className="w-full justify-start">
-                {t('viewProjects')}
-              </Button>
-              <Button variant="outline" className="w-full justify-start">
-                {t('settings')}
-              </Button>
-              <Button variant="outline" className="w-full justify-start">
-                {t('messages')}
-              </Button>
-            </div>
-          </div>
+          ))}
+          {isAdmin &&
+            adminLinks.map((link) => (
+              <Link key={link.href} href={link.href}>
+                <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-5 hover:border-[#ff7a2e]/30 transition-colors group">
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] group-hover:bg-[#ff7a2e]/10 transition-colors">
+                      <link.icon className="h-5 w-5 text-white/40 group-hover:text-[#ffaa33] transition-colors" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-white text-sm">
+                        {link.title}
+                      </p>
+                      <p className="text-xs text-white/30 mt-1 leading-relaxed">
+                        {link.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
         </div>
-      </div>
+      </section>
     </div>
   )
 }

@@ -23,19 +23,24 @@ import type { LucideIcon } from "lucide-react"
 
 gsap.registerPlugin(ScrollTrigger)
 
-/* ───────────────────────── Data ───────────────────────── */
+/* ───────────────────────── Types ───────────────────────── */
+
+export interface DemoData {
+    slug: string
+    industry: string
+    title: Record<string, string>
+    description: Record<string, string>
+    features: string[]
+    thumbnail_url: string | null
+    preview_url: string | null
+}
 
 interface Industry {
     id: string
     icon: LucideIcon
 }
 
-interface Demo {
-    id: string
-    industry: string
-    image: string
-    url?: string
-}
+/* ───────────────────────── Static data ───────────────────────── */
 
 const INDUSTRIES: Industry[] = [
     { id: "all", icon: Layers },
@@ -50,25 +55,13 @@ const INDUSTRIES: Industry[] = [
     { id: "deporte", icon: Trophy },
 ]
 
-const DEMOS: Demo[] = [
-    { id: "finanzas", industry: "profesionales", image: "/projects/infraneet-mockup.png", url: "https://infraneet.netlify.app/" },
-    { id: "ecommerce", industry: "saas", image: "/projects/ecommerce-screenshot.png" },
-    { id: "ai-analytics", industry: "ia", image: "/projects/erp-screenshot.png" },
-    { id: "ecotrack", industry: "sostenibilidad", image: "/projects/realestate-mockup.png" },
-    { id: "campus", industry: "educacion", image: "/projects/lms-screenshot.png" },
-    { id: "creative", industry: "creativas", image: "/projects/liga-mockup.png" },
-    { id: "consultpro", industry: "consultoria", image: "/projects/victoria-highlanders.png" },
-    { id: "restaurante", industry: "salud", image: "/projects/booking-mockup.png" },
-    { id: "sportclub", industry: "deporte", image: "/projects/fitness-screenshot.png" },
-]
-
 const ICON_MAP: Record<string, LucideIcon> = Object.fromEntries(
     INDUSTRIES.map((i) => [i.id, i.icon])
 )
 
 /* ───────────────────────── Component ───────────────────────── */
 
-export function Demos() {
+export function Demos({ demos }: { demos: DemoData[] }) {
     const sectionRef = useRef<HTMLElement>(null)
     const trackRef = useRef<HTMLDivElement>(null)
     const cardRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -78,6 +71,11 @@ export function Demos() {
     const t = useTranslations("home.demos")
     const params = useParams()
     const locale = (params?.locale as string) || "es"
+
+    // Filter industries that have at least one demo
+    const activeIndustries = INDUSTRIES.filter(
+        (ind) => ind.id === "all" || demos.some((d) => d.industry === ind.id)
+    )
 
     /* ── GSAP horizontal scroll (sticky + scrub, sin pin para compatibilidad con Lenis) ── */
     useEffect(() => {
@@ -144,7 +142,7 @@ export function Demos() {
                 return
             }
 
-            const idx = DEMOS.findIndex((d) => d.industry === industryId)
+            const idx = demos.findIndex((d) => d.industry === industryId)
             if (idx === -1) return
 
             const card = cardRefs.current[idx]
@@ -156,7 +154,7 @@ export function Demos() {
 
             window.scrollTo({ top: targetY, behavior: "smooth" })
         },
-        []
+        [demos]
     )
 
     /* ── Render ── */
@@ -168,7 +166,7 @@ export function Demos() {
             <div className="sticky top-[50px] md:top-0 h-[82vh] md:h-screen flex items-center overflow-hidden">
                 {/* ── Sidebar: desktop ── */}
                 <aside className="hidden md:flex flex-col flex-shrink-0 w-[240px] lg:w-[300px] xl:w-[340px] pl-10 lg:pl-16 xl:pl-20 gap-0.5">
-                    {INDUSTRIES.map((ind) => {
+                    {activeIndustries.map((ind) => {
                         const isActive = activeIndustry === ind.id
                         return (
                             <button
@@ -201,7 +199,7 @@ export function Demos() {
                 {/* ── Sidebar: mobile (horizontal pills) ── */}
                 <div className="md:hidden absolute top-[74px] left-0 right-0 z-10 px-5 overflow-x-auto scrollbar-none">
                     <div className="flex gap-2.5 whitespace-nowrap pb-2">
-                        {INDUSTRIES.map((ind) => {
+                        {activeIndustries.map((ind) => {
                             const isActive = activeIndustry === ind.id
                             return (
                                 <button
@@ -230,10 +228,11 @@ export function Demos() {
                         ref={trackRef}
                         className="flex gap-7 pl-10 md:pl-12 pr-[25vw] will-change-transform"
                     >
-                        {DEMOS.map((demo, i) => (
+                        {demos.map((demo, i) => (
                             <DemoCard
-                                key={demo.id}
+                                key={demo.slug}
                                 demo={demo}
+                                locale={locale}
                                 index={i}
                                 cardRef={(el) => {
                                     cardRefs.current[i] = el
@@ -251,17 +250,19 @@ export function Demos() {
 /* ───────────────────────── DemoCard ───────────────────────── */
 
 interface DemoCardProps {
-    demo: Demo
+    demo: DemoData
+    locale: string
     index: number
     cardRef: (el: HTMLDivElement | null) => void
     t: ReturnType<typeof useTranslations>
 }
 
-function DemoCard({ demo, index, cardRef, t }: DemoCardProps) {
+function DemoCard({ demo, locale, index, cardRef, t }: DemoCardProps) {
     const Icon = ICON_MAP[demo.industry]
-    const features = t.raw(`items.${demo.id}.features`) as string[]
-    const Wrapper = demo.url ? "a" : "div"
-    const wrapperProps = demo.url ? { href: demo.url, target: "_blank", rel: "noopener noreferrer" } : {}
+    const title = (demo.title as Record<string, string>)[locale] || (demo.title as Record<string, string>).es || ''
+    const description = (demo.description as Record<string, string>)[locale] || (demo.description as Record<string, string>).es || ''
+    const Wrapper = demo.preview_url ? "a" : "div"
+    const wrapperProps = demo.preview_url ? { href: demo.preview_url, target: "_blank", rel: "noopener noreferrer" } : {}
 
     return (
         <Wrapper
@@ -278,23 +279,23 @@ function DemoCard({ demo, index, cardRef, t }: DemoCardProps) {
                         {Icon && <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#ff5500]" />}
                     </div>
                     <span className="text-[10px] lg:text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
-                        {t(`items.${demo.id}.type`)}
+                        {demo.industry}
                     </span>
                 </div>
 
                 {/* Title */}
                 <h3 className="font-title text-[1.6rem] sm:text-[2rem] lg:text-[2.4rem] font-medium leading-[1.05] text-white">
-                    {t(`items.${demo.id}.title`)}
+                    {title}
                 </h3>
 
                 {/* Description */}
                 <p className="text-[13px] lg:text-[14.5px] text-white/55 leading-relaxed text-justify hidden sm:block">
-                    {t(`items.${demo.id}.description`)}
+                    {description}
                 </p>
 
                 {/* Feature pills */}
                 <div className="flex flex-wrap gap-2.5 mt-2">
-                    {features.map((feature) => (
+                    {demo.features.map((feature) => (
                         <span
                             key={feature}
                             className="border border-white/20 rounded-full px-4 lg:px-5 py-1.5 lg:py-2 text-[12px] lg:text-[13px] text-white/60"
@@ -308,14 +309,16 @@ function DemoCard({ demo, index, cardRef, t }: DemoCardProps) {
             {/* ── Image column ── */}
             <div className="hidden sm:block w-[55%] p-5 lg:p-6 pl-0">
                 <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                    <Image
-                        src={demo.image}
-                        alt={t(`items.${demo.id}.title`)}
-                        fill
-                        className="object-contain"
-                        sizes="(max-width: 640px) 0px, (max-width: 1024px) 320px, 470px"
-                        loading={index < 2 ? "eager" : "lazy"}
-                    />
+                    {demo.thumbnail_url && (
+                        <Image
+                            src={demo.thumbnail_url}
+                            alt={title}
+                            fill
+                            className="object-contain"
+                            sizes="(max-width: 640px) 0px, (max-width: 1024px) 320px, 470px"
+                            loading={index < 2 ? "eager" : "lazy"}
+                        />
+                    )}
                 </div>
             </div>
         </Wrapper>

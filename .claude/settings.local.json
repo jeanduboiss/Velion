@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "Bash(git add:*)",
-      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: implement projects section with Bento Grid layout\n\nImplementa sección de proyectos destacados según diseño validado:\n\n**Arquitectura:**\n- Tipos TypeScript strict \\(project.type.ts\\)\n- Datos estáticos en array \\(fácil migración a Supabase\\)\n- Server Component con client animations \\(Framer Motion\\)\n\n**Features:**\n- Bento Grid asimétrico en desktop \\(col-span-8 + col-span-4\\)\n- Stack vertical en mobile \\(performance óptimo, CLS=0\\)\n- Mix híbrido: mockups 3D \\(featured\\) + screenshots \\(regular\\)\n- 8 proyectos de ejemplo con métricas y tech badges\n- Efectos holográficos en hover \\(blur + brand colors\\)\n- Animaciones scroll-reveal con stagger\n- i18n completo \\(ES/EN\\)\n\n**Performance:**\n- Loading eager primera imagen, lazy resto\n- Gradiente overlay para legibilidad\n- Viewport once:true \\(anima solo una vez\\)\n- Responsive images con sizes optimizados\n\n**Assets:**\n- SVG placeholders temporales \\(8 proyectos\\)\n- README con specs técnicas y workflow\n- Preparado para imágenes reales WebP\n\n**Integración:**\n- Agregado a home después de TechStack\n- Traducciones ES/EN agregadas\n- Componente listo para producción\n\nPróximos pasos: Reemplazar placeholders con imágenes reales.\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
       "Bash(git commit:*)",
       "Bash(git push origin main)",
       "Bash(npm install:*)",
@@ -13,7 +12,18 @@
       "Bash(cd:*)",
       "Bash(git add src/app/[locale]/admin/layout.tsx src/app/[locale]/admin/admin-layout-client.tsx src/app/[locale]/dashboard/page.tsx src/app/[locale]/profile/page.tsx src/app/[locale]/profile/profile-form.tsx src/components/ui/animated-beam.tsx src/lib/actions/auth.ts .gitignore)",
       "Bash(npm run doctor:*)",
-      "Bash(npx doctor:*)"
+      "Bash(npx doctor:*)",
+      "WebFetch(domain:www.prisma.io)",
+      "Bash(npx prisma generate)",
+      "Bash(ls \"/Users/jxan/Velion/Velion Agency/src/app/\"*\"/dashboard/\")",
+      "Bash(npx tsc --noEmit --pretty)",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''messages/es.json'',''utf8''\\)\\); console.log\\(''es.json OK''\\)\")",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''messages/en.json'',''utf8''\\)\\); console.log\\(''en.json OK''\\)\")",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''messages/es.json'',''utf8''\\)\\); console.log\\(''es.json: valid''\\)\")",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''messages/en.json'',''utf8''\\)\\); console.log\\(''en.json: valid''\\)\")",
+      "Bash(npx next build)",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''messages/es.json'',''utf8''\\)\\); console.log\\(''es.json: OK''\\)\")",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''messages/en.json'',''utf8''\\)\\); console.log\\(''en.json: OK''\\)\")"
     ]
   }
 }

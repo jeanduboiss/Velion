@@ -19,19 +19,19 @@ create table if not exists public.profiles (
 -- 2. Habilitar Row Level Security (RLS)
 alter table public.profiles enable row level security;
 
--- 3. Crear políticas de seguridad
+-- 3. Crear políticas de seguridad (drop primero por si ya existen)
 
--- Todos pueden ver todos los profiles
+drop policy if exists "Profiles are viewable by everyone" on profiles;
 create policy "Profiles are viewable by everyone"
   on profiles for select
   using ( true );
 
--- Los usuarios solo pueden actualizar su propio profile
+drop policy if exists "Users can update own profile" on profiles;
 create policy "Users can update own profile"
   on profiles for update
   using ( auth.uid() = id );
 
--- Los usuarios solo pueden insertar su propio profile
+drop policy if exists "Users can insert own profile" on profiles;
 create policy "Users can insert own profile"
   on profiles for insert
   with check ( auth.uid() = id );

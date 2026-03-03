@@ -53,3 +53,5 @@ next-env.d.ts
 # Scripts output
 scripts/*.log
 .claude/settings.local.json
+
+/src/generated/prisma

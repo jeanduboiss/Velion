@@ -233,6 +233,16 @@ h3 {
     --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
     --animate-blink-cursor: blink-cursor 1.2s step-end infinite;
   }
+  :root {
+    --sidebar-background: 230 20% 5%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 18 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 15% 13%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 226 12% 16%;
+    --sidebar-ring: 18 100% 50%;
+  }
 }
 
 .animate-marquee {
@@ -432,6 +442,31 @@ h3 {
   display: none;
 }
 
+/* Velion accent gradient system — replaces solid #ff5500 */
+.accent-gradient {
+  background: linear-gradient(to right, #ff5500, #ff7a2e, #ffaa33);
+}
+
+.accent-gradient-text {
+  background: linear-gradient(to right, #ff5500, #ff7a2e, #ffaa33);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.accent-gradient-state[data-state="checked"],
+.accent-gradient-state[data-state="active"] {
+  background: linear-gradient(to right, #ff5500, #ff7a2e, #ffaa33);
+}
+
+/* Dashboard ambient — dark suave con glow azul/purpura del landing */
+.dashboard-ambient {
+  background-color: #0c0d14;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 80% 0%, rgba(73, 104, 169, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(103, 160, 193, 0.03) 0%, transparent 50%);
+}
+
 /* Border beam — gusanito que recorre el borde */
 @keyframes border-beam-travel {
   from {
@@ -442,3 +477,4 @@ h3 {
     offset-distance: 100%;
   }
 }
+

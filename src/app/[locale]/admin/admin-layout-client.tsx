@@ -1,6 +1,6 @@
 "use client"
 
-import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar"
+import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar-aceternity"
 import { LayoutDashboard, Users, Settings, LogOut, Home } from "lucide-react"
 import Link from "next/link"
 import { motion } from "framer-motion"

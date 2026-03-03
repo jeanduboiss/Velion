@@ -53,6 +53,7 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- 6. Política RLS: Solo admins pueden ver/modificar roles
+DROP POLICY IF EXISTS "Only admins can update roles" ON profiles;
 CREATE POLICY "Only admins can update roles"
   ON profiles FOR UPDATE
   USING (

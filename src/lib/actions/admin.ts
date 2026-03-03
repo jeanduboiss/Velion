@@ -1,7 +1,8 @@
 'use server'
 
-import { createClient } from '@/lib/supabase/server'
+import { prisma } from '@/lib/prisma/client'
 import { requireAdmin } from '@/lib/auth/permissions'
+import { logAudit } from '@/lib/audit'
 import type { UserRole } from '@/lib/auth/types'
 
 /**
@@ -12,18 +13,52 @@ export async function updateUserRole(
   newRole: UserRole
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    await requireAdmin()
+    const admin = await requireAdmin()
 
-    const supabase = await createClient()
+    await prisma.profile.update({
+      where: { id: userId },
+      data: { role: newRole },
+    })
 
-    const { error } = await supabase
-      .from('profiles')
-      .update({ role: newRole })
-      .eq('id', userId)
+    await logAudit({
+      userId: admin.id,
+      action: 'update',
+      entityType: 'profile',
+      entityId: userId,
+      metadata: { field: 'role', newRole },
+    })
 
-    if (error) {
-      return { success: false, error: error.message }
+    return { success: true }
+  } catch (error) {
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Error desconocido',
     }
+  }
+}
+
+/**
+ * Cambia el estado de cliente de un usuario (solo para admins)
+ */
+export async function toggleClientStatus(
+  userId: string,
+  isClient: boolean
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const admin = await requireAdmin()
+
+    await prisma.profile.update({
+      where: { id: userId },
+      data: { is_client: isClient },
+    })
+
+    await logAudit({
+      userId: admin.id,
+      action: 'update',
+      entityType: 'profile',
+      entityId: userId,
+      metadata: { field: 'is_client', isClient },
+    })
 
     return { success: true }
   } catch (error) {

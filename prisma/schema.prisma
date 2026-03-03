@@ -1,0 +1,466 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Existing table (managed by Supabase Auth triggers) ───
+
+enum UserRole {
+  user
+  admin
+}
+
+model Profile {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email         String?
+  full_name     String?
+  role          UserRole @default(user)
+  is_client     Boolean  @default(false)
+  avatar_url          String?
+  bio                 String?
+  website             String?
+  company             String?
+  job_title           String?
+  email_notifications Boolean   @default(true)
+  created_at    DateTime @default(now()) @db.Timestamptz
+  updated_at    DateTime @default(now()) @updatedAt @db.Timestamptz
+  last_sign_in_at      DateTime? @db.Timestamptz
+  onboarding_completed Boolean   @default(false)
+
+  // Relations
+  favorites               DemoFavorite[]
+  clientProjects          ClientProject[]
+  auditLogs               AuditLog[]
+  ticketsAuthored         Ticket[]                  @relation("TicketAuthor")
+  ticketsAssigned         Ticket[]                  @relation("TicketAssignee")
+  ticketComments          TicketComment[]            @relation("CommentAuthor")
+  billing                 ClientBilling?
+  notificationPreferences NotificationPreferences?
+
+  @@map("profiles")
+}
+
+// ─── Demos ───
+
+model Demo {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug          String   @unique
+  industry      String
+  type_label    String
+  title         Json    // {"es": "...", "en": "..."}
+  description   Json    // {"es": "...", "en": "..."}
+  features      String[] @default([])
+  thumbnail_url String?
+  preview_url   String?
+  is_published  Boolean  @default(true)
+  sort_order    Int      @default(0)
+  created_at    DateTime @default(now()) @db.Timestamptz
+  updated_at    DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  // Marketplace fields
+  long_description Json?      // {"es": "...", "en": "..."} - markdown
+  screenshots      String[]   @default([])
+  tech_stack       String[]   @default([])
+  demo_type        String     @default("template")
+  price_label      String?
+  is_featured      Boolean    @default(false)
+
+  // Relations
+  favorites DemoFavorite[]
+
+  @@map("demos")
+}
+
+model DemoFavorite {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String   @db.Uuid
+  demo_id    String   @db.Uuid
+  created_at DateTime @default(now()) @db.Timestamptz
+
+  // Relations
+  user Profile @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  demo Demo    @relation(fields: [demo_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_id, demo_id])
+  @@map("demo_favorites")
+}
+
+// ─── Client Projects & Changelog ───
+
+model ClientProject {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  client_id    String   @db.Uuid
+  project_name String
+  project_slug String   @unique
+  project_url  String?
+  description  String?
+  is_active    Boolean  @default(true)
+  created_at   DateTime @default(now()) @db.Timestamptz
+  updated_at   DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  // Extended fields
+  budget_estimated Decimal?  @db.Decimal(12, 2)
+  budget_currency  String    @default("USD")
+  start_date       DateTime? @db.Date
+  end_date         DateTime? @db.Date
+  technologies     String[]  @default([])
+  repo_url         String?
+  status           String    @default("planning")
+  logo_url         String?
+  internal_notes   String?
+  priority         String    @default("medium")
+  progress         Int       @default(0)
+
+  // Relations
+  client       Profile          @relation(fields: [client_id], references: [id], onDelete: Cascade)
+  changelog    ChangelogEntry[]
+  tickets      Ticket[]
+  roadmapItems RoadmapItem[]
+  documents    ProjectDocument[]
+  invoices     Invoice[]
+
+  @@map("client_projects")
+}
+
+model ChangelogEntry {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id   String   @db.Uuid
+  version      String?
+  title        String
+  content      String
+  type         String   @default("update")
+  is_published Boolean  @default(true)
+  published_at DateTime @default(now()) @db.Timestamptz
+  created_at   DateTime @default(now()) @db.Timestamptz
+  updated_at   DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  // Relations
+  project ClientProject @relation(fields: [project_id], references: [id], onDelete: Cascade)
+
+  @@map("changelog_entries")
+}
+
+// ─── Site Configuration (singleton) ───
+
+model SiteConfiguration {
+  id               String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  // Branding
+  site_name        String  @default("Velion Studio")
+  primary_color    String  @default("#ff5500")
+  secondary_color  String  @default("#050505")
+  accent_color     String  @default("#e87121")
+  logo_url         String?
+  favicon_url      String?
+
+  // SEO
+  meta_title       String?
+  meta_description String?
+  og_image_url     String?
+
+  // Social
+  social_github    String?
+  social_twitter   String?
+  social_linkedin  String?
+  social_instagram String?
+  social_discord   String?
+
+  // Hero
+  hero_title              String?
+  hero_subtitle           String?
+  hero_cta_primary_text   String?
+  hero_cta_primary_url    String?
+  hero_cta_secondary_text String?
+  hero_cta_secondary_url  String?
+  hero_background_url     String?
+
+  // Analytics
+  clarity_project_id String?
+
+  // Contact
+  contact_email   String?
+  contact_phone   String?
+  contact_address String?
+
+  // Section toggles
+  maintenance_mode    Boolean @default(false)
+  show_testimonials   Boolean @default(true)
+  show_tech_stack     Boolean @default(true)
+  show_demos          Boolean @default(true)
+  show_process        Boolean @default(true)
+  show_projects       Boolean @default(true)
+  show_problem        Boolean @default(true)
+  show_what_we_do     Boolean @default(true)
+
+  // Timestamps
+  created_at DateTime @default(now()) @db.Timestamptz
+  updated_at DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  @@map("site_configuration")
+}
+
+// ─── Audit Log ───
+
+model AuditLog {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id     String   @db.Uuid
+  action      String   // "create" | "update" | "delete"
+  entity_type String   // "profile" | "demo" | "project" | "changelog" | "config" | "ticket" | "invoice"
+  entity_id   String?  @db.Uuid
+  metadata    Json?    // {before, after} or extra context
+  ip_address  String?
+  created_at  DateTime @default(now()) @db.Timestamptz
+
+  user Profile @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@index([entity_type, entity_id])
+  @@index([created_at])
+  @@map("audit_logs")
+}
+
+// ─── Tickets ───
+
+model TicketLabel {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String   @unique
+  color      String   @default("#6b7280")
+  created_at DateTime @default(now()) @db.Timestamptz
+
+  tickets TicketLabelAssignment[]
+
+  @@map("ticket_labels")
+}
+
+model Ticket {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id      String    @db.Uuid
+  author_id       String    @db.Uuid
+  assigned_to_id  String?   @db.Uuid
+  number          Int
+  title           String
+  description     String
+  status          String    @default("open")
+  priority        String    @default("medium")
+  created_at      DateTime  @default(now()) @db.Timestamptz
+  updated_at      DateTime  @default(now()) @updatedAt @db.Timestamptz
+  closed_at       DateTime? @db.Timestamptz
+
+  project    ClientProject          @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  author     Profile                @relation("TicketAuthor", fields: [author_id], references: [id])
+  assignedTo Profile?               @relation("TicketAssignee", fields: [assigned_to_id], references: [id], onDelete: SetNull)
+  comments   TicketComment[]
+  labels     TicketLabelAssignment[]
+
+  @@unique([project_id, number])
+  @@index([project_id, status])
+  @@index([assigned_to_id])
+  @@map("tickets")
+}
+
+model TicketComment {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ticket_id  String   @db.Uuid
+  author_id  String   @db.Uuid
+  content    String
+  created_at DateTime @default(now()) @db.Timestamptz
+  updated_at DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  ticket Ticket  @relation(fields: [ticket_id], references: [id], onDelete: Cascade)
+  author Profile @relation("CommentAuthor", fields: [author_id], references: [id])
+
+  @@map("ticket_comments")
+}
+
+model TicketLabelAssignment {
+  ticket_id String @db.Uuid
+  label_id  String @db.Uuid
+
+  ticket Ticket      @relation(fields: [ticket_id], references: [id], onDelete: Cascade)
+  label  TicketLabel @relation(fields: [label_id], references: [id], onDelete: Cascade)
+
+  @@id([ticket_id, label_id])
+  @@map("ticket_label_assignments")
+}
+
+// ─── Roadmap ───
+
+model RoadmapItem {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id  String    @db.Uuid
+  title       String
+  description String?
+  status      String    @default("planned") // planned | in_progress | completed | cancelled
+  category    String    @default("feature") // feature | bugfix | improvement | maintenance
+  start_date  DateTime? @db.Date
+  end_date    DateTime? @db.Date
+  sort_order  Int       @default(0)
+  created_at  DateTime  @default(now()) @db.Timestamptz
+  updated_at  DateTime  @default(now()) @updatedAt @db.Timestamptz
+
+  project ClientProject @relation(fields: [project_id], references: [id], onDelete: Cascade)
+
+  @@index([project_id])
+  @@map("roadmap_items")
+}
+
+// ─── Project Documents / Wiki ───
+
+model ProjectDocument {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id   String   @db.Uuid
+  parent_id    String?  @db.Uuid
+  title        String
+  slug         String
+  content      String   @default("")
+  sort_order   Int      @default(0)
+  is_published Boolean  @default(true)
+  created_at   DateTime @default(now()) @db.Timestamptz
+  updated_at   DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  project  ClientProject    @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  parent   ProjectDocument?  @relation("DocTree", fields: [parent_id], references: [id])
+  children ProjectDocument[] @relation("DocTree")
+
+  @@unique([project_id, slug])
+  @@index([project_id])
+  @@map("project_documents")
+}
+
+// ─── Invoices ───
+
+model Invoice {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id      String   @db.Uuid
+  invoice_number  String   @unique
+  status          String   @default("draft") // draft | sent | paid | overdue | cancelled
+  issue_date      DateTime @db.Date
+  due_date        DateTime @db.Date
+  subtotal        Decimal  @db.Decimal(10, 2)
+  tax_rate        Decimal  @default(0) @db.Decimal(5, 2)
+  tax_amount      Decimal  @default(0) @db.Decimal(10, 2)
+  total           Decimal  @db.Decimal(10, 2)
+  currency        String   @default("USD")
+  notes           String?
+  paid_at         DateTime? @db.Timestamptz
+  created_at      DateTime @default(now()) @db.Timestamptz
+  updated_at      DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  // Stripe
+  stripe_checkout_session_id String?
+  stripe_checkout_url        String?
+  stripe_payment_intent_id   String?
+
+  project ClientProject @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  items   InvoiceItem[]
+
+  @@index([project_id])
+  @@index([status])
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id          String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  invoice_id  String  @db.Uuid
+  description String
+  quantity    Decimal @db.Decimal(10, 2)
+  unit_price  Decimal @db.Decimal(10, 2)
+  amount      Decimal @db.Decimal(10, 2)
+
+  invoice Invoice @relation(fields: [invoice_id], references: [id], onDelete: Cascade)
+
+  @@map("invoice_items")
+}
+
+// ─── Email Marketing ───
+
+model EmailTemplate {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String   @unique
+  subject   String
+  body_html String
+  body_json Json?
+  created_at DateTime @default(now()) @db.Timestamptz
+  updated_at DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  campaigns EmailCampaign[]
+
+  @@map("email_templates")
+}
+
+model EmailCampaign {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  template_id      String    @db.Uuid
+  name             String
+  subject          String
+  recipient_filter String    @default("all") // "all" | "clients" | "admins"
+  status           String    @default("draft") // draft | scheduled | sending | sent | failed
+  scheduled_at     DateTime? @db.Timestamptz
+  sent_at          DateTime? @db.Timestamptz
+  total_sent       Int       @default(0)
+  total_failed     Int       @default(0)
+  created_at       DateTime  @default(now()) @db.Timestamptz
+  updated_at       DateTime  @default(now()) @updatedAt @db.Timestamptz
+
+  template EmailTemplate @relation(fields: [template_id], references: [id])
+  logs     EmailLog[]
+
+  @@map("email_campaigns")
+}
+
+model EmailLog {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  campaign_id String?  @db.Uuid
+  to_email    String
+  subject     String
+  status      String   @default("sent") // sent | delivered | bounced | failed
+  resend_id   String?
+  error       String?
+  created_at  DateTime @default(now()) @db.Timestamptz
+
+  campaign EmailCampaign? @relation(fields: [campaign_id], references: [id])
+
+  @@index([campaign_id])
+  @@index([to_email])
+  @@map("email_logs")
+}
+
+// ─── Client Billing ───
+
+model ClientBilling {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  profile_id      String   @unique @db.Uuid
+  tax_id          String?
+  business_name   String?
+  billing_address String?
+  billing_city    String?
+  billing_country String?  @default("EC")
+  billing_phone   String?
+  created_at      DateTime @default(now()) @db.Timestamptz
+  updated_at      DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  profile Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
+
+  @@map("client_billing")
+}
+
+// ─── Notification Preferences ───
+
+model NotificationPreferences {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  profile_id       String   @unique @db.Uuid
+  invoice_alerts   Boolean  @default(true)
+  ticket_alerts    Boolean  @default(true)
+  changelog_alerts Boolean  @default(false)
+  report_frequency String   @default("none")
+  created_at       DateTime @default(now()) @db.Timestamptz
+  updated_at       DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  profile Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
+}

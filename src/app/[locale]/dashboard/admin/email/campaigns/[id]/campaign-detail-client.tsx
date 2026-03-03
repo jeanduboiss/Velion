@@ -1,0 +1,207 @@
+"use client"
+
+import { useTransition } from "react"
+import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
+import Link from "next/link"
+import { ArrowLeft, Send, CheckCircle2, XCircle, Clock } from "lucide-react"
+
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { sendCampaign } from "@/lib/actions/email"
+
+interface LogData {
+  id: string
+  to_email: string
+  subject: string
+  status: string
+  resend_id: string | null
+  error: string | null
+  created_at: string
+}
+
+interface CampaignData {
+  id: string
+  name: string
+  subject: string
+  status: string
+  recipient_filter: string
+  total_sent: number
+  total_failed: number
+  sent_at: string | null
+  created_at: string
+  template: {
+    id: string
+    name: string
+    subject: string
+    body_html: string
+  }
+  logs: LogData[]
+}
+
+const LOG_STATUS_ICON: Record<string, React.ElementType> = {
+  sent: CheckCircle2,
+  delivered: CheckCircle2,
+  bounced: XCircle,
+  failed: XCircle,
+}
+
+const LOG_STATUS_COLOR: Record<string, string> = {
+  sent: "text-emerald-400",
+  delivered: "text-emerald-400",
+  bounced: "text-yellow-400",
+  failed: "text-red-400",
+}
+
+export function CampaignDetailClient({
+  campaign,
+  locale,
+}: {
+  campaign: CampaignData
+  locale: string
+}) {
+  const t = useTranslations("admin.email")
+  const router = useRouter()
+  const [isPending, startTransition] = useTransition()
+
+  function handleSend() {
+    startTransition(async () => {
+      await sendCampaign(campaign.id)
+      router.refresh()
+    })
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Link
+            href={`/${locale}/dashboard/admin/email`}
+            className="text-white/40 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </Link>
+          <div>
+            <h1 className="text-2xl font-title font-black tracking-tight text-white">
+              {campaign.name}
+            </h1>
+            <p className="text-white/40 text-sm">{campaign.subject}</p>
+          </div>
+        </div>
+        {campaign.status === "draft" && (
+          <Button
+            onClick={handleSend}
+            disabled={isPending}
+            className="accent-gradient hover:brightness-110 text-white"
+          >
+            <Send className="h-4 w-4 mr-2" />
+            {isPending ? t("sending") : t("sendNow")}
+          </Button>
+        )}
+      </div>
+
+      {/* Info cards */}
+      <div className="grid gap-4 md:grid-cols-4">
+        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+          <p className="text-xs text-white/40">{t("colStatus")}</p>
+          <p className="text-white font-medium mt-1 capitalize">
+            {t(
+              `status${campaign.status.charAt(0).toUpperCase() + campaign.status.slice(1)}` as Parameters<typeof t>[0]
+            )}
+          </p>
+        </div>
+        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+          <p className="text-xs text-white/40">{t("colRecipients")}</p>
+          <p className="text-white font-medium mt-1 capitalize">
+            {t(
+              `filter${campaign.recipient_filter.charAt(0).toUpperCase() + campaign.recipient_filter.slice(1)}` as Parameters<typeof t>[0]
+            )}
+          </p>
+        </div>
+        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+          <p className="text-xs text-white/40">{t("statSent")}</p>
+          <p className="text-emerald-400 font-bold text-xl mt-1">
+            {campaign.total_sent}
+          </p>
+        </div>
+        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+          <p className="text-xs text-white/40">{t("statFailed")}</p>
+          <p className="text-red-400 font-bold text-xl mt-1">
+            {campaign.total_failed}
+          </p>
+        </div>
+      </div>
+
+      {/* Template */}
+      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+        <p className="text-xs text-white/40 mb-2">{t("colTemplate")}</p>
+        <p className="text-white font-medium">{campaign.template.name}</p>
+      </div>
+
+      {/* Logs */}
+      <div>
+        <h2 className="text-lg font-title font-bold text-white mb-4">
+          {t("deliveryLogs")}
+        </h2>
+        {campaign.logs.length === 0 ? (
+          <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-8 text-center">
+            <Clock className="h-8 w-8 text-white/20 mx-auto mb-2" />
+            <p className="text-white/40 text-sm">{t("noLogs")}</p>
+          </div>
+        ) : (
+          <div className="rounded-xl border border-white/[0.06] bg-[#16181f] overflow-hidden">
+            <Table>
+              <TableHeader>
+                <TableRow className="border-white/[0.06] hover:bg-transparent">
+                  <TableHead className="text-white/50">{t("logEmail")}</TableHead>
+                  <TableHead className="text-white/50">{t("logStatus")}</TableHead>
+                  <TableHead className="text-white/50">{t("logResendId")}</TableHead>
+                  <TableHead className="text-white/50">{t("logDate")}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {campaign.logs.map((log) => {
+                  const Icon = LOG_STATUS_ICON[log.status] ?? Clock
+                  const color = LOG_STATUS_COLOR[log.status] ?? "text-white/40"
+                  return (
+                    <TableRow key={log.id} className="border-white/[0.06]">
+                      <TableCell className="text-white text-sm">
+                        {log.to_email}
+                      </TableCell>
+                      <TableCell>
+                        <span className={`flex items-center gap-1.5 text-sm ${color}`}>
+                          <Icon className="h-3.5 w-3.5" />
+                          {log.status}
+                        </span>
+                        {log.error && (
+                          <p className="text-xs text-red-400/60 mt-0.5">
+                            {log.error}
+                          </p>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-white/30 text-xs font-mono">
+                        {log.resend_id ?? "-"}
+                      </TableCell>
+                      <TableCell className="text-white/40 text-xs">
+                        {new Date(log.created_at).toLocaleString(locale)}
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
