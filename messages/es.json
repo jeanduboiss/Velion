@@ -220,6 +220,108 @@
             ]
         }
     },
+    "dashboard": {
+        "greeting": {
+            "morning": "Buenos días",
+            "afternoon": "Buenas tardes",
+            "evening": "Buenas noches"
+        },
+        "overview": {
+            "subtitle": "Aquí tienes un resumen de tu cuenta y accesos rápidos.",
+            "stats": {
+                "totalUsers": "Usuarios totales",
+                "newThisMonth": "Nuevos este mes",
+                "activeClients": "Clientes activos",
+                "totalDemos": "Demos totales"
+            },
+            "quickLinks": {
+                "title": "Accesos rápidos",
+                "demos": "Explora las demos disponibles",
+                "myDemos": "Tus demos favoritas guardadas",
+                "profile": "Gestiona tu perfil y preferencias",
+                "users": "Administra usuarios y roles",
+                "config": "Configuración del sitio",
+                "stats": "Estadísticas y métricas del sistema"
+            }
+        },
+        "sidebar": {
+            "principal": "Principal",
+            "overview": "Inicio",
+            "demos": "Demos",
+            "myDemos": "Mis Demos",
+            "client": "Cliente",
+            "changelog": "Changelog",
+            "tickets": "Tickets",
+            "roadmap": "Roadmap",
+            "docs": "Documentación",
+            "metrics": "Métricas",
+            "invoices": "Facturas",
+            "admin": "Administración",
+            "users": "Usuarios",
+            "config": "Configuración",
+            "stats": "Estadísticas",
+            "manageDemos": "Gestionar Demos",
+            "projects": "Proyectos",
+            "adminTickets": "Tickets (Admin)",
+            "adminRoadmap": "Roadmap (Admin)",
+            "adminDocs": "Docs (Admin)",
+            "adminInvoices": "Facturas (Admin)",
+            "email": "Email Marketing",
+            "auditLog": "Registro de Auditoría",
+            "account": "Cuenta",
+            "profile": "Perfil",
+            "settings": "Ajustes",
+            "backToSite": "Volver al sitio",
+            "signOut": "Cerrar sesión",
+            "newTicket": "Nuevo Ticket",
+            "viewTour": "Ver tour",
+            "manageUsers": "Gestionar usuarios"
+        },
+        "header": {
+            "signOut": "Cerrar sesión"
+        },
+        "breadcrumbs": {
+            "dashboard": "Dashboard",
+            "demos": "Demos",
+            "my-demos": "Mis Demos",
+            "profile": "Perfil",
+            "settings": "Ajustes",
+            "changelog": "Changelog",
+            "tickets": "Tickets",
+            "roadmap": "Roadmap",
+            "docs": "Documentación",
+            "metrics": "Métricas",
+            "invoices": "Facturas",
+            "admin": "Administración",
+            "users": "Usuarios",
+            "config": "Configuración",
+            "stats": "Estadísticas",
+            "projects": "Proyectos",
+            "email": "Email",
+            "audit": "Auditoría"
+        },
+        "onboarding": {
+            "title": "Bienvenido a Velion",
+            "welcomeTitle": "Bienvenido, {name}",
+            "welcomeDescription": "Te guiaremos por las herramientas principales de tu panel.",
+            "tourTitle": "Herramientas disponibles",
+            "clientTools": "Herramientas de cliente",
+            "adminTools": "Herramientas de administración",
+            "featureChangelog": "Changelog de actualizaciones",
+            "featureTickets": "Sistema de tickets",
+            "featureRoadmap": "Roadmap del proyecto",
+            "featureDocs": "Documentación y wiki",
+            "featureManageUsers": "Gestión de usuarios",
+            "featureConfig": "Configuración del sitio",
+            "featureStats": "Estadísticas y métricas",
+            "readyTitle": "Todo listo",
+            "readyDescription": "Ya puedes comenzar a usar tu panel. Explora las herramientas y personaliza tu experiencia.",
+            "skip": "Omitir",
+            "next": "Siguiente",
+            "finishing": "Finalizando...",
+            "getStarted": "Comenzar"
+        }
+    },
     "Auth": {
         "home": "Inicio",
         "login": {

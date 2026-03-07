@@ -220,6 +220,108 @@
             ]
         }
     },
+    "dashboard": {
+        "greeting": {
+            "morning": "Good morning",
+            "afternoon": "Good afternoon",
+            "evening": "Good evening"
+        },
+        "overview": {
+            "subtitle": "Here's a summary of your account and quick access links.",
+            "stats": {
+                "totalUsers": "Total users",
+                "newThisMonth": "New this month",
+                "activeClients": "Active clients",
+                "totalDemos": "Total demos"
+            },
+            "quickLinks": {
+                "title": "Quick links",
+                "demos": "Explore available demos",
+                "myDemos": "Your saved favorite demos",
+                "profile": "Manage your profile and preferences",
+                "users": "Manage users and roles",
+                "config": "Site configuration",
+                "stats": "System statistics and metrics"
+            }
+        },
+        "sidebar": {
+            "principal": "Main",
+            "overview": "Home",
+            "demos": "Demos",
+            "myDemos": "My Demos",
+            "client": "Client",
+            "changelog": "Changelog",
+            "tickets": "Tickets",
+            "roadmap": "Roadmap",
+            "docs": "Documentation",
+            "metrics": "Metrics",
+            "invoices": "Invoices",
+            "admin": "Administration",
+            "users": "Users",
+            "config": "Configuration",
+            "stats": "Statistics",
+            "manageDemos": "Manage Demos",
+            "projects": "Projects",
+            "adminTickets": "Tickets (Admin)",
+            "adminRoadmap": "Roadmap (Admin)",
+            "adminDocs": "Docs (Admin)",
+            "adminInvoices": "Invoices (Admin)",
+            "email": "Email Marketing",
+            "auditLog": "Audit Log",
+            "account": "Account",
+            "profile": "Profile",
+            "settings": "Settings",
+            "backToSite": "Back to site",
+            "signOut": "Sign out",
+            "newTicket": "New Ticket",
+            "viewTour": "View tour",
+            "manageUsers": "Manage users"
+        },
+        "header": {
+            "signOut": "Sign out"
+        },
+        "breadcrumbs": {
+            "dashboard": "Dashboard",
+            "demos": "Demos",
+            "my-demos": "My Demos",
+            "profile": "Profile",
+            "settings": "Settings",
+            "changelog": "Changelog",
+            "tickets": "Tickets",
+            "roadmap": "Roadmap",
+            "docs": "Documentation",
+            "metrics": "Metrics",
+            "invoices": "Invoices",
+            "admin": "Administration",
+            "users": "Users",
+            "config": "Configuration",
+            "stats": "Statistics",
+            "projects": "Projects",
+            "email": "Email",
+            "audit": "Audit"
+        },
+        "onboarding": {
+            "title": "Welcome to Velion",
+            "welcomeTitle": "Welcome, {name}",
+            "welcomeDescription": "We'll walk you through the main tools in your dashboard.",
+            "tourTitle": "Available tools",
+            "clientTools": "Client tools",
+            "adminTools": "Admin tools",
+            "featureChangelog": "Update changelog",
+            "featureTickets": "Ticket system",
+            "featureRoadmap": "Project roadmap",
+            "featureDocs": "Documentation and wiki",
+            "featureManageUsers": "User management",
+            "featureConfig": "Site configuration",
+            "featureStats": "Statistics and metrics",
+            "readyTitle": "All set",
+            "readyDescription": "You're ready to use your dashboard. Explore the tools and customize your experience.",
+            "skip": "Skip",
+            "next": "Next",
+            "finishing": "Finishing...",
+            "getStarted": "Get started"
+        }
+    },
     "Auth": {
         "home": "Home",
         "login": {
