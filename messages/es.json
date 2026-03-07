@@ -1,10 +1,10 @@
 {
     "metadata": {
-        "title": "Velion Agency — Ingeniería Digital de Alto Rendimiento",
-        "description": "Construimos arquitecturas escalables y software de misión crítica. Ingeniería de élite desde el primer commit."
+        "title": "Velion Agency — Ingenieria Digital de Alto Rendimiento",
+        "description": "Construimos arquitecturas escalables y software de mision critica. Ingenieria de elite desde el primer commit."
     },
     "errors": {
-        "somethingWrong": "Algo salió mal",
+        "somethingWrong": "Algo salio mal",
         "retry": "Intentar de nuevo"
     },
     "Navbar": {
@@ -14,27 +14,27 @@
         "bookCall": "Agendar llamada"
     },
     "Hero": {
-        "title": "Ingeniería de Autoridad Digital de Alto Rendimiento.",
-        "subtext": "Construimos arquitecturas escalables y software de misión crítica. Elevamos tu visión con ingeniería de élite, eliminando la deuda técnica desde el primer commit.",
+        "title": "Ingenieria de Autoridad Digital de Alto Rendimiento.",
+        "subtext": "Construimos arquitecturas escalables y software de mision critica. Elevamos tu vision con ingenieria de elite, eliminando la deuda tecnica desde el primer commit.",
         "startProject": "Iniciar Proyecto",
         "explorePortfolio": "Explorar Portafolio"
     },
     "Services": {
         "title": "Soluciones Core",
-        "subtitle": "Diseño y desarrollo de alta fidelidad para productos digitales que definen industrias.",
+        "subtitle": "Diseno y desarrollo de alta fidelidad para productos digitales que definen industrias.",
         "item_product_design_title": "Product Design",
-        "item_product_design_description": "Creamos interfaces que no solo se ven bien, sino que resuelven problemas complejos. UX basada en datos y psicología del usuario.",
+        "item_product_design_description": "Creamos interfaces que no solo se ven bien, sino que resuelven problemas complejos. UX basada en datos y psicologia del usuario.",
         "item_systems_title": "Design Systems",
-        "item_systems_description": "Escalabilidad visual total. Construimos bibliotecas de componentes atómicos que garantizan coherencia y velocidad de desarrollo.",
+        "item_systems_description": "Escalabilidad visual total. Construimos bibliotecas de componentes atomicos que garantizan coherencia y velocidad de desarrollo.",
         "item_frontend_title": "Frontend Engineering",
-        "item_frontend_description": "Implementaciones de alta performance con Next.js y animaciones fluidas que cautivan a tus usuarios en cada interacción.",
+        "item_frontend_description": "Implementaciones de alta performance con Next.js y animaciones fluidas que cautivan a tus usuarios en cada interaccion.",
         "item_backend_title": "Architecture & Cloud",
-        "item_backend_description": "Infraestructura robusta y escalable diseñada para soportar millones de peticiones con latencia mínima."
+        "item_backend_description": "Infraestructura robusta y escalable disenada para soportar millones de peticiones con latencia minima."
     },
     "Projects": {
         "title": "Proyectos Destacados",
-        "subtitle": "Soluciones de software que transforman negocios. Cada proyecto es una historia de ingeniería de alto nivel.",
-        "headingGray": "Cómo ayudamos",
+        "subtitle": "Soluciones de software que transforman negocios. Cada proyecto es una historia de ingenieria de alto nivel.",
+        "headingGray": "Como ayudamos",
         "headingWhite": "a otros a",
         "headingWhite2": "triunfar",
         "seeAllProjects": "Ver todos los proyectos",
@@ -42,32 +42,32 @@
     },
     "home": {
         "hero": {
-            "headlineLine1": "Ingeniería de",
+            "headlineLine1": "Ingenieria de",
             "headlineLine2": "Autoridad Digital",
             "headlineLine3": "de Alto Rendimiento.",
-            "subheadline": "Construimos arquitecturas escalables y software de misión crítica. Elevamos tu visión con ingeniería de élite, eliminando la deuda técnica desde el primer commit.",
+            "subheadline": "Construimos arquitecturas escalables y software de mision critica. Elevamos tu vision con ingenieria de elite, eliminando la deuda tecnica desde el primer commit.",
             "ctaPrimary": "Explorar Portafolio",
             "ctaSecondary": "Iniciar Proyecto"
         },
         "problem": {
             "eyebrow": "EL PROBLEMA",
             "headline": "Tu negocio merece",
-            "headlineAccent": "mejor tecnología.",
-            "subtext": "La mayoría de empresas pierden dinero, tiempo y oportunidades por software que no está a la altura. Nosotros lo solucionamos.",
-            "bridge1": "\"La diferencia entre el éxito y el fracaso digital",
-            "bridge2": "es la calidad de la ingeniería detrás.\"",
+            "headlineAccent": "mejor tecnologia.",
+            "subtext": "La mayoria de empresas pierden dinero, tiempo y oportunidades por software que no esta a la altura. Nosotros lo solucionamos.",
+            "bridge1": "\"La diferencia entre el exito y el fracaso digital",
+            "bridge2": "es la calidad de la ingenieria detras.\"",
             "items": [
                 {
                     "title": "Software lento y obsoleto",
-                    "description": "Sistemas que frenan tu operación en lugar de acelerarla. Rendimiento crítico que afecta ingresos y retención."
+                    "description": "Sistemas que frenan tu operacion en lugar de acelerarla. Rendimiento critico que afecta ingresos y retencion."
                 },
                 {
-                    "title": "Deuda técnica acumulada",
-                    "description": "Código legado y soluciones parche que no escalan. Cada nueva feature se vuelve más cara y lenta de implementar."
+                    "title": "Deuda tecnica acumulada",
+                    "description": "Codigo legado y soluciones parche que no escalan. Cada nueva feature se vuelve mas cara y lenta de implementar."
                 },
                 {
                     "title": "Falta de escalabilidad",
-                    "description": "Arquitecturas que colapsan cuando el negocio crece. Infraestructura que no soporta el éxito de tu empresa."
+                    "description": "Arquitecturas que colapsan cuando el negocio crece. Infraestructura que no soporta el exito de tu empresa."
                 },
                 {
                     "title": "Seguridad y compliance",
@@ -79,58 +79,112 @@
             "eyebrow": "SERVICIOS",
             "headline": "Soluciones",
             "headlineAccent": "Core.",
-            "subtitle": "Diseño y desarrollo de alta fidelidad para productos digitales que definen industrias.",
+            "subtitle": "Diseno y desarrollo de alta fidelidad para productos digitales que definen industrias.",
             "swipeHint": "Desliza para explorar",
             "serviceAriaLabel": "Servicio {number}",
             "labels": {
                 "solves": "Resuelve",
-                "forWhom": "Para quién",
+                "forWhom": "Para quien",
                 "impact": "Impacto"
             },
             "services": [
                 {
                     "title": "Product Design",
-                    "description": "Creamos interfaces que no solo se ven bien, sino que resuelven problemas complejos. UX basada en datos y psicología del usuario.",
+                    "description": "Creamos interfaces que no solo se ven bien, sino que resuelven problemas complejos. UX basada en datos y psicologia del usuario.",
                     "solves": "Experiencias confusas que pierden usuarios y conversiones.",
                     "forWhom": "Startups y empresas que necesitan productos digitales intuitivos.",
-                    "impact": "Aumento de retención y conversión a través de UX estratégica."
+                    "impact": "Aumento de retencion y conversion a traves de UX estrategica."
                 },
                 {
                     "title": "Design Systems",
-                    "description": "Escalabilidad visual total. Construimos bibliotecas de componentes atómicos que garantizan coherencia y velocidad de desarrollo.",
+                    "description": "Escalabilidad visual total. Construimos bibliotecas de componentes atomicos que garantizan coherencia y velocidad de desarrollo.",
                     "solves": "Inconsistencia visual y desarrollo lento por falta de componentes reutilizables.",
                     "forWhom": "Equipos de producto que necesitan escalar sin perder calidad.",
-                    "impact": "Desarrollo hasta 3x más rápido con coherencia visual garantizada."
+                    "impact": "Desarrollo hasta 3x mas rapido con coherencia visual garantizada."
                 },
                 {
                     "title": "Frontend Engineering",
-                    "description": "Implementaciones de alta performance con Next.js y animaciones fluidas que cautivan a tus usuarios en cada interacción.",
-                    "solves": "Interfaces lentas, mal optimizadas o que no reflejan el diseño.",
+                    "description": "Implementaciones de alta performance con Next.js y animaciones fluidas que cautivan a tus usuarios en cada interaccion.",
+                    "solves": "Interfaces lentas, mal optimizadas o que no reflejan el diseno.",
                     "forWhom": "Empresas que exigen rendimiento y fidelidad pixel-perfect.",
                     "impact": "Experiencias 60fps que convierten visitantes en clientes."
                 },
                 {
                     "title": "Architecture & Cloud",
-                    "description": "Infraestructura robusta y escalable diseñada para soportar millones de peticiones con latencia mínima.",
+                    "description": "Infraestructura robusta y escalable disenada para soportar millones de peticiones con latencia minima.",
                     "solves": "Sistemas que colapsan bajo carga o no escalan con el negocio.",
                     "forWhom": "Empresas en crecimiento que necesitan infraestructura confiable.",
-                    "impact": "99.9% uptime con escalado automático y costos optimizados."
+                    "impact": "99.9% uptime con escalado automatico y costos optimizados."
                 }
             ]
         },
+        "capabilities": {
+            "eyebrow": "Nuestras Capacidades",
+            "title": "Lo Que Entregamos",
+            "description": "Un conjunto integral de servicios disenado para transformar tu presencia digital.",
+            "services": {
+                "software": {
+                    "title": "Desarrollo de Software",
+                    "description": "Soluciones de software a medida construidas con tecnologia moderna."
+                },
+                "mobile": {
+                    "title": "Aplicaciones Moviles",
+                    "description": "Apps moviles nativas y multiplataforma."
+                },
+                "saas": {
+                    "title": "Plataformas SaaS",
+                    "description": "Soluciones software-as-a-service escalables."
+                },
+                "automation": {
+                    "title": "Automatizacion de Procesos",
+                    "description": "Optimiza tus flujos de trabajo con automatizacion inteligente."
+                },
+                "web": {
+                    "title": "Desarrollo Web",
+                    "description": "Aplicaciones web de alto rendimiento."
+                },
+                "discord": {
+                    "title": "Integraciones Discord",
+                    "description": "Bots de Discord personalizados e integraciones."
+                }
+            }
+        },
+        "ourEdge": {
+            "eyebrow": "Nuestra Ventaja",
+            "title": "Lo Que Nos Diferencia",
+            "description": "Tres diferenciadores clave que nos hacen unicos en el mercado.",
+            "items": {
+                "saas": {
+                    "title": "Expertise en SaaS",
+                    "description": "Experiencia profunda construyendo plataformas SaaS escalables.",
+                    "status": "Activo"
+                },
+                "mobile": {
+                    "title": "Mobile First",
+                    "description": "Desarrollo movil nativo y multiplataforma.",
+                    "status": "En progreso"
+                },
+                "discord": {
+                    "title": "Bots de Discord",
+                    "description": "Integraciones y automatizaciones personalizadas para Discord.",
+                    "status": "Proximamente"
+                }
+            }
+        },
+        "showcase": {},
         "credo": {
             "eyebrow": "NUESTRO CREDO",
-            "title": "Donde la lógica se encuentra con la magia.",
+            "title": "Donde la logica se encuentra con la magia.",
             "subtitle": "No construimos sitios web: arquitectamos legados digitales. Ecosistemas vivos que respiran, evolucionan y dominan su nicho.",
             "code": {
                 "title": "Generated by Velion • motivation.ts",
                 "header": "// Velion Codegen v1.0",
-                "config": "const config = { misión: \"DOMINAR\", limite: null };",
+                "config": "const config = { mision: \"DOMINAR\", limite: null };",
                 "fnSignature": "",
                 "linesStart": "function generarMensaje() {",
                 "line1": "  const lineas = [",
-                "line2": "    \"No escribimos código, escribimos destinos.\",",
-                "line3": "    \"Domesticamos la entropía digital\",",
+                "line2": "    \"No escribimos codigo, escribimos destinos.\",",
+                "line3": "    \"Domesticamos la entropia digital\",",
                 "line4": "    \"en sistemas que dominan mercados\",",
                 "linesEnd": "    \"y perduran en el tiempo.\"",
                 "return": "  ];",
@@ -140,94 +194,204 @@
             "items": {
                 "legacy": {
                     "label": "LEGADOS DIGITALES",
-                    "title": "No páginas, sino sistemas vivos.",
-                    "description": "Cada entrega está diseñada para soportar años de crecimiento, iteración y escala sin colapsar bajo la presión del negocio."
+                    "title": "No paginas, sino sistemas vivos.",
+                    "description": "Cada entrega esta disenada para soportar anos de crecimiento, iteracion y escala sin colapsar bajo la presion del negocio."
                 },
                 "duality": {
-                    "label": "ARTE × INGENIERÍA",
-                    "title": "Experiencias bellas sobre arquitectura sólida.",
-                    "description": "La estética nunca sacrifica el rendimiento. Diseñamos experiencias que la gente ama, respaldadas por infraestructuras construidas para perdurar."
+                    "label": "ARTE x INGENIERIA",
+                    "title": "Experiencias bellas sobre arquitectura solida.",
+                    "description": "La estetica nunca sacrifica el rendimiento. Disenamos experiencias que la gente ama, respaldadas por infraestructuras construidas para perdurar."
                 },
                 "obsession": {
-                    "label": "OBSESIÓN POR EL PÍXEL",
-                    "title": "Cada detalle es una decisión intencional.",
-                    "description": "Animaciones, tiempos de carga, microcopy y flujos: nada es azaroso. Todo está impulsado por la estrategia, los datos y la experiencia."
+                    "label": "OBSESION POR EL PIXEL",
+                    "title": "Cada detalle es una decision intencional.",
+                    "description": "Animaciones, tiempos de carga, microcopy y flujos: nada es azaroso. Todo esta impulsado por la estrategia, los datos y la experiencia."
                 },
                 "allies": {
-                    "label": "ALIADOS ESTRATÉGICOS",
-                    "title": "Más que proveedores, nos volvemos tu squad.",
-                    "description": "Nos quedamos para el lanzamiento, las iteraciones y la evolución para que tu presencia digital siga avanzando en lugar de quedar obsoleta."
+                    "label": "ALIADOS ESTRATEGICOS",
+                    "title": "Mas que proveedores, nos volvemos tu squad.",
+                    "description": "Nos quedamos para el lanzamiento, las iteraciones y la evolucion para que tu presencia digital siga avanzando en lugar de quedar obsoleta."
                 }
             }
         },
         "empathy": {
-            "sectionTitle": "¿Por qué confían en nosotros?",
+            "sectionTitle": "Por que confian en nosotros?",
             "labels": {
-                "performance": "RENDIMIENTO CRÍTICO",
-                "techDebt": "DEUDA TÉCNICA",
+                "performance": "RENDIMIENTO CRITICO",
+                "techDebt": "DEUDA TECNICA",
                 "scalability": "ESCALABILIDAD",
                 "security": "SEGURIDAD Y COMPLIANCE"
             },
             "points": {
                 "performance": {
-                    "title": "Rendimiento Crítico",
-                    "description": "Software lento o desfasado que frena tu operación. Optimizamos y modernizamos tu stack para que rinda bajo demanda."
+                    "title": "Rendimiento Critico",
+                    "description": "Software lento o desfasado que frena tu operacion. Optimizamos y modernizamos tu stack para que rinda bajo demanda."
                 },
                 "techDebt": {
-                    "title": "Deuda Técnica",
-                    "description": "Código legado y soluciones parche que no escalan. Reducimos la deuda y construimos bases sólidas desde el primer commit."
+                    "title": "Deuda Tecnica",
+                    "description": "Codigo legado y soluciones parche que no escalan. Reducimos la deuda y construimos bases solidas desde el primer commit."
                 },
                 "scalability": {
                     "title": "Escalabilidad",
-                    "description": "Falta de escalabilidad técnica cuando el negocio crece. Diseñamos arquitecturas que crecen contigo sin colapsar."
+                    "description": "Falta de escalabilidad tecnica cuando el negocio crece. Disenamos arquitecturas que crecen contigo sin colapsar."
                 },
                 "security": {
                     "title": "Seguridad y Compliance",
-                    "description": "Riesgos de seguridad y normativas que exigen trazabilidad. Implementamos mejores prácticas, auditoría y cumplimiento desde el diseño."
+                    "description": "Riesgos de seguridad y normativas que exigen trazabilidad. Implementamos mejores practicas, auditoria y cumplimiento desde el diseno."
                 }
             }
         },
         "techStack": {
             "title": "Armamento",
             "titleAccent": "digital",
-            "subtitle": "Poder bruto. Precisión quirúrgica. Las herramientas que construyen el mañana."
+            "subtitle": "Poder bruto. Precision quirurgica. Las herramientas que construyen el manana."
+        },
+        "integrations": {
+            "heading": "Herramientas y Servicios Integrados",
+            "description": "Aprovechamos las mejores plataformas para entregar resultados excepcionales."
+        },
+        "testimonials": {
+            "eyebrow": "Lo Que Dicen Nuestros Clientes",
+            "title": "Confianza de",
+            "titleAccent": "Lideres de Industria",
+            "socialProof": "clientes confian en nosotros para su transformacion digital",
+            "items": [
+                {
+                    "name": "Carlos Mendez",
+                    "role": "CTO, TechVentures",
+                    "text": "Velion transformo toda nuestra infraestructura digital. Su calidad de ingenieria no tiene comparacion."
+                },
+                {
+                    "name": "Ana Rodriguez",
+                    "role": "CEO, HealthPlus",
+                    "text": "Trabajar con Velion fue un cambio total para nuestra plataforma. El rendimiento mejoro un 300%."
+                },
+                {
+                    "name": "Miguel Torres",
+                    "role": "Fundador, EduScale",
+                    "text": "No solo entregan codigo, entregan legados digitales. Altamente recomendados."
+                }
+            ]
+        },
+        "demos": {
+            "industries": {
+                "all": "Todas las Industrias",
+                "salud": "Salud",
+                "saas": "SaaS",
+                "ia": "IA",
+                "sostenibilidad": "Sostenibilidad",
+                "educacion": "Educacion",
+                "creativas": "Creativas",
+                "consultoria": "Consultoria",
+                "profesionales": "Servicios Profesionales",
+                "deporte": "Deporte"
+            }
         },
         "process": {
             "title": "Nuestro Proceso",
             "titleUnderline": "Nuestro",
-            "subtitle": "Un protocolo de ejecución de grado militar para transformar ideas abstractas en armamento digital.",
+            "subtitle": "Un protocolo de ejecucion de grado militar para transformar ideas abstractas en armamento digital.",
             "steps": [
                 {
-                    "mainHeading": "Inmersión Profunda",
-                    "subHeading": "Decodificación y Estrategia",
+                    "mainHeading": "Inmersion Profunda",
+                    "subHeading": "Decodificacion y Estrategia",
                     "description": "No asumimos, investigamos. Decodificamos el ADN de tu marca y analizamos el campo de batalla para trazar una ruta de ataque infalible."
                 },
                 {
-                    "mainHeading": "Arquitectura y Diseño",
-                    "subHeading": "Planificación Técnica",
-                    "description": "Diseñamos la estructura y la experiencia. Plan de ataque técnico y diseños listos para ejecutar."
+                    "mainHeading": "Arquitectura y Diseno",
+                    "subHeading": "Planificacion Tecnica",
+                    "description": "Disenamos la estructura y la experiencia. Plan de ataque tecnico y disenos listos para ejecutar."
                 },
                 {
-                    "mainHeading": "Construcción e Iteración",
-                    "subHeading": "Ejecución Activa",
-                    "description": "Construcción con entregas iterativas. Feedback continuo y ajustes en tiempo real hasta lograr la victoria."
+                    "mainHeading": "Construccion e Iteracion",
+                    "subHeading": "Ejecucion Activa",
+                    "description": "Construccion con entregas iterativas. Feedback continuo y ajustes en tiempo real hasta lograr la victoria."
                 },
                 {
                     "mainHeading": "Despliegue y Escala",
                     "subHeading": "Deploy & Dominate",
-                    "description": "Puesta en producción, monitoreo y soporte. Escalamos contigo cuando el mercado ya es tuyo."
+                    "description": "Puesta en produccion, monitoreo y soporte. Escalamos contigo cuando el mercado ya es tuyo."
                 }
             ]
+        },
+        "contact": {
+            "eyebrow": "Contacto",
+            "heading": "Comencemos",
+            "headingAccent": "Algo Grande",
+            "description": "Tienes un proyecto en mente? Hablemos de como podemos ayudarte a hacerlo realidad.",
+            "form": {
+                "name": "Tu Nombre",
+                "email": "Correo Electronico",
+                "company": "Nombre de Empresa",
+                "message": "Tu Mensaje",
+                "submit": "Enviar Mensaje"
+            },
+            "info": {
+                "email": "Email",
+                "phone": "Telefono",
+                "phoneValue": "+51 999 999 999",
+                "location": "Ubicacion",
+                "locationValue": "Lima, Peru"
+            },
+            "quote": "Los grandes proyectos comienzan con grandes conversaciones.",
+            "team": "El Equipo Velion",
+            "teamRole": "Ingenieros Digitales"
+        },
+        "footer": {
+            "description": "Construyendo soluciones digitales que transforman negocios.",
+            "exploreTitle": "Explorar",
+            "exploreLinks": {
+                "about": "Nosotros",
+                "services": "Servicios",
+                "projects": "Proyectos",
+                "process": "Proceso"
+            },
+            "connectTitle": "Conectar",
+            "legalTitle": "Legal",
+            "legalLinks": {
+                "privacy": "Politica de Privacidad",
+                "terms": "Terminos de Servicio"
+            },
+            "ctaTitle": "Listo para Empezar",
+            "ctaAccent": "Tu Proyecto?",
+            "ctaButton": "Contactanos",
+            "copyright": "Velion Agency. Todos los derechos reservados.",
+            "madeIn": "Hecho con dedicacion en Lima, Peru"
+        },
+        "navbar": {
+            "menu": "Menu",
+            "openMenu": "Abrir menu de navegacion",
+            "closeMenu": "Cerrar menu de navegacion",
+            "login": "Iniciar Sesion",
+            "join": "Unirse",
+            "pagesLabel": "Paginas",
+            "mainLinks": {
+                "about": "Nosotros",
+                "services": "Servicios",
+                "projects": "Proyectos",
+                "process": "Proceso"
+            },
+            "exploreLabel": "Explorar",
+            "exploreLinks": {
+                "portfolio": "Portafolio",
+                "blog": "Blog",
+                "contact": "Contacto"
+            },
+            "availableNow": "Disponible Ahora",
+            "ctaTitle": "Listo para Empezar",
+            "ctaAccent": "Tu Proyecto?",
+            "ctaSubtitle": "Construyamos algo extraordinario juntos.",
+            "ctaButton": "Contactanos"
         }
     },
     "dashboard": {
         "greeting": {
-            "morning": "Buenos días",
+            "morning": "Buenos dias",
             "afternoon": "Buenas tardes",
             "evening": "Buenas noches"
         },
         "overview": {
-            "subtitle": "Aquí tienes un resumen de tu cuenta y accesos rápidos.",
+            "subtitle": "Aqui tienes un resumen de tu cuenta y accesos rapidos.",
             "stats": {
                 "totalUsers": "Usuarios totales",
                 "newThisMonth": "Nuevos este mes",
@@ -235,13 +399,13 @@
                 "totalDemos": "Demos totales"
             },
             "quickLinks": {
-                "title": "Accesos rápidos",
+                "title": "Accesos rapidos",
                 "demos": "Explora las demos disponibles",
                 "myDemos": "Tus demos favoritas guardadas",
                 "profile": "Gestiona tu perfil y preferencias",
                 "users": "Administra usuarios y roles",
-                "config": "Configuración del sitio",
-                "stats": "Estadísticas y métricas del sistema"
+                "config": "Configuracion del sitio",
+                "stats": "Estadisticas y metricas del sistema"
             }
         },
         "sidebar": {
@@ -253,13 +417,13 @@
             "changelog": "Changelog",
             "tickets": "Tickets",
             "roadmap": "Roadmap",
-            "docs": "Documentación",
-            "metrics": "Métricas",
+            "docs": "Documentacion",
+            "metrics": "Metricas",
             "invoices": "Facturas",
-            "admin": "Administración",
+            "admin": "Administracion",
             "users": "Usuarios",
-            "config": "Configuración",
-            "stats": "Estadísticas",
+            "config": "Configuracion",
+            "stats": "Estadisticas",
             "manageDemos": "Gestionar Demos",
             "projects": "Proyectos",
             "adminTickets": "Tickets (Admin)",
@@ -267,18 +431,18 @@
             "adminDocs": "Docs (Admin)",
             "adminInvoices": "Facturas (Admin)",
             "email": "Email Marketing",
-            "auditLog": "Registro de Auditoría",
+            "auditLog": "Registro de Auditoria",
             "account": "Cuenta",
             "profile": "Perfil",
             "settings": "Ajustes",
             "backToSite": "Volver al sitio",
-            "signOut": "Cerrar sesión",
+            "signOut": "Cerrar sesion",
             "newTicket": "Nuevo Ticket",
             "viewTour": "Ver tour",
             "manageUsers": "Gestionar usuarios"
         },
         "header": {
-            "signOut": "Cerrar sesión"
+            "signOut": "Cerrar sesion"
         },
         "breadcrumbs": {
             "dashboard": "Dashboard",
@@ -289,16 +453,16 @@
             "changelog": "Changelog",
             "tickets": "Tickets",
             "roadmap": "Roadmap",
-            "docs": "Documentación",
-            "metrics": "Métricas",
+            "docs": "Documentacion",
+            "metrics": "Metricas",
             "invoices": "Facturas",
-            "admin": "Administración",
+            "admin": "Administracion",
             "users": "Usuarios",
-            "config": "Configuración",
-            "stats": "Estadísticas",
+            "config": "Configuracion",
+            "stats": "Estadisticas",
             "projects": "Proyectos",
             "email": "Email",
-            "audit": "Auditoría"
+            "audit": "Auditoria"
         },
         "onboarding": {
             "title": "Bienvenido a Velion",
@@ -306,56 +470,389 @@
             "welcomeDescription": "Te guiaremos por las herramientas principales de tu panel.",
             "tourTitle": "Herramientas disponibles",
             "clientTools": "Herramientas de cliente",
-            "adminTools": "Herramientas de administración",
+            "adminTools": "Herramientas de administracion",
             "featureChangelog": "Changelog de actualizaciones",
             "featureTickets": "Sistema de tickets",
             "featureRoadmap": "Roadmap del proyecto",
-            "featureDocs": "Documentación y wiki",
-            "featureManageUsers": "Gestión de usuarios",
-            "featureConfig": "Configuración del sitio",
-            "featureStats": "Estadísticas y métricas",
+            "featureDocs": "Documentacion y wiki",
+            "featureManageUsers": "Gestion de usuarios",
+            "featureConfig": "Configuracion del sitio",
+            "featureStats": "Estadisticas y metricas",
             "readyTitle": "Todo listo",
             "readyDescription": "Ya puedes comenzar a usar tu panel. Explora las herramientas y personaliza tu experiencia.",
             "skip": "Omitir",
             "next": "Siguiente",
             "finishing": "Finalizando...",
             "getStarted": "Comenzar"
+        },
+        "demos": {
+            "detail": {
+                "back": "Volver",
+                "type": "Tipo",
+                "overview": "Vista General",
+                "features": "Caracteristicas",
+                "price": "Precio",
+                "techStack": "Stack Tecnologico",
+                "screenshots": "Capturas de Pantalla",
+                "industry": "Industria",
+                "viewDemo": "Ver Demo"
+            }
+        },
+        "tickets": {
+            "title": "Tickets",
+            "filter": "Filtrar",
+            "newTicket": "Nuevo Ticket",
+            "searchPlaceholder": "Buscar tickets...",
+            "allStatuses": "Todos los Estados",
+            "allPriorities": "Todas las Prioridades",
+            "allProjects": "Todos los Proyectos",
+            "allAssignees": "Todos los Asignados",
+            "assignedToMe": "Asignados a Mi",
+            "unassigned": "Sin Asignar",
+            "statusOpen": "Abierto",
+            "statusInProgress": "En Progreso",
+            "statusClosed": "Cerrado",
+            "statusPlanned": "Planificado",
+            "statusCompleted": "Completado",
+            "statusCancelled": "Cancelado",
+            "priorityLow": "Baja",
+            "priorityMedium": "Media",
+            "priorityHigh": "Alta",
+            "priorityUrgent": "Urgente",
+            "nextUp": "Siguiente",
+            "noNextUp": "No hay tickets urgentes pendientes",
+            "noTickets": "No se encontraron tickets",
+            "todayProgress": "Progreso de Hoy",
+            "remaining": "{count} restantes",
+            "priorityAlerts": "Alertas de Prioridad",
+            "requireAttention": "Requieren atencion",
+            "fulfillment": "Cumplimiento",
+            "openCount": "{count} Abiertos",
+            "inProgressCount": "{count} En Progreso"
+        },
+        "invoices": {
+            "noInvoices": "No se encontraron facturas",
+            "colNumber": "Numero de Factura",
+            "colProject": "Proyecto",
+            "colStatus": "Estado",
+            "colIssueDate": "Fecha de Emision",
+            "colDueDate": "Fecha de Vencimiento",
+            "colTotal": "Total",
+            "colAction": "Accion",
+            "statusPaid": "Pagada",
+            "payNow": "Pagar Ahora"
+        },
+        "roadmap": {
+            "allStatuses": "Todos los Estados",
+            "statusPlanned": "Planificado",
+            "statusInProgress": "En Progreso",
+            "statusCompleted": "Completado",
+            "statusCancelled": "Cancelado",
+            "noItems": "No se encontraron items del roadmap",
+            "itemColumn": "Item"
+        },
+        "metrics": {
+            "title": "Metricas",
+            "description": "Visualiza tus analiticas y metricas de rendimiento",
+            "notConfigured": "Las metricas no estan configuradas",
+            "openClarity": "Abrir Clarity",
+            "poweredBy": "Impulsado por Microsoft Clarity"
+        },
+        "docs": {
+            "title": "Documentacion",
+            "description": "Explora la documentacion del proyecto",
+            "noProjects": "No hay proyectos disponibles",
+            "noDocs": "No se encontro documentacion",
+            "backToProjects": "Volver a Proyectos",
+            "selectDoc": "Selecciona un documento",
+            "viewDocs": "Ver Documentacion"
+        }
+    },
+    "admin": {
+        "roleToggle": {
+            "error": "Ocurrio un error al cambiar el rol",
+            "user": "Usuario",
+            "admin": "Admin"
+        },
+        "stats": {
+            "chart": {
+                "title": "Tendencias de Registro",
+                "noData": "No hay datos disponibles",
+                "signups": "Registros"
+            },
+            "period": {
+                "7d": "Ultimos 7 Dias",
+                "30d": "Ultimos 30 Dias",
+                "90d": "Ultimos 90 Dias"
+            }
+        },
+        "users": {
+            "columns": {
+                "actions": "Acciones",
+                "user": "Usuario",
+                "email": "Email",
+                "role": "Rol",
+                "client": "Es Cliente",
+                "registered": "Registrado",
+                "lastAccess": "Ultimo Acceso"
+            },
+            "viewProfile": "Ver Perfil",
+            "makeUser": "Hacer Usuario",
+            "makeAdmin": "Hacer Admin",
+            "noName": "Sin Nombre",
+            "never": "Nunca"
+        },
+        "tickets": {
+            "allStatuses": "Todos los Estados",
+            "statusOpen": "Abierto",
+            "statusInProgress": "En Progreso",
+            "statusClosed": "Cerrado",
+            "allPriorities": "Todas las Prioridades",
+            "priorityLow": "Baja",
+            "priorityMedium": "Media",
+            "priorityHigh": "Alta",
+            "priorityUrgent": "Urgente",
+            "colTitle": "Titulo",
+            "colProject": "Proyecto",
+            "colAuthor": "Autor",
+            "colStatus": "Estado",
+            "colPriority": "Prioridad",
+            "colDate": "Fecha",
+            "noTickets": "No se encontraron tickets"
+        },
+        "invoices": {
+            "allStatuses": "Todos los Estados",
+            "statusDraft": "Borrador",
+            "statusSent": "Enviada",
+            "statusPaid": "Pagada",
+            "statusOverdue": "Vencida",
+            "statusCancelled": "Cancelada",
+            "create": "Crear Factura",
+            "colNumber": "Numero",
+            "colProject": "Proyecto",
+            "colStatus": "Estado",
+            "colIssueDate": "Fecha de Emision",
+            "colDueDate": "Fecha de Vencimiento",
+            "colTotal": "Total",
+            "noInvoices": "No se encontraron facturas"
+        },
+        "roadmap": {
+            "create": "Crear Item",
+            "edit": "Editar Item",
+            "saving": "Guardando...",
+            "save": "Guardar",
+            "formProject": "Proyecto",
+            "formTitle": "Titulo",
+            "formDescription": "Descripcion",
+            "formStatus": "Estado",
+            "statusPlanned": "Planificado",
+            "statusInProgress": "En Progreso",
+            "statusCompleted": "Completado",
+            "statusCancelled": "Cancelado",
+            "formCategory": "Categoria",
+            "categoryFeature": "Feature",
+            "categoryBugfix": "Correccion",
+            "categoryImprovement": "Mejora",
+            "categoryMaintenance": "Mantenimiento",
+            "formStartDate": "Fecha de Inicio",
+            "formEndDate": "Fecha de Fin",
+            "colTitle": "Titulo",
+            "colProject": "Proyecto",
+            "colStatus": "Estado",
+            "colCategory": "Categoria",
+            "colDates": "Fechas",
+            "noItems": "No se encontraron items del roadmap"
+        },
+        "docs": {
+            "create": "Crear Documento",
+            "edit": "Editar Documento",
+            "saving": "Guardando...",
+            "save": "Guardar",
+            "formTitle": "Titulo",
+            "formSlug": "Slug",
+            "formContent": "Contenido",
+            "editMode": "Modo Edicion",
+            "previewMode": "Vista Previa",
+            "contentPlaceholder": "Escribe contenido markdown aqui",
+            "markdownSupported": "Markdown y GitHub Flavored Markdown soportados",
+            "published": "Publicado",
+            "noDocs": "No se encontraron documentos",
+            "draft": "Borrador"
+        },
+        "audit": {
+            "filterEntity": "Filtrar por entidad",
+            "allEntities": "Todas las Entidades",
+            "filterAction": "Filtrar por accion",
+            "allActions": "Todas las Acciones",
+            "actionCreate": "Crear",
+            "actionUpdate": "Actualizar",
+            "actionDelete": "Eliminar",
+            "colDate": "Fecha",
+            "colUser": "Usuario",
+            "colAction": "Accion",
+            "colEntity": "Entidad",
+            "colDetail": "Detalle",
+            "noEntries": "No se encontraron entradas de auditoria",
+            "page": "Pagina"
+        },
+        "email": {
+            "title": "Email Marketing",
+            "description": "Gestiona plantillas de email y campanas",
+            "templates": "Plantillas",
+            "newCampaign": "Nueva Campana",
+            "statTemplates": "Plantillas",
+            "statCampaigns": "Campanas",
+            "statSent": "Total Enviados",
+            "statFailed": "Fallidos",
+            "recentCampaigns": "Campanas Recientes",
+            "noCampaigns": "No se encontraron campanas",
+            "colName": "Nombre",
+            "colTemplate": "Plantilla",
+            "colStatus": "Estado",
+            "colRecipients": "Destinatarios",
+            "colSent": "Enviados",
+            "colActions": "Acciones",
+            "statusDraft": "Borrador",
+            "statusScheduled": "Programado",
+            "statusSending": "Enviando",
+            "statusSent": "Enviado",
+            "statusFailed": "Fallido",
+            "filterAdmin": "Admin",
+            "filterUsers": "Usuarios",
+            "filterClients": "Clientes",
+            "send": "Enviar"
+        },
+        "manageDemos": {
+            "form": {
+                "saved": "Demo guardada exitosamente",
+                "error": "Ocurrio un error",
+                "saving": "Guardando...",
+                "save": "Guardar",
+                "slug": "Slug",
+                "slugHint": "Identificador URL-friendly (minusculas, solo guiones)",
+                "industry": "Industria",
+                "typeLabel": "Etiqueta de Tipo",
+                "sortOrder": "Orden",
+                "isPublished": "Publicado",
+                "titleEs": "Titulo (Espanol)",
+                "titleEn": "Titulo (Ingles)",
+                "descriptionEs": "Descripcion (Espanol)",
+                "descriptionEn": "Descripcion (Ingles)",
+                "features": "Caracteristicas",
+                "featuresHint": "Lista separada por comas",
+                "thumbnailUrl": "URL de Miniatura",
+                "previewUrl": "URL de Vista Previa",
+                "longDescriptionEs": "Descripcion Larga (Espanol)",
+                "longDescriptionEn": "Descripcion Larga (Ingles)",
+                "demoType": "Tipo de Demo",
+                "priceLabel": "Etiqueta de Precio",
+                "priceLabelHint": "ej., Gratis, $99/mes",
+                "techStack": "Stack Tecnologico",
+                "techStackHint": "Presiona Enter o coma para agregar tecnologias",
+                "screenshots": "Capturas de Pantalla",
+                "screenshotsHint": "Agrega URLs de capturas",
+                "addScreenshot": "Agregar Captura",
+                "isFeatured": "Destacado",
+                "tabMarketplace": "Marketplace"
+            }
+        },
+        "manageProjects": {
+            "title": "Gestionar Proyectos",
+            "description": "Crea y gestiona proyectos de clientes",
+            "noProjects": "No se encontraron proyectos",
+            "confirmDelete": "Estas seguro de que deseas eliminar este proyecto?",
+            "changelogCount": "Changelog ({count})",
+            "form": {
+                "saved": "Proyecto guardado exitosamente",
+                "error": "Ocurrio un error",
+                "sectionBasic": "Informacion Basica",
+                "projectName": "Nombre del Proyecto",
+                "projectSlug": "Slug del Proyecto",
+                "clientId": "Cliente",
+                "selectClient": "Selecciona un cliente",
+                "projectUrl": "URL del Proyecto",
+                "status": "Estado",
+                "statusPlanning": "Planificacion",
+                "statusDevelopment": "Desarrollo",
+                "statusReview": "Revision",
+                "statusLive": "En Vivo",
+                "statusMaintenance": "Mantenimiento",
+                "statusArchived": "Archivado",
+                "priority": "Prioridad"
+            },
+            "changelog": {
+                "form": {
+                    "saved": "Entrada de changelog guardada exitosamente",
+                    "error": "Ocurrio un error"
+                }
+            }
+        },
+        "config": {
+            "saved": "Configuracion guardada exitosamente",
+            "error": "Ocurrio un error",
+            "tabs": {
+                "general": "General",
+                "hero": "Hero",
+                "sections": "Secciones",
+                "contact": "Contacto",
+                "toggles": "Toggles",
+                "preview": "Vista Previa"
+            },
+            "general": {
+                "siteName": "Nombre del Sitio"
+            }
+        }
+    },
+    "profile": {
+        "form": {
+            "success": "Perfil actualizado exitosamente",
+            "email": "Correo Electronico",
+            "emailHint": "El email no puede ser cambiado",
+            "fullName": "Nombre Completo",
+            "fullNamePlaceholder": "Ingresa tu nombre completo",
+            "bio": "Biografia",
+            "bioPlaceholder": "Cuentanos sobre ti",
+            "website": "Sitio Web",
+            "websitePlaceholder": "https://ejemplo.com",
+            "save": "Guardar Cambios",
+            "createdAt": "Cuenta creada: ",
+            "updatedAt": "Ultima actualizacion: "
         }
     },
     "Auth": {
         "home": "Inicio",
         "login": {
             "title": "Bienvenido",
-            "description": "Inicia sesión en tu cuenta para continuar",
-            "submit": "Iniciar Sesión",
-            "loading": "Iniciando sesión...",
-            "switchText": "¿Eres nuevo en nuestra plataforma?",
+            "description": "Inicia sesion en tu cuenta para continuar",
+            "submit": "Iniciar Sesion",
+            "loading": "Iniciando sesion...",
+            "switchText": "Eres nuevo en nuestra plataforma?",
             "switchLink": "Crear Cuenta"
         },
         "register": {
             "title": "Crear Cuenta",
-            "description": "Únete a nosotros y comienza tu viaje hoy mismo",
+            "description": "Unete a nosotros y comienza tu viaje hoy mismo",
             "submit": "Crear Cuenta",
             "loading": "Creando cuenta...",
-            "switchText": "¿Ya tienes una cuenta?",
-            "switchLink": "Iniciar Sesión"
+            "switchText": "Ya tienes una cuenta?",
+            "switchLink": "Iniciar Sesion"
         },
         "labels": {
             "fullName": "Nombre Completo",
-            "email": "Correo Electrónico",
-            "password": "Contraseña"
+            "email": "Correo Electronico",
+            "password": "Contrasena"
         },
         "placeholders": {
             "fullName": "Ingresa tu nombre completo",
-            "email": "Ingresa tu correo electrónico",
-            "password": "Ingresa tu contraseña"
+            "email": "Ingresa tu correo electronico",
+            "password": "Ingresa tu contrasena"
         },
-        "rememberMe": "Mantener sesión iniciada",
-        "resetPassword": "Restablecer contraseña",
+        "rememberMe": "Mantener sesion iniciada",
+        "resetPassword": "Restablecer contrasena",
         "orContinueWith": "O continuar con",
         "continueWithGoogle": "Continuar con Google",
-        "acceptTerms": "Aceptar términos y condiciones",
-        "acceptTermsDescription": "Al hacer clic en esta casilla, aceptas los términos.",
+        "acceptTerms": "Aceptar terminos y condiciones",
+        "acceptTermsDescription": "Al hacer clic en esta casilla, aceptas los terminos.",
         "enableNotifications": "Habilitar notificaciones",
         "enableNotificationsDescription": "Puedes habilitar o deshabilitar las notificaciones en cualquier momento."
     }
