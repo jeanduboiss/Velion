@@ -75,6 +75,49 @@
                 }
             ]
         },
+        "whatWeDo": {
+            "eyebrow": "SERVICIOS",
+            "headline": "Soluciones",
+            "headlineAccent": "Core.",
+            "subtitle": "Diseño y desarrollo de alta fidelidad para productos digitales que definen industrias.",
+            "swipeHint": "Desliza para explorar",
+            "serviceAriaLabel": "Servicio {number}",
+            "labels": {
+                "solves": "Resuelve",
+                "forWhom": "Para quién",
+                "impact": "Impacto"
+            },
+            "services": [
+                {
+                    "title": "Product Design",
+                    "description": "Creamos interfaces que no solo se ven bien, sino que resuelven problemas complejos. UX basada en datos y psicología del usuario.",
+                    "solves": "Experiencias confusas que pierden usuarios y conversiones.",
+                    "forWhom": "Startups y empresas que necesitan productos digitales intuitivos.",
+                    "impact": "Aumento de retención y conversión a través de UX estratégica."
+                },
+                {
+                    "title": "Design Systems",
+                    "description": "Escalabilidad visual total. Construimos bibliotecas de componentes atómicos que garantizan coherencia y velocidad de desarrollo.",
+                    "solves": "Inconsistencia visual y desarrollo lento por falta de componentes reutilizables.",
+                    "forWhom": "Equipos de producto que necesitan escalar sin perder calidad.",
+                    "impact": "Desarrollo hasta 3x más rápido con coherencia visual garantizada."
+                },
+                {
+                    "title": "Frontend Engineering",
+                    "description": "Implementaciones de alta performance con Next.js y animaciones fluidas que cautivan a tus usuarios en cada interacción.",
+                    "solves": "Interfaces lentas, mal optimizadas o que no reflejan el diseño.",
+                    "forWhom": "Empresas que exigen rendimiento y fidelidad pixel-perfect.",
+                    "impact": "Experiencias 60fps que convierten visitantes en clientes."
+                },
+                {
+                    "title": "Architecture & Cloud",
+                    "description": "Infraestructura robusta y escalable diseñada para soportar millones de peticiones con latencia mínima.",
+                    "solves": "Sistemas que colapsan bajo carga o no escalan con el negocio.",
+                    "forWhom": "Empresas en crecimiento que necesitan infraestructura confiable.",
+                    "impact": "99.9% uptime con escalado automático y costos optimizados."
+                }
+            ]
+        },
         "credo": {
             "eyebrow": "NUESTRO CREDO",
             "title": "Donde la lógica se encuentra con la magia.",

@@ -75,6 +75,49 @@
                 }
             ]
         },
+        "whatWeDo": {
+            "eyebrow": "SERVICES",
+            "headline": "Core",
+            "headlineAccent": "Solutions.",
+            "subtitle": "High-fidelity design and development for brand-defining digital products.",
+            "swipeHint": "Swipe to explore",
+            "serviceAriaLabel": "Service {number}",
+            "labels": {
+                "solves": "Solves",
+                "forWhom": "For whom",
+                "impact": "Impact"
+            },
+            "services": [
+                {
+                    "title": "Product Design",
+                    "description": "We create interfaces that don't just look good, but solve complex problems. UX based on data and user psychology.",
+                    "solves": "Confusing experiences that lose users and conversions.",
+                    "forWhom": "Startups and companies that need intuitive digital products.",
+                    "impact": "Increased retention and conversion through strategic UX."
+                },
+                {
+                    "title": "Design Systems",
+                    "description": "Total visual scalability. We build atomic component libraries that ensure consistency and speed of development.",
+                    "solves": "Visual inconsistency and slow development due to lack of reusable components.",
+                    "forWhom": "Product teams that need to scale without losing quality.",
+                    "impact": "Up to 3x faster development with guaranteed visual coherence."
+                },
+                {
+                    "title": "Frontend Engineering",
+                    "description": "High-performance implementations with Next.js and fluid animations that captivate your users in every interaction.",
+                    "solves": "Slow, poorly optimized interfaces that don't match the design.",
+                    "forWhom": "Companies that demand performance and pixel-perfect fidelity.",
+                    "impact": "60fps experiences that convert visitors into customers."
+                },
+                {
+                    "title": "Architecture & Cloud",
+                    "description": "Robust and scalable infrastructure designed to handle millions of requests with minimal latency.",
+                    "solves": "Systems that collapse under load or don't scale with the business.",
+                    "forWhom": "Growing companies that need reliable infrastructure.",
+                    "impact": "99.9% uptime with auto-scaling and optimized costs."
+                }
+            ]
+        },
         "credo": {
             "eyebrow": "OUR CREED",
             "title": "Where logic collides with magic.",
