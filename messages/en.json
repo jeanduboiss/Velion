@@ -5,7 +5,8 @@
     },
     "errors": {
         "somethingWrong": "Something went wrong",
-        "retry": "Try again"
+        "retry": "Try again",
+        "unexpected": "Unexpected"
     },
     "Navbar": {
         "services": "Services",
@@ -38,7 +39,10 @@
         "headingWhite": "we helped",
         "headingWhite2": "other succeed",
         "seeAllProjects": "See all projects",
-        "viewProject": "View Project"
+        "viewProject": "View Project",
+        "dragLabel": "Drag label",
+        "eyebrow": "Eyebrow",
+        "titleAccent": "Title accent"
     },
     "home": {
         "hero": {
@@ -171,7 +175,31 @@
                 }
             }
         },
-        "showcase": {},
+        "showcase": {
+            "eyebrow": "SHOWCASE",
+            "heading": "What We",
+            "headingAccent": "Create",
+            "description": "A glimpse into our diverse portfolio of digital solutions.",
+            "identitySystem": "Identity System",
+            "cards": {
+                "branding": {
+                    "title": "Branding",
+                    "subtitle": "Visual identity that speaks volumes"
+                },
+                "design": {
+                    "title": "Design",
+                    "subtitle": "Pixel-perfect interfaces"
+                },
+                "development": {
+                    "title": "Development",
+                    "subtitle": "High-performance code"
+                },
+                "marketing": {
+                    "title": "Marketing",
+                    "subtitle": "Growth-driven strategies"
+                }
+            }
+        },
         "credo": {
             "eyebrow": "OUR CREED",
             "title": "Where logic collides with magic.",
@@ -212,7 +240,12 @@
                     "title": "More than providers, we become your squad.",
                     "description": "We stay for the launch, iterations, and evolution so your digital presence keeps moving forward instead of becoming obsolete."
                 }
-            }
+            },
+            "codeSnippet": "Code snippet",
+            "heading": "Heading",
+            "headingAccent": "Heading accent",
+            "mainText": "Main text",
+            "supportText": "Support text"
         },
         "empathy": {
             "sectionTitle": "Why do they trust us?",
@@ -244,7 +277,8 @@
         "techStack": {
             "title": "Digital",
             "titleAccent": "weaponry",
-            "subtitle": "Raw power. Surgical precision. The tools that build tomorrow."
+            "subtitle": "Raw power. Surgical precision. The tools that build tomorrow.",
+            "eyebrow": "Eyebrow"
         },
         "integrations": {
             "heading": "Integrated Tools & Services",
@@ -312,7 +346,10 @@
                     "subHeading": "Deploy & Dominate",
                     "description": "Production rollout, monitoring, and support. We scale with you when the market is already yours."
                 }
-            ]
+            ],
+            "eyebrow": "Eyebrow",
+            "titleAccent": "Title accent",
+            "titlePrefix": "Title prefix"
         },
         "contact": {
             "eyebrow": "Get In Touch",
@@ -486,6 +523,30 @@
             "getStarted": "Get started"
         },
         "demos": {
+            "title": "Demos",
+            "subtitle": "Explore our collection of demos and templates",
+            "filterAll": "All",
+            "noResults": "No demos found",
+            "viewPreview": "Preview",
+            "favoriteCount": "{count} favorites",
+            "types": {
+                "template": "Template",
+                "component": "Component",
+                "landing": "Landing Page",
+                "saas": "SaaS",
+                "full": "Full App"
+            },
+            "marketplace": {
+                "featured": "Featured",
+                "search": "Search demos...",
+                "filters": "Filter by industry",
+                "type": "Filter by type",
+                "clearFilters": "Clear filters",
+                "allDemos": "All Demos",
+                "noResults": "No demos match your search",
+                "viewDetail": "View Details",
+                "totalCategories": "{count} categories"
+            },
             "detail": {
                 "back": "Back",
                 "type": "Type",
@@ -528,7 +589,34 @@
             "requireAttention": "Require attention",
             "fulfillment": "Fulfillment",
             "openCount": "{count} Open",
-            "inProgressCount": "{count} In Progress"
+            "inProgressCount": "{count} In Progress",
+            "addComment": "Add comment",
+            "assignee": "Assignee",
+            "backToTickets": "Back to tickets",
+            "cancel": "Cancel",
+            "changePriority": "Change priority",
+            "changeStatus": "Change status",
+            "closedAt": "Closed at",
+            "commentPlaceholder": "Comment placeholder",
+            "comments": "Comments",
+            "createTicket": "Create ticket",
+            "creating": "Creating",
+            "formAssignee": "Form assignee",
+            "formDescription": "Form description",
+            "formDescriptionPlaceholder": "Form description placeholder",
+            "formPriority": "Form priority",
+            "formProject": "Form project",
+            "formTitle": "Form title",
+            "formTitlePlaceholder": "Form title placeholder",
+            "labels": "Labels",
+            "markdownSupported": "Markdown supported",
+            "newTicketDescription": "New ticket description",
+            "noDescription": "No description",
+            "noLabels": "No labels",
+            "noProjects": "No projects",
+            "selectAssignee": "Select assignee",
+            "selectProject": "Select project",
+            "submitting": "Submitting"
         },
         "invoices": {
             "noInvoices": "No invoices found",
@@ -540,7 +628,9 @@
             "colTotal": "Total",
             "colAction": "Action",
             "statusPaid": "Paid",
-            "payNow": "Pay Now"
+            "payNow": "Pay Now",
+            "description": "Description",
+            "title": "Title"
         },
         "roadmap": {
             "allStatuses": "All Statuses",
@@ -549,14 +639,145 @@
             "statusCompleted": "Completed",
             "statusCancelled": "Cancelled",
             "noItems": "No roadmap items found",
-            "itemColumn": "Item"
+            "itemColumn": "Item",
+            "description": "Description",
+            "title": "Title"
         },
         "metrics": {
             "title": "Metrics",
             "description": "View your analytics and performance metrics",
             "notConfigured": "Metrics are not configured",
             "openClarity": "Open Clarity",
-            "poweredBy": "Powered by Microsoft Clarity"
+            "poweredBy": "Powered by Microsoft Clarity",
+            "allUsers": "All users",
+            "colAction": "Col action",
+            "colDetail": "Col detail",
+            "colEntity": "Col entity",
+            "colTime": "Col time",
+            "colUser": "Col user",
+            "days": "Days",
+            "detected": "Detected",
+            "endToEnd": "End to end",
+            "eventFeed": "Event feed",
+            "insight": "Insight",
+            "live": "Live",
+            "noEvents": "No events",
+            "noSignals": "No signals",
+            "projects": "Projects",
+            "subtitle": "Subtitle",
+            "tickets": "Tickets",
+            "users": "Users",
+            "viewAll": "View all",
+            "events": {
+                "allUsers": "All users",
+                "colAction": "Col action",
+                "colDetail": "Col detail",
+                "colEntity": "Col entity",
+                "colTime": "Col time",
+                "colUser": "Col user",
+                "days": "Days",
+                "detected": "Detected",
+                "endToEnd": "End to end",
+                "eventFeed": "Event feed",
+                "insight": "Insight",
+                "live": "Live",
+                "noEvents": "No events",
+                "noSignals": "No signals",
+                "projects": "Projects",
+                "subtitle": "Subtitle",
+                "tickets": "Tickets",
+                "title": "Title",
+                "users": "Users",
+                "viewAll": "View all"
+            },
+            "funnel": {
+                "allUsers": "All users",
+                "colAction": "Col action",
+                "colDetail": "Col detail",
+                "colEntity": "Col entity",
+                "colTime": "Col time",
+                "colUser": "Col user",
+                "days": "Days",
+                "detected": "Detected",
+                "endToEnd": "End to end",
+                "eventFeed": "Event feed",
+                "insight": "Insight",
+                "live": "Live",
+                "noEvents": "No events",
+                "noSignals": "No signals",
+                "projects": "Projects",
+                "subtitle": "Subtitle",
+                "tickets": "Tickets",
+                "title": "Title",
+                "users": "Users",
+                "viewAll": "View all"
+            },
+            "pulse": {
+                "allUsers": "All users",
+                "colAction": "Col action",
+                "colDetail": "Col detail",
+                "colEntity": "Col entity",
+                "colTime": "Col time",
+                "colUser": "Col user",
+                "days": "Days",
+                "detected": "Detected",
+                "endToEnd": "End to end",
+                "eventFeed": "Event feed",
+                "insight": "Insight",
+                "live": "Live",
+                "noEvents": "No events",
+                "noSignals": "No signals",
+                "projects": "Projects",
+                "subtitle": "Subtitle",
+                "tickets": "Tickets",
+                "title": "Title",
+                "users": "Users",
+                "viewAll": "View all"
+            },
+            "signals": {
+                "allUsers": "All users",
+                "colAction": "Col action",
+                "colDetail": "Col detail",
+                "colEntity": "Col entity",
+                "colTime": "Col time",
+                "colUser": "Col user",
+                "days": "Days",
+                "detected": "Detected",
+                "endToEnd": "End to end",
+                "eventFeed": "Event feed",
+                "insight": "Insight",
+                "live": "Live",
+                "noEvents": "No events",
+                "noSignals": "No signals",
+                "projects": "Projects",
+                "subtitle": "Subtitle",
+                "tickets": "Tickets",
+                "title": "Title",
+                "users": "Users",
+                "viewAll": "View all"
+            },
+            "trend": {
+                "allUsers": "All users",
+                "colAction": "Col action",
+                "colDetail": "Col detail",
+                "colEntity": "Col entity",
+                "colTime": "Col time",
+                "colUser": "Col user",
+                "days": "Days",
+                "detected": "Detected",
+                "endToEnd": "End to end",
+                "eventFeed": "Event feed",
+                "insight": "Insight",
+                "live": "Live",
+                "noEvents": "No events",
+                "noSignals": "No signals",
+                "projects": "Projects",
+                "subtitle": "Subtitle",
+                "tickets": "Tickets",
+                "title": "Title",
+                "users": "Users",
+                "viewAll": "View all"
+            }
         },
         "docs": {
             "title": "Documentation",
@@ -566,6 +787,159 @@
             "backToProjects": "Back to Projects",
             "selectDoc": "Select a document",
             "viewDocs": "View Documentation"
+        },
+        "changelog": {
+            "backToProjects": "Back to projects",
+            "entries": "Entries",
+            "latestUpdate": "Latest update",
+            "noEntries": "No entries",
+            "noProjects": "No projects",
+            "publishedAt": "Published at",
+            "subtitle": "Subtitle",
+            "title": "Title",
+            "types": {
+                "feature": "Feature",
+                "fix": "Fix",
+                "improvement": "Improvement",
+                "update": "Update"
+            },
+            "viewAll": "View all",
+            "visitSite": "Visit site"
+        },
+        "myDemos": {
+            "browseDemos": "Browse demos",
+            "empty": "Empty",
+            "subtitle": "Subtitle",
+            "title": "Title"
+        },
+        "settings": {
+            "subtitle": "Subtitle",
+            "title": "Title",
+            "billing": {
+                "addressSection": "Address section",
+                "billingAddress": "Billing address",
+                "billingAddressPlaceholder": "Billing address placeholder",
+                "billingCity": "Billing city",
+                "billingCityPlaceholder": "Billing city placeholder",
+                "billingCountry": "Billing country",
+                "billingPhone": "Billing phone",
+                "billingPhonePlaceholder": "Billing phone placeholder",
+                "businessName": "Business name",
+                "businessNamePlaceholder": "Business name placeholder",
+                "contactSection": "Contact section",
+                "description": "Description",
+                "error": "Error",
+                "save": "Save",
+                "saved": "Saved",
+                "saving": "Saving",
+                "taxId": "Tax id",
+                "taxIdPlaceholder": "Tax id placeholder",
+                "title": "Title"
+            },
+            "notifications": {
+                "changelogAlerts": {
+                    "description": "Description",
+                    "title": "Title"
+                },
+                "description": "Description",
+                "error": "Error",
+                "invoiceAlerts": {
+                    "description": "Description",
+                    "title": "Title"
+                },
+                "reportFrequency": {
+                    "description": "Description",
+                    "monthly": "Monthly",
+                    "none": "None",
+                    "title": "Title",
+                    "weekly": "Weekly"
+                },
+                "save": "Save",
+                "saved": "Saved",
+                "saving": "Saving",
+                "ticketAlerts": {
+                    "description": "Description",
+                    "title": "Title"
+                },
+                "title": "Title"
+            },
+            "preferences": {
+                "emailNotifications": {
+                    "description": "Description",
+                    "title": "Title"
+                },
+                "error": "Error",
+                "language": {
+                    "current": "Current",
+                    "switchTo": "Switch to",
+                    "title": "Title"
+                },
+                "save": "Save",
+                "saved": "Saved",
+                "saving": "Saving",
+                "theme": {
+                    "description": "Description",
+                    "title": "Title"
+                }
+            },
+            "profile": {
+                "avatar": {
+                    "change": "Change",
+                    "maxSize": "Max size",
+                    "removeError": "Remove error",
+                    "uploadError": "Upload error",
+                    "uploading": "Uploading"
+                },
+                "bio": "Bio",
+                "bioPlaceholder": "Bio placeholder",
+                "company": "Company",
+                "companyPlaceholder": "Company placeholder",
+                "description": "Description",
+                "email": "Email",
+                "emailHint": "Email hint",
+                "error": "Error",
+                "fullName": "Full name",
+                "fullNamePlaceholder": "Full name placeholder",
+                "jobTitle": "Job title",
+                "jobTitlePlaceholder": "Job title placeholder",
+                "memberSince": "Member since",
+                "save": "Save",
+                "saved": "Saved",
+                "saving": "Saving",
+                "title": "Title",
+                "website": "Website",
+                "websitePlaceholder": "Website placeholder"
+            },
+            "security": {
+                "changePassword": {
+                    "confirmPassword": "Confirm password",
+                    "currentPassword": "Current password",
+                    "description": "Description",
+                    "error": "Error",
+                    "minLength": "Min length",
+                    "newPassword": "New password",
+                    "passwordMismatch": "Password mismatch",
+                    "save": "Save",
+                    "saved": "Saved",
+                    "saving": "Saving",
+                    "title": "Title",
+                    "wrongPassword": "Wrong password"
+                },
+                "deleteAccount": {
+                    "button": "Button",
+                    "description": "Description",
+                    "dialog": {
+                        "cancel": "Cancel",
+                        "confirm": "Confirm",
+                        "confirmLabel": "Confirm label",
+                        "confirmPlaceholder": "Confirm placeholder",
+                        "deleting": "Deleting",
+                        "description": "Description",
+                        "title": "Title"
+                    },
+                    "title": "Title"
+                }
+            }
         }
     },
     "admin": {
@@ -600,7 +974,18 @@
             "makeUser": "Make User",
             "makeAdmin": "Make Admin",
             "noName": "No Name",
-            "never": "Never"
+            "never": "Never",
+            "description": "Description",
+            "noUsers": "No users",
+            "pagination": {
+                "next": "Next",
+                "page": "Page",
+                "previous": "Previous",
+                "showing": "Showing"
+            },
+            "searchPlaceholder": "Search placeholder",
+            "title": "Title",
+            "totalUsers": "Total users"
         },
         "tickets": {
             "allStatuses": "All Statuses",
@@ -618,7 +1003,10 @@
             "colStatus": "Status",
             "colPriority": "Priority",
             "colDate": "Date",
-            "noTickets": "No tickets found"
+            "noTickets": "No tickets found",
+            "description": "Description",
+            "title": "Title",
+            "total": "Total"
         },
         "invoices": {
             "allStatuses": "All Statuses",
@@ -634,7 +1022,38 @@
             "colIssueDate": "Issue Date",
             "colDueDate": "Due Date",
             "colTotal": "Total",
-            "noInvoices": "No invoices found"
+            "noInvoices": "No invoices found",
+            "addItem": "Add item",
+            "copied": "Copied",
+            "copyLink": "Copy link",
+            "createDescription": "Create description",
+            "createInvoice": "Create invoice",
+            "createTitle": "Create title",
+            "description": "Description",
+            "dueDate": "Due date",
+            "formCurrency": "Form currency",
+            "formDueDate": "Form due date",
+            "formIssueDate": "Form issue date",
+            "formNotes": "Form notes",
+            "formProject": "Form project",
+            "generatePaymentLink": "Generate payment link",
+            "issueDate": "Issue date",
+            "itemAmount": "Item amount",
+            "itemDescPlaceholder": "Item desc placeholder",
+            "itemDescription": "Item description",
+            "itemQty": "Item qty",
+            "itemUnitPrice": "Item unit price",
+            "lineItems": "Line items",
+            "notesPlaceholder": "Notes placeholder",
+            "openLink": "Open link",
+            "paidOn": "Paid on",
+            "paymentLinkReady": "Payment link ready",
+            "print": "Print",
+            "saving": "Saving",
+            "subtotal": "Subtotal",
+            "taxRate": "Tax rate",
+            "title": "Title",
+            "total": "Total"
         },
         "roadmap": {
             "create": "Create Item",
@@ -661,7 +1080,9 @@
             "colStatus": "Status",
             "colCategory": "Category",
             "colDates": "Dates",
-            "noItems": "No roadmap items found"
+            "noItems": "No roadmap items found",
+            "description": "Description",
+            "title": "Title"
         },
         "docs": {
             "create": "Create Document",
@@ -677,7 +1098,12 @@
             "markdownSupported": "Markdown and GitHub Flavored Markdown supported",
             "published": "Published",
             "noDocs": "No documents found",
-            "draft": "Draft"
+            "draft": "Draft",
+            "description": "Description",
+            "manageDocs": "Manage docs",
+            "noProjects": "No projects",
+            "selectProject": "Select project",
+            "title": "Title"
         },
         "audit": {
             "filterEntity": "Filter by entity",
@@ -693,7 +1119,10 @@
             "colEntity": "Entity",
             "colDetail": "Detail",
             "noEntries": "No audit entries found",
-            "page": "Page"
+            "page": "Page",
+            "description": "Description",
+            "title": "Title",
+            "totalEntries": "Total entries"
         },
         "email": {
             "title": "Email Marketing",
@@ -720,7 +1149,33 @@
             "filterAdmin": "Admin",
             "filterUsers": "Users",
             "filterClients": "Clients",
-            "send": "Send"
+            "send": "Send",
+            "campaignName": "Campaign name",
+            "campaignSubject": "Campaign subject",
+            "cancel": "Cancel",
+            "colCampaigns": "Col campaigns",
+            "createCampaign": "Create campaign",
+            "deliveryLogs": "Delivery logs",
+            "editTemplate": "Edit template",
+            "filterAdmins": "Filter admins",
+            "filterAll": "Filter all",
+            "logDate": "Log date",
+            "logEmail": "Log email",
+            "logResendId": "Log resend id",
+            "logStatus": "Log status",
+            "newCampaignDescription": "New campaign description",
+            "newTemplate": "New template",
+            "noLogs": "No logs",
+            "noTemplates": "No templates",
+            "recipientFilter": "Recipient filter",
+            "save": "Save",
+            "selectTemplate": "Select template",
+            "sendNow": "Send now",
+            "sending": "Sending",
+            "templateBody": "Template body",
+            "templateName": "Template name",
+            "templateSubject": "Template subject",
+            "templatesDescription": "Templates description"
         },
         "manageDemos": {
             "form": {
@@ -754,7 +1209,13 @@
                 "addScreenshot": "Add Screenshot",
                 "isFeatured": "Featured",
                 "tabMarketplace": "Marketplace"
-            }
+            },
+            "confirmDelete": "Confirm delete",
+            "create": "Create",
+            "description": "Description",
+            "edit": "Edit",
+            "noDemos": "No demos",
+            "title": "Title"
         },
         "manageProjects": {
             "title": "Manage Projects",
@@ -778,13 +1239,89 @@
                 "statusLive": "Live",
                 "statusMaintenance": "Maintenance",
                 "statusArchived": "Archived",
-                "priority": "Priority"
+                "priority": "Priority",
+                "budgetCurrency": "Budget currency",
+                "budgetEstimated": "Budget estimated",
+                "description": "Description",
+                "endDate": "End date",
+                "internalNotes": "Internal notes",
+                "isActive": "Is active",
+                "logoUrl": "Logo url",
+                "progress": "Progress",
+                "repoUrl": "Repo url",
+                "save": "Save",
+                "saving": "Saving",
+                "sectionDetails": "Section details",
+                "sectionInternal": "Section internal",
+                "sectionSchedule": "Section schedule",
+                "startDate": "Start date",
+                "technologies": "Technologies",
+                "technologiesHint": "Technologies hint"
             },
             "changelog": {
                 "form": {
                     "saved": "Changelog entry saved successfully",
-                    "error": "An error occurred"
-                }
+                    "error": "An error occurred",
+                    "content": "Content",
+                    "isPublished": "Is published",
+                    "save": "Save",
+                    "saving": "Saving",
+                    "title": "Title",
+                    "type": "Type",
+                    "version": "Version"
+                },
+                "create": "Create",
+                "noEntries": "No entries",
+                "title": "Title"
+            },
+            "create": "Create",
+            "docsTab": {
+                "confirmDelete": "Confirm delete",
+                "contentField": "Content field",
+                "create": "Create",
+                "edit": "Edit",
+                "editMode": "Edit mode",
+                "noDocs": "No docs",
+                "preview": "Preview",
+                "published": "Published",
+                "save": "Save",
+                "slugField": "Slug field",
+                "title": "Title",
+                "titleField": "Title field"
+            },
+            "invoicesTab": {
+                "addItem": "Add item",
+                "cancel": "Cancel",
+                "create": "Create",
+                "currency": "Currency",
+                "dueDate": "Due date",
+                "issueDate": "Issue date",
+                "itemDescription": "Item description",
+                "itemPrice": "Item price",
+                "itemQuantity": "Item quantity",
+                "noInvoices": "No invoices",
+                "notes": "Notes",
+                "save": "Save",
+                "saving": "Saving",
+                "subtotal": "Subtotal",
+                "taxAmount": "Tax amount",
+                "taxRate": "Tax rate",
+                "title": "Title",
+                "total": "Total"
+            },
+            "roadmapTab": {
+                "categoryField": "Category field",
+                "confirmDelete": "Confirm delete",
+                "create": "Create",
+                "descriptionField": "Description field",
+                "edit": "Edit",
+                "endDate": "End date",
+                "noItems": "No items",
+                "save": "Save",
+                "startDate": "Start date",
+                "statusField": "Status field",
+                "title": "Title",
+                "titleField": "Title field"
             }
         },
         "config": {
@@ -799,8 +1336,75 @@
                 "preview": "Preview"
             },
             "general": {
-                "siteName": "Site Name"
+                "siteName": "Site Name",
+                "accentColor": "Accent color",
+                "branding": "Branding",
+                "colors": "Colors",
+                "faviconUrl": "Favicon url",
+                "logoUrl": "Logo url",
+                "metaDescription": "Meta description",
+                "metaTitle": "Meta title",
+                "ogImageUrl": "Og image url",
+                "primaryColor": "Primary color",
+                "secondaryColor": "Secondary color",
+                "seo": "Seo",
+                "socialLinks": "Social links"
+            },
+            "analytics": "Analytics",
+            "clarityHint": "Clarity hint",
+            "clarityId": "Clarity id",
+            "contact": {
+                "address": "Address",
+                "email": "Email",
+                "phone": "Phone",
+                "title": "Title"
+            },
+            "description": "Description",
+            "hero": {
+                "backgroundUrl": "Background url",
+                "ctaPrimary": "Cta primary",
+                "ctaSecondary": "Cta secondary",
+                "subtitle": "Subtitle",
+                "text": "Text",
+                "title": "Title",
+                "url": "Url"
+            },
+            "preview": {
+                "hint": "Hint"
+            },
+            "save": "Save",
+            "saving": "Saving",
+            "sections": {
+                "alwaysVisible": "Always visible",
+                "description": "Description",
+                "title": "Title"
+            },
+            "title": "Title",
+            "toggles": {
+                "maintenanceDesc": "Maintenance desc",
+                "maintenanceMode": "Maintenance mode",
+                "showDemos": "Show demos",
+                "showDemosDesc": "Show demos desc",
+                "showProblem": "Show problem",
+                "showProblemDesc": "Show problem desc",
+                "showProcess": "Show process",
+                "showProcessDesc": "Show process desc",
+                "showProjects": "Show projects",
+                "showProjectsDesc": "Show projects desc",
+                "showTechStack": "Show tech stack",
+                "showTechStackDesc": "Show tech stack desc",
+                "showTestimonials": "Show testimonials",
+                "showTestimonialsDesc": "Show testimonials desc",
+                "showWhatWeDo": "Show what we do",
+                "showWhatWeDoDesc": "Show what we do desc"
             }
+        },
+        "sidebar": {
+            "backToSite": "Back to site",
+            "dashboard": "Dashboard",
+            "settings": "Settings",
+            "signOut": "Sign out",
+            "users": "Users"
         }
     },
     "profile": {
