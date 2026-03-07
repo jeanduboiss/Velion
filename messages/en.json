@@ -304,6 +304,21 @@
                     "name": "Miguel Torres",
                     "role": "Founder, EduScale",
                     "text": "They don't just deliver code — they deliver digital legacies. Highly recommended."
+                },
+                {
+                    "name": "Laura Vasquez",
+                    "role": "VP Product, FinFlow",
+                    "text": "The attention to detail and obsession with performance at Velion exceeded all our expectations. Our SaaS scales flawlessly."
+                },
+                {
+                    "name": "Diego Paredes",
+                    "role": "CTO, GreenTech",
+                    "text": "Finding a team that understands both design and architecture is rare. Velion makes it look easy."
+                },
+                {
+                    "name": "Sofia Herrera",
+                    "role": "COO, DataPulse",
+                    "text": "From the first sprint they delivered real value. Their process is transparent, efficient, and the results speak for themselves."
                 }
             ]
         },
