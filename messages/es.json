@@ -534,7 +534,9 @@
                 "component": "Componente",
                 "landing": "Landing Page",
                 "saas": "SaaS",
-                "full": "App Completa"
+                "full": "App Completa",
+                "ecommerce": "E-Commerce",
+                "dashboard": "Dashboard"
             },
             "marketplace": {
                 "featured": "Destacados",
