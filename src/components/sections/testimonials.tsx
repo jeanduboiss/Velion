@@ -1,8 +1,9 @@
 "use client"
 
-import React, { useRef, useMemo, memo } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
+import React, { useMemo } from "react"
 import { useTranslations } from "next-intl"
+import { Marquee } from "@/components/ui/marquee"
+import { CursorCard, CursorCardsContainer } from "@/components/ui/cursor-cards"
 
 /* ───────────────── Types ───────────────── */
 
@@ -13,106 +14,50 @@ interface TestimonialItem {
     rating?: number
 }
 
-/* ───────────────── Avatar ───────────────── */
+/* ───────────────── Review Card ───────────────── */
 
-function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md" | "lg" }) {
-    const initials = name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()
-    const sizes = { sm: "w-10 h-10 text-[11px]", md: "w-14 h-14 text-[13px]", lg: "w-20 h-20 text-[18px]" }
-    return (
-        <div className={`${sizes[size]} rounded-full bg-white/10 border border-white/20 flex items-center justify-center flex-shrink-0`}>
-            <span className="font-medium text-white/80 tracking-wide" style={{ fontFamily: "var(--font-neue-haas)" }}>
-                {initials}
-            </span>
-        </div>
-    )
-}
-
-/* ───────────────── Hero Card ───────────────── */
-
-const HeroCard = memo(function HeroCard({ item }: { item: TestimonialItem }) {
+function ReviewCard({ item }: { item: TestimonialItem }) {
+    const initials = item.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()
     const rating = item.rating ?? 5
+
     return (
-        <div className="w-full h-full flex flex-col justify-center px-10 md:px-16 lg:px-20">
-            <div className="flex flex-col md:flex-row items-center md:items-stretch gap-8 md:gap-12 w-full">
-                {/* Left: author */}
-                <div className="flex flex-col items-center md:items-start gap-4 md:w-48 flex-shrink-0">
-                    <Avatar name={item.name} size="lg" />
-                    <div className="text-center md:text-left">
-                        <p className="text-[1.1rem] font-medium text-white leading-tight" style={{ fontFamily: "var(--font-cygrotesk)" }}>
+        <CursorCard
+            className="h-full w-fit sm:w-64 rounded-xl"
+            borderColor="#1a1a1a"
+            primaryHue="#ff5500"
+            secondaryHue="#ff7a2e"
+            illuminationColor="#ff550015"
+        >
+            <figure className="p-5">
+                <div className="flex flex-row items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center flex-shrink-0">
+                        <span className="text-[11px] font-medium text-white/70 tracking-wide" style={{ fontFamily: "var(--font-neue-haas)" }}>
+                            {initials}
+                        </span>
+                    </div>
+                    <div className="flex flex-col">
+                        <figcaption className="text-sm font-medium text-white" style={{ fontFamily: "var(--font-cygrotesk)" }}>
                             {item.name}
-                        </p>
-                        <p className="text-[0.8rem] text-white/50 mt-1" style={{ fontFamily: "var(--font-neue-haas)" }}>
+                        </figcaption>
+                        <p className="text-xs text-white/35" style={{ fontFamily: "var(--font-neue-haas)" }}>
                             {item.role}
                         </p>
                     </div>
                 </div>
-
-                {/* Divider */}
-                <div className="hidden md:block w-px bg-white/20 self-stretch" />
-
-                {/* Right: quote + rating */}
-                <div className="flex-1 flex flex-col justify-between gap-6">
-                    <p
-                        className="text-[1.2rem] md:text-[1.4rem] lg:text-[1.6rem] text-white/90 leading-[1.55]"
-                        style={{ fontFamily: "var(--font-neue-haas)" }}
-                    >
-                        &ldquo;{item.text}&rdquo;
-                    </p>
-                    <div className="flex items-center gap-2 self-end">
-                        <span className="text-[1.4rem] font-medium text-white" style={{ fontFamily: "var(--font-cygrotesk)" }}>
-                            {rating}/5
-                        </span>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="text-white">
+                <blockquote className="mt-3 text-[0.8rem] text-white/50 leading-relaxed" style={{ fontFamily: "var(--font-neue-haas)" }}>
+                    &ldquo;{item.text}&rdquo;
+                </blockquote>
+                <div className="flex items-center gap-0.5 mt-3">
+                    {Array.from({ length: rating }).map((_, i) => (
+                        <svg key={i} width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-[#ff5500]">
                             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                         </svg>
-                    </div>
+                    ))}
                 </div>
-            </div>
-        </div>
+            </figure>
+        </CursorCard>
     )
-})
-
-/* ───────────────── Carousel Card ───────────────── */
-
-const CarouselCard = memo(function CarouselCard({ item }: { item: TestimonialItem }) {
-    const rating = item.rating ?? 5
-    return (
-        <div className="flex-none w-[320px] md:w-[400px] h-full rounded-[20px] border border-white/[0.07] bg-[#141414] p-7 md:p-8 flex flex-col justify-between">
-            <div className="flex gap-5 items-start">
-                {/* Left */}
-                <div className="flex flex-col items-center gap-3 w-[100px] flex-shrink-0">
-                    <Avatar name={item.name} size="sm" />
-                    <div className="text-center">
-                        <p className="text-[0.75rem] font-medium text-white leading-snug" style={{ fontFamily: "var(--font-cygrotesk)" }}>
-                            {item.name}
-                        </p>
-                        <p className="text-[0.65rem] text-white/35 mt-0.5 leading-snug" style={{ fontFamily: "var(--font-neue-haas)" }}>
-                            {item.role}
-                        </p>
-                    </div>
-                </div>
-
-                {/* Divider */}
-                <div className="w-px bg-white/[0.08] self-stretch" />
-
-                {/* Quote */}
-                <p className="text-[0.8rem] text-white/55 leading-relaxed flex-1" style={{ fontFamily: "var(--font-neue-haas)" }}>
-                    &ldquo;{item.text}&rdquo;
-                </p>
-            </div>
-
-            {/* Rating */}
-            <div className="flex items-center gap-1.5 justify-end mt-5">
-                <span className="text-[0.9rem] font-medium text-white/60" style={{ fontFamily: "var(--font-cygrotesk)" }}>
-                    {rating}/5
-                </span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className="text-[#ff5500]">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-            </div>
-        </div>
-    )
-})
+}
 
 /* ═══════════════════════════ Main ═══════════════════════════ */
 
@@ -123,98 +68,67 @@ export function Testimonials() {
         return Array.isArray(raw) ? (raw as TestimonialItem[]) : []
     }, [t])
 
-    const sectionRef = useRef<HTMLDivElement>(null)
-
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start start", "end end"],
-    })
-
-    /* ── Hero card transforms ── */
-    const heroScale = useTransform(scrollYProgress, [0, 0.35, 0.65, 1], [1, 1, 0.68, 0.68])
-    const heroBorderRadius = useTransform(scrollYProgress, [0.35, 0.65], ["0px", "20px"])
-    const heroBg = useTransform(scrollYProgress, [0.35, 0.65], ["#ff5500", "#141414"])
-
-    /* ── Carousel transforms ── */
-    const carouselOpacity = useTransform(scrollYProgress, [0.35, 0.65], [0, 1])
-    const carouselXLeft = useTransform(scrollYProgress, [0.35, 0.65], [-450, 0])
-    const carouselXRight = useTransform(scrollYProgress, [0.35, 0.65], [450, 0])
-
-
-    const heroItem = items[0]
-    const leftItem = items[1]
-    const rightItem = items[2]
-
-    if (!heroItem) return null
+    const col1 = items.filter((_, i) => i % 2 === 0)
+    const col2 = items.filter((_, i) => i % 2 === 1)
 
     return (
-        <section
-            ref={sectionRef}
-            className="relative bg-[#050505]"
-            style={{ height: "250vh" }}
-        >
-            {/* Sticky viewport */}
-            <div className="sticky top-0 h-screen flex flex-col overflow-hidden">
+        <section className="relative bg-[#050505] py-24 md:py-32 overflow-hidden">
 
-                {/* Header */}
-                <div className="max-w-[1600px] mx-auto w-full px-8 lg:px-20 pt-16 pb-6 flex-shrink-0">
-                    <div className="flex items-center gap-3 mb-3">
-                        <div className="w-5 h-[1px] bg-[#ff5500]" />
-                        <span
-                            className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]"
-                            style={{ fontFamily: "var(--font-neue-haas)" }}
-                        >
-                            {t("eyebrow")}
-                        </span>
-                    </div>
-                    <h2 className="font-title font-medium text-[clamp(1.8rem,3.5vw,3.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
-                        {t("title")}{" "}
-                        <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
-                            {t("titleAccent")}
-                        </span>
-                    </h2>
-                </div>
-
-                {/* Cards area */}
-                <div className="flex-1 grid grid-cols-[1fr_auto_1fr] items-center overflow-hidden min-h-0 h-[320px] md:h-[380px]">
-
-                    {/* Left carousel card */}
-                    <div className="flex items-center justify-end overflow-hidden h-full">
-                        <motion.div
-                            style={{ opacity: carouselOpacity, x: carouselXLeft }}
-                            className="flex-shrink-0 pr-5"
-                        >
-                            {leftItem && <CarouselCard item={leftItem} />}
-                        </motion.div>
-                    </div>
-
-                    {/* Hero card (center) */}
-                    <motion.div
-                        style={{
-                            scale: heroScale,
-                            borderRadius: heroBorderRadius,
-                            backgroundColor: heroBg,
-                        }}
-                        className="w-[820px] md:w-[960px] lg:w-[1060px] h-full flex-shrink-0 overflow-hidden"
+            {/* Header */}
+            <div className="max-w-[1600px] mx-auto w-full px-8 lg:px-20 mb-16">
+                <div className="flex items-center gap-3 mb-3">
+                    <div className="w-5 h-[1px] bg-[#ff5500]" />
+                    <span
+                        className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]"
+                        style={{ fontFamily: "var(--font-neue-haas)" }}
                     >
-                        <HeroCard item={heroItem} />
-                    </motion.div>
+                        {t("eyebrow")}
+                    </span>
+                </div>
+                <h2 className="font-title font-medium text-[clamp(1.8rem,3.5vw,3.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
+                    {t("title")}{" "}
+                    <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                        {t("titleAccent")}
+                    </span>
+                </h2>
+            </div>
 
-                    {/* Right carousel card */}
-                    <div className="flex items-center justify-start overflow-hidden h-full">
-                        <motion.div
-                            style={{ opacity: carouselOpacity, x: carouselXRight }}
-                            className="flex-shrink-0 pl-5"
-                        >
-                            {rightItem && <CarouselCard item={rightItem} />}
-                        </motion.div>
-                    </div>
-
+            {/* 3D Marquee */}
+            <CursorCardsContainer className="relative flex h-[500px] md:h-[600px] w-full flex-row items-center justify-center gap-4 overflow-hidden [perspective:300px]">
+                <div
+                    className="flex flex-row items-center gap-4"
+                    style={{
+                        transform: "translateX(-170px) translateY(0px) translateZ(-100px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg)",
+                    }}
+                >
+                    <Marquee pauseOnHover vertical className="[--duration:22s] [--gap:1rem]">
+                        {col1.map((item) => (
+                            <ReviewCard key={item.name} item={item} />
+                        ))}
+                    </Marquee>
+                    <Marquee reverse pauseOnHover vertical className="[--duration:26s] [--gap:1rem]">
+                        {col2.map((item) => (
+                            <ReviewCard key={item.name} item={item} />
+                        ))}
+                    </Marquee>
+                    <Marquee pauseOnHover vertical className="[--duration:24s] [--gap:1rem]">
+                        {col1.map((item) => (
+                            <ReviewCard key={`r-${item.name}`} item={item} />
+                        ))}
+                    </Marquee>
+                    <Marquee reverse pauseOnHover vertical className="[--duration:28s] [--gap:1rem]">
+                        {col2.map((item) => (
+                            <ReviewCard key={`r-${item.name}`} item={item} />
+                        ))}
+                    </Marquee>
                 </div>
 
-                {/* Bottom spacer */}
-                <div className="h-12 flex-shrink-0" />
-            </div>
+                {/* Fade edges */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-[#050505] to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#050505] to-transparent" />
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-[#050505] to-transparent" />
+                <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-[#050505] to-transparent" />
+            </CursorCardsContainer>
         </section>
     )
 }

@@ -2,12 +2,12 @@
 
 import { useRef, useEffect } from "react"
 import dynamic from "next/dynamic"
-import Image from "next/image"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Hero } from "./hero"
 import { WhatWeDo } from "./what-we-do"
 import { SectionReveal } from "@/components/motion/section-reveal"
+import { AnimatedGradient } from "@/components/ui/stripe-animated-gradient"
 import type { DemoData } from "./demos"
 
 if (typeof window !== "undefined") {
@@ -48,7 +48,7 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
         const ctx = gsap.context(() => {
             ScrollTrigger.create({
                 trigger: container,
-                start: "25% top",
+                start: "50% top",
                 onEnter: () => {
                     gsap.to(bg, {
                         opacity: 0,
@@ -71,19 +71,17 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
 
     return (
         <div ref={containerRef} className="relative w-full">
-            {/* Imagen de fondo fija */}
+            {/* Animated gradient background */}
             <div
                 ref={bgRef}
                 className="fixed top-0 left-0 w-full h-screen pointer-events-none transform-gpu"
                 style={BG_STYLE}
             >
-                <Image
-                    src="/assets/backgrounds/hero-bg.jpg"
-                    alt=""
-                    fill
-                    className="object-cover transform-gpu"
-                    priority
-                    quality={80}
+                <AnimatedGradient
+                    color1="#ff5500"
+                    color2="#8b1a1a"
+                    color3="#2a5c8a"
+                    color4="#0a0a0a"
                 />
                 <div className="absolute inset-0" style={OVERLAY_GRADIENT} />
             </div>

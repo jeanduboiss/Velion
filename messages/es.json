@@ -336,22 +336,78 @@
         {
           "mainHeading": "Inmersion Profunda",
           "subHeading": "Decodificacion y Estrategia",
-          "description": "No asumimos, investigamos. Decodificamos el ADN de tu marca y analizamos el campo de batalla para trazar una ruta de ataque infalible."
+          "description": "No asumimos, investigamos. Decodificamos el ADN de tu marca y analizamos el campo de batalla para trazar una ruta de ataque infalible.",
+          "expandedSections": [
+            {
+              "heading": "Analisis del Mercado",
+              "body": "Estudiamos a fondo tu industria, competidores directos e indirectos, y las tendencias emergentes del mercado. Identificamos brechas de oportunidad que tu producto digital puede capitalizar antes que nadie."
+            },
+            {
+              "heading": "Decodificacion de Marca",
+              "body": "Extraemos la esencia de tu marca: valores, voz, personalidad y diferenciadores clave. Este ADN se convierte en el fundamento de cada decision de diseno y desarrollo que tomamos durante el proyecto."
+            },
+            {
+              "heading": "Mapa Estrategico",
+              "body": "Construimos un documento estrategico detallado que define objetivos medibles, KPIs de exito, arquitectura de informacion preliminar y un roadmap de ejecucion con hitos claros. Nada queda al azar."
+            }
+          ]
         },
         {
           "mainHeading": "Arquitectura y Diseno",
           "subHeading": "Planificacion Tecnica",
-          "description": "Disenamos la estructura y la experiencia. Plan de ataque tecnico y disenos listos para ejecutar."
+          "description": "Disenamos la estructura y la experiencia. Plan de ataque tecnico y disenos listos para ejecutar.",
+          "expandedSections": [
+            {
+              "heading": "Arquitectura de Sistema",
+              "body": "Definimos el stack tecnologico optimo, la arquitectura de base de datos, APIs, integraciones de terceros y la infraestructura cloud. Cada decision tecnica esta justificada por rendimiento, escalabilidad y mantenibilidad."
+            },
+            {
+              "heading": "Diseno de Experiencia",
+              "body": "Creamos wireframes de alta fidelidad y prototipos interactivos que validan cada flujo de usuario antes de escribir una sola linea de codigo. Iteramos con tu feedback hasta que cada pantalla sea perfecta."
+            },
+            {
+              "heading": "Sistema de Diseno",
+              "body": "Establecemos un design system completo con componentes reutilizables, tipografia, paleta de colores, espaciado y patrones de interaccion. Esto garantiza consistencia visual en todo el producto y acelera el desarrollo."
+            }
+          ]
         },
         {
           "mainHeading": "Construccion e Iteracion",
           "subHeading": "Ejecucion Activa",
-          "description": "Construccion con entregas iterativas. Feedback continuo y ajustes en tiempo real hasta lograr la victoria."
+          "description": "Construccion con entregas iterativas. Feedback continuo y ajustes en tiempo real hasta lograr la victoria.",
+          "expandedSections": [
+            {
+              "heading": "Desarrollo Agil",
+              "body": "Trabajamos en sprints de 1-2 semanas con entregas funcionales al final de cada ciclo. Cada sprint tiene objetivos claros y demostraciones en vivo donde puedes ver, tocar y validar el progreso real del producto."
+            },
+            {
+              "heading": "Calidad Integrada",
+              "body": "Cada feature pasa por code review, testing automatizado y QA manual antes de considerarse completa. No acumulamos deuda tecnica — la calidad no es una fase, es una constante en nuestro proceso."
+            },
+            {
+              "heading": "Feedback en Tiempo Real",
+              "body": "Tienes acceso directo al equipo via canal dedicado. Los ajustes se implementan en el mismo sprint, no en el siguiente. Tu vision se traduce en producto sin perderse en burocracia ni intermediarios."
+            }
+          ]
         },
         {
           "mainHeading": "Despliegue y Escala",
           "subHeading": "Deploy & Dominate",
-          "description": "Puesta en produccion, monitoreo y soporte. Escalamos contigo cuando el mercado ya es tuyo."
+          "description": "Puesta en produccion, monitoreo y soporte. Escalamos contigo cuando el mercado ya es tuyo.",
+          "expandedSections": [
+            {
+              "heading": "Lanzamiento Controlado",
+              "body": "Desplegamos con estrategia: rollouts progresivos, feature flags y monitoreo intensivo las primeras 72 horas. Si algo se mueve fuera de parametros, lo detectamos y corregimos antes de que impacte a tus usuarios."
+            },
+            {
+              "heading": "Optimizacion Continua",
+              "body": "Post-lanzamiento analizamos metricas reales: rendimiento, conversion, engagement y satisfaction del usuario. Cada dato se convierte en una oportunidad de mejora que ejecutamos de forma proactiva."
+            },
+            {
+              "heading": "Escalabilidad Garantizada",
+              "body": "La arquitectura que construimos esta disenada para crecer contigo. Desde 100 hasta 100,000 usuarios concurrentes, tu producto escala sin reescrituras ni migraciones dolorosas. Soporte dedicado para que nunca estes solo."
+            }
+          ]
         }
       ],
       "eyebrow": "Eyebrow",

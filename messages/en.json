@@ -336,22 +336,78 @@
         {
           "mainHeading": "Deep Immersion",
           "subHeading": "Decoding and Strategy",
-          "description": "We don't assume, we investigate. We decode your brand's DNA and analyze the battlefield to trace an infallible attack route."
+          "description": "We don't assume, we investigate. We decode your brand's DNA and analyze the battlefield to trace an infallible attack route.",
+          "expandedSections": [
+            {
+              "heading": "Market Analysis",
+              "body": "We thoroughly study your industry, direct and indirect competitors, and emerging market trends. We identify opportunity gaps that your digital product can capitalize on before anyone else."
+            },
+            {
+              "heading": "Brand Decoding",
+              "body": "We extract the essence of your brand: values, voice, personality, and key differentiators. This DNA becomes the foundation of every design and development decision we make throughout the project."
+            },
+            {
+              "heading": "Strategic Roadmap",
+              "body": "We build a detailed strategic document defining measurable objectives, success KPIs, preliminary information architecture, and an execution roadmap with clear milestones. Nothing is left to chance."
+            }
+          ]
         },
         {
           "mainHeading": "Architecture and Design",
           "subHeading": "Technical Planning",
-          "description": "We design the structure and the experience. Technical attack plan and designs ready to execute."
+          "description": "We design the structure and the experience. Technical attack plan and designs ready to execute.",
+          "expandedSections": [
+            {
+              "heading": "System Architecture",
+              "body": "We define the optimal tech stack, database architecture, APIs, third-party integrations, and cloud infrastructure. Every technical decision is justified by performance, scalability, and maintainability."
+            },
+            {
+              "heading": "Experience Design",
+              "body": "We create high-fidelity wireframes and interactive prototypes that validate every user flow before writing a single line of code. We iterate with your feedback until every screen is perfect."
+            },
+            {
+              "heading": "Design System",
+              "body": "We establish a complete design system with reusable components, typography, color palette, spacing, and interaction patterns. This ensures visual consistency across the entire product and accelerates development."
+            }
+          ]
         },
         {
           "mainHeading": "Construction and Iteration",
           "subHeading": "Active Execution",
-          "description": "Construction with iterative deliveries. Continuous feedback and real-time adjustments until victory is achieved."
+          "description": "Construction with iterative deliveries. Continuous feedback and real-time adjustments until victory is achieved.",
+          "expandedSections": [
+            {
+              "heading": "Agile Development",
+              "body": "We work in 1-2 week sprints with functional deliveries at the end of each cycle. Each sprint has clear objectives and live demonstrations where you can see, touch, and validate the real progress of the product."
+            },
+            {
+              "heading": "Integrated Quality",
+              "body": "Every feature goes through code review, automated testing, and manual QA before being considered complete. We don't accumulate technical debt — quality isn't a phase, it's a constant in our process."
+            },
+            {
+              "heading": "Real-Time Feedback",
+              "body": "You have direct access to the team via a dedicated channel. Adjustments are implemented in the same sprint, not the next one. Your vision translates into product without getting lost in bureaucracy or intermediaries."
+            }
+          ]
         },
         {
           "mainHeading": "Deployment and Scale",
           "subHeading": "Deploy & Dominate",
-          "description": "Production rollout, monitoring, and support. We scale with you when the market is already yours."
+          "description": "Production rollout, monitoring, and support. We scale with you when the market is already yours.",
+          "expandedSections": [
+            {
+              "heading": "Controlled Launch",
+              "body": "We deploy strategically: progressive rollouts, feature flags, and intensive monitoring for the first 72 hours. If anything moves outside parameters, we detect and correct it before it impacts your users."
+            },
+            {
+              "heading": "Continuous Optimization",
+              "body": "Post-launch we analyze real metrics: performance, conversion, engagement, and user satisfaction. Every data point becomes an improvement opportunity that we execute proactively."
+            },
+            {
+              "heading": "Guaranteed Scalability",
+              "body": "The architecture we build is designed to grow with you. From 100 to 100,000 concurrent users, your product scales without rewrites or painful migrations. Dedicated support so you're never alone."
+            }
+          ]
         }
       ],
       "eyebrow": "Eyebrow",
