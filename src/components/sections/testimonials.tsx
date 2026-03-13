@@ -137,17 +137,13 @@ export function Testimonials() {
 
     /* ── Carousel transforms ── */
     const carouselOpacity = useTransform(scrollYProgress, [0.35, 0.65], [0, 1])
-    const carouselXLeft = useTransform(scrollYProgress, [0.35, 0.65], [-300, 0])
-    const carouselXRight = useTransform(scrollYProgress, [0.35, 0.65], [300, 0])
+    const carouselXLeft = useTransform(scrollYProgress, [0.35, 0.65], [-450, 0])
+    const carouselXRight = useTransform(scrollYProgress, [0.35, 0.65], [450, 0])
 
-    /* ── Header ── */
-    const headerOpacity = useTransform(scrollYProgress, [0, 0.12, 0.3], [0, 1, 1])
-    const headerY = useTransform(scrollYProgress, [0, 0.12], [20, 0])
 
     const heroItem = items[0]
-    const otherItems = items.slice(1)
-    const leftItems = otherItems.slice(0, Math.ceil(otherItems.length / 2))
-    const rightItems = otherItems.slice(Math.ceil(otherItems.length / 2))
+    const leftItem = items[1]
+    const rightItem = items[2]
 
     if (!heroItem) return null
 
@@ -161,10 +157,7 @@ export function Testimonials() {
             <div className="sticky top-0 h-screen flex flex-col overflow-hidden">
 
                 {/* Header */}
-                <motion.div
-                    style={{ opacity: headerOpacity, y: headerY }}
-                    className="max-w-[1600px] mx-auto w-full px-8 lg:px-20 pt-16 pb-6 flex-shrink-0"
-                >
+                <div className="max-w-[1600px] mx-auto w-full px-8 lg:px-20 pt-16 pb-6 flex-shrink-0">
                     <div className="flex items-center gap-3 mb-3">
                         <div className="w-5 h-[1px] bg-[#ff5500]" />
                         <span
@@ -180,45 +173,43 @@ export function Testimonials() {
                             {t("titleAccent")}
                         </span>
                     </h2>
-                </motion.div>
+                </div>
 
                 {/* Cards area */}
-                <div className="flex-1 flex items-center justify-center overflow-hidden min-h-0">
-                    <div className="flex items-center gap-5 h-[320px] md:h-[380px]">
+                <div className="flex-1 grid grid-cols-[1fr_auto_1fr] items-center overflow-hidden min-h-0 h-[320px] md:h-[380px]">
 
-                        {/* Left carousel cards */}
+                    {/* Left carousel card */}
+                    <div className="flex items-center justify-end overflow-hidden h-full">
                         <motion.div
                             style={{ opacity: carouselOpacity, x: carouselXLeft }}
-                            className="flex items-center gap-5"
+                            className="flex-shrink-0 pr-5"
                         >
-                            {leftItems.map((item) => (
-                                <CarouselCard key={item.name} item={item} />
-                            ))}
+                            {leftItem && <CarouselCard item={leftItem} />}
                         </motion.div>
+                    </div>
 
-                        {/* Hero card (center) */}
-                        <motion.div
-                            style={{
-                                scale: heroScale,
-                                borderRadius: heroBorderRadius,
-                                backgroundColor: heroBg,
-                            }}
-                            className="w-[820px] md:w-[960px] lg:w-[1060px] h-full flex-shrink-0 overflow-hidden"
-                        >
-                            <HeroCard item={heroItem} />
-                        </motion.div>
+                    {/* Hero card (center) */}
+                    <motion.div
+                        style={{
+                            scale: heroScale,
+                            borderRadius: heroBorderRadius,
+                            backgroundColor: heroBg,
+                        }}
+                        className="w-[820px] md:w-[960px] lg:w-[1060px] h-full flex-shrink-0 overflow-hidden"
+                    >
+                        <HeroCard item={heroItem} />
+                    </motion.div>
 
-                        {/* Right carousel cards */}
+                    {/* Right carousel card */}
+                    <div className="flex items-center justify-start overflow-hidden h-full">
                         <motion.div
                             style={{ opacity: carouselOpacity, x: carouselXRight }}
-                            className="flex items-center gap-5"
+                            className="flex-shrink-0 pl-5"
                         >
-                            {rightItems.map((item) => (
-                                <CarouselCard key={item.name} item={item} />
-                            ))}
+                            {rightItem && <CarouselCard item={rightItem} />}
                         </motion.div>
-
                     </div>
+
                 </div>
 
                 {/* Bottom spacer */}
