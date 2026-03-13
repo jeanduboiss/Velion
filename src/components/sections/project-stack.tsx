@@ -1,150 +1,219 @@
 "use client"
 
-import React, { useState, useCallback, useMemo, useRef, useEffect, memo } from "react"
-import {
-    motion,
-    useMotionValue,
-    useTransform,
-    useSpring,
-    animate as fmAnimate,
-    type PanInfo,
-} from "framer-motion"
+import { useState, memo } from "react"
+import { motion, type Transition } from "framer-motion"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 
-/* ───────────────── Project data ───────────────── */
+/* ─────────────────────────── Data ─────────────────────────── */
+
+type Segment = { text: string; bold?: boolean }
 
 interface ProjectItem {
     id: string
     title: string
-    techCount: number
-    image: string
-    video?: string
+    category: string
+    year: string
+    logo: string
+    logoBg: string
+    logoSize: string
+    overlayDark?: boolean  // true = panel negro con texto blanco
+    segments: Segment[]
 }
 
 const PROJECTS: ProjectItem[] = [
-    { id: "victoria-highlanders", title: "Victoria Highlanders", techCount: 5, image: "/projects/victoria-highlanders.jpg", video: "/projects/victoria-highlanders-tour.mp4" },
-    { id: "sweet-franny", title: "Sweet Franny", techCount: 4, image: "/projects/sweetfranny.jpg", video: "/projects/sweetfranny-tour.mp4" },
-    { id: "jabg-portfolio", title: "JABG Portfolio", techCount: 4, image: "/projects/jabg.jpg", video: "/projects/jabg-tour.mp4" },
+    {
+        id: "victoria-highlanders",
+        title: "Victoria Highlanders",
+        category: "Club Deportivo",
+        year: "2024",
+        logo: "/projects/victoria-logo.png",
+        logoBg: "#0d0d0d",
+        logoSize: "w-44",
+        segments: [
+            { text: "Construir" },
+            { text: " una identidad digital completa para club deportivo escocés," },
+            { text: " con resultados en tiempo real y comunidad de fans", bold: true },
+            { text: " integrada." },
+        ],
+    },
+    {
+        id: "sweet-franny",
+        title: "Sweet Franny",
+        category: "E-commerce",
+        year: "2024",
+        logo: "/projects/sweetfranny-logo.webp",
+        logoBg: "#fdf8f5",
+        logoSize: "w-52",
+        overlayDark: true,
+        segments: [
+            { text: "Diseñar" },
+            { text: " una tienda online con catálogo interactivo y" },
+            { text: " experiencia de compra optimizada para conversión", bold: true },
+            { text: " en pastelería artesanal." },
+        ],
+    },
+    {
+        id: "jabg-portfolio",
+        title: "JABG Portfolio",
+        category: "Portfolio",
+        year: "2023",
+        logo: "/projects/jabg-logo.svg",
+        logoBg: "#111111",
+        logoSize: "w-32",
+        segments: [
+            { text: "Crear" },
+            { text: " un portfolio personal con galería de proyectos y" },
+            { text: " animaciones de alto impacto", bold: true },
+            { text: " para fotógrafo y diseñador de autor." },
+        ],
+    },
 ]
 
-/* ───────────────── Constants ───────────────── */
+/* ─────────────────────────── Card ─────────────────────────── */
 
-const TOTAL = PROJECTS.length
-const SWIPE_THRESHOLD = 160
-const SPREAD = 2
-
-const CARD_SPRING = { type: "spring" as const, stiffness: 22, damping: 8, mass: 2.5 }
-const DRAG_SNAP = { type: "spring" as const, stiffness: 30, damping: 10, mass: 2 }
-const DRAG_RETURN = { type: "spring" as const, stiffness: 40, damping: 14, mass: 1.8 }
-const DRAG_CONSTRAINTS = { left: 0, right: 0 }
-
-const POSITIONS = [
-    { x: "-18%", rotate: -5, scale: 0.86, z: 20, opacity: 0.2 },
-    { x: "-9%", rotate: -2.5, scale: 0.93, z: 35, opacity: 0.45 },
-    { x: "0%", rotate: 0, scale: 1, z: 50, opacity: 1 },
-    { x: "9%", rotate: 2.5, scale: 0.93, z: 35, opacity: 0.45 },
-    { x: "18%", rotate: 5, scale: 0.86, z: 20, opacity: 0.2 },
-] as const
-
-const HEADER_TRANSITION = { duration: 0.6 }
-const HEADER_INITIAL = { opacity: 0, y: 20 }
-const HEADER_ANIMATE = { opacity: 1, y: 0 }
-const VIEWPORT_ONCE = { once: true }
-
-/* ───────────────── Inline style constants ───────────────── */
-
-const CURSOR_STYLE = {
-    translateX: "-50%",
-    translateY: "-50%",
-    background: "rgba(255,255,255,0.08)",
-    backdropFilter: "blur(16px) saturate(140%)",
-    WebkitBackdropFilter: "blur(16px) saturate(140%)",
-    boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.1), 0 8px 24px -8px rgba(0,0,0,0.3)",
-} as const
-
-const DESKTOP_STACK_PADDING = { paddingBottom: "60%" } as const
-const MOBILE_STACK_PADDING = { paddingBottom: "100%" } as const
-
-const FRONT_SHADOW_STYLE = {
-    boxShadow: "0 30px 60px -20px rgba(0,0,0,0.7)",
-} as const
-
-const wrap = (i: number) => ((i % TOTAL) + TOTAL) % TOTAL
-
-/* ───────────────── Hook: section visibility ───────────────── */
-
-function useSectionVisible() {
-    const ref = useRef<HTMLElement>(null)
-    const [visible, setVisible] = useState(false)
-
-    useEffect(() => {
-        const el = ref.current
-        if (!el) return
-        const obs = new IntersectionObserver(
-            ([entry]) => setVisible(entry.isIntersecting),
-            { threshold: 0.1 },
-        )
-        obs.observe(el)
-        return () => obs.disconnect()
-    }, [])
-
-    return { ref, visible }
+const OVERLAY_TRANSITION: Transition = {
+    duration: 1.05,
+    ease: [0.4, 0, 0.2, 1], // lento al inicio, suave al final — sensación orgánica
 }
 
-/* ═══════════════════════════ Main ═══════════════════════════ */
+const LABEL_TRANSITION: Transition = {
+    duration: 0.5,
+    ease: [0.16, 1, 0.3, 1],
+    delay: 0.45,
+}
+
+const TEXT_TRANSITION: Transition = {
+    duration: 0.55,
+    ease: [0.16, 1, 0.3, 1],
+    delay: 0.55,
+}
+
+const ProjectCard = memo(function ProjectCard({ project }: { project: ProjectItem }) {
+    const [hovered, setHovered] = useState(false)
+
+    return (
+        <div className="flex flex-col gap-3 h-full">
+            {/* Card — crece para llenar el espacio disponible */}
+            <div
+                className="relative overflow-hidden rounded-2xl cursor-pointer w-full flex-1 min-h-0"
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+            >
+                {/* Image face */}
+                {/* Fondo de marca + logo centrado */}
+                <div
+                    className="absolute inset-0 flex items-center justify-center"
+                    style={{ backgroundColor: project.logoBg }}
+                >
+                    <Image
+                        src={project.logo}
+                        alt={project.title}
+                        width={280}
+                        height={280}
+                        className={`${project.logoSize} h-auto object-contain`}
+                        style={{
+                            transform: hovered ? "scale(1.04)" : "scale(1)",
+                            transition: "transform 1.1s cubic-bezier(0.16, 1, 0.3, 1)",
+                        }}
+                    />
+                </div>
+
+                {/* Panel — reveal circular desde la base */}
+                <motion.div
+                    className="absolute inset-0 flex flex-col justify-between p-8"
+                    style={{ backgroundColor: project.overlayDark ? "#0f0f0f" : "#f4f2ee" }}
+                    initial={{ y: "100%", borderRadius: "50% 50% 0% 0% / 12% 12% 0% 0%" }}
+                    animate={{
+                        y: hovered ? "0%" : "100%",
+                        borderRadius: hovered
+                            ? "0% 0% 0% 0% / 0% 0% 0% 0%"
+                            : "50% 50% 0% 0% / 12% 12% 0% 0%",
+                    }}
+                    transition={OVERLAY_TRANSITION}
+                >
+                    <motion.div
+                        className="flex-1 flex items-center justify-center"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: hovered ? 1 : 0, y: hovered ? 0 : 8 }}
+                        transition={LABEL_TRANSITION}
+                    >
+                        <span
+                            className="text-[0.7rem] font-medium tracking-[0.25em] uppercase text-center"
+                            style={{
+                                fontFamily: "var(--font-neue-haas)",
+                                color: project.overlayDark ? "#666360" : "#9c9690",
+                            }}
+                        >
+                            {project.title}
+                        </span>
+                    </motion.div>
+
+                    <motion.div
+                        className="pb-2"
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: hovered ? 1 : 0, y: hovered ? 0 : 16 }}
+                        transition={TEXT_TRANSITION}
+                    >
+                        <p
+                            className="text-[1.1rem] leading-[1.65]"
+                            style={{
+                                fontFamily: "var(--font-neue-haas)",
+                                color: project.overlayDark ? "#c8c4be" : "#2c2a27",
+                            }}
+                        >
+                            {project.segments.map((seg, i) =>
+                                seg.bold
+                                    ? <strong key={i} style={{ color: project.overlayDark ? "#f5f3ef" : "#0c0a09", fontWeight: 600 }}>{seg.text}</strong>
+                                    : <span key={i}>{seg.text}</span>
+                            )}
+                        </p>
+                    </motion.div>
+                </motion.div>
+            </div>
+
+            {/* Metadata row */}
+            <div className="flex items-center gap-3 px-1">
+                <span
+                    className="text-[11px] text-white/40 tracking-[0.15em] uppercase whitespace-nowrap"
+                    style={{ fontFamily: "var(--font-neue-haas)" }}
+                >
+                    {project.category}
+                </span>
+                <div className="flex-1 h-px bg-white/10" />
+                <span
+                    className="text-[11px] text-white/40 tabular-nums whitespace-nowrap"
+                    style={{ fontFamily: "var(--font-neue-haas)" }}
+                >
+                    {project.year}
+                </span>
+            </div>
+        </div>
+    )
+})
+
+/* ─────────────────────────── Section ─────────────────────────── */
 
 export function ProjectStack() {
     const t = useTranslations("Projects")
-    const [centerIdx, setCenterIdx] = useState(0)
-    const [cursorVisible, setCursorVisible] = useState(false)
-    const cursorX = useMotionValue(0)
-    const cursorY = useMotionValue(0)
-    const springX = useSpring(cursorX, { stiffness: 300, damping: 25 })
-    const springY = useSpring(cursorY, { stiffness: 300, damping: 25 })
-    const stackRef = useRef<HTMLDivElement>(null)
-    const { ref: sectionRef, visible: sectionVisible } = useSectionVisible()
-
-    const handleMouseMove = useCallback((e: React.MouseEvent) => {
-        const rect = stackRef.current?.getBoundingClientRect()
-        if (!rect) return
-        cursorX.set(e.clientX - rect.left)
-        cursorY.set(e.clientY - rect.top)
-    }, [cursorX, cursorY])
-
-    const cycleForward = useCallback(() => setCenterIdx((p) => wrap(p + 1)), [])
-    const cycleBackward = useCallback(() => setCenterIdx((p) => wrap(p - 1)), [])
-
-    const showCursor = useCallback(() => setCursorVisible(true), [])
-    const hideCursor = useCallback(() => setCursorVisible(false), [])
-
-    const visible = useMemo(() => {
-        const items: { project: ProjectItem; posIdx: number }[] = []
-        for (let offset = -SPREAD; offset <= SPREAD; offset++) {
-            items.push({
-                project: PROJECTS[wrap(centerIdx + offset)],
-                posIdx: offset + SPREAD,
-            })
-        }
-        return items
-    }, [centerIdx])
 
     return (
-        <section ref={sectionRef} className="relative bg-black py-20 lg:py-28 overflow-hidden content-auto">
-            <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 mb-10 lg:mb-20">
+        <section className="relative bg-[#050505] flex flex-col" style={{ minHeight: "100svh" }}>
+            {/* Header */}
+            <div className="max-w-[1600px] mx-auto w-full px-8 lg:px-20 pt-20 pb-6 lg:pt-24 lg:pb-8">
                 <motion.div
-                    initial={HEADER_INITIAL}
-                    whileInView={HEADER_ANIMATE}
-                    viewport={VIEWPORT_ONCE}
-                    transition={HEADER_TRANSITION}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
                 >
-                    <div className="flex items-center gap-3 mb-5">
+                    <div className="flex items-center gap-3 mb-3">
                         <div className="w-5 h-[1px] bg-[#ff5500]" />
                         <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
                             {t("eyebrow")}
                         </span>
                     </div>
-                    <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
+                    <h2 className="font-title font-medium text-[clamp(1.8rem,3.5vw,3.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
                         {t("title")}{" "}
                         <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
                             {t("titleAccent")}
@@ -153,288 +222,59 @@ export function ProjectStack() {
                 </motion.div>
             </div>
 
-            {/* ══════════ Mobile: drag stack ══════════ */}
-            <div className="lg:hidden relative w-full px-5">
-                <div className="relative w-full" style={MOBILE_STACK_PADDING}>
-                    {visible.map(({ project, posIdx }) =>
-                        posIdx === SPREAD ? (
-                            <MobileFrontCard
-                                key={`${project.id}-${posIdx}`}
-                                project={project}
-                                onSwipeLeft={cycleForward}
-                                onSwipeRight={cycleBackward}
-                                sectionVisible={sectionVisible}
-                            />
-                        ) : (
-                            <BackCard
-                                key={`${project.id}-${posIdx}`}
-                                project={project}
-                                posIdx={posIdx}
-                                mobile
-                            />
-                        ),
-                    )}
-                </div>
+            {/* Desktop: 3-column gallery */}
+            <div className="hidden lg:flex flex-1 gap-2 px-5 lg:px-8 min-h-0" style={{ maxHeight: "calc(100svh - 260px)" }}>
+                {PROJECTS.map((project, i) => (
+                    <motion.div
+                        key={project.id}
+                        className="flex-1 flex flex-col min-h-0"
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                        <ProjectCard project={project} />
+                    </motion.div>
+                ))}
             </div>
 
-            {/* ══════════ Desktop: stacked cards ══════════ */}
-            <div
-                ref={stackRef}
-                className="relative w-full px-4 sm:px-8 md:px-16 lg:px-24 mx-auto max-w-[1200px] hidden lg:block"
-                onMouseMove={handleMouseMove}
-                onMouseEnter={showCursor}
-                onMouseLeave={hideCursor}
+            {/* Mobile: horizontal scroll */}
+            <div className="lg:hidden flex gap-3 px-5 overflow-x-auto snap-x snap-mandatory scrollbar-none" style={{ height: "calc(100svh - 240px)" }}>
+                {PROJECTS.map((project, i) => (
+                    <motion.div
+                        key={project.id}
+                        className="flex-none w-[82vw] snap-start flex flex-col"
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: i * 0.1 }}
+                    >
+                        <ProjectCard project={project} />
+                    </motion.div>
+                ))}
+            </div>
+
+            {/* Botón Ver más */}
+            <motion.div
+                className="flex justify-center py-8 lg:py-10"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
             >
-                {/* Drag cursor */}
-                <motion.div
-                    className="absolute top-0 left-0 w-20 h-20 rounded-full flex items-center justify-center pointer-events-none z-[60] border border-white/15"
-                    style={{
-                        x: springX,
-                        y: springY,
-                        ...CURSOR_STYLE,
-                    }}
-                    animate={{ scale: cursorVisible ? 1 : 0, opacity: cursorVisible ? 1 : 0 }}
-                    transition={{ duration: 0.2 }}
+                <a
+                    href="#"
+                    className="group inline-flex items-center gap-3 border border-white/20 hover:border-white/50 text-white/70 hover:text-white rounded-full px-7 py-3 text-[13px] tracking-[0.12em] uppercase transition-all duration-300"
+                    style={{ fontFamily: "var(--font-neue-haas)" }}
                 >
-                    <span className="text-white/80 text-[13px] font-medium tracking-[0.1em] uppercase">{t("dragLabel")}</span>
-                </motion.div>
-
-                <div className="relative w-full" style={DESKTOP_STACK_PADDING}>
-                    {visible.map(({ project, posIdx }) =>
-                        posIdx === SPREAD ? (
-                            <FrontCard
-                                key={`${project.id}-${posIdx}`}
-                                project={project}
-                                onSwipeLeft={cycleForward}
-                                onSwipeRight={cycleBackward}
-                                sectionVisible={sectionVisible}
-                            />
-                        ) : (
-                            <BackCard
-                                key={`${project.id}-${posIdx}`}
-                                project={project}
-                                posIdx={posIdx}
-                            />
-                        ),
-                    )}
-                </div>
-            </div>
+                    {t("seeAllProjects")}
+                    <span className="w-4 h-4 rounded-full bg-[#ff5500] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                            <path d="M1.5 6.5L6.5 1.5M6.5 1.5H2.5M6.5 1.5V5.5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                    </span>
+                </a>
+            </motion.div>
         </section>
     )
 }
-
-/* ───────────────────────── Front Card (interactive) ───────────────────────── */
-
-const FrontCard = memo(function FrontCard({
-    project,
-    onSwipeLeft,
-    onSwipeRight,
-    sectionVisible,
-}: {
-    project: ProjectItem
-    onSwipeLeft: () => void
-    onSwipeRight: () => void
-    sectionVisible: boolean
-}) {
-    const pos = POSITIONS[SPREAD]
-    const dragX = useMotionValue(0)
-    const dragRotate = useTransform(dragX, [-500, 500], [-6, 6])
-    const [hovered, setHovered] = useState(false)
-    const videoRef = useRef<HTMLVideoElement>(null)
-
-    useEffect(() => {
-        const v = videoRef.current
-        if (!v) return
-        if (hovered && sectionVisible) {
-            v.play().catch(() => {})
-        } else {
-            v.pause()
-        }
-    }, [hovered, sectionVisible])
-
-    const handleDragEnd = useCallback(
-        (_: unknown, info: PanInfo) => {
-            if (Math.abs(info.offset.x) > SWIPE_THRESHOLD) {
-                fmAnimate(dragX, 0, DRAG_SNAP)
-                if (info.offset.x > 0) onSwipeRight()
-                else onSwipeLeft()
-            } else {
-                fmAnimate(dragX, 0, DRAG_RETURN)
-            }
-        },
-        [dragX, onSwipeLeft, onSwipeRight],
-    )
-
-    return (
-        <motion.div
-            className="absolute inset-0 will-change-transform"
-            style={{ zIndex: pos.z }}
-            animate={{ x: pos.x, rotate: pos.rotate, scale: pos.scale }}
-            transition={CARD_SPRING}
-        >
-            <motion.div
-                className="w-full h-full rounded-xl lg:rounded-2xl overflow-hidden bg-black/60 backdrop-blur-xl border border-white/[0.08] flex flex-col cursor-grab active:cursor-grabbing"
-                style={{
-                    x: dragX,
-                    rotate: dragRotate,
-                    ...FRONT_SHADOW_STYLE,
-                }}
-                drag="x"
-                dragConstraints={DRAG_CONSTRAINTS}
-                dragElastic={0.25}
-                onDragEnd={handleDragEnd}
-                onMouseEnter={() => setHovered(true)}
-                onMouseLeave={() => setHovered(false)}
-            >
-                <div className="relative flex-1 mx-3 mt-3 rounded-lg overflow-hidden">
-                    <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover pointer-events-none select-none"
-                        quality={80}
-                        draggable={false}
-                        sizes="(max-width: 768px) 92vw, 1100px"
-                    />
-                    {hovered && project.video && (
-                        <video
-                            ref={videoRef}
-                            src={project.video}
-                            loop
-                            muted
-                            playsInline
-                            preload="none"
-                            className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
-                        />
-                    )}
-                </div>
-                <div className="px-5 py-4 flex items-center justify-center">
-                    <h3 className="font-title font-normal text-[1.2rem] lg:text-[1.4rem] leading-[1.15] tracking-[-0.01em] text-white/80 text-center">
-                        {project.title}
-                    </h3>
-                </div>
-            </motion.div>
-        </motion.div>
-    )
-})
-
-/* ───────────────────────── Back Card (no video, image only) ───────────────────────── */
-
-const BackCard = memo(function BackCard({
-    project,
-    posIdx,
-    mobile,
-}: {
-    project: ProjectItem
-    posIdx: number
-    mobile?: boolean
-}) {
-    const pos = POSITIONS[posIdx]
-    const rounded = mobile ? "rounded-lg" : "rounded-xl lg:rounded-2xl"
-    const innerRound = mobile ? "rounded-md" : "rounded-lg"
-    const mx = mobile ? "mx-2.5 mt-2.5" : "mx-3 mt-3"
-    const titleSize = mobile
-        ? "text-[1.2rem] leading-[1.15]"
-        : "text-[1.2rem] lg:text-[1.4rem] leading-[1.15]"
-
-    return (
-        <motion.div
-            className="absolute inset-0 will-change-transform pointer-events-none"
-            style={{ zIndex: pos.z }}
-            animate={{ x: pos.x, rotate: pos.rotate, scale: pos.scale }}
-            transition={CARD_SPRING}
-        >
-            <div
-                className={`w-full h-full ${rounded} overflow-hidden bg-black/60 backdrop-blur-xl border border-white/[0.08] flex flex-col`}
-                style={{ opacity: pos.opacity }}
-            >
-                <div className={`relative flex-1 ${mx} ${innerRound} overflow-hidden`}>
-                    <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover pointer-events-none select-none"
-                        quality={40}
-                        draggable={false}
-                        sizes={mobile ? "400px" : "600px"}
-                        loading="lazy"
-                    />
-                </div>
-                <div className="px-5 py-4 flex items-center justify-center">
-                    <h3 className={`font-title font-normal ${titleSize} tracking-[-0.01em] text-white/30 text-center`}>
-                        {project.title}
-                    </h3>
-                </div>
-            </div>
-        </motion.div>
-    )
-})
-
-/* ───────────────────────── Mobile Front Card ───────────────────────── */
-
-const MobileFrontCard = memo(function MobileFrontCard({
-    project,
-    onSwipeLeft,
-    onSwipeRight,
-}: {
-    project: ProjectItem
-    onSwipeLeft: () => void
-    onSwipeRight: () => void
-    sectionVisible: boolean
-}) {
-    const pos = POSITIONS[SPREAD]
-    const dragX = useMotionValue(0)
-    const dragRotate = useTransform(dragX, [-500, 500], [-6, 6])
-
-    const handleDragEnd = useCallback(
-        (_: unknown, info: PanInfo) => {
-            if (Math.abs(info.offset.x) > SWIPE_THRESHOLD) {
-                fmAnimate(dragX, 0, DRAG_SNAP)
-                if (info.offset.x > 0) onSwipeRight()
-                else onSwipeLeft()
-            } else {
-                fmAnimate(dragX, 0, DRAG_RETURN)
-            }
-        },
-        [dragX, onSwipeLeft, onSwipeRight],
-    )
-
-    return (
-        <motion.div
-            className="absolute inset-0 will-change-transform"
-            style={{ zIndex: pos.z }}
-            animate={{ x: pos.x, rotate: pos.rotate, scale: pos.scale }}
-            transition={CARD_SPRING}
-        >
-            <motion.div
-                className="w-full h-full rounded-lg overflow-hidden bg-black/60 backdrop-blur-xl border border-white/[0.08] flex flex-col cursor-grab active:cursor-grabbing"
-                style={{
-                    x: dragX,
-                    rotate: dragRotate,
-                    ...FRONT_SHADOW_STYLE,
-                }}
-                drag="x"
-                dragConstraints={DRAG_CONSTRAINTS}
-                dragElastic={0.25}
-                onDragEnd={handleDragEnd}
-            >
-                <div className="relative flex-1 mx-2.5 mt-2.5 rounded-md overflow-hidden">
-                    <Image
-                        src={project.image}
-                        alt={project.title}
-                        fill
-                        className="object-cover pointer-events-none select-none"
-                        quality={80}
-                        draggable={false}
-                        sizes="(max-width: 768px) 92vw, 600px"
-                    />
-                </div>
-                <div className="px-5 py-4 flex items-center justify-center">
-                    <h3 className="font-title font-normal text-[1.2rem] leading-[1.15] tracking-[-0.01em] text-white/80 text-center">
-                        {project.title}
-                    </h3>
-                </div>
-            </motion.div>
-        </motion.div>
-    )
-})
