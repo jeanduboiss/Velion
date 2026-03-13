@@ -77,7 +77,7 @@ const HeroCard = memo(function HeroCard({ item }: { item: TestimonialItem }) {
 const CarouselCard = memo(function CarouselCard({ item }: { item: TestimonialItem }) {
     const rating = item.rating ?? 5
     return (
-        <div className="flex-none w-[320px] md:w-[420px] h-full rounded-[20px] border border-white/[0.07] bg-[#141414] p-7 md:p-8 flex flex-col justify-between cursor-grab active:cursor-grabbing">
+        <div className="flex-none w-[320px] md:w-[400px] h-full rounded-[20px] border border-white/[0.07] bg-[#141414] p-7 md:p-8 flex flex-col justify-between">
             <div className="flex gap-5 items-start">
                 {/* Left */}
                 <div className="flex flex-col items-center gap-3 w-[100px] flex-shrink-0">
@@ -137,8 +137,8 @@ export function Testimonials() {
 
     /* ── Carousel transforms ── */
     const carouselOpacity = useTransform(scrollYProgress, [0.35, 0.65], [0, 1])
-    const carouselXLeft = useTransform(scrollYProgress, [0.35, 0.65], [60, 0])
-    const carouselXRight = useTransform(scrollYProgress, [0.35, 0.65], [-60, 0])
+    const carouselXLeft = useTransform(scrollYProgress, [0.35, 0.65], [-300, 0])
+    const carouselXRight = useTransform(scrollYProgress, [0.35, 0.65], [300, 0])
 
     /* ── Header ── */
     const headerOpacity = useTransform(scrollYProgress, [0, 0.12, 0.3], [0, 1, 1])
@@ -183,13 +183,13 @@ export function Testimonials() {
                 </motion.div>
 
                 {/* Cards area */}
-                <div className="flex-1 flex items-center justify-center px-4 min-h-0">
-                    <div className="relative w-full max-w-[1200px] h-[320px] md:h-[380px]">
+                <div className="flex-1 flex items-center justify-center overflow-hidden min-h-0">
+                    <div className="flex items-center gap-5 h-[320px] md:h-[380px]">
 
                         {/* Left carousel cards */}
                         <motion.div
                             style={{ opacity: carouselOpacity, x: carouselXLeft }}
-                            className="absolute right-full top-0 bottom-0 flex items-center gap-4 pr-4"
+                            className="flex items-center gap-5"
                         >
                             {leftItems.map((item) => (
                                 <CarouselCard key={item.name} item={item} />
@@ -203,7 +203,7 @@ export function Testimonials() {
                                 borderRadius: heroBorderRadius,
                                 backgroundColor: heroBg,
                             }}
-                            className="absolute inset-0 overflow-hidden"
+                            className="w-[820px] md:w-[960px] lg:w-[1060px] h-full flex-shrink-0 overflow-hidden"
                         >
                             <HeroCard item={heroItem} />
                         </motion.div>
@@ -211,7 +211,7 @@ export function Testimonials() {
                         {/* Right carousel cards */}
                         <motion.div
                             style={{ opacity: carouselOpacity, x: carouselXRight }}
-                            className="absolute left-full top-0 bottom-0 flex items-center gap-4 pl-4"
+                            className="flex items-center gap-5"
                         >
                             {rightItems.map((item) => (
                                 <CarouselCard key={item.name} item={item} />
