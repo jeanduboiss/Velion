@@ -40,18 +40,26 @@ if (typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger)
 }
 
+// Inline noise texture to avoid external fetch on every page load
+const NOISE_STYLE = {
+    backgroundImage:
+        "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+    backgroundRepeat: "repeat",
+    backgroundSize: "180px 180px",
+} as const
+
 function PremiumCard({ demo, index }: { demo: typeof DEMOS[0], index: number }) {
     const cardRef = useRef<HTMLDivElement>(null);
-    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+    const spotlightRef = useRef<HTMLDivElement>(null);
     const [isHovered, setIsHovered] = useState(false);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!cardRef.current) return;
+        if (!cardRef.current || !spotlightRef.current) return;
         const rect = cardRef.current.getBoundingClientRect();
-        setMousePos({
-            x: e.clientX - rect.left,
-            y: e.clientY - rect.top,
-        });
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        // Update the gradient directly on the DOM element to avoid React re-renders
+        spotlightRef.current.style.background = `radial-gradient(circle 600px at ${x}px ${y}px, rgba(255,85,0,0.12), transparent 80%)`;
     };
 
     return (
@@ -70,15 +78,13 @@ function PremiumCard({ demo, index }: { demo: typeof DEMOS[0], index: number }) 
                 style={{ transformStyle: "preserve-3d" }}
             >
                 {/* Spotlight Background Effect */}
-                <motion.div
+                <div
+                    ref={spotlightRef}
                     className="absolute inset-0 z-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                    style={{
-                        background: `radial-gradient(circle 600px at ${mousePos.x}px ${mousePos.y}px, rgba(255,85,0,0.12), transparent 80%)`,
-                    }}
                 />
 
                 {/* Noise overlay */}
-                <div className="absolute inset-0 z-0 opacity-[0.15] mix-blend-overlay pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+                <div className="absolute inset-0 z-0 opacity-[0.15] mix-blend-overlay pointer-events-none" style={NOISE_STYLE} />
 
                 {/* Left Content Area */}
                 <div className="relative z-10 w-full lg:w-[45%] h-[50%] lg:h-full p-8 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/5">
@@ -115,8 +121,10 @@ function PremiumCard({ demo, index }: { demo: typeof DEMOS[0], index: number }) 
                             src={demo.image}
                             alt={demo.title}
                             fill
-                            className="object-cover transform scale-100 group-hover:scale-110 group-hover:rotate-1 transition-transform duration-[1.5s] ease-[0.16,1,0.3,1]"
-                            quality={100}
+                            className="object-cover transform-gpu scale-100 group-hover:scale-110 group-hover:rotate-1 transition-transform duration-[1.5s] ease-[0.16,1,0.3,1]"
+                            quality={80}
+                            loading="lazy"
+                            sizes="(max-width: 1024px) 90vw, 660px"
                         />
                         {/* Overlay Gradient */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
@@ -223,11 +231,11 @@ export function Empathy() {
                 style={{ position: "sticky", top: 0 }}
             >
 
-                {/* Luces Ambientales Premium y Partículas */}
+                {/* Luces Ambientales Premium y Particulas */}
                 <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-                    <div className="absolute top-[10%] left-[20%] w-[60vw] h-[60vw] bg-[#ff5500]/[0.05] blur-[150px] rounded-full mix-blend-screen animate-pulse" />
-                    <div className="absolute bottom-[20%] right-[10%] w-[50vw] h-[50vw] bg-[#ffaa00]/[0.03] blur-[150px] rounded-full mix-blend-screen" />
-                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.04] mix-blend-overlay" />
+                    <div className="absolute top-[10%] left-[20%] w-[60vw] h-[60vw] bg-[#ff5500]/[0.05] blur-[150px] rounded-full mix-blend-screen transform-gpu" />
+                    <div className="absolute bottom-[20%] right-[10%] w-[50vw] h-[50vw] bg-[#ffaa00]/[0.03] blur-[150px] rounded-full mix-blend-screen transform-gpu" />
+                    <div className="absolute inset-0 opacity-[0.04] mix-blend-overlay" style={NOISE_STYLE} />
                 </div>
 
                 {/* TITULO CENTRAL (Absolute y Centrado Absoluto) */}

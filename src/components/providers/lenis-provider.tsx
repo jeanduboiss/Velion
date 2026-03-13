@@ -34,22 +34,28 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
             smoothWheel: true,
             wheelMultiplier: 0.8,
             touchMultiplier: 1.5,
-            lerp: 0.08,
+            // Note: removed `lerp` -- when `duration` is set, Lenis uses duration-based
+            // interpolation. Having both causes conflicting scroll calculations.
         })
 
         lenisRef.current = lenis
 
+        // Cache the rect object to avoid GC pressure on every scroll frame
+        const cachedRect = { top: 0, left: 0, width: 0, height: 0 }
+        const updateRect = () => {
+            cachedRect.width = window.innerWidth
+            cachedRect.height = window.innerHeight
+        }
+        updateRect()
+
         ScrollTrigger.scrollerProxy(document.documentElement, {
             scrollTop: () => lenis.scroll,
-            getBoundingClientRect: () => ({
-                top: 0,
-                left: 0,
-                width: window.innerWidth,
-                height: window.innerHeight,
-            }),
+            getBoundingClientRect: () => cachedRect,
         })
 
         // Sincronizar Lenis con el ticker de GSAP evita bugs de scroll al entrar/salir de secciones
+        // Use lagSmoothing to prevent frame drops from causing scroll jumps
+        gsap.ticker.lagSmoothing(0)
         const onTicker = (time: number) => {
             lenis.raf(time * 1000)
             ScrollTrigger.update()
@@ -58,10 +64,11 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
 
         let resizeTimer: ReturnType<typeof setTimeout>
         const onResize = () => {
+            updateRect()
             clearTimeout(resizeTimer)
             resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 150)
         }
-        window.addEventListener("resize", onResize)
+        window.addEventListener("resize", onResize, { passive: true })
 
         const refreshTimeout = window.setTimeout(() => ScrollTrigger.refresh(), 150)
 

@@ -7,8 +7,6 @@ const nextConfig: NextConfig = {
     experimental: {
         optimizePackageImports: [
             'lucide-react',
-            'framer-motion',
-            'gsap',
             '@radix-ui/react-checkbox',
             '@radix-ui/react-slot',
         ],

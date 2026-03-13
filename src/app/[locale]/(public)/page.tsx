@@ -1,7 +1,5 @@
 import dynamic from "next/dynamic"
 import { HeroCredoWrapper } from "@/components/sections/hero-credo-wrapper"
-import { Problem } from "@/components/sections/problem"
-import { WhatWeDo } from "@/components/sections/what-we-do"
 import { Process } from "@/components/sections/process"
 import { ProjectStack } from "@/components/sections/project-stack"
 import { SectionReveal } from "@/components/motion/section-reveal"
@@ -31,17 +29,7 @@ export default async function HomePage() {
 
     return (
         <main className="flex flex-col min-h-screen bg-[#050505]">
-            <HeroCredoWrapper demos={demos} />
-            {config.show_problem && (
-                <SectionReveal>
-                    <Problem />
-                </SectionReveal>
-            )}
-            {config.show_what_we_do && (
-                <SectionReveal>
-                    <WhatWeDo />
-                </SectionReveal>
-            )}
+            <HeroCredoWrapper demos={demos} showWhatWeDo={config.show_what_we_do} />
             {config.show_projects && (
                 <SectionReveal>
                     <div className="content-auto">

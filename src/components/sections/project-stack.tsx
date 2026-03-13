@@ -239,17 +239,18 @@ const FrontCard = memo(function FrontCard({
     const pos = POSITIONS[SPREAD]
     const dragX = useMotionValue(0)
     const dragRotate = useTransform(dragX, [-500, 500], [-6, 6])
+    const [hovered, setHovered] = useState(false)
     const videoRef = useRef<HTMLVideoElement>(null)
 
     useEffect(() => {
         const v = videoRef.current
         if (!v) return
-        if (sectionVisible) {
+        if (hovered && sectionVisible) {
             v.play().catch(() => {})
         } else {
             v.pause()
         }
-    }, [sectionVisible, project.id])
+    }, [hovered, sectionVisible])
 
     const handleDragEnd = useCallback(
         (_: unknown, info: PanInfo) => {
@@ -282,28 +283,28 @@ const FrontCard = memo(function FrontCard({
                 dragConstraints={DRAG_CONSTRAINTS}
                 dragElastic={0.25}
                 onDragEnd={handleDragEnd}
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
             >
                 <div className="relative flex-1 mx-3 mt-3 rounded-lg overflow-hidden">
-                    {project.video ? (
+                    <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover pointer-events-none select-none"
+                        quality={80}
+                        draggable={false}
+                        sizes="(max-width: 768px) 92vw, 1100px"
+                    />
+                    {hovered && project.video && (
                         <video
                             ref={videoRef}
                             src={project.video}
-                            autoPlay
                             loop
                             muted
                             playsInline
-                            preload="auto"
+                            preload="none"
                             className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
-                        />
-                    ) : (
-                        <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            className="object-cover pointer-events-none select-none"
-                            quality={80}
-                            draggable={false}
-                            sizes="(max-width: 768px) 92vw, 1100px"
                         />
                     )}
                 </div>
@@ -375,7 +376,6 @@ const MobileFrontCard = memo(function MobileFrontCard({
     project,
     onSwipeLeft,
     onSwipeRight,
-    sectionVisible,
 }: {
     project: ProjectItem
     onSwipeLeft: () => void
@@ -385,17 +385,6 @@ const MobileFrontCard = memo(function MobileFrontCard({
     const pos = POSITIONS[SPREAD]
     const dragX = useMotionValue(0)
     const dragRotate = useTransform(dragX, [-500, 500], [-6, 6])
-    const videoRef = useRef<HTMLVideoElement>(null)
-
-    useEffect(() => {
-        const v = videoRef.current
-        if (!v) return
-        if (sectionVisible) {
-            v.play().catch(() => {})
-        } else {
-            v.pause()
-        }
-    }, [sectionVisible, project.id])
 
     const handleDragEnd = useCallback(
         (_: unknown, info: PanInfo) => {
@@ -430,28 +419,15 @@ const MobileFrontCard = memo(function MobileFrontCard({
                 onDragEnd={handleDragEnd}
             >
                 <div className="relative flex-1 mx-2.5 mt-2.5 rounded-md overflow-hidden">
-                    {project.video ? (
-                        <video
-                            ref={videoRef}
-                            src={project.video}
-                            autoPlay
-                            loop
-                            muted
-                            playsInline
-                            preload="auto"
-                            className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
-                        />
-                    ) : (
-                        <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            className="object-cover pointer-events-none select-none"
-                            quality={80}
-                            draggable={false}
-                            sizes="(max-width: 768px) 92vw, 600px"
-                        />
-                    )}
+                    <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover pointer-events-none select-none"
+                        quality={80}
+                        draggable={false}
+                        sizes="(max-width: 768px) 92vw, 600px"
+                    />
                 </div>
                 <div className="px-5 py-4 flex items-center justify-center">
                     <h3 className="font-title font-normal text-[1.2rem] leading-[1.15] tracking-[-0.01em] text-white/80 text-center">

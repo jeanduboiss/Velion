@@ -1,11 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState, useCallback } from "react"
+import { useRef, useState, useCallback } from "react"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
 import Image from "next/image"
 import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import {
     Layers,
     UtensilsCrossed,
@@ -18,10 +17,9 @@ import {
     TrendingUp,
     Trophy,
     ArrowRight,
+    ArrowLeft,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
-
-gsap.registerPlugin(ScrollTrigger)
 
 /* ───────────────────────── Types ───────────────────────── */
 
@@ -62,12 +60,10 @@ const ICON_MAP: Record<string, LucideIcon> = Object.fromEntries(
 /* ───────────────────────── Component ───────────────────────── */
 
 export function Demos({ demos }: { demos: DemoData[] }) {
-    const sectionRef = useRef<HTMLElement>(null)
     const trackRef = useRef<HTMLDivElement>(null)
     const cardRefs = useRef<(HTMLDivElement | null)[]>([])
-    const stRef = useRef<ScrollTrigger | null>(null)
-    const ctxRef = useRef<gsap.Context | null>(null)
     const [activeIndustry, setActiveIndustry] = useState<string>("all")
+    const [currentIndex, setCurrentIndex] = useState(0)
     const t = useTranslations("home.demos")
     const params = useParams()
     const locale = (params?.locale as string) || "es"
@@ -77,93 +73,51 @@ export function Demos({ demos }: { demos: DemoData[] }) {
         (ind) => ind.id === "all" || demos.some((d) => d.industry === ind.id)
     )
 
-    /* ── GSAP horizontal scroll (sticky + scrub, sin pin para compatibilidad con Lenis) ── */
-    useEffect(() => {
-        const section = sectionRef.current
+    /* ── Animate track to show card at index ── */
+    const goToIndex = useCallback((idx: number) => {
         const track = trackRef.current
-        if (!section || !track || !track.parentElement) return
+        const card = cardRefs.current[idx]
+        if (!track || !card) return
 
-        // Reset track position and section height before recalculating
-        gsap.set(track, { x: 0 })
-        section.style.height = ""
-
-        // Wait a frame for DOM to settle after locale change
-        const rafId = requestAnimationFrame(() => {
-            const setHeight = () => {
-                const totalScroll = track.scrollWidth - track.parentElement!.offsetWidth
-                const isMobile = window.innerWidth < 768
-                section.style.height = `${totalScroll + (isMobile ? 0 : window.innerHeight)}px`
-            }
-            setHeight()
-
-            const ctx = gsap.context(() => {
-                const tween = gsap.to(track, {
-                    x: () => -(track.scrollWidth - track.parentElement!.offsetWidth),
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top top",
-                        end: "bottom bottom",
-                        scrub: 1,
-                        invalidateOnRefresh: true,
-                        onRefresh: () => setHeight(),
-                    },
-                })
-
-                stRef.current = tween.scrollTrigger ?? null
-            }, section)
-
-            ctxRef.current = ctx
-        })
-
-        return () => {
-            cancelAnimationFrame(rafId)
-            if (ctxRef.current) {
-                ctxRef.current.revert()
-                ctxRef.current = null
-            }
-            stRef.current = null
-            gsap.set(track, { clearProps: "x" })
-            ScrollTrigger.refresh()
+        const targetX = -card.offsetLeft
+        gsap.to(track, { x: targetX, duration: 0.6, ease: "power2.inOut" })
+        setCurrentIndex(idx)
+        if (demos[idx]) {
+            setActiveIndustry(demos[idx].industry)
         }
-    }, [locale])
+    }, [demos])
 
-    /* ── Category click → scroll to card ── */
+    /* ── Category click → scroll to first card of that industry ── */
     const scrollToIndustry = useCallback(
         (industryId: string) => {
             setActiveIndustry(industryId)
 
-            const st = stRef.current
-            const track = trackRef.current
-            if (!st || !track || !track.parentElement) return
-
             if (industryId === "all") {
-                window.scrollTo({ top: st.start, behavior: "smooth" })
+                goToIndex(0)
                 return
             }
 
             const idx = demos.findIndex((d) => d.industry === industryId)
-            if (idx === -1) return
-
-            const card = cardRefs.current[idx]
-            if (!card) return
-
-            const totalScroll = track.scrollWidth - track.parentElement.offsetWidth
-            const progress = Math.min(card.offsetLeft / totalScroll, 1)
-            const targetY = st.start + progress * (st.end - st.start)
-
-            window.scrollTo({ top: targetY, behavior: "smooth" })
+            if (idx !== -1) {
+                goToIndex(idx)
+            }
         },
-        [demos]
+        [demos, goToIndex]
     )
+
+    /* ── Arrow navigation ── */
+    const scrollPrev = useCallback(() => {
+        goToIndex(Math.max(0, currentIndex - 1))
+    }, [currentIndex, goToIndex])
+
+    const scrollNext = useCallback(() => {
+        goToIndex(Math.min(demos.length - 1, currentIndex + 1))
+    }, [currentIndex, demos.length, goToIndex])
 
     /* ── Render ── */
     return (
-        <section
-            ref={sectionRef}
-            className="relative"
-        >
-            <div className="sticky top-[50px] md:top-0 h-[82vh] md:h-screen flex items-center overflow-hidden">
+        <section className="relative py-16 md:py-24">
+            <div className="flex items-center overflow-hidden">
                 {/* ── Sidebar: desktop ── */}
                 <aside className="hidden md:flex flex-col flex-shrink-0 w-[240px] lg:w-[300px] xl:w-[340px] pl-10 lg:pl-16 xl:pl-20 gap-0.5">
                     {activeIndustries.map((ind) => {
@@ -194,6 +148,7 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                             </button>
                         )
                     })}
+
                 </aside>
 
                 {/* ── Sidebar: mobile (horizontal pills) ── */}
@@ -223,26 +178,48 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                 </div>
 
                 {/* ── Horizontal track ── */}
-                <div className="flex-1 overflow-hidden h-full flex items-start md:items-center pt-[140px] md:pt-0">
-                    <div
-                        ref={trackRef}
-                        className="flex gap-7 pl-10 md:pl-12 pr-[25vw] will-change-transform"
-                    >
-                        {demos.map((demo, i) => (
-                            <DemoCard
-                                key={demo.slug}
-                                demo={demo}
-                                locale={locale}
-                                index={i}
-                                cardRef={(el) => {
-                                    cardRefs.current[i] = el
-                                }}
-                                t={t}
-                            />
-                        ))}
+                <div className="flex-1 overflow-hidden flex flex-col">
+                    <div className="flex items-center">
+                        <div
+                            ref={trackRef}
+                            className="flex gap-7 pl-10 md:pl-12 pr-[25vw] will-change-transform"
+                        >
+                            {demos.map((demo, i) => (
+                                <DemoCard
+                                    key={demo.slug}
+                                    demo={demo}
+                                    locale={locale}
+                                    index={i}
+                                    cardRef={(el) => {
+                                        cardRefs.current[i] = el
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* ── Navigation Buttons ── */}
+                    <div className="flex gap-3 pl-10 md:pl-12 mt-8">
+                        <button
+                            onClick={scrollPrev}
+                            disabled={currentIndex === 0}
+                            className="w-11 h-11 lg:w-12 lg:h-12 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white hover:bg-[#ff5500] hover:border-[#ff5500] transition-all duration-300 group disabled:opacity-30 disabled:hover:bg-white/5 disabled:hover:border-white/20"
+                            aria-label="Anterior demo"
+                        >
+                            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
+                        </button>
+                        <button
+                            onClick={scrollNext}
+                            disabled={currentIndex === demos.length - 1}
+                            className="w-11 h-11 lg:w-12 lg:h-12 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white hover:bg-[#ff5500] hover:border-[#ff5500] transition-all duration-300 group disabled:opacity-30 disabled:hover:bg-white/5 disabled:hover:border-white/20"
+                            aria-label="Siguiente demo"
+                        >
+                            <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+                        </button>
                     </div>
                 </div>
             </div>
+
         </section>
     )
 }
@@ -254,72 +231,30 @@ interface DemoCardProps {
     locale: string
     index: number
     cardRef: (el: HTMLDivElement | null) => void
-    t: ReturnType<typeof useTranslations>
 }
 
-function DemoCard({ demo, locale, index, cardRef, t }: DemoCardProps) {
-    const Icon = ICON_MAP[demo.industry]
+function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
     const title = (demo.title as Record<string, string>)[locale] || (demo.title as Record<string, string>).es || ''
-    const description = (demo.description as Record<string, string>)[locale] || (demo.description as Record<string, string>).es || ''
     const Wrapper = demo.preview_url ? "a" : "div"
     const wrapperProps = demo.preview_url ? { href: demo.preview_url, target: "_blank", rel: "noopener noreferrer" } : {}
+
+    const imgSrc = demo.thumbnail_url || `https://picsum.photos/seed/${demo.slug}/800/500`
 
     return (
         <Wrapper
             {...wrapperProps}
             ref={cardRef as React.Ref<HTMLDivElement & HTMLAnchorElement>}
-            className="demo-card-bg flex-shrink-0 w-[calc(100vw-40px)] sm:w-[600px] lg:w-[850px] h-[440px] sm:h-[480px] lg:h-[540px] rounded-3xl border border-[#6b3a14]/25 overflow-hidden flex"
-            style={{ contain: "layout paint" }}
+            className="flex-shrink-0 w-[calc(100vw-40px)] sm:w-[560px] lg:w-[700px] rounded-2xl overflow-hidden shadow-2xl shadow-black/40 group"
         >
-            {/* ── Text column ── */}
-            <div className="w-full sm:w-[45%] p-7 sm:p-8 lg:p-10 flex flex-col justify-center gap-4 lg:gap-5">
-                {/* Type badge */}
-                <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-full border border-[#ff5500]/25 bg-[#ff5500]/10 flex items-center justify-center">
-                        {Icon && <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#ff5500]" />}
-                    </div>
-                    <span className="text-[10px] lg:text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
-                        {demo.industry}
-                    </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="font-title text-[1.6rem] sm:text-[2rem] lg:text-[2.4rem] font-medium leading-[1.05] text-white">
-                    {title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-[13px] lg:text-[14.5px] text-white/55 leading-relaxed text-justify hidden sm:block">
-                    {description}
-                </p>
-
-                {/* Feature pills */}
-                <div className="flex flex-wrap gap-2.5 mt-2">
-                    {demo.features.map((feature) => (
-                        <span
-                            key={feature}
-                            className="border border-white/20 rounded-full px-4 lg:px-5 py-1.5 lg:py-2 text-[12px] lg:text-[13px] text-white/60"
-                        >
-                            {feature}
-                        </span>
-                    ))}
-                </div>
-            </div>
-
-            {/* ── Image column ── */}
-            <div className="hidden sm:block w-[55%] p-5 lg:p-6 pl-0">
-                <div className="relative w-full h-full rounded-2xl overflow-hidden">
-                    {demo.thumbnail_url && (
-                        <Image
-                            src={demo.thumbnail_url}
-                            alt={title}
-                            fill
-                            className="object-contain"
-                            sizes="(max-width: 640px) 0px, (max-width: 1024px) 320px, 470px"
-                            loading={index < 2 ? "eager" : "lazy"}
-                        />
-                    )}
-                </div>
+            <div className="relative w-full aspect-[16/10]">
+                <Image
+                    src={imgSrc}
+                    alt={title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 560px, 700px"
+                    loading={index < 2 ? "eager" : "lazy"}
+                />
             </div>
         </Wrapper>
     )
