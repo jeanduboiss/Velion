@@ -198,7 +198,7 @@ export function ProjectStack() {
     const t = useTranslations("Projects")
 
     return (
-        <section className="relative bg-[#050505] flex flex-col" style={{ minHeight: "100svh" }}>
+        <section id="projects-section" className="relative flex flex-col" style={{ minHeight: "100svh" }}>
             {/* Header */}
             <div className="max-w-[1600px] mx-auto w-full px-8 lg:px-20 pt-20 pb-6 lg:pt-24 lg:pb-8">
                 <motion.div

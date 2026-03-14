@@ -64,6 +64,36 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
                     })
                 },
             })
+
+            // Inverse: fade gradient back in at 25% of process section
+            const processEl = document.getElementById("process-section")
+            if (processEl) {
+                ScrollTrigger.create({
+                    trigger: processEl,
+                    start: "25% bottom",
+                    onEnter: () => {
+                        gsap.to(bg, { opacity: 1, duration: 0.8, ease: "power2.inOut" })
+                    },
+                    onLeaveBack: () => {
+                        gsap.to(bg, { opacity: 0, duration: 0.6, ease: "power2.inOut" })
+                    },
+                })
+            }
+
+            // Fade gradient out at 20% of testimonials (same pattern as hero fade-out)
+            const testimonialsEl = document.getElementById("testimonials-section")
+            if (testimonialsEl) {
+                ScrollTrigger.create({
+                    trigger: testimonialsEl,
+                    start: "20% top",
+                    onEnter: () => {
+                        gsap.to(bg, { opacity: 0, duration: 0.6, ease: "power2.inOut" })
+                    },
+                    onLeaveBack: () => {
+                        gsap.to(bg, { opacity: 1, duration: 0.8, ease: "power2.inOut" })
+                    },
+                })
+            }
         }, container)
 
         return () => ctx.revert()

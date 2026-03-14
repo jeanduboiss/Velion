@@ -72,7 +72,7 @@ export function Testimonials() {
     const col2 = items.filter((_, i) => i % 2 === 1)
 
     return (
-        <section className="relative bg-[#050505] py-24 md:py-32 overflow-hidden">
+        <section id="testimonials-section" className="relative py-24 md:py-32 overflow-hidden">
 
             {/* Header */}
             <div className="max-w-[1600px] mx-auto w-full px-8 lg:px-20 mb-16">

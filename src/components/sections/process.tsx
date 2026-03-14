@@ -14,9 +14,9 @@ const AMBIENT_GLOW_STYLE: React.CSSProperties = {
 // Shared letter-spacing style used on step numbers, watermark, and heading
 const LETTER_SPACING_TIGHT: React.CSSProperties = { letterSpacing: "-0.04em" }
 
-// Card background styles keyed by active state
-const BG_ACTIVE: React.CSSProperties = { backgroundColor: "#111" }
-const BG_INACTIVE: React.CSSProperties = { backgroundColor: "#0a0a0a" }
+// Card background styles keyed by active state (glassmorphism)
+const BG_ACTIVE: React.CSSProperties = { backgroundColor: "rgba(255,255,255,0.08)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)" }
+const BG_INACTIVE: React.CSSProperties = { backgroundColor: "rgba(255,255,255,0.04)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)" }
 
 // Motion animation configs for the active-content reveal
 const CONTENT_INITIAL = { opacity: 0, y: 20 } as const
@@ -47,7 +47,8 @@ export function Process() {
 
     return (
         <section
-            className="relative overflow-hidden bg-black px-6 py-20 sm:px-8 sm:py-24 md:px-12 md:py-28"
+            id="process-section"
+            className="relative overflow-hidden px-6 py-20 sm:px-8 sm:py-24 md:px-12 md:py-28"
             aria-labelledby="process-heading"
         >
             {/* Ambient top glow */}

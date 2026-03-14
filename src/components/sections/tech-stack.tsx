@@ -185,7 +185,7 @@ export function TechStack() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full py-16 lg:py-20 overflow-x-clip flex flex-col z-10 bg-black"
+      className="relative w-full py-16 lg:py-20 overflow-x-clip flex flex-col z-10"
       aria-labelledby="techstack-heading"
     >
       <div className="z-40 w-full relative mb-8 md:mb-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
