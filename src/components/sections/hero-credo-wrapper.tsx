@@ -85,9 +85,9 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
             if (testimonialsEl) {
                 ScrollTrigger.create({
                     trigger: testimonialsEl,
-                    start: "20% top",
+                    start: "-200px bottom",
                     onEnter: () => {
-                        gsap.to(bg, { opacity: 0, duration: 0.6, ease: "power2.inOut" })
+                        gsap.to(bg, { opacity: 0, duration: 0.5, ease: "power2.inOut" })
                     },
                     onLeaveBack: () => {
                         gsap.to(bg, { opacity: 1, duration: 0.8, ease: "power2.inOut" })

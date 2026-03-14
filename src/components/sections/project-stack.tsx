@@ -223,7 +223,7 @@ export function ProjectStack() {
             </div>
 
             {/* Desktop: 3-column gallery */}
-            <div className="hidden lg:flex flex-1 gap-2 px-5 lg:px-8 min-h-0" style={{ maxHeight: "calc(100svh - 260px)" }}>
+            <div className="hidden lg:flex flex-1 gap-2 px-5 lg:px-8 2xl:gap-3 2xl:px-12 min-h-0 2xl:min-h-[700px]" style={{ maxHeight: "calc(100svh - 200px)" }}>
                 {PROJECTS.map((project, i) => (
                     <motion.div
                         key={project.id}
