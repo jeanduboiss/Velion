@@ -35,7 +35,7 @@ export function Hero() {
             style={SECTION_STYLE}
         >
             {/* Contenido centrado */}
-            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 px-8 md:px-12 lg:px-16 pt-24 md:pt-16 lg:pt-0 pb-32 lg:pb-40" style={CONTENT_Z}>
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 px-5 sm:px-8 md:px-12 lg:px-16 pt-24 md:pt-16 lg:pt-0 pb-32 lg:pb-40" style={CONTENT_Z}>
 
                 {/* Izquierda: heading */}
                 <div className="flex flex-col gap-6">
@@ -79,7 +79,7 @@ export function Hero() {
 
                 {/* Derecha: subheadline + CTAs */}
                 <div className="flex flex-col gap-8 lg:justify-end lg:items-end lg:pb-1">
-                    <p className="text-white/55 text-[15px] leading-relaxed max-w-[340px] lg:text-right font-sans">
+                    <p className="text-white/55 text-[15px] leading-relaxed max-w-[280px] sm:max-w-[340px] lg:text-right font-sans">
                         {t("subheadline")}
                     </p>
 

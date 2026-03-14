@@ -91,7 +91,7 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
             {/* Animated gradient background */}
             <div
                 ref={bgRef}
-                className="fixed top-0 left-0 w-full h-screen pointer-events-none transform-gpu"
+                className="fixed inset-0 pointer-events-none transform-gpu"
                 style={BG_STYLE}
             >
                 <AnimatedGradient

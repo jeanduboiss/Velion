@@ -62,7 +62,7 @@ export function Projects() {
                                     style={{ backgroundColor: project.bgColor || "#0a0a0a" }}
                                 >
                                     {/* Logo/Image area */}
-                                    <div className="relative aspect-[3/4] flex items-center justify-center p-4 sm:p-8 lg:p-14">
+                                    <div className="relative aspect-square sm:aspect-[3/4] flex items-center justify-center p-2 sm:p-6 md:p-8 lg:p-14">
                                         {project.logo ? (
                                             <Image
                                                 src={project.logo}
@@ -84,11 +84,11 @@ export function Projects() {
 
                                 {/* Label row below card */}
                                 <div className="flex items-center justify-between mt-3 sm:mt-4 px-1">
-                                    <span className="text-[10px] sm:text-xs text-zinc-500 uppercase tracking-[0.15em] font-medium">
+                                    <span className="text-[8px] sm:text-xs text-zinc-500 uppercase tracking-[0.1em] sm:tracking-[0.15em] font-medium truncate">
                                         {project.category}
                                     </span>
-                                    <div className="flex-1 mx-3 h-px bg-zinc-800" />
-                                    <span className="text-[10px] sm:text-xs text-zinc-500 font-medium">
+                                    <div className="hidden sm:block flex-1 mx-3 h-px bg-zinc-800" />
+                                    <span className="text-[8px] sm:text-xs text-zinc-500 font-medium ml-auto sm:ml-0">
                                         {project.year}
                                     </span>
                                 </div>

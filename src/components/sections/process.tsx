@@ -82,7 +82,7 @@ export function Process() {
 
                 {/* Accordion */}
                 <div
-                    className="flex flex-col md:flex-row gap-4 h-[700px] md:h-[500px]"
+                    className="flex flex-col md:flex-row gap-4 h-[550px] sm:h-[650px] md:h-[500px]"
                     role="list"
                     aria-label={t("title")}
                 >
