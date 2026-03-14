@@ -11,7 +11,10 @@ export interface Project {
     description: string
     type: ProjectType
     image: string
+    logo?: string
     video?: string
+    bgColor?: string
+    year?: string
     technologies: string[]
     metrics?: ProjectMetrics
     link?: string

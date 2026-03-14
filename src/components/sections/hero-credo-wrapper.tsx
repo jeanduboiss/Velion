@@ -45,24 +45,19 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
         const bg = bgRef.current
         if (!container || !bg) return
 
+        // Single tween ref — kill previous before starting new one
+        let activeTween: gsap.core.Tween | null = null
+        const fadeTo = (opacity: number, duration: number) => {
+            activeTween?.kill()
+            activeTween = gsap.to(bg, { opacity, duration, ease: "power2.inOut", overwrite: true })
+        }
+
         const ctx = gsap.context(() => {
             ScrollTrigger.create({
                 trigger: container,
                 start: "50% top",
-                onEnter: () => {
-                    gsap.to(bg, {
-                        opacity: 0,
-                        duration: 0.6,
-                        ease: "power2.inOut",
-                    })
-                },
-                onLeaveBack: () => {
-                    gsap.to(bg, {
-                        opacity: 1,
-                        duration: 0.6,
-                        ease: "power2.inOut",
-                    })
-                },
+                onEnter: () => fadeTo(0, 0.6),
+                onLeaveBack: () => fadeTo(1, 0.6),
             })
 
             // Inverse: fade gradient back in at 25% of process section
@@ -71,12 +66,8 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
                 ScrollTrigger.create({
                     trigger: processEl,
                     start: "25% bottom",
-                    onEnter: () => {
-                        gsap.to(bg, { opacity: 1, duration: 0.8, ease: "power2.inOut" })
-                    },
-                    onLeaveBack: () => {
-                        gsap.to(bg, { opacity: 0, duration: 0.6, ease: "power2.inOut" })
-                    },
+                    onEnter: () => fadeTo(1, 0.8),
+                    onLeaveBack: () => fadeTo(0, 0.6),
                 })
             }
 
@@ -86,12 +77,8 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
                 ScrollTrigger.create({
                     trigger: testimonialsEl,
                     start: "-200px bottom",
-                    onEnter: () => {
-                        gsap.to(bg, { opacity: 0, duration: 0.5, ease: "power2.inOut" })
-                    },
-                    onLeaveBack: () => {
-                        gsap.to(bg, { opacity: 1, duration: 0.8, ease: "power2.inOut" })
-                    },
+                    onEnter: () => fadeTo(0, 0.5),
+                    onLeaveBack: () => fadeTo(1, 0.8),
                 })
             }
         }, container)

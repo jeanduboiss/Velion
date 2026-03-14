@@ -1,258 +1,118 @@
 "use client"
 
-import { useState, useRef } from "react"
 import { useTranslations } from "next-intl"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import Image from "next/image"
 import { projects } from "@/data/projects"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 
 export function Projects() {
     const t = useTranslations("Projects")
-    const [currentIndex, setCurrentIndex] = useState(0)
-    const [direction, setDirection] = useState(0)
-    const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 })
-    const [isHovering, setIsHovering] = useState(false)
-    const imageRef = useRef<HTMLDivElement>(null)
-
-    const currentProject = projects[currentIndex]
-
-    const slideVariants = {
-        enter: (direction: number) => ({
-            x: direction > 0 ? 1000 : -1000,
-            opacity: 0,
-        }),
-        center: {
-            zIndex: 1,
-            x: 0,
-            opacity: 1,
-        },
-        exit: (direction: number) => ({
-            zIndex: 0,
-            x: direction < 0 ? 1000 : -1000,
-            opacity: 0,
-        }),
-    }
-
-    const swipeConfidenceThreshold = 10000
-    const swipePower = (offset: number, velocity: number) => {
-        return Math.abs(offset) * velocity
-    }
-
-    const paginate = (newDirection: number) => {
-        setDirection(newDirection)
-        setCurrentIndex((prevIndex) => {
-            if (newDirection === 1) {
-                return prevIndex === projects.length - 1 ? 0 : prevIndex + 1
-            } else {
-                return prevIndex === 0 ? projects.length - 1 : prevIndex - 1
-            }
-        })
-    }
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (imageRef.current) {
-            const rect = imageRef.current.getBoundingClientRect()
-            setCursorPosition({
-                x: e.clientX - rect.left,
-                y: e.clientY - rect.top,
-            })
-        }
-    }
 
     return (
         <section
             id="projects-section"
-            className="relative overflow-hidden bg-transparent px-6 sm:px-8 md:px-12 pt-12 sm:pt-16 md:pt-20 pb-60 sm:pb-72"
+            className="relative overflow-hidden bg-transparent px-6 sm:px-8 md:px-12 pt-12 sm:pt-16 md:pt-20 pb-20 sm:pb-28"
         >
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
-                <div className="mb-4">
-                    {/* Título */}
+                <div className="flex items-end justify-between mb-8 sm:mb-12">
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1]"
+                        className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1]"
                     >
                         <span className="text-zinc-600">{t("headingGray")} </span>
                         <span className="text-white">{t("headingWhite")}</span>
-                        <br />
-                        <span className="text-white">{t("headingWhite2")}</span>
+                        <br className="hidden sm:block" />
+                        <span className="text-white"> {t("headingWhite2")}</span>
                     </motion.h2>
-                </div>
 
-                {/* === 2 CUADROS === */}
-                <div className="relative min-h-[550px] lg:min-h-[650px]">
-                    {/* Botón See all projects - ARRIBA del cuadro, fuera */}
                     <motion.button
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                         whileHover={{ scale: 1.05 }}
-                        className="absolute -top-16 right-0 lg:right-8 group flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-zinc-100 transition-all duration-300 overflow-hidden z-30"
+                        className="hidden sm:flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-zinc-100 transition-all duration-300 flex-shrink-0"
                     >
-                        <span className="relative z-10">{t("seeAllProjects")}</span>
-                        <motion.span
-                            className="relative z-10"
-                            initial={{ x: 0 }}
-                            whileHover={{ x: 4 }}
-                            transition={{ duration: 0.3 }}
-                        >
-                            →
-                        </motion.span>
-                        <motion.div
-                            className="absolute inset-0 bg-zinc-200"
-                            initial={{ x: "-100%" }}
-                            whileHover={{ x: 0 }}
-                            transition={{ duration: 0.4, ease: "easeInOut" }}
-                        />
+                        <span>{t("seeAllProjects")}</span>
+                        <span>→</span>
                     </motion.button>
-
-                    {/* CUADRO GRANDE (DETRÁS): Rectángulo con título y descripción */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 lg:w-[72%] z-0"
-                    >
-                        <div className="bg-[#1a1a1a] border border-zinc-800/40 rounded-[2rem] p-8 sm:p-10 lg:p-12 lg:pl-[52%] h-full flex flex-col justify-between min-h-[550px]">
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={currentIndex}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -20 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="flex flex-col justify-between h-full"
-                                >
-                                    {/* Top: Category + Title */}
-                                    <div>
-                                        {/* Category badge */}
-                                        <div className="flex items-center gap-2 mb-3">
-                                            <div className="w-2 h-2 rounded-full bg-[#C8B888]" />
-                                            <span className="text-xs text-[#C8B888] uppercase tracking-[0.2em] font-semibold">
-                                                {currentProject.category || "DEVELOPMENT"}
-                                            </span>
-                                        </div>
-
-                                        {/* Title */}
-                                        <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white leading-tight">
-                                            {currentProject.title}
-                                        </h3>
-                                    </div>
-
-                                    {/* Bottom: Tags + Description */}
-                                    <div className="mt-auto pt-6">
-                                        <p className="text-xs text-[#C8B888] uppercase tracking-[0.15em] font-semibold mb-3">
-                                            {currentProject.technologies.slice(0, 3).join(" · ")}
-                                        </p>
-                                        <p className="text-base sm:text-lg text-zinc-400 leading-relaxed italic font-semibold">
-                                            {currentProject.description}
-                                        </p>
-                                    </div>
-                                </motion.div>
-                            </AnimatePresence>
-                        </div>
-                    </motion.div>
-
-                    {/* CUADRO PEQUEÑO (DELANTE): imagen a pantalla completa */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="relative z-20 w-full lg:w-[60%]"
-                    >
-                        <div className="relative rounded-[2rem] overflow-hidden shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)] min-h-[550px] lg:min-h-[650px]">
-                            {/* Imagen ocupa todo el card sin fondo */}
-                            <div className="absolute inset-0">
-                                <AnimatePresence initial={false} custom={direction}>
-                                    <motion.div
-                                        key={currentIndex}
-                                        custom={direction}
-                                        variants={slideVariants}
-                                        initial="enter"
-                                        animate="center"
-                                        exit="exit"
-                                        transition={{
-                                            x: { type: "spring", stiffness: 300, damping: 30 },
-                                            opacity: { duration: 0.2 },
-                                        }}
-                                        drag="x"
-                                        dragConstraints={{ left: 0, right: 0 }}
-                                        dragElastic={1}
-                                        onDragEnd={(e, { offset, velocity }) => {
-                                            const swipe = swipePower(offset.x, velocity.x)
-
-                                            if (swipe < -swipeConfidenceThreshold) {
-                                                paginate(1)
-                                            } else if (swipe > swipeConfidenceThreshold) {
-                                                paginate(-1)
-                                            }
-                                        }}
-                                        className="absolute inset-0 cursor-pointer"
-                                        ref={imageRef}
-                                        onMouseMove={handleMouseMove}
-                                        onMouseEnter={() => setIsHovering(true)}
-                                        onMouseLeave={() => setIsHovering(false)}
-                                    >
-                                        <Image
-                                            src={currentProject.image}
-                                            alt={currentProject.title}
-                                            fill
-                                            className="object-cover"
-                                            priority
-                                            quality={90}
-                                        />
-
-                                        {/* Cursor Follower */}
-                                        {isHovering && (
-                                            <motion.div
-                                                className="absolute pointer-events-none z-50 px-6 py-3 bg-white text-black text-sm font-semibold rounded-full shadow-2xl"
-                                                style={{
-                                                    left: cursorPosition.x,
-                                                    top: cursorPosition.y,
-                                                }}
-                                                initial={{ opacity: 0, scale: 0.8 }}
-                                                animate={{ opacity: 1, scale: 1 }}
-                                                exit={{ opacity: 0, scale: 0.8 }}
-                                                transition={{ duration: 0.2 }}
-                                            >
-                                                {t("viewProject")}
-                                            </motion.div>
-                                        )}
-                                    </motion.div>
-                                </AnimatePresence>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    {/* Navigation arrows - ABAJO del cuadro, fuera */}
-                    <div className="absolute -bottom-20 right-0 lg:right-8 flex items-center gap-3 z-30">
-                        <button
-                            onClick={() => paginate(-1)}
-                            className="w-12 h-12 rounded-full border border-zinc-700 flex items-center justify-center text-white hover:bg-white/10 transition-all hover:border-zinc-500"
-                            aria-label="Previous project"
-                        >
-                            <ChevronLeft className="w-5 h-5" />
-                        </button>
-                        <button
-                            onClick={() => paginate(1)}
-                            className="w-12 h-12 rounded-full border border-zinc-700 flex items-center justify-center text-white hover:bg-white/10 transition-all hover:border-zinc-500"
-                            aria-label="Next project"
-                        >
-                            <ChevronRight className="w-5 h-5" />
-                        </button>
-                    </div>
-
                 </div>
+
+                {/* 3 Cards Grid */}
+                <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
+                    {projects.map((project, index) => {
+                        const isCenter = index === 1
+
+                        return (
+                            <motion.div
+                                key={project.id}
+                                initial={{ opacity: 0, y: 40 }}
+                                whileInView={{ opacity: 1, y: isCenter ? -20 : 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.7, delay: index * 0.15 }}
+                                className="group relative"
+                            >
+                                {/* Card */}
+                                <div
+                                    className={`relative rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 cursor-pointer transition-transform duration-500 hover:scale-[1.02] ${
+                                        isCenter ? "-translate-y-3 sm:-translate-y-5" : ""
+                                    }`}
+                                    style={{ backgroundColor: project.bgColor || "#0a0a0a" }}
+                                >
+                                    {/* Logo/Image area */}
+                                    <div className="relative aspect-[3/4] flex items-center justify-center p-4 sm:p-8 lg:p-14">
+                                        {project.logo ? (
+                                            <Image
+                                                src={project.logo}
+                                                alt={project.title}
+                                                width={200}
+                                                height={200}
+                                                className="object-contain max-h-[80px] sm:max-h-[140px] lg:max-h-[220px] w-auto"
+                                            />
+                                        ) : (
+                                            <Image
+                                                src={project.image}
+                                                alt={project.title}
+                                                fill
+                                                className="object-cover"
+                                            />
+                                        )}
+                                    </div>
+                                </div>
+
+                                {/* Label row below card */}
+                                <div className="flex items-center justify-between mt-3 sm:mt-4 px-1">
+                                    <span className="text-[10px] sm:text-xs text-zinc-500 uppercase tracking-[0.15em] font-medium">
+                                        {project.category}
+                                    </span>
+                                    <div className="flex-1 mx-3 h-px bg-zinc-800" />
+                                    <span className="text-[10px] sm:text-xs text-zinc-500 font-medium">
+                                        {project.year}
+                                    </span>
+                                </div>
+                            </motion.div>
+                        )
+                    })}
+                </div>
+
+                {/* Mobile button */}
+                <motion.button
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="sm:hidden flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium mx-auto mt-8"
+                >
+                    <span>{t("seeAllProjects")}</span>
+                    <span>→</span>
+                </motion.button>
             </div>
 
-            {/* Transición de fondo - Suavizado sutil hacia la siguiente sección */}
+            {/* Bottom fade */}
             <div
                 aria-hidden
                 className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-10"

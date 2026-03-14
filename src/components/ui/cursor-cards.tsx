@@ -115,10 +115,14 @@ function useCardActivation(
   const localMouseX = useMotionValue(-illuminationRadius)
   const localMouseY = useMotionValue(-illuminationRadius)
   const [isCardActive, setIsCardActive] = React.useState(false)
+  const prevActiveRef = useRef(false)
 
   useEffect(() => {
     if (!elementRef.current || !isWithinRange) {
-      setIsCardActive(false)
+      if (prevActiveRef.current) {
+        prevActiveRef.current = false
+        setIsCardActive(false)
+      }
       localMouseX.set(-illuminationRadius)
       localMouseY.set(-illuminationRadius)
       return
@@ -133,7 +137,10 @@ function useCardActivation(
       globalMouseY >= rect.top - extendedProximity &&
       globalMouseY <= rect.bottom + extendedProximity
 
-    setIsCardActive(isNearCard)
+    if (isNearCard !== prevActiveRef.current) {
+      prevActiveRef.current = isNearCard
+      setIsCardActive(isNearCard)
+    }
 
     if (isNearCard) {
       localMouseX.set(globalMouseX - rect.left)
