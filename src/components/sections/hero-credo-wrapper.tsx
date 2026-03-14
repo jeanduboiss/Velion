@@ -72,14 +72,14 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
                 })
             }
 
-            // 3. Fade gradient out before testimonials enters viewport
-            const testimonialsEl = document.getElementById("testimonials-section")
-            if (testimonialsEl) {
+            // 3. Fade gradient out at end of tech stack
+            const techstackEl = document.getElementById("techstack-section")
+            if (techstackEl) {
                 ScrollTrigger.create({
-                    trigger: testimonialsEl,
-                    start: "-200px bottom",
-                    onEnter: () => fadeTo(0, 0.6),
-                    onLeaveBack: () => fadeTo(1, 0.8),
+                    trigger: techstackEl,
+                    start: "50% top",
+                    onEnter: () => fadeTo(0, 0.35),
+                    onLeaveBack: () => fadeTo(1, 0.4),
                 })
             }
         }, container)

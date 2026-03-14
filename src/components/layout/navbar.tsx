@@ -269,12 +269,11 @@ export function Navbar() {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        className="fixed z-[60] sm:hidden flex flex-col overflow-hidden"
+                        className="fixed z-[60] sm:hidden flex flex-col overflow-hidden backdrop-blur-2xl bg-white/[0.06] border border-white/[0.1] shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
                         style={{
                             top: "max(20px, env(safe-area-inset-top, 20px))",
                             left: "4%",
                             right: "4%",
-                            background: "linear-gradient(145deg, #e04500 0%, #a82800 40%, #3a0e00 80%, #1a0500 100%)",
                         }}
                         initial={{ height: PILL_H, borderRadius: 16, opacity: 0.6 }}
                         animate={{ height: "auto", borderRadius: 24, opacity: 1 }}
@@ -428,10 +427,9 @@ export function Navbar() {
                     {/* Expanding pill panel */}
                     <div
                         ref={panelRef}
-                        className="fixed z-[45] inset-x-0 mx-auto overflow-hidden hidden sm:block"
+                        className="fixed z-[45] inset-x-0 mx-auto overflow-hidden hidden sm:block backdrop-blur-2xl bg-white/[0.06] border border-white/[0.1] shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
                         style={{
                             top: 20,
-                            background: "linear-gradient(145deg, #e04500 0%, #a82800 40%, #3a0e00 80%, #1a0500 100%)",
                             width: Math.min(
                                 typeof window !== "undefined"
                                     ? window.innerWidth * 0.55
