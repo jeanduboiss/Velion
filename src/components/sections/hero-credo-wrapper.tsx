@@ -72,13 +72,13 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
                 })
             }
 
-            // 3. Fade gradient out when testimonials 20% passes top of viewport
-            //    (testimonials is fully on screen at this point, so the whole page goes dark)
+            // 3. Fade gradient out when top of testimonials reaches top of viewport
+            //    (tech stack is fully off screen, testimonials fills the view, then everything goes dark)
             const testimonialsEl = document.getElementById("testimonials-section")
             if (testimonialsEl) {
                 ScrollTrigger.create({
                     trigger: testimonialsEl,
-                    start: "20% top",
+                    start: "top top",
                     onEnter: () => fadeTo(0, 0.6),
                     onLeaveBack: () => fadeTo(1, 0.8),
                 })
