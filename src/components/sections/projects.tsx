@@ -43,7 +43,7 @@ export function Projects() {
                 </div>
 
                 {/* 3 Cards Grid */}
-                <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:gap-6">
+                <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:gap-6 items-start">
                     {projects.map((project, index) => {
                         const isCenter = index === 1
 
@@ -51,16 +51,14 @@ export function Projects() {
                             <motion.div
                                 key={project.id}
                                 initial={{ opacity: 0, y: 40 }}
-                                whileInView={{ opacity: 1, y: isCenter ? -20 : 0 }}
-                                viewport={{ once: true }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.2 }}
                                 transition={{ duration: 0.7, delay: index * 0.15 }}
-                                className="group relative"
+                                className={`group relative ${isCenter ? "-mt-3 sm:-mt-5" : ""}`}
                             >
                                 {/* Card */}
                                 <div
-                                    className={`relative rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 cursor-pointer transition-transform duration-500 hover:scale-[1.02] ${
-                                        isCenter ? "-translate-y-3 sm:-translate-y-5" : ""
-                                    }`}
+                                    className="relative rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 cursor-pointer transition-transform duration-500 hover:scale-[1.02]"
                                     style={{ backgroundColor: project.bgColor || "#0a0a0a" }}
                                 >
                                     {/* Logo/Image area */}
