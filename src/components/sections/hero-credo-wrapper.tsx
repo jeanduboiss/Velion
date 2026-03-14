@@ -71,13 +71,13 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
                 })
             }
 
-            // Fade gradient out at 20% of testimonials (same pattern as hero fade-out)
+            // Fade gradient out after testimonials ends
             const testimonialsEl = document.getElementById("testimonials-section")
             if (testimonialsEl) {
                 ScrollTrigger.create({
                     trigger: testimonialsEl,
-                    start: "-200px bottom",
-                    onEnter: () => fadeTo(0, 0.5),
+                    start: "80% top",
+                    onEnter: () => fadeTo(0, 0.6),
                     onLeaveBack: () => fadeTo(1, 0.8),
                 })
             }
