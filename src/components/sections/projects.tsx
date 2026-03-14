@@ -1,7 +1,6 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
 import Image from "next/image"
 import { projects } from "@/data/projects"
 
@@ -16,49 +15,32 @@ export function Projects() {
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="flex items-end justify-between mb-8 sm:mb-12">
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1]"
-                    >
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1]">
                         <span className="text-zinc-600">{t("headingGray")} </span>
                         <span className="text-white">{t("headingWhite")}</span>
                         <br className="hidden sm:block" />
                         <span className="text-white"> {t("headingWhite2")}</span>
-                    </motion.h2>
+                    </h2>
 
-                    <motion.button
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                        whileHover={{ scale: 1.05 }}
-                        className="hidden sm:flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-zinc-100 transition-all duration-300 flex-shrink-0"
-                    >
+                    <button className="hidden sm:flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-zinc-100 transition-all duration-300 flex-shrink-0">
                         <span>{t("seeAllProjects")}</span>
                         <span>→</span>
-                    </motion.button>
+                    </button>
                 </div>
 
                 {/* 3 Cards Grid */}
-                <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:gap-6 items-start">
+                <div className="grid grid-cols-3 gap-3 sm:gap-5 lg:gap-6 items-start touch-pan-y">
                     {projects.map((project, index) => {
                         const isCenter = index === 1
 
                         return (
-                            <motion.div
+                            <div
                                 key={project.id}
-                                initial={{ opacity: 0, y: 40 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{ duration: 0.7, delay: index * 0.15 }}
                                 className={`group relative ${isCenter ? "-mt-3 sm:-mt-5" : ""}`}
                             >
                                 {/* Card */}
                                 <div
-                                    className="relative rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 cursor-pointer transition-transform duration-500 hover:scale-[1.02]"
+                                    className="relative rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 select-none"
                                     style={{ backgroundColor: project.bgColor || "#0a0a0a" }}
                                 >
                                     {/* Logo/Image area */}
@@ -69,14 +51,16 @@ export function Projects() {
                                                 alt={project.title}
                                                 width={200}
                                                 height={200}
-                                                className="object-contain max-h-[80px] sm:max-h-[140px] lg:max-h-[220px] w-auto"
+                                                className="object-contain max-h-[80px] sm:max-h-[140px] lg:max-h-[220px] w-auto pointer-events-none"
+                                                draggable={false}
                                             />
                                         ) : (
                                             <Image
                                                 src={project.image}
                                                 alt={project.title}
                                                 fill
-                                                className="object-cover"
+                                                className="object-cover pointer-events-none"
+                                                draggable={false}
                                             />
                                         )}
                                     </div>
@@ -92,22 +76,16 @@ export function Projects() {
                                         {project.year}
                                     </span>
                                 </div>
-                            </motion.div>
+                            </div>
                         )
                     })}
                 </div>
 
                 {/* Mobile button */}
-                <motion.button
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                    className="sm:hidden flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium mx-auto mt-8"
-                >
+                <button className="sm:hidden flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium mx-auto mt-8">
                     <span>{t("seeAllProjects")}</span>
                     <span>→</span>
-                </motion.button>
+                </button>
             </div>
 
             {/* Bottom fade */}
