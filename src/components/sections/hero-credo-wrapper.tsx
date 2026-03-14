@@ -47,7 +47,10 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
 
         // Single tween ref — kill previous before starting new one
         let activeTween: gsap.core.Tween | null = null
+        let currentTarget = 1 // track target opacity to avoid redundant calls
         const fadeTo = (opacity: number, duration: number) => {
+            if (currentTarget === opacity) return
+            currentTarget = opacity
             activeTween?.kill()
             activeTween = gsap.to(bg, { opacity, duration, ease: "power2.inOut", overwrite: true })
         }
