@@ -439,24 +439,36 @@
     },
     "footer": {
       "description": "Construyendo soluciones digitales que transforman negocios.",
-      "exploreTitle": "Explorar",
-      "exploreLinks": {
-        "about": "Nosotros",
-        "services": "Servicios",
-        "projects": "Proyectos",
-        "process": "Proceso"
+      "ctaHeadline": "Hagamos esto oficial, unete y accede al portafolio completo",
+      "ctaMembersCount": "295+ personas ya se unieron",
+      "ctaButton": "Ser miembro",
+      "sitemapTitle": "SITEMAP",
+      "sitemapLinks": {
+        "home": "Inicio",
+        "pricing": "Precios",
+        "login": "Iniciar Sesion",
+        "signup": "Registrarse"
       },
-      "connectTitle": "Conectar",
-      "legalTitle": "Legal",
-      "legalLinks": {
+      "companyTitle": "EMPRESA",
+      "companyLinks": {
+        "licensing": "Licencias",
+        "terms": "Terminos y Condiciones",
         "privacy": "Politica de Privacidad",
-        "terms": "Terminos de Servicio"
+        "cookies": "Politica de Cookies"
       },
-      "ctaTitle": "Listo para Empezar",
-      "ctaAccent": "Tu Proyecto?",
-      "ctaButton": "Contactanos",
+      "contactTitle": "CONTACTO",
+      "contactLinks": {
+        "faq": "FAQ",
+        "support": "Soporte"
+      },
+      "newsletterTitle": "NEWSLETTER",
+      "newsletterDescription": "Llegaste hasta aqui, mejor registrate.",
+      "newsletterFirstName": "Nombre",
+      "newsletterEmail": "tucorreo@email.com",
+      "newsletterButton": "Suscribirse",
       "copyright": "Velion Agency. Todos los derechos reservados.",
-      "madeIn": "Hecho con dedicacion en Lima, Peru"
+      "socials": "LINKEDIN, INSTAGRAM, X/TWITTER",
+      "madeBy": "Creado por Jean Dubois"
     },
     "navbar": {
       "menu": "Menu",

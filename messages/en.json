@@ -439,24 +439,36 @@
     },
     "footer": {
       "description": "Building digital solutions that transform businesses.",
-      "exploreTitle": "Explore",
-      "exploreLinks": {
-        "about": "About Us",
-        "services": "Services",
-        "projects": "Projects",
-        "process": "Process"
+      "ctaHeadline": "Let's make this official, sign up and access the full portfolio",
+      "ctaMembersCount": "295+ people already joined",
+      "ctaButton": "Become a member",
+      "sitemapTitle": "SITEMAP",
+      "sitemapLinks": {
+        "home": "Home",
+        "pricing": "Pricing",
+        "login": "Log In",
+        "signup": "Sign Up"
       },
-      "connectTitle": "Connect",
-      "legalTitle": "Legal",
-      "legalLinks": {
+      "companyTitle": "COMPANY",
+      "companyLinks": {
+        "licensing": "Licensing",
+        "terms": "Terms & Conditions",
         "privacy": "Privacy Policy",
-        "terms": "Terms of Service"
+        "cookies": "Cookie Policy"
       },
-      "ctaTitle": "Ready to Start",
-      "ctaAccent": "Your Project?",
-      "ctaButton": "Contact Us",
+      "contactTitle": "CONTACT",
+      "contactLinks": {
+        "faq": "FAQ",
+        "support": "Support"
+      },
+      "newsletterTitle": "NEWSLETTER",
+      "newsletterDescription": "You read this far, might as well sign up.",
+      "newsletterFirstName": "First name",
+      "newsletterEmail": "john.doe@email.com",
+      "newsletterButton": "Sign up",
       "copyright": "Velion Agency. All rights reserved.",
-      "madeIn": "Made with care in Lima, Peru"
+      "socials": "LINKEDIN, INSTAGRAM, X/TWITTER",
+      "madeBy": "A thing by Jean Dubois"
     },
     "navbar": {
       "menu": "Menu",
