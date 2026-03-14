@@ -44,14 +44,14 @@ export function Projects() {
                                     style={{ backgroundColor: project.bgColor || "#0a0a0a" }}
                                 >
                                     {/* Logo/Image area */}
-                                    <div className="relative aspect-square sm:aspect-[3/4] flex items-center justify-center p-2 sm:p-6 md:p-8 lg:p-14">
+                                    <div className="relative min-h-[400px] sm:min-h-[500px] lg:min-h-[650px] flex items-center justify-center p-4 sm:p-8 md:p-10 lg:p-14">
                                         {project.logo ? (
                                             <Image
                                                 src={project.logo}
                                                 alt={project.title}
                                                 width={200}
                                                 height={200}
-                                                className="object-contain max-h-[80px] sm:max-h-[140px] lg:max-h-[220px] w-auto pointer-events-none"
+                                                className="object-contain max-h-[120px] sm:max-h-[180px] lg:max-h-[260px] w-auto pointer-events-none"
                                                 draggable={false}
                                             />
                                         ) : (
