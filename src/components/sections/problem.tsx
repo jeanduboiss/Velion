@@ -35,7 +35,7 @@ export function Problem() {
     return (
         <section className="relative bg-[#050505] pt-20 pb-24 lg:py-32 overflow-hidden">
             <div className="mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
-                <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-16 lg:gap-24">
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-10 lg:gap-24">
 
                     {/* ── Left column ── */}
                     <div className="flex flex-col justify-between gap-12 lg:gap-0">

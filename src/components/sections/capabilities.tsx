@@ -107,7 +107,7 @@ export function Capabilities() {
                                 whileInView={CARD_ANIMATE}
                                 viewport={VIEWPORT_ONCE}
                                 transition={{ duration: 0.5, delay: i * 0.07 }}
-                                className="bg-[#f5f3ef] p-8 lg:p-10 flex flex-col gap-5 group"
+                                className="bg-[#f5f3ef] p-5 sm:p-8 lg:p-10 flex flex-col gap-5 group"
                             >
                                 <Icon
                                     size={20}

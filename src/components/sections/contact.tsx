@@ -262,7 +262,7 @@ export function Contact() {
                     {/* Form — 3 cols */}
                     <div className="lg:col-span-3">
                         <form className="space-y-10" onSubmit={(e) => e.preventDefault()}>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-10">
                                 <AnimatedInput label={t("form.name")} name="name" required delay={0.1} />
                                 <AnimatedInput label={t("form.email")} type="email" name="email" required delay={0.2} />
                             </div>

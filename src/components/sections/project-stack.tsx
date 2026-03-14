@@ -200,7 +200,7 @@ export function ProjectStack() {
     return (
         <section id="projects-section" className="relative flex flex-col" style={{ minHeight: "100svh" }}>
             {/* Header */}
-            <div className="max-w-[1600px] mx-auto w-full px-8 lg:px-20 pt-20 pb-6 lg:pt-24 lg:pb-8">
+            <div className="max-w-[1600px] mx-auto w-full px-5 sm:px-8 lg:px-20 pt-16 sm:pt-20 pb-6 lg:pt-24 lg:pb-8">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
