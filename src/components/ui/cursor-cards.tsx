@@ -29,6 +29,7 @@ interface CursorCardsContainerProps {
 
 function useMousePosition(proximityRange: number) {
   const wrapperRef = useRef<HTMLDivElement>(null)
+  const rafRef = useRef<number>(0)
   const [mouseState, setMouseState] = React.useState<MouseState>({
     mousePositionX: 0,
     mousePositionY: 0,
@@ -39,28 +40,37 @@ function useMousePosition(proximityRange: number) {
     (event: PointerEvent) => {
       if (!wrapperRef.current) return
 
-      const bounds = wrapperRef.current.getBoundingClientRect()
-      const { clientX, clientY } = event
+      // Throttle to animation frames
+      if (rafRef.current) return
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = 0
+        if (!wrapperRef.current) return
 
-      const isInProximity =
-        clientX >= bounds.left - proximityRange &&
-        clientX <= bounds.right + proximityRange &&
-        clientY >= bounds.top - proximityRange &&
-        clientY <= bounds.bottom + proximityRange
+        const bounds = wrapperRef.current.getBoundingClientRect()
+        const { clientX, clientY } = event
 
-      setMouseState({
-        mousePositionX: clientX,
-        mousePositionY: clientY,
-        isWithinRange: isInProximity,
+        const isInProximity =
+          clientX >= bounds.left - proximityRange &&
+          clientX <= bounds.right + proximityRange &&
+          clientY >= bounds.top - proximityRange &&
+          clientY <= bounds.bottom + proximityRange
+
+        setMouseState({
+          mousePositionX: clientX,
+          mousePositionY: clientY,
+          isWithinRange: isInProximity,
+        })
       })
     },
     [proximityRange]
   )
 
   useEffect(() => {
-    document.addEventListener("pointermove", handlePointerMovement)
-    return () =>
+    document.addEventListener("pointermove", handlePointerMovement, { passive: true })
+    return () => {
       document.removeEventListener("pointermove", handlePointerMovement)
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    }
   }, [handlePointerMovement])
 
   return { wrapperRef, mouseState }

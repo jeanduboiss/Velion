@@ -558,11 +558,11 @@ class Gradient {
         if (0 !== this.last && this.isStatic)
           return this.minigl.render(), void this.disconnect();
         this.frame += 1;
-        /*this.isIntersecting && */ (this.conf.playing || this.isMouseDown) &&
+        this.isIntersecting && (this.conf.playing || this.isMouseDown) &&
           requestAnimationFrame(this.animate);
       }),
       e(this, "addIsLoadedClass", () => {
-        /*this.isIntersecting && */
+        this.isIntersecting &&
         !this.isLoadedClass &&
           ((this.isLoadedClass = !0),
           this.el.classList.add("isLoaded"),

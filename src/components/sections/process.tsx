@@ -93,12 +93,11 @@ export function Process() {
                         return (
                             <motion.div
                                 key={`${step.mainHeading}-${index}`}
-                                layout
                                 role="listitem"
                                 data-index={index}
                                 onClick={handleStepClick}
                                 onMouseEnter={handleStepHover}
-                                className={`relative rounded-3xl overflow-hidden cursor-pointer border border-white/10 transition-all duration-500 ease-out flex-shrink-0 ${
+                                className={`relative rounded-3xl overflow-hidden cursor-pointer border border-white/10 transition-all duration-500 ease-out flex-shrink-0 transform-gpu ${
                                     isActive ? "md:flex-[3] flex-[4]" : "md:flex-1 flex-1"
                                 }`}
                                 style={isActive ? BG_ACTIVE : BG_INACTIVE}
@@ -138,10 +137,10 @@ export function Process() {
                                     {/* Giant watermark number */}
                                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
                                         <span
-                                            className={`font-title text-[100px] md:text-[150px] font-medium text-white/[0.04] leading-none select-none transition-all duration-500 ${
+                                            className={`font-title text-[100px] md:text-[150px] font-medium text-white/[0.04] leading-none select-none transition-[opacity,transform] duration-500 transform-gpu ${
                                                 isActive
-                                                    ? "opacity-0 scale-90 blur-sm"
-                                                    : "opacity-100 scale-100 blur-0"
+                                                    ? "opacity-0 scale-90"
+                                                    : "opacity-100 scale-100"
                                             }`}
                                             style={LETTER_SPACING_TIGHT}
                                             aria-hidden

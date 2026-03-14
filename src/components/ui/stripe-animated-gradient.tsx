@@ -24,9 +24,35 @@ export function AnimatedGradient({
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
 
   useEffect(() => {
-    const gradient = new (Gradient as unknown as { new (): GradientType })()
-    if (canvasRef.current) {
-      gradient.initGradient(canvasRef.current)
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const gradient = new (Gradient as unknown as { new (): GradientType })() as GradientType & {
+      pause?: () => void
+      play?: () => void
+      disconnect?: () => void
+      isIntersecting?: boolean
+    }
+    gradient.initGradient(canvas)
+
+    // Pause WebGL when canvas is not visible
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        gradient.isIntersecting = entry.isIntersecting
+        if (entry.isIntersecting) {
+          gradient.play?.()
+        } else {
+          gradient.pause?.()
+        }
+      },
+      { threshold: 0 }
+    )
+    observer.observe(canvas)
+
+    return () => {
+      observer.disconnect()
+      gradient.pause?.()
+      gradient.disconnect?.()
     }
   }, [color1, color2, color3, color4])
 

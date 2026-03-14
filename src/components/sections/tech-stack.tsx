@@ -2,7 +2,12 @@
 
 import React, { useLayoutEffect, useRef, useMemo, useState, useEffect } from "react"
 import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTranslations } from "next-intl"
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger)
+}
 
 const CDN_BASE = "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons"
 const DEVICONS = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons"
@@ -68,7 +73,7 @@ const BAND1_BORDER_STYLE: React.CSSProperties = {
   boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03)",
 }
 const BAND1_INNER_STYLE: React.CSSProperties = {
-  background: "linear-gradient(180deg, rgba(28,23,30,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(24,20,28,0.82) 100%)",
+  background: "linear-gradient(180deg, rgba(28,23,30,0.95) 0%, rgba(20,18,24,0.97) 50%, rgba(24,20,28,0.95) 100%)",
   boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
 }
 
@@ -86,7 +91,7 @@ const BAND3_BORDER_STYLE: React.CSSProperties = {
   boxShadow: "0 -25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03)",
 }
 const BAND3_INNER_STYLE: React.CSSProperties = {
-  background: "linear-gradient(180deg, rgba(24,20,28,0.82) 0%, rgba(20,18,24,0.9) 50%, rgba(24,20,28,0.82) 100%)",
+  background: "linear-gradient(180deg, rgba(24,20,28,0.95) 0%, rgba(20,18,24,0.97) 50%, rgba(24,20,28,0.95) 100%)",
   boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
 }
 
@@ -139,21 +144,19 @@ const ColoredIcon = React.memo(function ColoredIcon({ src, color, name, size = "
 })
 
 function animateTrack(el: HTMLDivElement | null, dir: "left" | "right", dur: number, baseCount: number) {
-  if (!el) return
+  if (!el) return null
   const children = Array.from(el.children) as HTMLElement[]
-  if (children.length <= baseCount) return
+  if (children.length <= baseCount) return null
 
-  // Measure exact cycle width: distance from first icon to the (baseCount+1)th icon
-  // This gives pixel-perfect loop alignment regardless of icon sizes or gap values
   const setPixels = children[baseCount].offsetLeft - children[0].offsetLeft
-  if (setPixels <= 0) return
+  if (setPixels <= 0) return null
 
   if (dir === "left") {
     gsap.set(el, { x: 0 })
-    gsap.to(el, { x: -setPixels, duration: dur, ease: "none", repeat: -1 })
+    return gsap.to(el, { x: -setPixels, duration: dur, ease: "none", repeat: -1 })
   } else {
     gsap.set(el, { x: -setPixels })
-    gsap.to(el, { x: 0, duration: dur, ease: "none", repeat: -1 })
+    return gsap.to(el, { x: 0, duration: dur, ease: "none", repeat: -1 })
   }
 }
 
@@ -175,9 +178,20 @@ export function TechStack() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      animateTrack(track1.current, "left", 110, row1Icons.length)
-      animateTrack(track2.current, "right", 125, row2Icons.length)
-      animateTrack(track3.current, "left", 115, row3Icons.length)
+      const tl1 = animateTrack(track1.current, "left", 110, row1Icons.length)
+      const tl2 = animateTrack(track2.current, "right", 125, row2Icons.length)
+      const tl3 = animateTrack(track3.current, "left", 115, row3Icons.length)
+
+      // Pause marquees when section is off-screen
+      ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        onEnter: () => { tl1?.play(); tl2?.play(); tl3?.play() },
+        onLeave: () => { tl1?.pause(); tl2?.pause(); tl3?.pause() },
+        onEnterBack: () => { tl1?.play(); tl2?.play(); tl3?.play() },
+        onLeaveBack: () => { tl1?.pause(); tl2?.pause(); tl3?.pause() },
+      })
     }, containerRef)
     return () => ctx.revert()
   }, [isMobile])
@@ -216,7 +230,7 @@ export function TechStack() {
           style={BAND1_BORDER_STYLE}
         >
           <div
-            className="w-full py-4 md:py-6 rounded-xl overflow-hidden md:backdrop-blur-xl"
+            className="w-full py-4 md:py-6 rounded-xl overflow-hidden "
             style={BAND1_INNER_STYLE}
           >
             <div className="overflow-hidden">
@@ -239,7 +253,7 @@ export function TechStack() {
           style={BAND2_BORDER_STYLE}
         >
           <div
-            className="w-full py-4 md:py-6 rounded-xl overflow-hidden md:backdrop-blur-xl"
+            className="w-full py-4 md:py-6 rounded-xl overflow-hidden "
             style={BAND2_INNER_STYLE}
           >
             <div className="overflow-hidden">
@@ -262,7 +276,7 @@ export function TechStack() {
           style={BAND3_BORDER_STYLE}
         >
           <div
-            className="w-full py-4 md:py-6 rounded-xl overflow-hidden md:backdrop-blur-xl"
+            className="w-full py-4 md:py-6 rounded-xl overflow-hidden "
             style={BAND3_INNER_STYLE}
           >
             <div className="overflow-hidden">
