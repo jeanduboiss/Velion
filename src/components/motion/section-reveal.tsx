@@ -15,7 +15,9 @@ export function SectionReveal({
 }: SectionRevealProps) {
   const shouldReduceMotion = useReducedMotion()
 
-  if (shouldReduceMotion) {
+  // On mobile or reduced motion, render immediately without animation
+  // to prevent black flashes and scroll-triggered re-renders
+  if (shouldReduceMotion || (typeof window !== "undefined" && window.innerWidth < 768)) {
     return <div className={className}>{children}</div>
   }
 
