@@ -117,6 +117,32 @@ export function Demos({ demos }: { demos: DemoData[] }) {
     /* ── Render ── */
     return (
         <section className="relative py-16 md:py-24">
+            {/* ── Mobile: horizontal pills ── */}
+            <div className="md:hidden px-5 mb-6 overflow-x-auto scrollbar-none">
+                <div className="flex gap-2.5 whitespace-nowrap pb-2">
+                    {activeIndustries.map((ind) => {
+                        const isActive = activeIndustry === ind.id
+                        return (
+                            <button
+                                key={ind.id}
+                                onClick={() => scrollToIndustry(ind.id)}
+                                className={`
+                                    text-[13px] font-title font-medium px-4 py-2 rounded-full border
+                                    transition-all duration-300
+                                    ${
+                                        isActive
+                                            ? "text-[#ff5500] border-[#ff5500]/30 bg-[#ff5500]/8"
+                                            : "text-white/50 border-white/10 hover:text-white/70"
+                                    }
+                                `}
+                            >
+                                {t(`industries.${ind.id}`)}
+                            </button>
+                        )
+                    })}
+                </div>
+            </div>
+
             <div className="flex items-center overflow-hidden">
                 {/* ── Sidebar: desktop ── */}
                 <aside className="hidden md:flex flex-col flex-shrink-0 w-[240px] lg:w-[300px] xl:w-[340px] pl-10 lg:pl-16 xl:pl-20 gap-0.5">
@@ -148,41 +174,14 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                             </button>
                         )
                     })}
-
                 </aside>
-
-                {/* ── Sidebar: mobile (horizontal pills) ── */}
-                <div className="md:hidden absolute top-[74px] left-0 right-0 z-10 px-5 overflow-x-auto scrollbar-none">
-                    <div className="flex gap-2.5 whitespace-nowrap pb-2">
-                        {activeIndustries.map((ind) => {
-                            const isActive = activeIndustry === ind.id
-                            return (
-                                <button
-                                    key={ind.id}
-                                    onClick={() => scrollToIndustry(ind.id)}
-                                    className={`
-                                        text-[13px] font-title font-medium px-4 py-2 rounded-full border
-                                        transition-all duration-300
-                                        ${
-                                            isActive
-                                                ? "text-[#ff5500] border-[#ff5500]/30 bg-[#ff5500]/8"
-                                                : "text-white/50 border-white/10 hover:text-white/70"
-                                        }
-                                    `}
-                                >
-                                    {t(`industries.${ind.id}`)}
-                                </button>
-                            )
-                        })}
-                    </div>
-                </div>
 
                 {/* ── Horizontal track ── */}
                 <div className="flex-1 overflow-hidden flex flex-col">
                     <div className="flex items-center">
                         <div
                             ref={trackRef}
-                            className="flex gap-7 pl-10 md:pl-12 pr-[25vw] will-change-transform"
+                            className="flex gap-7 pl-6 md:pl-12 pr-[25vw] will-change-transform"
                         >
                             {demos.map((demo, i) => (
                                 <DemoCard
@@ -199,11 +198,11 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                     </div>
 
                     {/* ── Navigation Buttons ── */}
-                    <div className="flex gap-3 pl-10 md:pl-12 mt-8">
+                    <div className="flex gap-3 pl-6 md:pl-12 mt-6">
                         <button
                             onClick={scrollPrev}
                             disabled={currentIndex === 0}
-                            className="w-11 h-11 lg:w-12 lg:h-12 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white hover:bg-[#ff5500] hover:border-[#ff5500] transition-all duration-300 group disabled:opacity-30 disabled:hover:bg-white/5 disabled:hover:border-white/20"
+                            className="w-10 h-10 md:w-11 md:h-11 lg:w-12 lg:h-12 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white hover:bg-[#ff5500] hover:border-[#ff5500] transition-all duration-300 group disabled:opacity-30 disabled:hover:bg-white/5 disabled:hover:border-white/20"
                             aria-label="Anterior demo"
                         >
                             <ArrowLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
@@ -211,7 +210,7 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                         <button
                             onClick={scrollNext}
                             disabled={currentIndex === demos.length - 1}
-                            className="w-11 h-11 lg:w-12 lg:h-12 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white hover:bg-[#ff5500] hover:border-[#ff5500] transition-all duration-300 group disabled:opacity-30 disabled:hover:bg-white/5 disabled:hover:border-white/20"
+                            className="w-10 h-10 md:w-11 md:h-11 lg:w-12 lg:h-12 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white hover:bg-[#ff5500] hover:border-[#ff5500] transition-all duration-300 group disabled:opacity-30 disabled:hover:bg-white/5 disabled:hover:border-white/20"
                             aria-label="Siguiente demo"
                         >
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
@@ -219,7 +218,6 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                     </div>
                 </div>
             </div>
-
         </section>
     )
 }
