@@ -224,7 +224,7 @@ export function TechStack() {
       </div>
 
       {/* Banda 1: gradiente oscuro + blur + borde en gradiente */}
-      <div className="relative z-20 flex justify-center -rotate-3 -translate-y-2 md:-translate-y-4 w-[calc(100%+4rem)] -ml-8" style={BAND_FADE_MASK}>
+      <div className="relative z-20 flex justify-center -rotate-3 -translate-y-2 md:-translate-y-4 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
         <div
           className="w-full rounded-xl p-[1px]"
           style={BAND1_BORDER_STYLE}
@@ -234,7 +234,7 @@ export function TechStack() {
             style={BAND1_INNER_STYLE}
           >
             <div className="overflow-hidden">
-              <div ref={track1} className="flex w-max items-center gap-10 md:gap-16 will-change-transform">
+              <div ref={track1} className="flex w-max items-center gap-6 sm:gap-10 md:gap-16 will-change-transform">
                 {row1.map((icon, i) => (
                   <div key={`row1-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
@@ -247,7 +247,7 @@ export function TechStack() {
       </div>
 
       {/* Banda 2: acento cálido (sin azul), gradiente + blur + borde en gradiente */}
-      <div className="relative z-30 flex justify-center rotate-3 w-[calc(100%+4rem)] -ml-8" style={BAND_FADE_MASK}>
+      <div className="relative z-30 flex justify-center rotate-3 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
         <div
           className="w-full rounded-xl p-[1px]"
           style={BAND2_BORDER_STYLE}
@@ -270,7 +270,7 @@ export function TechStack() {
       </div>
 
       {/* Banda 3: mismo tratamiento que banda 1 */}
-      <div className="relative z-20 flex justify-center -rotate-3 translate-y-2 md:translate-y-4 w-[calc(100%+4rem)] -ml-8" style={BAND_FADE_MASK}>
+      <div className="relative z-20 flex justify-center -rotate-3 translate-y-2 md:translate-y-4 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
         <div
           className="w-full rounded-xl p-[1px]"
           style={BAND3_BORDER_STYLE}
@@ -280,7 +280,7 @@ export function TechStack() {
             style={BAND3_INNER_STYLE}
           >
             <div className="overflow-hidden">
-              <div ref={track3} className="flex w-max items-center gap-10 md:gap-16 will-change-transform">
+              <div ref={track3} className="flex w-max items-center gap-6 sm:gap-10 md:gap-16 will-change-transform">
                 {row3.map((icon, i) => (
                   <div key={`row3-${icon.name}-${i}`} className="flex-shrink-0">
                     <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />

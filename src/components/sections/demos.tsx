@@ -242,7 +242,7 @@ function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
         <Wrapper
             {...wrapperProps}
             ref={cardRef as React.Ref<HTMLDivElement & HTMLAnchorElement>}
-            className="flex-shrink-0 w-[calc(100vw-40px)] sm:w-[560px] lg:w-[700px] rounded-2xl overflow-hidden shadow-2xl shadow-black/40 group"
+            className="flex-shrink-0 w-[calc(100vw-3rem)] sm:w-[560px] lg:w-[700px] rounded-2xl overflow-hidden shadow-2xl shadow-black/40 group"
         >
             <div className="relative w-full aspect-[16/10]">
                 <Image

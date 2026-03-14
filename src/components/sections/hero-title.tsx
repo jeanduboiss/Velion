@@ -35,7 +35,7 @@ export function HeroTitle() {
     return (
         <div className="relative w-full select-none overflow-visible p-0 flex items-center justify-center">
             <motion.h1
-                className="font-logo font-medium lowercase text-white whitespace-nowrap block title-glow will-change-transform text-center mx-auto tracking-[-0.02em] text-[28vw] leading-[0.8]"
+                className="font-logo font-medium lowercase text-white whitespace-nowrap block title-glow will-change-transform text-center mx-auto tracking-[-0.02em] text-[clamp(3rem,28vw,16rem)] leading-[0.8]"
                 style={{
                     y,
                     opacity,

@@ -271,7 +271,7 @@ export function Navbar() {
                     <motion.div
                         className="fixed z-[60] sm:hidden flex flex-col overflow-hidden"
                         style={{
-                            top: 20,
+                            top: "max(20px, env(safe-area-inset-top, 20px))",
                             left: "4%",
                             right: "4%",
                             background: "linear-gradient(145deg, #e04500 0%, #a82800 40%, #3a0e00 80%, #1a0500 100%)",

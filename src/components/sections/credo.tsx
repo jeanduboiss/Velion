@@ -103,7 +103,7 @@ function CodeMotivation({ isVisible }: { isVisible: boolean }) {
                 <div className="h-3 w-3" />
             </div>
 
-            <div className="relative overflow-hidden w-full h-[380px] sm:h-[420px]">
+            <div className="relative overflow-hidden w-full h-[300px] sm:h-[380px] md:h-[420px]">
                 <div
                     className="absolute inset-0 opacity-20 pointer-events-none mix-blend-screen"
                     style={{ background: "radial-gradient(circle at 50% 100%, rgba(255,85,0,0.15), transparent 70%)" }}
@@ -150,7 +150,7 @@ export function CredoSection() {
     return (
         <section
             ref={containerRef}
-            className="relative bg-transparent border-t border-white/5 h-[120vh]" // Reducido de 150vh a 120vh para menos espacio muerto
+            className="relative bg-transparent border-t border-white/5 h-[100vh] md:h-[120vh]"
         >
             {/* Ambient background removido para consistencia global */}
 

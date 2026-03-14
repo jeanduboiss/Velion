@@ -94,9 +94,9 @@ export function Testimonials() {
             </div>
 
             {/* 3D Marquee */}
-            <CursorCardsContainer className="relative flex h-[500px] md:h-[600px] w-full flex-row items-center justify-center gap-4 overflow-hidden [perspective:300px]">
+            <CursorCardsContainer className="relative flex h-[400px] sm:h-[500px] md:h-[600px] w-full flex-row items-center justify-center gap-4 overflow-hidden [perspective:300px]">
                 <div
-                    className="flex flex-row items-center gap-4"
+                    className="flex flex-row items-center gap-3 sm:gap-4 max-sm:scale-[0.85] max-sm:origin-center"
                     style={{
                         transform: "translateX(-170px) translateY(0px) translateZ(-100px) rotateX(20deg) rotateY(-10deg) rotateZ(20deg)",
                     }}
