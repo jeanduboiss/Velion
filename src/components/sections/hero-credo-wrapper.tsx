@@ -60,12 +60,12 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
                 onLeaveBack: () => fadeTo(1, 0.6),
             })
 
-            // Inverse: fade gradient back in at 25% of process section
-            const processEl = document.getElementById("process-section")
-            if (processEl) {
+            // Inverse: fade gradient back in before projects section
+            const projectsEl = document.getElementById("projects-section")
+            if (projectsEl) {
                 ScrollTrigger.create({
-                    trigger: processEl,
-                    start: "25% bottom",
+                    trigger: projectsEl,
+                    start: "top bottom",
                     onEnter: () => fadeTo(1, 0.8),
                     onLeaveBack: () => fadeTo(0, 0.6),
                 })
