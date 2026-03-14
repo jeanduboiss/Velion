@@ -35,29 +35,22 @@ export function AnimatedGradient({
     }
     gradient.initGradient(canvas)
 
-    // On mobile, keep gradient always running to avoid black frames
-    // from rapid IntersectionObserver toggling during scroll
-    const isMobile = window.matchMedia("(max-width: 767px)").matches
-
-    let observer: IntersectionObserver | null = null
-    if (!isMobile) {
-      // Desktop: pause WebGL when canvas is not visible for performance
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          gradient.isIntersecting = entry.isIntersecting
-          if (entry.isIntersecting) {
-            gradient.play?.()
-          } else {
-            gradient.pause?.()
-          }
-        },
-        { threshold: 0 }
-      )
-      observer.observe(canvas)
-    }
+    // Pause WebGL when canvas is not visible
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        gradient.isIntersecting = entry.isIntersecting
+        if (entry.isIntersecting) {
+          gradient.play?.()
+        } else {
+          gradient.pause?.()
+        }
+      },
+      { threshold: 0 }
+    )
+    observer.observe(canvas)
 
     return () => {
-      observer?.disconnect()
+      observer.disconnect()
       gradient.pause?.()
       gradient.disconnect?.()
     }

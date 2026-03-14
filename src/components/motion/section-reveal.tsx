@@ -1,6 +1,5 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 
 interface SectionRevealProps {
@@ -15,14 +14,8 @@ export function SectionReveal({
   delay = 0,
 }: SectionRevealProps) {
   const shouldReduceMotion = useReducedMotion()
-  const [isMobile, setIsMobile] = useState(false)
 
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768)
-  }, [])
-
-  // On mobile or reduced motion, render immediately without animation
-  if (shouldReduceMotion || isMobile) {
+  if (shouldReduceMotion) {
     return <div className={className}>{children}</div>
   }
 
