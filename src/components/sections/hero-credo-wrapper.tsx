@@ -53,6 +53,7 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
         }
 
         const ctx = gsap.context(() => {
+            // 1. Fade gradient out when scrolling past hero
             ScrollTrigger.create({
                 trigger: container,
                 start: "50% top",
@@ -60,20 +61,36 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
                 onLeaveBack: () => fadeTo(1, 0.6),
             })
 
-            // Inverse: fade gradient back in before projects section
-            const projectsEl = document.getElementById("projects-section")
-            if (projectsEl) {
+            // 2. Fade gradient back in at process section
+            const processEl = document.getElementById("process-section")
+            if (processEl) {
                 ScrollTrigger.create({
-                    trigger: projectsEl,
-                    start: "top bottom",
+                    trigger: processEl,
+                    start: "25% bottom",
                     onEnter: () => fadeTo(1, 0.8),
                     onLeaveBack: () => fadeTo(0, 0.6),
                 })
             }
 
-            // Fade gradient out after testimonials ends
+            // 3. Fade gradient out after tech stack (before testimonials)
             const testimonialsEl = document.getElementById("testimonials-section")
             if (testimonialsEl) {
+                ScrollTrigger.create({
+                    trigger: testimonialsEl,
+                    start: "-200px bottom",
+                    onEnter: () => fadeTo(0, 0.5),
+                    onLeaveBack: () => fadeTo(1, 0.8),
+                })
+
+                // 4. Fade gradient back in at testimonials (same logic as process)
+                ScrollTrigger.create({
+                    trigger: testimonialsEl,
+                    start: "25% bottom",
+                    onEnter: () => fadeTo(1, 0.8),
+                    onLeaveBack: () => fadeTo(0, 0.6),
+                })
+
+                // 5. Fade gradient out at end of testimonials
                 ScrollTrigger.create({
                     trigger: testimonialsEl,
                     start: "80% top",
