@@ -61,23 +61,23 @@ export function HeroCredoWrapper({ demos, showWhatWeDo }: Props) {
                 onLeaveBack: () => fadeTo(1, 0.6),
             })
 
-            // 2. Fade gradient back in at process section
-            const processEl = document.getElementById("process-section")
-            if (processEl) {
+            // 2. Fade gradient back in when projects section appears
+            const projectsEl = document.getElementById("projects-section")
+            if (projectsEl) {
                 ScrollTrigger.create({
-                    trigger: processEl,
-                    start: "25% bottom",
+                    trigger: projectsEl,
+                    start: "top bottom",
                     onEnter: () => fadeTo(1, 0.8),
                     onLeaveBack: () => fadeTo(0, 0.6),
                 })
             }
 
-            // 3. Fade gradient out at end of testimonials
+            // 3. Fade gradient out at very end of testimonials
             const testimonialsEl = document.getElementById("testimonials-section")
             if (testimonialsEl) {
                 ScrollTrigger.create({
                     trigger: testimonialsEl,
-                    start: "80% top",
+                    start: "bottom top",
                     onEnter: () => fadeTo(0, 0.6),
                     onLeaveBack: () => fadeTo(1, 0.8),
                 })
