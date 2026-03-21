@@ -16,7 +16,7 @@ Sistema web completo con autenticación, roles y panel de administración.
 ### 1. Instalación
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 2. Configuración
@@ -38,7 +38,7 @@ Sigue la guía: [docs/SUPABASE-SETUP.md](./docs/SUPABASE-SETUP.md)
 ### 4. Ejecutar el servidor
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Abre [http://localhost:3000](http://localhost:3000)
@@ -96,10 +96,10 @@ Los schemas SQL están en `/database`:
 
 ## Scripts
 
-- `npm run dev` - Servidor de desarrollo
-- `npm run build` - Build de producción
-- `npm run start` - Servidor de producción
-- `npm run lint` - Linter
+- `pnpm dev` - Servidor de desarrollo
+- `pnpm build` - Build de producción
+- `pnpm start` - Servidor de producción
+- `pnpm lint` - Linter
 
 ## Características
 

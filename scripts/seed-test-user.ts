@@ -1,7 +1,7 @@
 /**
  * Seed script: Create test admin user
  *
- * Run with: npx tsx scripts/seed-test-user.ts
+ * Run with: pnpm tsx scripts/seed-test-user.ts
  *
  * Creates testuser@test.com / test123password as super admin
  */
@@ -11,7 +11,7 @@ const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!
 
 async function main() {
   if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
-    console.error("Missing SUPABASE env vars. Run with: npx dotenv -e .env.local -- npx tsx scripts/seed-test-user.ts")
+    console.error("Missing SUPABASE env vars. Run with: pnpm dotenv -e .env.local -- pnpm tsx scripts/seed-test-user.ts")
     process.exit(1)
   }
 

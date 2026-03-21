@@ -61,7 +61,7 @@
 
 ### Opción 1: Registro con Email
 
-1. Inicia el servidor: `npm run dev`
+1. Inicia el servidor: `pnpm dev`
 2. Ve a: `http://localhost:3000/es/auth/register`
 3. Crea una cuenta con:
    - Nombre completo

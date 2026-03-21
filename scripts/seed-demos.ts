@@ -1,7 +1,7 @@
 /**
  * Seed script: Insert the 9 portfolio demos into the database
  *
- * Run with: npx dotenv -e .env.local -- npx tsx scripts/seed-demos.ts
+ * Run with: pnpm dotenv -e .env.local -- pnpm tsx scripts/seed-demos.ts
  *
  * These demos are displayed on both the home page and the dashboard.
  * Running this script is idempotent (upserts by slug).
@@ -13,7 +13,7 @@ import { PrismaPg } from '@prisma/adapter-pg'
 const DATABASE_URL = process.env.DATABASE_URL
 
 if (!DATABASE_URL) {
-  console.error('Missing DATABASE_URL. Run with: npx dotenv -e .env.local -- npx tsx scripts/seed-demos.ts')
+  console.error('Missing DATABASE_URL. Run with: pnpm dotenv -e .env.local -- pnpm tsx scripts/seed-demos.ts')
   process.exit(1)
 }
 

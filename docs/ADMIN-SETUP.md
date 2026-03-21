@@ -40,7 +40,7 @@ updateUserRole(userId, newRole)    // Cambia rol de usuario (solo admin)
 **Paso 2:** Regístrate como usuario normal
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 - Ve a `http://localhost:3000/es/auth/register`
