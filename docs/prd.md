@@ -1,5 +1,5 @@
 # Product Requirements Document (PRD)
-## Vertex Agency - Digital Agency Website
+## Velion Agency - Digital Agency Website
 
 **Version:** 1.0  
 **Last Updated:** 2026-01-06  
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-**Vertex Agency** is a premium digital agency website built with Next.js 14 App Router, designed to showcase services, portfolio, and facilitate client engagement. The platform emphasizes:
+**Velion Agency** is a premium digital agency website built with Next.js 15 App Router, designed to showcase services, portfolio, and facilitate client engagement. The platform emphasizes:
 
 - **Premium aesthetics** with modern web design patterns (glassmorphism, smooth animations, dark mode)
 - **Mobile-first responsive design** with flawless touch interactions
@@ -25,7 +25,7 @@
 1. **Showcase Agency Services**: Present digital services with interactive, engaging UI
 2. **Portfolio Display**: Highlight completed projects with rich media and case studies
 3. **Lead Generation**: Capture client inquiries through optimized contact forms
-4. **Brand Identity**: Establish Vertex/Velion as a premium, cutting-edge agency
+4. **Brand Identity**: Establish Velion as a premium, cutting-edge agency
 
 ### Success Metrics
 - **Performance**: Lighthouse score >90 across all categories
@@ -38,7 +38,7 @@
 ## 3. Technical Stack
 
 ### Core Technologies
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js 15 (App Router)
 - **Language**: TypeScript (strict mode)
 - **Styling**: Tailwind CSS (utility-first approach)
 - **Animations**: Framer Motion, GSAP
@@ -404,7 +404,7 @@ xl: 1280px  /* Desktops */
 - `/docs/deployment.md` - Deployment procedures
 
 ### External Resources
-- [Next.js 14 Documentation](https://nextjs.org/docs)
+- [Next.js 15 Documentation](https://nextjs.org/docs)
 - [Tailwind CSS Docs](https://tailwindcss.com/docs)
 - [Framer Motion API](https://www.framer.com/motion/)
 - [Lenis Smooth Scroll](https://github.com/studio-freight/lenis)
