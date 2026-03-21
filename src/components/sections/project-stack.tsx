@@ -213,7 +213,7 @@ export function ProjectStack() {
                             {t("eyebrow")}
                         </span>
                     </div>
-                    <h2 className="font-title font-medium text-[clamp(1.8rem,3.5vw,3.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
+                    <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
                         {t("title")}{" "}
                         <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
                             {t("titleAccent")}

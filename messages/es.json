@@ -15,14 +15,14 @@
     "bookCall": "Agendar llamada"
   },
   "Hero": {
-    "title": "Ingenieria de Autoridad Digital de Alto Rendimiento.",
-    "subtext": "Construimos arquitecturas escalables y software de mision critica. Elevamos tu vision con ingenieria de elite, eliminando la deuda tecnica desde el primer commit.",
+    "title": "Ingeniería Digital para Empresas que Crecen",
+    "subtext": "Desde la estrategia hasta el desarrollo, creamos plataformas pensadas para escalar.",
     "startProject": "Iniciar Proyecto",
     "explorePortfolio": "Explorar Portafolio"
   },
   "Services": {
-    "title": "Soluciones Core",
-    "subtitle": "Diseno y desarrollo de alta fidelidad para productos digitales que definen industrias.",
+    "title": "Áreas de Trabajo",
+    "subtitle": "Trabajamos en distintas áreas del desarrollo y diseño digital",
     "item_product_design_title": "Product Design",
     "item_product_design_description": "Creamos interfaces que no solo se ven bien, sino que resuelven problemas complejos. UX basada en datos y psicologia del usuario.",
     "item_systems_title": "Design Systems",
@@ -33,7 +33,7 @@
     "item_backend_description": "Infraestructura robusta y escalable disenada para soportar millones de peticiones con latencia minima."
   },
   "Projects": {
-    "title": "Proyectos Destacados",
+    "title": "Nuestra",
     "subtitle": "Soluciones de software que transforman negocios. Cada proyecto es una historia de ingenieria de alto nivel.",
     "headingGray": "Como ayudamos",
     "headingWhite": "a otros a",
@@ -41,15 +41,15 @@
     "seeAllProjects": "Ver todos los proyectos",
     "viewProject": "Ver Proyecto",
     "dragLabel": "Drag label",
-    "eyebrow": "Eyebrow",
-    "titleAccent": "Title accent"
+    "eyebrow": "Proyectos",
+    "titleAccent": "experiencia"
   },
   "home": {
     "hero": {
-      "headlineLine1": "Ingenieria de",
-      "headlineLine2": "Autoridad Digital",
-      "headlineLine3": "de Alto Rendimiento.",
-      "subheadline": "Construimos arquitecturas escalables y software de mision critica. Elevamos tu vision con ingenieria de elite, eliminando la deuda tecnica desde el primer commit.",
+      "headlineLine1": "Ingeniería Digital",
+      "headlineLine2": "para Empresas",
+      "headlineLine3": "que Crecen.",
+      "subheadline": "Desde la estrategia hasta el desarrollo, creamos plataformas pensadas para escalar.",
       "ctaPrimary": "Explorar Portafolio",
       "ctaSecondary": "Iniciar Proyecto"
     },
@@ -81,9 +81,9 @@
     },
     "whatWeDo": {
       "eyebrow": "SERVICIOS",
-      "headline": "Soluciones",
-      "headlineAccent": "Core.",
-      "subtitle": "Diseno y desarrollo de alta fidelidad para productos digitales que definen industrias.",
+      "headline": "Áreas de",
+      "headlineAccent": "Trabajo",
+      "subtitle": "Trabajamos en distintas áreas del desarrollo y diseño digital",
       "swipeHint": "Desliza para explorar",
       "serviceAriaLabel": "Servicio {number}",
       "labels": {
@@ -267,10 +267,10 @@
       }
     },
     "techStack": {
-      "title": "Armamento",
-      "titleAccent": "digital",
-      "subtitle": "Poder bruto. Precision quirurgica. Las herramientas que construyen el manana.",
-      "eyebrow": "Eyebrow"
+      "title": "Nuestro stack",
+      "titleAccent": "tecnológico",
+      "subtitle": "Trabajamos con herramientas modernas para diseñar, desarrollar y desplegar productos digitales escalables",
+      "eyebrow": "Herramientas"
     },
     "integrations": {
       "heading": "Herramientas y Servicios Integrados",
@@ -278,8 +278,8 @@
     },
     "testimonials": {
       "eyebrow": "Lo Que Dicen Nuestros Clientes",
-      "title": "Confianza de",
-      "titleAccent": "Lideres de Industria",
+      "title": "Qué opinan",
+      "titleAccent": "nuestros clientes",
       "socialProof": "clientes confian en nosotros para su transformacion digital",
       "items": [
         {
@@ -331,7 +331,7 @@
     "process": {
       "title": "Nuestro Proceso",
       "titleUnderline": "Nuestro",
-      "subtitle": "Un protocolo de ejecucion de grado militar para transformar ideas abstractas en armamento digital.",
+      "subtitle": "Conoce nuestro enfoque a la hora de iniciar un proyecto",
       "steps": [
         {
           "mainHeading": "Inmersion Profunda",
@@ -410,9 +410,9 @@
           ]
         }
       ],
-      "eyebrow": "Eyebrow",
-      "titleAccent": "Title accent",
-      "titlePrefix": "Title prefix"
+      "eyebrow": "Proceso",
+      "titleAccent": "proceso",
+      "titlePrefix": "Nuestro"
     },
     "contact": {
       "eyebrow": "Contacto",
@@ -439,9 +439,9 @@
     },
     "footer": {
       "description": "Construyendo soluciones digitales que transforman negocios.",
-      "ctaHeadline": "Hagamos esto oficial, unete y accede al portafolio completo",
+      "ctaHeadline": "¿Te gustaría ver nuestro catálogo de páginas web?",
       "ctaMembersCount": "295+ personas ya se unieron",
-      "ctaButton": "Ser miembro",
+      "ctaButton": "Acceder",
       "sitemapTitle": "SITEMAP",
       "sitemapLinks": {
         "home": "Inicio",

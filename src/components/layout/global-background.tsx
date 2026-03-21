@@ -18,7 +18,7 @@ const GRAIN_STYLE = {
 
 export function GlobalBackground() {
     return (
-        <div className="fixed inset-0 z-[-1] pointer-events-none bg-[#050608] overflow-hidden" style={BG_STYLE}>
+        <div className="fixed inset-0 z-[-1] pointer-events-none bg-[#050608] overflow-hidden" style={BG_STYLE} suppressHydrationWarning>
             {/* Fondo base: Imagen sutil */}
             <div className="absolute inset-0 z-0">
                 <Image

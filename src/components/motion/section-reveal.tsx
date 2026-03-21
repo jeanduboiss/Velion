@@ -1,6 +1,7 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
+import { useEffect, useState } from "react"
 
 interface SectionRevealProps {
   children: React.ReactNode
@@ -13,10 +14,24 @@ export function SectionReveal({
   className,
   delay = 0,
 }: SectionRevealProps) {
+  const [mounted, setMounted] = useState(false)
   const shouldReduceMotion = useReducedMotion()
 
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  // If not mounted or reduced motion is enabled, render a simple div
+  // This ensures the server-side HTML matches the initial client-side render
+  if (!mounted || shouldReduceMotion) {
+    return (
+      <div 
+        className={className}
+        style={!mounted ? { opacity: 0, transform: "translateY(40px)" } : undefined}
+      >
+        {children}
+      </div>
+    )
   }
 
   return (
