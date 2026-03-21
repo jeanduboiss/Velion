@@ -1,13 +1,23 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import Image from "next/image"
+import { useTheme } from "next-themes"
 
-const BG_STYLE = {
+const BG_STYLE_DARK = {
     background: "radial-gradient(circle at center, #0a0a0f 0%, #050608 50%, #020203 100%)",
 } as const
 
-const OVERLAY_STYLE = {
+const BG_STYLE_LIGHT = {
+    background: "radial-gradient(circle at center, #F0F4F8 0%, #E8EDF4 50%, #E2E8F0 100%)",
+} as const
+
+const OVERLAY_STYLE_DARK = {
     background: "radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%)",
+} as const
+
+const OVERLAY_STYLE_LIGHT = {
+    background: "radial-gradient(circle at center, transparent 0%, rgba(240,244,248,0.4) 50%, rgba(240,244,248,0.7) 100%)",
 } as const
 
 const GRAIN_STYLE = {
@@ -17,8 +27,18 @@ const GRAIN_STYLE = {
 } as const
 
 export function GlobalBackground() {
+    const { resolvedTheme } = useTheme()
+    const [mounted, setMounted] = useState(false)
+    useEffect(() => setMounted(true), [])
+
+    // Default to dark until mounted to avoid flash
+    const isDark = !mounted || resolvedTheme === "dark"
+
     return (
-        <div className="fixed inset-0 z-[-1] pointer-events-none bg-[#050608] overflow-hidden" style={BG_STYLE} suppressHydrationWarning>
+        <div
+            className={`fixed inset-0 z-[-1] pointer-events-none overflow-hidden ${isDark ? "bg-[#050608]" : "bg-[#F0F4F8]"}`}
+            style={isDark ? BG_STYLE_DARK : BG_STYLE_LIGHT}
+        >
             {/* Fondo base: Imagen sutil */}
             <div className="absolute inset-0 z-0">
                 <Image
@@ -26,7 +46,7 @@ export function GlobalBackground() {
                     alt=""
                     role="presentation"
                     fill
-                    className="object-cover object-center opacity-30 grayscale scale-x-[-1]"
+                    className={`object-cover object-center scale-x-[-1] ${isDark ? "opacity-30 grayscale" : "opacity-[0.04]"}`}
                     priority
                     quality={75}
                     sizes="100vw"
@@ -34,18 +54,18 @@ export function GlobalBackground() {
                 {/* Overlay radial suave para profundidad */}
                 <div
                     className="absolute inset-0 z-0 pointer-events-none"
-                    style={OVERLAY_STYLE}
+                    style={isDark ? OVERLAY_STYLE_DARK : OVERLAY_STYLE_LIGHT}
                     aria-hidden="true"
                 />
             </div>
 
             {/* Film grain */}
-            <div className="absolute inset-0 z-[1] pointer-events-none opacity-[0.03]">
+            <div className={`absolute inset-0 z-[1] pointer-events-none ${isDark ? "opacity-[0.03]" : "opacity-[0.015]"}`}>
                 <div className="absolute inset-0" style={GRAIN_STYLE} />
             </div>
 
             {/* Overlay degrade */}
-            <div className="absolute inset-0 z-[2] bg-gradient-to-b from-transparent via-[#050608]/20 to-[#050608]/40" />
+            <div className={`absolute inset-0 z-[2] bg-gradient-to-b ${isDark ? "from-transparent via-[#050608]/20 to-[#050608]/40" : "from-transparent via-[#F0F4F8]/20 to-[#F0F4F8]/40"}`} />
         </div>
     )
 }
