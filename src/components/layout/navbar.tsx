@@ -8,6 +8,7 @@ import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { ArrowUpRight } from "lucide-react"
 import { LanguageSwitcher } from "./language-switcher"
+import { ThemeToggle } from "./theme-toggle"
 
 const mainLinkKeys = [
     { key: "about", href: "/nosotros" },
@@ -371,7 +372,7 @@ export function Navbar() {
                                 ))}
                             </div>
 
-                            {/* Social + Language */}
+                            {/* Social + Language + Theme */}
                             <div className="flex items-center justify-between">
                                 <div className="flex gap-4">
                                     {socialLinks.map((s) => (
@@ -385,7 +386,10 @@ export function Navbar() {
                                         </a>
                                     ))}
                                 </div>
-                                <LanguageSwitcher />
+                                <div className="flex items-center gap-3">
+                                    <ThemeToggle />
+                                    <LanguageSwitcher />
+                                </div>
                             </div>
 
                             {/* CTAs */}
@@ -508,7 +512,7 @@ export function Navbar() {
                                             </nav>
                                         </div>
 
-                                        {/* Social + Language */}
+                                        {/* Social + Language + Theme */}
                                         <motion.div
                                             initial={{ opacity: 0 }}
                                             animate={{ opacity: 1 }}
@@ -527,7 +531,10 @@ export function Navbar() {
                                                     </a>
                                                 ))}
                                             </div>
-                                            <LanguageSwitcher />
+                                            <div className="flex items-center gap-3">
+                                                <ThemeToggle />
+                                                <LanguageSwitcher />
+                                            </div>
                                         </motion.div>
                                     </div>
 

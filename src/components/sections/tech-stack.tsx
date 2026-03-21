@@ -4,6 +4,7 @@ import React, { useLayoutEffect, useRef, useMemo, useState, useEffect } from "re
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTranslations } from "next-intl"
+import { useTheme } from "next-themes"
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger)
@@ -77,13 +78,21 @@ const BAND1_INNER_STYLE: React.CSSProperties = {
   boxShadow: "inset 0 1px 0 0 rgba(255,255,255,0.04), inset 0 -1px 0 0 rgba(0,0,0,0.2)",
 }
 
-const BAND2_BORDER_STYLE: React.CSSProperties = {
+const BAND2_BORDER_DARK: React.CSSProperties = {
   background: "linear-gradient(90deg, rgba(200,90,50,0.35) 0%, rgba(232,113,33,0.45) 25%, rgba(255,140,80,0.4) 50%, rgba(232,113,33,0.45) 75%, rgba(194,34,15,0.35) 100%)",
   boxShadow: "0 0 40px rgba(232,113,33,0.12), 0 25px 50px -12px rgba(0,0,0,0.4)",
 }
-const BAND2_INNER_STYLE: React.CSSProperties = {
+const BAND2_BORDER_LIGHT: React.CSSProperties = {
+  background: "linear-gradient(90deg, rgba(42,58,92,0.35) 0%, rgba(73,104,169,0.45) 25%, rgba(91,143,185,0.4) 50%, rgba(73,104,169,0.45) 75%, rgba(42,58,92,0.35) 100%)",
+  boxShadow: "0 0 40px rgba(73,104,169,0.12), 0 25px 50px -12px rgba(0,0,0,0.15)",
+}
+const BAND2_INNER_DARK: React.CSSProperties = {
   background: "linear-gradient(180deg, rgba(40,22,18,0.88) 0%, rgba(60,28,20,0.9) 30%, rgba(80,35,22,0.92) 50%, rgba(60,28,20,0.9) 70%, rgba(40,22,18,0.88) 100%)",
   boxShadow: "inset 0 1px 0 0 rgba(255,200,160,0.08), inset 0 -1px 0 0 rgba(0,0,0,0.25)",
+}
+const BAND2_INNER_LIGHT: React.CSSProperties = {
+  background: "linear-gradient(180deg, rgba(20,30,55,0.88) 0%, rgba(30,45,75,0.9) 30%, rgba(40,60,95,0.92) 50%, rgba(30,45,75,0.9) 70%, rgba(20,30,55,0.88) 100%)",
+  boxShadow: "inset 0 1px 0 0 rgba(140,180,220,0.08), inset 0 -1px 0 0 rgba(0,0,0,0.25)",
 }
 
 const BAND3_BORDER_STYLE: React.CSSProperties = {
@@ -166,6 +175,10 @@ export function TechStack() {
   const track2 = useRef<HTMLDivElement>(null)
   const track3 = useRef<HTMLDivElement>(null)
   const t = useTranslations("home.techStack")
+  const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const isDark = !mounted || resolvedTheme === "dark"
 
   // Fewer DOM nodes on mobile (2x repeat vs 4x)
   const [isMobile, setIsMobile] = useState(false)
@@ -251,11 +264,11 @@ export function TechStack() {
       <div className="relative z-30 flex justify-center rotate-3 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
         <div
           className="w-full rounded-xl p-[1px]"
-          style={BAND2_BORDER_STYLE}
+          style={isDark ? BAND2_BORDER_DARK : BAND2_BORDER_LIGHT}
         >
           <div
             className="w-full py-4 md:py-6 rounded-xl overflow-hidden "
-            style={BAND2_INNER_STYLE}
+            style={isDark ? BAND2_INNER_DARK : BAND2_INNER_LIGHT}
           >
             <div className="overflow-hidden">
               <div ref={track2} className="flex w-max items-center gap-12 md:gap-24 will-change-transform">
