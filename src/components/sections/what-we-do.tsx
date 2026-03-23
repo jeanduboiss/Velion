@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl"
 import { AnimatePresence, motion } from "framer-motion"
 import { ChevronDown, Server, Database, Globe, Shield, Cloud, MonitorSmartphone } from "lucide-react"
 import { AnimatedBeam } from "@/components/ui/animated-beam"
+import { cn } from "@/lib/utils"
 
 /* ─── Types ─────────────────────────────────── */
 
@@ -406,165 +407,106 @@ function NativeAppsAnimation() {
 }
 
 /* ─── Brand & Strategy Animation ───────────── */
-/* Abstract brand elements assembling: logo, swatches, typography, broadcast */
+/* A dynamic page mockup that cycles through different brand identities (font + colors) */
 
 function BrandStrategyAnimation() {
+    const BRANDS = [
+        {
+            name: "VELION_DISPLAY",
+            font: "font-title", // CyGrotesk
+            color: "#ff5500",
+            tag: "High_Performance_Authority",
+            style: "uppercase tracking-tighter"
+        },
+        {
+            name: "MINIMAL_SANS",
+            font: "font-sans", // Inter/Neue Haas
+            color: "#ffffff",
+            tag: "Pure_Digital_Functionalism",
+            style: "tracking-tight"
+        },
+        {
+            name: "SYSTEM_MONO",
+            font: "font-mono", // Technical Mono
+            color: "#67a0c1",
+            tag: "Logic_Oriented_Systems",
+            style: "tracking-widest"
+        },
+        {
+            name: "LUXE_SERIF",
+            font: "font-serif", // Serif classic
+            color: "#ffaa33",
+            tag: "Atemporal_Product_Design",
+            style: "italic"
+        }
+    ]
+
+    const [index, setIndex] = useState(0)
+
+    useEffect(() => {
+        const id = setInterval(() => {
+            setIndex((prev) => (prev + 1) % BRANDS.length)
+        }, 2500)
+        return () => clearInterval(id)
+    }, [])
+
+    const activeBrand = BRANDS[index]
+
     return (
-        <div className="relative w-full h-[480px]">
-            <div className="relative w-full h-full">
-                {/* Broadcast rings — centered via style margin trick to avoid transform conflicts */}
-                {[0, 1, 2].map((i) => {
-                    const size = 80 + i * 48
-                    return (
-                        <motion.div
-                            key={`ring-${i}`}
-                            className="absolute rounded-full border border-[#ff5500]"
-                            style={{
-                                width: size,
-                                height: size,
-                                top: "40%",
-                                left: "50%",
-                                marginTop: -size / 2,
-                                marginLeft: -size / 2,
-                            }}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: [0, 0.18, 0], scale: [0.88, 1, 1.12] }}
-                            transition={{
-                                duration: 3.2,
-                                repeat: Infinity,
-                                delay: 1.8 + i * 0.55,
-                                ease: "easeOut",
-                            }}
-                        />
-                    )
-                })}
-
-                {/* Logo circle — centered */}
-                <div
-                    className="absolute"
-                    style={{ top: "40%", left: "50%", transform: "translate(-50%, -50%)" }}
-                >
-                    {/* Outer ring draws itself */}
-                    <motion.svg
-                        width="80"
-                        height="80"
-                        viewBox="0 0 80 80"
-                        fill="none"
-                        style={{ position: "absolute", top: 0, left: 0 }}
-                    >
-                        <motion.circle
-                            cx="40"
-                            cy="40"
-                            r="36"
-                            stroke="#ff5500"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            initial={{ pathLength: 0, opacity: 0 }}
-                            animate={{ pathLength: 1, opacity: 1 }}
-                            transition={{ duration: 1.6, ease: "easeInOut", delay: 0.2 }}
-                        />
-                        <motion.circle
-                            cx="40"
-                            cy="40"
-                            r="26"
-                            stroke="#ff5500"
-                            strokeWidth="1"
-                            strokeLinecap="round"
-                            strokeDasharray="4 6"
-                            initial={{ pathLength: 0, opacity: 0 }}
-                            animate={{ pathLength: 1, opacity: 0.35 }}
-                            transition={{ duration: 1.2, ease: "easeInOut", delay: 0.6 }}
-                        />
-                    </motion.svg>
-
-                    {/* Velion logo centered inside the rings */}
-                    <motion.div
-                        className="flex items-center justify-center"
-                        style={{ width: 80, height: 80 }}
-                        initial={{ opacity: 0, scale: 0.7 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ type: "spring", stiffness: 240, damping: 22, delay: 1.1 }}
-                    >
-                        <Image
-                            src="/assets/logos/Velion-03.svg"
-                            alt="Velion"
-                            width={32}
-                            height={32}
-                            className="object-contain"
-                            style={{ filter: "brightness(0) invert(1)" }}
-                        />
-                    </motion.div>
+        <div className="relative w-full h-[480px] flex items-center justify-center">
+            {/* Page Mockup Container */}
+            <motion.div 
+                className="relative w-full max-w-[440px] aspect-[1.4/1] rounded-3xl border border-white/[0.06] bg-[#080808] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)]"
+                animate={{ borderColor: `${activeBrand.color}33` }}
+                transition={{ duration: 0.8 }}
+            >
+                {/* Browser Header */}
+                <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.04] bg-[#0d0d0d]">
+                    <div className="flex gap-2">
+                        <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                    </div>
+                    <div className="h-2.5 w-40 rounded-full bg-white/5" />
+                    <div className="w-5 h-5 rounded-md border border-white/10" />
                 </div>
 
-                {/* Color swatches - left side */}
-                <div className="absolute left-0 top-[25%] flex flex-col gap-2">
-                    {["#ff5500", "#ff7a2e", "#ffaa33", "#ffffff"].map((color, i) => (
-                        <motion.div
-                            key={color}
-                            className="flex items-center gap-2"
-                            initial={{ opacity: 0, x: -16 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{
-                                type: "spring",
-                                stiffness: 200,
-                                damping: 24,
-                                delay: 1.4 + i * 0.1,
-                            }}
+                {/* Hero Content */}
+                <div className="p-10 pt-24 h-full flex flex-col items-center justify-start text-center">
+                    <AnimatePresence mode="wait">
+                        <motion.h4
+                            key={`title-${index}`}
+                            initial={{ opacity: 0, filter: "blur(12px)", y: 15 }}
+                            animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+                            exit={{ opacity: 0, filter: "blur(12px)", y: -15 }}
+                            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                            className={cn(
+                                "text-3xl md:text-[2.6rem] leading-[1.1] text-white tracking-tight",
+                                activeBrand.font,
+                                activeBrand.style
+                            )}
                         >
-                            <div
-                                className="w-[18px] h-[18px] rounded-[5px] border border-white/[0.08]"
-                                style={{ backgroundColor: color, opacity: 0.7 }}
-                            />
-                            <span className="text-[7px] font-mono text-white/20 tracking-wider">
-                                {color.toUpperCase()}
-                            </span>
-                        </motion.div>
-                    ))}
+                            Elevating <span style={{ color: activeBrand.color }}>Brands</span> into Living Systems.
+                        </motion.h4>
+                    </AnimatePresence>
                 </div>
 
-                {/* Typography specimen - right side */}
-                <div className="absolute right-0 top-[20%] flex flex-col gap-3">
-                    {[
-                        { size: "text-[16px]", weight: "font-bold", label: "Display" },
-                        { size: "text-[12px]", weight: "font-medium", label: "Heading" },
-                        { size: "text-[9px]", weight: "font-normal", label: "Body" },
-                    ].map((spec, i) => (
+                {/* Vertical Color Palette */}
+                <div className="absolute right-6 top-1/2 -translate-y-1/2 flex flex-col gap-3">
+                    {BRANDS.map((b, i) => (
                         <motion.div
-                            key={spec.label}
-                            className="flex flex-col items-end gap-0.5"
-                            initial={{ opacity: 0, x: 16 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{
-                                type: "spring",
-                                stiffness: 200,
-                                damping: 24,
-                                delay: 1.6 + i * 0.12,
+                            key={i}
+                            className="w-1.5 h-12 rounded-full border border-white/5"
+                            animate={{ 
+                                backgroundColor: b.color,
+                                opacity: index === i ? 1 : 0.1,
+                                height: index === i ? 48 : 12
                             }}
-                        >
-                            <span className={`${spec.size} ${spec.weight} text-white/40 leading-none`}>
-                                Aa
-                            </span>
-                            <span className="text-[6px] font-mono text-white/15 tracking-widest uppercase">
-                                {spec.label}
-                            </span>
-                        </motion.div>
-                    ))}
-                </div>
-
-                {/* Bottom: abstract layout lines */}
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 w-[140px]">
-                    {[0, 1, 2].map((i) => (
-                        <motion.div
-                            key={`line-${i}`}
-                            className="h-[3px] rounded-full bg-white/[0.06]"
-                            style={{ width: `${100 - i * 20}%` }}
-                            initial={{ scaleX: 0, originX: 0.5 }}
-                            animate={{ scaleX: 1 }}
-                            transition={{ duration: 0.6, delay: 2.0 + i * 0.1, ease: "easeOut" }}
+                            transition={{ duration: 0.8, ease: "anticipate" }}
                         />
                     ))}
                 </div>
-            </div>
+            </motion.div>
         </div>
     )
 }
@@ -1358,7 +1300,7 @@ export function WhatWeDo() {
     }, [])
 
     return (
-        <section className="relative py-24 md:py-40 light-section">
+        <section id="what-we-do-section" className="relative py-24 md:py-40">
             <div className="max-w-[1600px] mx-auto px-8 lg:px-20">
                 <div className="flex flex-col md:flex-row gap-16 lg:gap-32">
                     {/* ── Left: Sticky area ── */}
@@ -1380,7 +1322,6 @@ export function WhatWeDo() {
                                         </span>
                                     </div>
 
-                                    {/* Headline */}
                                     <h2 className="font-title font-medium text-[clamp(2.5rem,5vw,4rem)] leading-[0.95] tracking-[-0.04em] text-white mb-6">
                                         {t("headline")}{" "}
                                         <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
@@ -1445,19 +1386,19 @@ export function WhatWeDo() {
                                     >
                                         <div className="flex items-center gap-4 md:gap-5">
                                             <span
-                                                className={`font-title text-sm tracking-wide transition-colors duration-300 ${
+                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 ${
                                                     isOpen
-                                                        ? "text-[#ff5500]"
-                                                        : "text-white/20 group-hover:text-white/40"
+                                                        ? "text-black dark:text-white"
+                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-black dark:group-hover:text-white/80"
                                                 }`}
                                             >
                                                 {num}
                                             </span>
                                             <h3
-                                                className={`font-title font-medium text-xl md:text-2xl tracking-[-0.02em] transition-colors duration-300 ${
+                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 ${
                                                     isOpen
-                                                        ? "text-white"
-                                                        : "text-white/60 group-hover:text-white/80"
+                                                        ? "text-black dark:text-white"
+                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-black dark:group-hover:text-white/80"
                                                 }`}
                                             >
                                                 {service.title}

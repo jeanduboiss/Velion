@@ -95,7 +95,7 @@ export function Hero() {
                         transition={CTA_TRANSITION}
                         className="flex flex-wrap items-center gap-3"
                     >
-                        <a href="#projects-section">
+                        <a href="#projects-section" suppressHydrationWarning>
                             <motion.button
                                 whileHover={HOVER_SCALE}
                                 whileTap={TAP_SCALE}
@@ -106,7 +106,7 @@ export function Hero() {
                             </motion.button>
                         </a>
 
-                        <Link href={`/${locale}/contacto`}>
+                        <Link href={`/${locale}/contacto`} suppressHydrationWarning>
                             <motion.button
                                 whileHover={HOVER_SCALE}
                                 whileTap={TAP_SCALE}

@@ -334,9 +334,9 @@
       "subtitle": "Conoce nuestro enfoque a la hora de iniciar un proyecto",
       "steps": [
         {
-          "mainHeading": "Inmersion Profunda",
+          "mainHeading": "Primer Contacto",
           "subHeading": "Decodificacion y Estrategia",
-          "description": "No asumimos, investigamos. Decodificamos el ADN de tu marca y analizamos el campo de batalla para trazar una ruta de ataque infalible.",
+          "description": "Comenzamos con una reunión inicial para conocer tu negocio, entender tus objetivos y evaluar el alcance del proyecto.",
           "expandedSections": [
             {
               "heading": "Analisis del Mercado",
@@ -353,9 +353,9 @@
           ]
         },
         {
-          "mainHeading": "Arquitectura y Diseno",
+          "mainHeading": "MVP y Propuesta Inicial",
           "subHeading": "Planificacion Tecnica",
-          "description": "Disenamos la estructura y la experiencia. Plan de ataque tecnico y disenos listos para ejecutar.",
+          "description": "A partir de lo conversado en la reunión inicial, desarrollamos una propuesta y un MVP que reflejen las necesidades del proyecto. Analizamos la competencia y utilizamos nuestra experiencia en el mercado para construir una propuesta de valor clara y diferenciada.",
           "expandedSections": [
             {
               "heading": "Arquitectura de Sistema",
@@ -372,9 +372,9 @@
           ]
         },
         {
-          "mainHeading": "Construccion e Iteracion",
+          "mainHeading": "Desarrollo",
           "subHeading": "Ejecucion Activa",
-          "description": "Construccion con entregas iterativas. Feedback continuo y ajustes en tiempo real hasta lograr la victoria.",
+          "description": "Con la estructura, el diseño y los objetivos definidos, nos encargamos de desarrollar el producto y llevar la propuesta a una solución funcional y lista para su implementación.",
           "expandedSections": [
             {
               "heading": "Desarrollo Agil",
@@ -391,9 +391,9 @@
           ]
         },
         {
-          "mainHeading": "Despliegue y Escala",
+          "mainHeading": "Deploy Final",
           "subHeading": "Deploy & Dominate",
-          "description": "Puesta en produccion, monitoreo y soporte. Escalamos contigo cuando el mercado ya es tuyo.",
+          "description": "En la etapa final realizamos pruebas exhaustivas para asegurar el correcto funcionamiento del producto. Una vez validado, procedemos con su lanzamiento.",
           "expandedSections": [
             {
               "heading": "Lanzamiento Controlado",

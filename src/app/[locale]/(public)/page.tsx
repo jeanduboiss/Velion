@@ -28,7 +28,7 @@ export default async function HomePage() {
     }))
 
     return (
-        <main className="flex flex-col min-h-screen bg-[#050505]">
+        <main className="flex flex-col min-h-screen bg-transparent">
             <HeroCredoWrapper demos={demos} showWhatWeDo={config.show_what_we_do} />
             {config.show_projects && (
                 <SectionReveal>

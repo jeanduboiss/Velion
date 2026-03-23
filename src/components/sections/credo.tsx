@@ -96,8 +96,8 @@ function CodeMotivation({ isVisible }: { isVisible: boolean }) {
                     <span className="h-3 w-3 rounded-full bg-[#ffbd2e] shadow-[0_0_8px_rgba(255,189,46,0.4)]" />
                     <span className="h-3 w-3 rounded-full bg-[#28c840] shadow-[0_0_8px_rgba(40,200,64,0.4)]" />
                 </div>
-                <div className="flex-1 text-center font-mono text-[11px] uppercase tracking-widest text-[#ff5500]/80 font-medium flex items-center justify-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500] animate-pulse shadow-[0_0_10px_#ff5500]" />
+                <div className="flex-1 text-center font-mono text-[11px] uppercase tracking-widest text-[#2563eb]/80 font-medium flex items-center justify-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] animate-pulse shadow-[0_0_10px_#2563eb]" />
                     {t("code.title", { fallback: "vision_script.ts" })}
                 </div>
                 <div className="h-3 w-3" />
@@ -106,7 +106,7 @@ function CodeMotivation({ isVisible }: { isVisible: boolean }) {
             <div className="relative overflow-hidden w-full h-[300px] sm:h-[380px] md:h-[420px]">
                 <div
                     className="absolute inset-0 opacity-20 pointer-events-none mix-blend-screen"
-                    style={{ background: "radial-gradient(circle at 50% 100%, rgba(255,85,0,0.15), transparent 70%)" }}
+                    style={{ background: "radial-gradient(circle at 50% 100%, rgba(37,99,235,0.15), transparent 70%)" }}
                 />
                 <div className="relative flex gap-5 px-6 py-6 sm:px-8 sm:py-8 h-full">
                     {/* Líneas numeradas */}
@@ -121,7 +121,7 @@ function CodeMotivation({ isVisible }: { isVisible: boolean }) {
                             <>
                                 {renderHighlightedCode(displayText)}
                                 {visibleChars < codeSnippet.length && (
-                                    <span className="inline-block w-[2px] h-[1em] align-middle bg-[#ff5500] ml-[2px] shadow-[0_0_8px_#ff5500] animate-pulse" />
+                                    <span className="inline-block w-[2px] h-[1em] align-middle bg-[#2563eb] ml-[2px] shadow-[0_0_8px_#2563eb] animate-pulse" />
                                 )}
                             </>
                         ) : (
@@ -169,8 +169,8 @@ export function CredoSection() {
                                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                             >
                                 <div className="inline-flex items-center gap-3 px-4 py-2 bg-gradient-to-r from-white/[0.05] to-transparent border border-white/5 rounded-full shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] mb-8">
-                                    <div className="h-1.5 w-1.5 rounded-full bg-[#ff5500] animate-pulse shadow-[0_0_10px_#ff5500]" />
-                                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-[#ff5500]/90">
+                                    <div className="h-1.5 w-1.5 rounded-full bg-[#2563eb] animate-pulse shadow-[0_0_10px_#2563eb]" />
+                                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-[#2563eb]/90">
                                         {t("eyebrow")}
                                     </span>
                                 </div>
@@ -190,7 +190,7 @@ export function CredoSection() {
                                 viewport={{ once: true, margin: "-100px" }}
                                 transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
                             >
-                                <div className="absolute left-0 top-0 w-[2px] h-full bg-gradient-to-b from-[#ff5500] to-transparent" />
+                                <div className="absolute left-0 top-0 w-[2px] h-full bg-gradient-to-b from-[#2563eb] to-transparent" />
 
                                 <p className="font-sans text-xl md:text-2xl text-white/90 leading-tight font-medium tracking-tight pl-8 pt-1">
                                     {t("mainText")}
@@ -206,7 +206,7 @@ export function CredoSection() {
                         <div className="relative w-full h-full flex items-center justify-center transform-gpu perspective-1000" ref={codeViewRef}>
                             {/* Glow detrás del código */}
                             <motion.div
-                                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-br from-[#ff5500]/15 to-transparent blur-[80px] rounded-full z-0 pointer-events-none"
+                                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-br from-[#2563eb]/15 to-transparent blur-[80px] rounded-full z-0 pointer-events-none"
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}

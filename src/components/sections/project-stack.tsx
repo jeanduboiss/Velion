@@ -1,13 +1,13 @@
 "use client"
 
-import { useState, memo } from "react"
-import { motion, type Transition } from "framer-motion"
+import { useState, useRef, useEffect, useMemo } from "react"
+import { motion, useMotionValue, useSpring, useTransform, PanInfo, animate, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
+import { cn } from "@/lib/utils"
+import { ArrowUpRight } from "lucide-react"
 
 /* ─────────────────────────── Data ─────────────────────────── */
-
-type Segment = { text: string; bold?: boolean }
 
 interface ProjectItem {
     id: string
@@ -17,264 +17,273 @@ interface ProjectItem {
     logo: string
     logoBg: string
     logoSize: string
-    overlayDark?: boolean  // true = panel negro con texto blanco
-    segments: Segment[]
+    color: string
+    description: string
 }
 
 const PROJECTS: ProjectItem[] = [
     {
         id: "victoria-highlanders",
-        title: "Victoria Highlanders",
-        category: "Club Deportivo",
+        title: "Highlanders",
+        category: "SPORTS PLATFORM",
         year: "2024",
         logo: "/projects/victoria-logo.png",
         logoBg: "#0d0d0d",
-        logoSize: "w-44",
-        segments: [
-            { text: "Construir" },
-            { text: " una identidad digital completa para club deportivo escocés," },
-            { text: " con resultados en tiempo real y comunidad de fans", bold: true },
-            { text: " integrada." },
-        ],
+        logoSize: "w-32",
+        color: "#ff5500",
+        description: "Identidad digital completa para club deportivo escocés.",
     },
     {
         id: "sweet-franny",
         title: "Sweet Franny",
-        category: "E-commerce",
+        category: "E-COMMERCE",
         year: "2024",
         logo: "/projects/sweetfranny-logo.webp",
         logoBg: "#fdf8f5",
-        logoSize: "w-52",
-        overlayDark: true,
-        segments: [
-            { text: "Diseñar" },
-            { text: " una tienda online con catálogo interactivo y" },
-            { text: " experiencia de compra optimizada para conversión", bold: true },
-            { text: " en pastelería artesanal." },
-        ],
+        logoSize: "w-40",
+        color: "#ff5500",
+        description: "Experiencia de compra optimizada para pastelería artesanal.",
     },
     {
         id: "jabg-portfolio",
         title: "JABG Portfolio",
-        category: "Portfolio",
+        category: "PORTFOLIO",
         year: "2023",
         logo: "/projects/jabg-logo.svg",
         logoBg: "#111111",
-        logoSize: "w-32",
-        segments: [
-            { text: "Crear" },
-            { text: " un portfolio personal con galería de proyectos y" },
-            { text: " animaciones de alto impacto", bold: true },
-            { text: " para fotógrafo y diseñador de autor." },
-        ],
+        color: "#ff5500",
+        logoSize: "w-24",
+        description: "Portfolio personal con animaciones cinematográficas de alto impacto.",
+    },
+    {
+        id: "velion-internal",
+        title: "Velion V1",
+        category: "AGENCY TOOLKIT",
+        year: "2026",
+        logo: "/assets/logos/Velion-03.svg",
+        logoBg: "#050505",
+        color: "#ff5500",
+        logoSize: "w-28",
+        description: "Nuestro propio ecosistema de diseño y desarrollo de alto rendimiento.",
     },
 ]
 
-/* ─────────────────────────── Card ─────────────────────────── */
+const STEP = 600 // Distancia entre cartas en el abanico
 
-const OVERLAY_TRANSITION: Transition = {
-    duration: 1.05,
-    ease: [0.4, 0, 0.2, 1], // lento al inicio, suave al final — sensación orgánica
-}
+/* ─────────────────────────── Components ─────────────────────────── */
 
-const LABEL_TRANSITION: Transition = {
-    duration: 0.5,
-    ease: [0.16, 1, 0.3, 1],
-    delay: 0.45,
-}
-
-const TEXT_TRANSITION: Transition = {
-    duration: 0.55,
-    ease: [0.16, 1, 0.3, 1],
-    delay: 0.55,
-}
-
-const ProjectCard = memo(function ProjectCard({ project }: { project: ProjectItem }) {
-    const [hovered, setHovered] = useState(false)
+function DeviceMockups({ project, active }: { project: ProjectItem; active: boolean }) {
+    const desktopImg = project.id === "victoria-highlanders" ? "/projects/victoria-desktop.webp" : 
+                       project.id === "sweet-franny" ? "/projects/sweetfranny-desktop.webp" :
+                       project.id === "jabg-portfolio" ? "/projects/jabg-desktop.webp" : "/projects/placeholder-desktop.webp";
+    
+    const mobileImg = project.id === "victoria-highlanders" ? "/projects/victoria-mobile.webp" : 
+                      project.id === "sweet-franny" ? "/projects/sweetfranny-mobile.webp" :
+                      project.id === "jabg-portfolio" ? "/projects/jabg-mobile.webp" : "/projects/placeholder-mobile.webp";
 
     return (
-        <div className="flex flex-col gap-3 h-full">
-            {/* Card — crece para llenar el espacio disponible */}
-            <div
-                className="relative overflow-hidden rounded-2xl cursor-pointer w-full flex-1 min-h-0"
-                onMouseEnter={() => setHovered(true)}
-                onMouseLeave={() => setHovered(false)}
-            >
-                {/* Image face */}
-                {/* Fondo de marca + logo centrado */}
-                <div
-                    className="absolute inset-0 flex items-center justify-center"
-                    style={{ backgroundColor: project.logoBg }}
-                >
+        <div className="relative w-full h-full flex items-center justify-center p-4">
+            <div className="relative w-[85%] aspect-[16/10] z-10 group/mac transform-gpu">
+                <div className="relative w-full h-full bg-[#0a0a0a] rounded-xl border-[8px] border-[#1a1a1a] shadow-[0_30px_80px_-15px_rgba(0,0,0,0.8)] overflow-hidden ring-1 ring-white/5">
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-4 bg-[#1a1a1a] rounded-b-xl z-20 hidden md:block" />
                     <Image
-                        src={project.logo}
-                        alt={project.title}
-                        width={280}
-                        height={280}
-                        className={`${project.logoSize} h-auto object-contain`}
-                        style={{
-                            transform: hovered ? "scale(1.04)" : "scale(1)",
-                            transition: "transform 1.1s cubic-bezier(0.16, 1, 0.3, 1)",
-                        }}
+                        src={desktopImg}
+                        alt={`${project.title} Desktop`}
+                        fill
+                        className="object-cover object-top opacity-90 group-hover/mac:scale-[1.03] transition-transform duration-1000 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-tr from-black/20 via-transparent to-white/[0.02]" />
+                </div>
+                <div className="relative w-[106%] h-3 bg-gradient-to-b from-[#222] to-[#111] -left-[3%] rounded-b-2xl border-t border-white/10 shadow-2xl" />
+            </div>
+
+            <div className="absolute -right-4 -bottom-6 md:right-0 md:-bottom-4 w-[26%] aspect-[9/19] z-20 group/iphone transform-gpu">
+                <div className="relative w-full h-full bg-[#050505] rounded-[2.2rem] border-[5px] border-[#1f1f1f] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)] overflow-hidden ring-1 ring-white/20">
+                    <div className="absolute top-3 left-1/2 -translate-x-1/2 w-12 h-3.5 bg-black rounded-full z-20 ring-1 ring-white/5" /> 
+                    <Image
+                        src={mobileImg}
+                        alt={`${project.title} Mobile`}
+                        fill
+                        className="object-cover object-top opacity-95 group-hover/iphone:scale-[1.06] transition-transform duration-700 ease-out"
                     />
                 </div>
-
-                {/* Panel — reveal circular desde la base */}
-                <motion.div
-                    className="absolute inset-0 flex flex-col justify-between p-8"
-                    style={{ backgroundColor: project.overlayDark ? "#0f0f0f" : "#f4f2ee" }}
-                    initial={{ y: "100%", borderRadius: "50% 50% 0% 0% / 12% 12% 0% 0%" }}
-                    animate={{
-                        y: hovered ? "0%" : "100%",
-                        borderRadius: hovered
-                            ? "0% 0% 0% 0% / 0% 0% 0% 0%"
-                            : "50% 50% 0% 0% / 12% 12% 0% 0%",
-                    }}
-                    transition={OVERLAY_TRANSITION}
-                >
-                    <motion.div
-                        className="flex-1 flex items-center justify-center"
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: hovered ? 1 : 0, y: hovered ? 0 : 8 }}
-                        transition={LABEL_TRANSITION}
-                    >
-                        <span
-                            className="text-[0.7rem] font-medium tracking-[0.25em] uppercase text-center"
-                            style={{
-                                fontFamily: "var(--font-neue-haas)",
-                                color: project.overlayDark ? "#666360" : "#9c9690",
-                            }}
-                        >
-                            {project.title}
-                        </span>
-                    </motion.div>
-
-                    <motion.div
-                        className="pb-2"
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: hovered ? 1 : 0, y: hovered ? 0 : 16 }}
-                        transition={TEXT_TRANSITION}
-                    >
-                        <p
-                            className="text-[1.1rem] leading-[1.65]"
-                            style={{
-                                fontFamily: "var(--font-neue-haas)",
-                                color: project.overlayDark ? "#c8c4be" : "#2c2a27",
-                            }}
-                        >
-                            {project.segments.map((seg, i) =>
-                                seg.bold
-                                    ? <strong key={i} style={{ color: project.overlayDark ? "#f5f3ef" : "#0c0a09", fontWeight: 600 }}>{seg.text}</strong>
-                                    : <span key={i}>{seg.text}</span>
-                            )}
-                        </p>
-                    </motion.div>
-                </motion.div>
+                <div className="absolute -left-[6px] top-24 w-[2px] h-10 bg-[#1a1a1a] rounded-r-sm" />
+                <div className="absolute -left-[6px] top-36 w-[2px] h-14 bg-[#1a1a1a] rounded-r-sm" />
+                <div className="absolute -right-[6px] top-32 w-[2px] h-16 bg-[#1a1a1a] rounded-l-sm" />
             </div>
-
-            {/* Metadata row */}
-            <div className="flex items-center gap-3 px-1">
-                <span
-                    className="text-[11px] text-white/40 tracking-[0.15em] uppercase whitespace-nowrap"
-                    style={{ fontFamily: "var(--font-neue-haas)" }}
-                >
-                    {project.category}
-                </span>
-                <div className="flex-1 h-px bg-white/10" />
-                <span
-                    className="text-[11px] text-white/40 tabular-nums whitespace-nowrap"
-                    style={{ fontFamily: "var(--font-neue-haas)" }}
-                >
-                    {project.year}
-                </span>
-            </div>
+            <div className="absolute -bottom-12 w-[90%] h-16 bg-black/60 blur-[80px] rounded-full pointer-events-none" />
         </div>
     )
-})
+}
+
+function ProjectCard({ 
+    project, 
+    index,
+    scrollX 
+}: { 
+    project: ProjectItem; 
+    index: number;
+    scrollX: any;
+}) {
+    const total = PROJECTS.length
+
+    // Lógica de posición circular para el abanico
+    const position = useTransform(scrollX, (x: number) => {
+        const offset = x / STEP
+        const p = (index + offset) % total
+        return ((p + total + total / 2) % total) - total / 2
+    })
+
+    // Transformaciones del abanico (Arco - Mayor separación)
+    const xPos = useTransform(position, (p) => p * 850) 
+    const rotate = useTransform(position, (p) => p * 15)
+    const yPos = useTransform(position, (p) => Math.pow(Math.abs(p), 1.8) * 100)
+    const scale = useTransform(position, (p) => 1 - Math.abs(p) * 0.18)
+    const opacity = useTransform(position, (p) => 1 - Math.abs(p) * 0.85)
+    const zIndex = useTransform(position, (p) => Math.round(100 - Math.abs(p) * 20))
+
+    const isCentral = useTransform(position, (p) => Math.abs(p) < 0.5)
+    const [active, setActive] = useState(false)
+    
+    useEffect(() => {
+        setActive(isCentral.get())
+        return isCentral.on("change", (v) => setActive(v))
+    }, [isCentral])
+
+    return (
+        <motion.div
+            style={{ 
+                x: xPos, y: yPos, rotate, scale, opacity, zIndex, 
+                transformStyle: "preserve-3d",
+                position: "absolute"
+            }}
+            className={cn(
+                "w-[300px] sm:w-[500px] lg:w-[720px] aspect-[1.8/1] flex flex-col items-center justify-center",
+                active ? "z-50" : "pointer-events-none"
+            )}
+        >
+            <div className="w-full flex-1">
+                <DeviceMockups project={project} active={active} />
+            </div>
+
+            <motion.div 
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: active ? 1 : 0, y: active ? 0 : 15 }}
+                transition={{ duration: 0.5 }}
+                className="mt-6 flex flex-col items-center text-center gap-3"
+            >
+                <div className="flex items-center gap-2">
+                    <span className="text-[9px] font-mono text-[#ff5500] uppercase tracking-[0.4em]">{project.category}</span>
+                    <div className="w-1 h-1 rounded-full bg-white/10" />
+                    <span className="text-[9px] font-mono text-white/30 uppercase tracking-[0.4em]">{project.year}</span>
+                </div>
+                <h3 className="text-3xl lg:text-5xl font-title tracking-tighter text-white leading-none uppercase">
+                    {project.title}
+                </h3>
+                <div className="mt-2 flex items-center gap-3 px-6 py-2 rounded-full border border-white/10 bg-white/5 text-white">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-medium">Study Case</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                </div>
+            </motion.div>
+        </motion.div>
+    )
+}
 
 /* ─────────────────────────── Section ─────────────────────────── */
 
 export function ProjectStack() {
     const t = useTranslations("Projects")
+    const scrollX = useMotionValue(0)
+    const [activeIndex, setActiveIndex] = useState(0)
+    const snapAnim = useRef<any>(null)
+
+    function handleDragStart() {
+        if (snapAnim.current) snapAnim.current.stop()
+    }
+
+    function handleDragEnd(e: any, info: PanInfo) {
+        const velocity = info.velocity.x
+        const currentX = scrollX.get()
+        
+        // Inercia fluida: calculamos dónde aterrizará la carta según la fuerza del lanzamiento
+        const glideTarget = currentX + velocity * 0.4
+        const closestIndex = Math.round(-glideTarget / STEP)
+        
+        setActiveIndex(closestIndex)
+        snapAnim.current = animate(scrollX, -closestIndex * STEP, {
+            type: "spring",
+            stiffness: 80, 
+            damping: 25,
+            mass: 1,
+            velocity: velocity
+        })
+    }
 
     return (
-        <section id="projects-section" className="relative flex flex-col" style={{ minHeight: "100svh" }}>
+        <section id="projects-section" className="relative w-full flex flex-col pt-24 pb-64 bg-transparent overflow-visible">
             {/* Header */}
-            <div className="max-w-[1600px] mx-auto w-full px-5 sm:px-8 lg:px-20 pt-16 sm:pt-20 pb-6 lg:pt-24 lg:pb-8">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <div className="flex items-center gap-3 mb-3">
-                        <div className="w-5 h-[1px] bg-[#ff5500]" />
-                        <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
-                            {t("eyebrow")}
-                        </span>
-                    </div>
-                    <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
-                        {t("title")}{" "}
-                        <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
-                            {t("titleAccent")}
-                        </span>
-                    </h2>
-                </motion.div>
-            </div>
-
-            {/* Desktop: 3-column gallery */}
-            <div className="hidden lg:flex flex-1 gap-2 px-5 lg:px-8 2xl:gap-3 2xl:px-12 min-h-[600px] 2xl:min-h-[750px]" style={{ maxHeight: "calc(100svh - 140px)" }}>
-                {PROJECTS.map((project, i) => (
-                    <motion.div
-                        key={project.id}
-                        className="flex-1 flex flex-col min-h-0"
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                        <ProjectCard project={project} />
-                    </motion.div>
-                ))}
-            </div>
-
-            {/* Mobile: horizontal scroll */}
-            <div className="lg:hidden flex gap-3 px-5 overflow-x-auto snap-x snap-mandatory scrollbar-none" style={{ height: "calc(100svh - 240px)" }}>
-                {PROJECTS.map((project, i) => (
-                    <motion.div
-                        key={project.id}
-                        className="flex-none w-[82vw] snap-start flex flex-col"
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: i * 0.1 }}
-                    >
-                        <ProjectCard project={project} />
-                    </motion.div>
-                ))}
-            </div>
-
-            {/* Botón Ver más */}
-            <motion.div
-                className="flex justify-center py-8 lg:py-10"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-            >
-                <a
-                    href="#"
-                    className="group inline-flex items-center gap-3 border border-white/20 hover:border-white/50 text-white/70 hover:text-white rounded-full px-7 py-3 text-[13px] tracking-[0.12em] uppercase transition-all duration-300"
-                    style={{ fontFamily: "var(--font-neue-haas)" }}
-                >
-                    {t("seeAllProjects")}
-                    <span className="w-4 h-4 rounded-full bg-[#ff5500] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                            <path d="M1.5 6.5L6.5 1.5M6.5 1.5H2.5M6.5 1.5V5.5" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
+            <div className="max-w-7xl mx-auto w-full px-6 md:px-12 lg:px-20 mb-24 relative z-50">
+                <div className="flex items-center gap-3 mb-5">
+                    <div className="w-5 h-[1px] bg-[#ff5500]" />
+                    <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+                        {t("eyebrow")}
                     </span>
-                </a>
-            </motion.div>
+                </div>
+                <h2 className="font-title font-medium text-[clamp(2.5rem,5vw,5rem)] leading-[0.9] tracking-[-0.04em] text-white">
+                    {t("title")}{" "}
+                    <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                        {t("titleAccent")}
+                    </span>
+                </h2>
+            </div>
+
+            {/* Arcos y Cartas */}
+            <div className="relative flex-1 flex items-center justify-center perspective-[2000px] min-h-[750px] z-10">
+                {/* Arco Visual Decorativo */}
+                <svg className="absolute w-full h-full overflow-visible pointer-events-none opacity-[0.03]" viewBox="-500 -100 1000 300">
+                    <path d="M -1500 450 Q 0 -250 1500 450" fill="none" stroke="white" strokeWidth="1" strokeDasharray="12 24" />
+                </svg>
+
+                {/* Contenedor Estático de Cartas */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    {PROJECTS.map((project, i) => (
+                        <ProjectCard 
+                            key={project.id} 
+                            project={project} 
+                            index={i} 
+                            scrollX={scrollX} 
+                        />
+                    ))}
+                </div>
+
+                {/* Capa de Arrastre Invisible (Tratamiento de gestos infinito) */}
+                <motion.div
+                    onPanStart={handleDragStart}
+                    onPan={(e, info) => {
+                        // Actualización directa y acumulativa para evitar límites
+                        scrollX.set(scrollX.get() + info.delta.x)
+                    }}
+                    onPanEnd={handleDragEnd}
+                    className="absolute inset-0 z-[100] cursor-grab active:cursor-grabbing touch-none"
+                />
+            </div>
+
+            {/* Puntos de Navegación */}
+            <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex items-center gap-4 z-50">
+                {PROJECTS.map((_, i) => {
+                    const dotIndex = (activeIndex % PROJECTS.length + PROJECTS.length) % PROJECTS.length
+                    return (
+                        <motion.div 
+                            key={i} 
+                            animate={{ 
+                                width: i === dotIndex ? 32 : 6,
+                                backgroundColor: i === dotIndex ? "#ff5500" : "rgba(255,255,255,0.1)"
+                            }}
+                            className="h-1 rounded-full transition-colors duration-500" 
+                        />
+                    )
+                })}
+            </div>
         </section>
     )
 }

@@ -233,27 +233,57 @@ interface DemoCardProps {
 
 function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
     const title = (demo.title as Record<string, string>)[locale] || (demo.title as Record<string, string>).es || ''
+    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+    
     const Wrapper = demo.preview_url ? "a" : "div"
     const wrapperProps = demo.preview_url ? { href: demo.preview_url, target: "_blank", rel: "noopener noreferrer" } : {}
 
     const imgSrc = demo.thumbnail_url || `https://picsum.photos/seed/${demo.slug}/800/500`
 
+    function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+        const rect = e.currentTarget.getBoundingClientRect()
+        setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+    }
+
     return (
         <Wrapper
             {...wrapperProps}
             ref={cardRef as React.Ref<HTMLDivElement & HTMLAnchorElement>}
-            className="flex-shrink-0 w-[calc(100vw-3rem)] sm:w-[560px] lg:w-[700px] rounded-2xl overflow-hidden shadow-2xl shadow-black/40 group"
+            onMouseMove={handleMouseMove}
+            className="flex-shrink-0 w-[calc(100vw-3rem)] sm:w-[560px] lg:w-[720px] aspect-[16/10] rounded-[2.5rem] overflow-hidden group relative bg-[#0a0a0a] border border-white/[0.06] shadow-2xl transition-all duration-700 hover:border-white/[0.12] hover:shadow-[#ff5500]/5"
         >
-            <div className="relative w-full aspect-[16/10]">
-                <Image
-                    src={imgSrc}
-                    alt={title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 560px, 700px"
-                    loading={index < 2 ? "eager" : "lazy"}
-                />
+            {/* Project Image - Pure Foreground */}
+            <Image
+                src={imgSrc}
+                alt={title}
+                fill
+                className="object-cover object-top transition-transform duration-1000 group-hover:scale-[1.04]"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 560px, 720px"
+                loading={index < 2 ? "eager" : "lazy"}
+            />
+
+            {/* Spotlight effect */}
+            <div 
+                className="absolute inset-0 z-10 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                style={{
+                    background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255,85,0,0.08), transparent 50%)`
+                }}
+            />
+            
+            {/* Information Overlay */}
+            <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8 md:p-12">
+                <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-700 ease-out">
+                    <span className="text-[10px] font-mono tracking-[0.4em] uppercase text-[#ff5500] mb-2 block">
+                        {demo.industry}
+                    </span>
+                    <h3 className="text-2xl md:text-4xl font-title text-white leading-tight uppercase tracking-tighter">
+                        {title}
+                    </h3>
+                </div>
             </div>
+
+            {/* Subtle Glare */}
+            <div className="absolute inset-0 z-30 bg-gradient-to-tr from-transparent via-white/[0.03] to-transparent pointer-events-none" />
         </Wrapper>
     )
 }

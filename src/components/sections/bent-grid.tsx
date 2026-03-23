@@ -33,14 +33,14 @@ function DevNodes() {
                 <motion.path
                     d="M 50 200 Q 150 250 250 150 T 350 100"
                     fill="none"
-                    stroke="rgba(255, 85, 0, 0.4)" strokeWidth="2"
+                    stroke="rgba(37, 99, 235, 0.4)" strokeWidth="2"
                     animate={{ pathLength: [0, 1, 0], pathOffset: [0, 0, 1] }}
                     transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                 />
 
                 {/* Nodes */}
                 <motion.circle cx="100" cy="150" r="10" fill="#00e5ff" animate={{ scale: [1, 1.5, 1], filter: ["blur(0px)", "blur(4px)", "blur(0px)"] }} transition={{ duration: 3, repeat: Infinity }} />
-                <motion.circle cx="300" cy="100" r="15" fill="#ff5500" animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 4, repeat: Infinity, delay: 1 }} />
+                <motion.circle cx="300" cy="100" r="15" fill="#2563eb" animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 4, repeat: Infinity, delay: 1 }} />
                 <motion.circle cx="250" cy="150" r="8" fill="#fff" animate={{ y: [-10, 10, -10] }} transition={{ duration: 5, repeat: Infinity }} />
                 <motion.circle cx="50" cy="200" r="12" fill="#28c840" animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 2, repeat: Infinity }} />
                 <motion.circle cx="350" cy="200" r="9" fill="#ffbd2e" animate={{ x: [-5, 5, -5] }} transition={{ duration: 3.5, repeat: Infinity }} />
@@ -63,7 +63,7 @@ function DevNodes() {
 function IsometricUI() {
     return (
         <div className="w-full h-full relative overflow-hidden flex items-center justify-center group/ui bg-[#04060b]" style={{ perspective: 1000 }}>
-            <div className="absolute inset-0 bg-gradient-to-tr from-[#ffaa00]/5 to-transparent opacity-0 group-hover/ui:opacity-100 transition-opacity duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-[#2563eb]/5 to-transparent opacity-0 group-hover/ui:opacity-100 transition-opacity duration-700" />
 
             <motion.div
                 className="relative w-[150px] lg:w-48 h-[200px] lg:h-64 scale-75 lg:scale-[0.85]"
@@ -86,7 +86,7 @@ function IsometricUI() {
                 >
                     <div className="w-full h-6 lg:h-8 bg-white/10 rounded-lg" />
                     <div className="flex gap-2 w-full h-[3rem] lg:h-16">
-                        <div className="flex-1 bg-gradient-to-br from-[#ff5500]/40 to-transparent rounded-lg" />
+                        <div className="flex-1 bg-gradient-to-br from-[#2563eb]/40 to-transparent rounded-lg" />
                         <div className="flex-1 bg-white/5 rounded-lg" />
                     </div>
                     <div className="w-full flex-1 bg-white/5 rounded-lg" />
@@ -99,7 +99,7 @@ function IsometricUI() {
                     transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
                 >
                     <div className="absolute top-8 -right-8 w-16 h-16 bg-[#00e5ff]/20 rounded-full blur-xl" />
-                    <div className="absolute bottom-12 -left-8 w-20 h-20 bg-[#ff5500]/20 rounded-full blur-xl" />
+                    <div className="absolute bottom-12 -left-8 w-20 h-20 bg-[#2563eb]/20 rounded-full blur-xl" />
                     <div className="absolute top-10 right-0 w-10 h-10 lg:w-12 lg:h-12 bg-white/10 backdrop-blur-md rounded-lg border border-white/20 shadow-xl" />
                 </motion.div>
             </motion.div>
@@ -187,7 +187,7 @@ function OrganicBlobs() {
                 {/* Floating Blobs */}
                 <motion.div
                     className="absolute top-[20%] left-[20%] w-24 h-24 lg:w-32 lg:h-32 rounded-full origin-center"
-                    style={{ background: "linear-gradient(135deg, #ff5500, #ffaa00)" }}
+                    style={{ background: "linear-gradient(135deg, #2563eb, #ffffff)" }}
                     animate={{
                         scale: [1, 1.4, 1],
                         x: [0, 60, 0],
@@ -253,7 +253,7 @@ function PremiumBento({ title, subtitle, icon: Icon, delay, className = "", chil
         >
             <div
                 className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none mix-blend-screen"
-                style={{ background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255,85,0,0.08), transparent 40%)` }}
+                style={{ background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(37,99,235,0.08), transparent 40%)` }}
             />
 
             <NoiseFilter />
@@ -264,14 +264,14 @@ function PremiumBento({ title, subtitle, icon: Icon, delay, className = "", chil
                     <Icon className="w-6 h-6 text-white/90" />
                 </div>
 
-                <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/[0.02] group-hover:bg-[#ff5500] shrink-0 transition-colors duration-500 overflow-hidden relative">
+                <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center bg-white/[0.02] group-hover:bg-[#2563eb] shrink-0 transition-colors duration-500 overflow-hidden relative">
                     <ArrowRight className="w-5 h-5 text-white/50 group-hover:text-white transition-all transform group-hover:-rotate-45" />
                 </div>
             </div>
 
             {/* Headings */}
             <div className="relative z-10 shrink-0 mb-8 max-w-[85%]">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-title text-white tracking-tight leading-[1.1] mb-4 group-hover:text-[#ff5500] transition-colors duration-500">
+                <h3 className="text-2xl md:text-3xl lg:text-4xl font-title text-white tracking-tight leading-[1.1] mb-4 group-hover:text-[#2563eb] transition-colors duration-500">
                     {title}
                 </h3>
                 <p className="text-sm md:text-base lg:text-lg text-white/40 font-light leading-relaxed">
@@ -285,7 +285,7 @@ function PremiumBento({ title, subtitle, icon: Icon, delay, className = "", chil
             </div>
 
             {/* Hover Bottom Ray Effect */}
-            <div className="absolute bottom-0 left-[10%] w-[80%] h-[1px] bg-gradient-to-r from-transparent via-[#ff5500]/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-1000 origin-center" />
+            <div className="absolute bottom-0 left-[10%] w-[80%] h-[1px] bg-gradient-to-r from-transparent via-[#2563eb]/50 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-1000 origin-center" />
         </motion.div>
     )
 }
@@ -309,7 +309,7 @@ export function Showcase() {
                         transition={{ duration: 0.8, ease: "easeOut" }}
                         className="inline-flex items-center gap-3 px-5 py-2 border border-white/10 bg-white/[0.03] backdrop-blur-md rounded-full shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] mb-8"
                     >
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#ff5500] animate-pulse shadow-[0_0_10px_#ff5500]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#2563eb] animate-pulse shadow-[0_0_10px_#2563eb]" />
                         <span className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-white">{t("eyebrow")}</span>
                     </motion.div>
 
@@ -321,7 +321,7 @@ export function Showcase() {
                         className="text-[clamp(3.5rem,8vw,7rem)] font-title tracking-tighter leading-[0.9] mb-8 drop-shadow-2xl"
                     >
                         {t("heading")} <br />
-                        <span className="italic font-serif font-light text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#ffaa00] to-white pb-2 block">{t("headingAccent")}</span>
+                        <span className="italic font-serif font-light text-transparent bg-clip-text bg-gradient-to-r from-[#2563eb] via-[#60a5fa] to-white pb-2 block">{t("headingAccent")}</span>
                     </motion.h2>
 
                     <motion.p

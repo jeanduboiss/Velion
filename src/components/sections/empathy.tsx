@@ -100,7 +100,7 @@ function PremiumCard({ demo, index }: { demo: typeof DEMOS[0], index: number }) 
                         <h3 className="text-4xl lg:text-5xl font-title tracking-tight text-white leading-[1.1] drop-shadow-lg">
                             {demo.title}
                         </h3>
-                        <p className="text-base lg:text-lg text-zinc-400 font-medium leading-relaxed">
+                        <p className="text-base lg:text-lg text-white/60 font-medium leading-relaxed">
                             {demo.description}
                         </p>
                     </div>
@@ -148,6 +148,7 @@ function PremiumCard({ demo, index }: { demo: typeof DEMOS[0], index: number }) 
         </div>
     );
 }
+
 
 export function Empathy() {
     const sectionRef = useRef<HTMLElement>(null)
@@ -234,7 +235,7 @@ export function Empathy() {
                 {/* Luces Ambientales Premium y Particulas */}
                 <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
                     <div className="absolute top-[10%] left-[20%] w-[60vw] h-[60vw] bg-[#ff5500]/[0.05] blur-[150px] rounded-full mix-blend-screen transform-gpu" />
-                    <div className="absolute bottom-[20%] right-[10%] w-[50vw] h-[50vw] bg-[#ffaa00]/[0.03] blur-[150px] rounded-full mix-blend-screen transform-gpu" />
+                    <div className="absolute bottom-[20%] right-[10%] w-[50vw] h-[50vw] bg-[#ff7a2e]/[0.03] blur-[150px] rounded-full mix-blend-screen transform-gpu" />
                     <div className="absolute inset-0 opacity-[0.04] mix-blend-overlay" style={NOISE_STYLE} />
                 </div>
 
@@ -250,7 +251,7 @@ export function Empathy() {
 
                     <h2 className="text-[clamp(3.5rem,8vw,10rem)] font-title tracking-tighter leading-[0.85] text-white text-center drop-shadow-2xl">
                         El ADN de nuestra <br />
-                        <span className="relative inline-block italic font-serif font-light text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#ffaa00] to-[#ff5500] bg-[length:200%_auto] animate-gradient">
+                        <span className="relative inline-block italic font-serif font-light text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-[length:200%_auto] animate-gradient">
                             confianza.
                             <svg className="absolute w-full h-[0.3em] -bottom-[0.1em] left-0 opacity-80" viewBox="0 0 100 10" preserveAspectRatio="none">
                                 <path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="100" strokeDashoffset="0">
@@ -280,7 +281,7 @@ export function Empathy() {
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#ff5500]/5 to-transparent blur-3xl rounded-full pointer-events-none" />
 
                         <h3 className="text-4xl lg:text-5xl font-serif text-white text-center italic leading-tight drop-shadow-2xl z-10">
-                            Descubrimos <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] to-[#ffaa00]">horizontes.</span>
+                            Descubrimos <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] to-[#ffaa33]">horizontes.</span>
                         </h3>
 
                         <Link href="/es/proyectos" className="z-10 group">
@@ -288,7 +289,7 @@ export function Empathy() {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 layout={false}
-                                className="relative h-16 px-10 rounded-full bg-white text-black overflow-hidden flex items-center gap-6 shadow-[0_0_40px_rgba(255,255,255,0.2)] hover:shadow-[0_0_60px_rgba(255,85,0,0.4)] transition-shadow duration-500"
+                                className="relative h-16 px-10 rounded-full bg-white text-black overflow-hidden flex items-center gap-6 shadow-[0_0_40px_rgba(0,0,0,0.2)] hover:shadow-[0_0_60px_rgba(255,85,0,0.4)] transition-shadow duration-500"
                             >
                                 <div className="relative z-10 flex flex-col items-end overflow-hidden h-[40px] justify-center text-left">
                                     <motion.div className="flex flex-col items-start transition-transform duration-500 ease-[0.16,1,0.3,1] group-hover:-translate-y-full">
