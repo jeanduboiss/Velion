@@ -240,7 +240,7 @@ function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
 
     const imgSrc = demo.thumbnail_url || `https://picsum.photos/seed/${demo.slug}/800/500`
 
-    function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
         const rect = e.currentTarget.getBoundingClientRect()
         setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top })
     }
