@@ -14,8 +14,6 @@ import {
   BarChart3,
   Package,
   FolderKanban,
-  UserCircle,
-  SlidersHorizontal,
   Home,
   ScrollText,
   TicketCheck,
@@ -24,6 +22,7 @@ import {
   Activity,
   Receipt,
   Mail,
+  ChevronRight,
 } from "lucide-react"
 import type { ProfileWithRole } from "@/lib/auth/types"
 import {
@@ -37,7 +36,14 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import { NavUser } from "./nav-user"
+
+/* ─── Types ─── */
 
 interface NavItem {
   titleKey: string
@@ -48,6 +54,13 @@ interface NavItem {
 interface DashboardSidebarProps {
   profile: ProfileWithRole
 }
+
+/* ─── Shared item class ─── */
+
+const ITEM_CLASS =
+  "h-auto py-2 px-3 text-[13px] gap-2.5 text-white/60 hover:text-white hover:bg-white/[0.04] data-[active=true]:text-white [&>svg]:size-4"
+
+/* ─── Component ─── */
 
 export function DashboardSidebar({ profile }: DashboardSidebarProps) {
   const t = useTranslations("dashboard.sidebar")
@@ -62,6 +75,8 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
     }
     return pathname === href || pathname.startsWith(`${href}/`)
   }
+
+  const adminIsActive = pathname.includes("/admin/")
 
   const principalItems: NavItem[] = [
     { titleKey: "overview", icon: LayoutDashboard, href: basePath },
@@ -92,35 +107,48 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
     { titleKey: "auditLog", icon: ScrollText, href: `${basePath}/admin/audit` },
   ]
 
-  const accountItems: NavItem[] = [
-    { titleKey: "settings", icon: SlidersHorizontal, href: `${basePath}/settings` },
-  ]
-
   const showClientSection = profile.is_client || profile.role === "admin"
   const showAdminSection = profile.role === "admin"
+
+  const renderItems = (items: NavItem[]) =>
+    items.map((item) => (
+      <SidebarMenuItem key={item.titleKey}>
+        <SidebarMenuButton
+          asChild
+          isActive={isActive(item.href)}
+          tooltip={t(item.titleKey as Parameters<typeof t>[0])}
+          className={ITEM_CLASS}
+        >
+          <Link href={item.href}>
+            <item.icon />
+            <span>{t(item.titleKey as Parameters<typeof t>[0])}</span>
+          </Link>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    ))
 
   return (
     <Sidebar collapsible="icon" className="border-r-0">
       {/* Logo */}
-      <SidebarHeader className="px-4 pt-6 pb-4">
+      <SidebarHeader className="px-4 pt-4 pb-3">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild className="h-auto py-2">
               <Link href={`/${locale}`}>
-                <div className="flex aspect-square size-9 items-center justify-center">
+                <div className="flex aspect-square size-8 items-center justify-center">
                   <Image
                     src="/assets/logos/Velion-03.svg"
                     alt="Velion"
-                    width={36}
-                    height={36}
-                    className="size-9"
+                    width={32}
+                    height={32}
+                    className="size-8"
                   />
                 </div>
                 <div className="grid flex-1 text-left leading-tight">
-                  <span className="truncate font-title text-base font-bold tracking-tight text-white">
+                  <span className="truncate font-title text-sm font-bold tracking-tight text-white">
                     Velion
                   </span>
-                  <span className="truncate text-xs text-white/30">
+                  <span className="truncate text-[10px] text-white/30">
                     Studio
                   </span>
                 </div>
@@ -130,110 +158,49 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
         </SidebarMenu>
       </SidebarHeader>
 
-      <SidebarContent className="scrollbar-none px-2">
+      <SidebarContent className="overflow-y-auto scrollbar-none px-2">
         {/* Principal */}
-        <SidebarGroup className="py-4">
-          <SidebarGroupLabel className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/25">
+        <SidebarGroup className="py-2">
+          <SidebarGroupLabel className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/30">
             {t("principal")}
           </SidebarGroupLabel>
-          <SidebarMenu className="gap-0.5">
-            {principalItems.map((item) => (
-              <SidebarMenuItem key={item.titleKey}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={isActive(item.href)}
-                  tooltip={t(item.titleKey as Parameters<typeof t>[0])}
-                  className="h-auto py-3.5 px-4 text-[15px] gap-3 text-white/60 hover:text-white hover:bg-white/[0.04] data-[active=true]:text-white [&>svg]:size-[22px]"
-                >
-                  <Link href={item.href}>
-                    <item.icon />
-                    <span>{t(item.titleKey as Parameters<typeof t>[0])}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
+          <SidebarMenu className="gap-px">
+            {renderItems(principalItems)}
           </SidebarMenu>
         </SidebarGroup>
 
         {/* Client */}
         {showClientSection && (
-          <SidebarGroup className="py-4 border-t border-white/[0.04]">
-            <SidebarGroupLabel className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/25">
+          <SidebarGroup className="py-2 border-t border-white/[0.06]">
+            <SidebarGroupLabel className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/30">
               {t("client")}
             </SidebarGroupLabel>
-            <SidebarMenu className="gap-0.5">
-              {clientItems.map((item) => (
-                <SidebarMenuItem key={item.titleKey}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={isActive(item.href)}
-                    tooltip={t(item.titleKey as Parameters<typeof t>[0])}
-                    className="h-auto py-3.5 px-4 text-[15px] gap-3 text-white/60 hover:text-white hover:bg-white/[0.04] data-[active=true]:text-white [&>svg]:size-[22px]"
-                  >
-                    <Link href={item.href}>
-                      <item.icon />
-                      <span>{t(item.titleKey as Parameters<typeof t>[0])}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+            <SidebarMenu className="gap-px">
+              {renderItems(clientItems)}
             </SidebarMenu>
           </SidebarGroup>
         )}
 
         {/* Admin */}
         {showAdminSection && (
-          <SidebarGroup className="py-4 border-t border-white/[0.04]">
-            <SidebarGroupLabel className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/25">
+          <SidebarGroup className="py-2 border-t border-white/[0.06]">
+            <SidebarGroupLabel className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/30">
               {t("admin")}
             </SidebarGroupLabel>
-            <SidebarMenu className="gap-0.5">
-              {adminItems.map((item) => (
-                <SidebarMenuItem key={item.titleKey}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={isActive(item.href)}
-                    tooltip={t(item.titleKey as Parameters<typeof t>[0])}
-                    className="h-auto py-3.5 px-4 text-[15px] gap-3 text-white/60 hover:text-white hover:bg-white/[0.04] data-[active=true]:text-white [&>svg]:size-[22px]"
-                  >
-                    <Link href={item.href}>
-                      <item.icon />
-                      <span>{t(item.titleKey as Parameters<typeof t>[0])}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+            <SidebarMenu className="gap-px">
+              {renderItems(adminItems)}
             </SidebarMenu>
           </SidebarGroup>
         )}
 
-        {/* Account */}
-        <SidebarGroup className="py-4 border-t border-white/[0.04]">
-          <SidebarGroupLabel className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/25">
-            {t("account")}
-          </SidebarGroupLabel>
-          <SidebarMenu className="gap-0.5">
-            {accountItems.map((item) => (
-              <SidebarMenuItem key={item.titleKey}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={isActive(item.href)}
-                  tooltip={t(item.titleKey as Parameters<typeof t>[0])}
-                  className="h-auto py-3.5 px-4 text-[15px] gap-3 text-white/60 hover:text-white hover:bg-white/[0.04] data-[active=true]:text-white [&>svg]:size-[22px]"
-                >
-                  <Link href={item.href}>
-                    <item.icon />
-                    <span>{t(item.titleKey as Parameters<typeof t>[0])}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-            {/* Back to site */}
+        {/* Back to site — standalone */}
+        <SidebarGroup className="py-2 border-t border-white/[0.06]">
+          <SidebarMenu className="gap-px">
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
                 tooltip={t("backToSite")}
-                className="h-auto py-3.5 px-4 text-[15px] gap-3 text-white/60 hover:text-white hover:bg-white/[0.04] [&>svg]:size-[22px]"
+                className={ITEM_CLASS}
               >
                 <Link href={`/${locale}`}>
                   <Home />
@@ -246,10 +213,9 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
       </SidebarContent>
 
       {/* User footer */}
-      <SidebarFooter className="border-t border-white/[0.06] px-3 py-4">
+      <SidebarFooter className="border-t border-white/[0.06] px-3 py-3">
         <NavUser profile={profile} />
       </SidebarFooter>
-
     </Sidebar>
   )
 }
