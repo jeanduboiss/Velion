@@ -3,6 +3,16 @@
 import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { ArrowUpRight } from "lucide-react"
+import { BubbleBackground } from "@/components/animate-ui/components/backgrounds/bubble"
+
+const VELION_BUBBLE_COLORS = {
+  first: "255,85,0",     // #ff5500
+  second: "20,20,20",    // negro
+  third: "30,30,30",     // negro
+  fourth: "194,33,15",   // #c2210f
+  fifth: "25,25,25",     // negro
+  sixth: "255,122,46",   // #ff7a2e
+} as const
 
 interface VelionCardProps {
   children: React.ReactNode
@@ -12,6 +22,8 @@ interface VelionCardProps {
   glass?: boolean
   /** Shift the background image position */
   bgPosition?: string
+  /** Offset the bubble background to show different regions per card (e.g. "top-left", "bottom-right") */
+  bubbleOffset?: "center" | "top-left" | "top-right" | "bottom-left" | "bottom-right"
 }
 
 /**
@@ -19,12 +31,21 @@ interface VelionCardProps {
  * Background image (Fondo.jpg) lives INSIDE the card,
  * with a frosted glass overlay on top.
  */
-export function VelionCard({ children, className, expandable, glass = false, bgPosition = "center" }: VelionCardProps) {
+const BUBBLE_TRANSLATE = {
+  "center": "",
+  "top-left": "translate-x-[-40%] translate-y-[-40%]",
+  "top-right": "translate-x-[40%] translate-y-[-40%]",
+  "bottom-left": "translate-x-[-40%] translate-y-[40%]",
+  "bottom-right": "translate-x-[40%] translate-y-[40%]",
+} as const
+
+export function VelionCard({ children, className, expandable, glass = false, bgPosition = "center", bubbleOffset = "center" }: VelionCardProps) {
   return (
     <div
       className={cn(
         "relative rounded-2xl overflow-hidden",
-        "border border-white/[0.08] hover:border-white/[0.14]",
+        "border border-white/[0.05] hover:border-white/[0.10]",
+        "shadow-[inset_0_0.5px_0_0_rgba(255,255,255,0.05),0_0_0_0.5px_rgba(255,255,255,0.03)]",
         "transition-all duration-500 ease-out",
         className
       )}
@@ -48,19 +69,21 @@ export function VelionCard({ children, className, expandable, glass = false, bgP
         </>
       ) : (
         <>
-          {/* Same image but heavily darkened — just enough to give blur something to work with */}
-          <div className="absolute inset-0">
-            <Image
-              src="/assets/images/Fondo.jpg"
-              alt=""
-              role="presentation"
-              fill
-              className="object-cover opacity-30"
-              style={{ objectPosition: bgPosition }}
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-          </div>
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-3xl" />
+          {/* Animated bubble background */}
+          <BubbleBackground
+            interactive={false}
+            colors={VELION_BUBBLE_COLORS}
+            className={cn("absolute inset-0 opacity-20", BUBBLE_TRANSLATE[bubbleOffset])}
+          />
+          {/* Glassmorphism surface */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundColor: "rgba(255,255,255,0.04)",
+              backdropFilter: "blur(24px)",
+              WebkitBackdropFilter: "blur(24px)",
+            }}
+          />
         </>
       )}
 

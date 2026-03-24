@@ -31,7 +31,7 @@ export function DashboardHeader() {
   const breadcrumbs = useBreadcrumbs()
 
   return (
-    <header className="flex h-16 shrink-0 items-center gap-2 border-b border-white/[0.06] px-4">
+    <header className="flex h-16 shrink-0 items-center gap-2 border-b border-white/[0.06] px-4 bg-[#171717]">
       <SidebarTrigger className="-ml-1 text-white/60 hover:text-white hover:bg-white/[0.06]" />
       <Separator orientation="vertical" className="mr-2 h-4 bg-white/[0.06]" />
 

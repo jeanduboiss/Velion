@@ -20,7 +20,7 @@
   --brand-accent: #ff5500;
 
   /* Sidebar tokens (HSL values without hsl() wrapper) */
-  --sidebar-background: 0 0% 0%;
+  --sidebar-background: 0 0% 9%;
   --sidebar-foreground: 0 0% 100%;
   --sidebar-primary: 7 87% 41%;
   --sidebar-primary-foreground: 0 0% 100%;
@@ -80,7 +80,7 @@ h1, h2, h3 {
 
 /* Dashboard ambient */
 .dashboard-ambient {
-  background: #0c0c0e;
+  background: #171717;
 }
 
 /* Sidebar active item — orange left accent */

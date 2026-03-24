@@ -18,7 +18,7 @@ export function DashboardShell({ profile, children }: DashboardShellProps) {
       <DashboardSidebar profile={profile} />
       <SidebarInset>
         <DashboardHeader />
-        <main className="flex-1 overflow-auto scrollbar-none p-6 md:p-8 lg:p-10 bg-[#0c0c0e]">
+        <main className="flex-1 overflow-auto scrollbar-none p-6 md:p-8 lg:p-10 bg-[#171717]">
           <PageTransition>{children}</PageTransition>
         </main>
       </SidebarInset>
