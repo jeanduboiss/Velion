@@ -17,10 +17,10 @@ interface TestimonialItem {
 
 /* ───────────────── Review Card ───────────────── */
 
-function ReviewCard({ item }: { item: TestimonialItem }) {
+function ReviewCard({ item, index }: { item: TestimonialItem; index: number }) {
     const initials = item.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()
-    const rating = item.rating ?? 5
-    
+    const serial = ((index * 7 + 3) % 9) + 1 // deterministic per card
+
     // Mouse tracking for the spotlight effect
     const mouseX = useMotionValue(0)
     const mouseY = useMotionValue(0)
@@ -55,7 +55,7 @@ function ReviewCard({ item }: { item: TestimonialItem }) {
                 <div className="flex justify-end items-start mb-10">
                     <div className="flex flex-col items-end">
                         <span className="text-[7px] font-mono text-white/20 uppercase tracking-[0.4em] mb-1">Log</span>
-                        <span className="text-[9px] font-mono text-white/40 tracking-wider">0{Math.floor(Math.random() * 9 + 1)}/V_SYS</span>
+                        <span className="text-[9px] font-mono text-white/40 tracking-wider">0{serial}/V_SYS</span>
                     </div>
                 </div>
 
@@ -125,13 +125,13 @@ export function Testimonials() {
             {/* Horizontal Marquee */}
             <div className="relative flex w-full flex-col items-center justify-center overflow-hidden gap-6 md:gap-8">
                 <Marquee pauseOnHover className="[--duration:40s] [--gap:1.5rem] md:[--gap:2rem]">
-                    {firstRow.map((item) => (
-                        <ReviewCard key={item.name} item={item} />
+                    {firstRow.map((item, i) => (
+                        <ReviewCard key={item.name} item={item} index={i} />
                     ))}
                 </Marquee>
                 <Marquee reverse pauseOnHover className="[--duration:45s] [--gap:1.5rem] md:[--gap:2rem]">
-                    {secondRow.map((item) => (
-                        <ReviewCard key={item.name} item={item} />
+                    {secondRow.map((item, i) => (
+                        <ReviewCard key={item.name} item={item} index={i + firstRow.length} />
                     ))}
                 </Marquee>
             </div>

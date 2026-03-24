@@ -16,9 +16,9 @@ export function DashboardShell({ profile, children }: DashboardShellProps) {
   return (
     <SidebarProvider className="font-poppins">
       <DashboardSidebar profile={profile} />
-      <SidebarInset className="dashboard-ambient">
+      <SidebarInset>
         <DashboardHeader />
-        <main className="flex-1 overflow-auto scrollbar-none p-4 md:p-6">
+        <main className="flex-1 overflow-auto scrollbar-none p-6 md:p-8 lg:p-10 bg-[#0c0c0e]">
           <PageTransition>{children}</PageTransition>
         </main>
       </SidebarInset>

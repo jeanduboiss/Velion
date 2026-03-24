@@ -11,13 +11,23 @@
   --font-neue-haas: "Neue Haas Grotesk Display Pro", "Inter", system-ui, sans-serif;
 
   /* Global Scale Factor */
-  font-size: 14px; 
+  font-size: 14px;
 
   /* Paleta Velion Original */
   --background: #000000;
   --foreground: #ffffff;
   --brand-primary: #c2210f;
   --brand-accent: #ff5500;
+
+  /* Sidebar tokens (HSL values without hsl() wrapper) */
+  --sidebar-background: 0 0% 0%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: 7 87% 41%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 0% 100% / 0.04;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 100% / 0.06;
+  --sidebar-ring: 7 87% 41%;
 }
 
 body {
@@ -58,3 +68,44 @@ h1, h2, h3 {
 
 .content-auto { content-visibility: auto; }
 ::selection { background: #ff5500; color: #ffffff; }
+
+/* Scrollbar hidden utility */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Dashboard ambient */
+.dashboard-ambient {
+  background: #0c0c0e;
+}
+
+/* Sidebar active item — orange left accent */
+[data-sidebar="menu-button"][data-active="true"] {
+  position: relative;
+  background: rgba(255, 90, 0, 0.06) !important;
+  border: none;
+}
+[data-sidebar="menu-button"][data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(to bottom, #ff5500, #ff7a2e);
+}
+
+/* Sidebar hover gradient */
+[data-sidebar="menu-button"]:not([data-active="true"]):hover {
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 0%, transparent 100%) !important;
+}
+
+/* Sidebar active glow */
+[data-sidebar="menu-button"][data-active="true"] {
+  box-shadow: inset 0 0 24px rgba(255, 85, 0, 0.04);
+}

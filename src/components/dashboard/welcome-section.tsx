@@ -21,9 +21,9 @@ export function WelcomeSection({ profile }: WelcomeSectionProps) {
   const displayName = profile.full_name || profile.email || ''
 
   return (
-    <div className="mb-8">
+    <div className="pt-4 pb-2">
       <motion.h1
-        className="text-3xl md:text-4xl font-title font-black tracking-tight text-white"
+        className="text-4xl md:text-5xl font-title font-black tracking-tight text-white leading-none"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -31,7 +31,7 @@ export function WelcomeSection({ profile }: WelcomeSectionProps) {
         {t(`greeting.${greetingKey}`)}, {displayName}
       </motion.h1>
       <motion.p
-        className="text-white/40 mt-2 leading-relaxed"
+        className="text-white/30 mt-3 text-base leading-relaxed"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}

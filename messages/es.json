@@ -518,7 +518,15 @@
         "users": "Administra usuarios y roles",
         "config": "Configuracion del sitio",
         "stats": "Estadisticas y metricas del sistema"
-      }
+      },
+      "heroNarrativePlaceholder": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "activeProject": "Proyecto activo",
+      "progress": "Progreso",
+      "openTickets": "Tickets abiertos",
+      "nextDelivery": "Proxima entrega",
+      "pendingInvoices": "Facturas pendientes",
+      "recentActivity": "Actividad reciente",
+      "quickActions": "Acciones rapidas"
     },
     "sidebar": {
       "principal": "Principal",
