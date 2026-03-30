@@ -1,8 +1,10 @@
 import { redirect } from 'next/navigation'
-import { getTranslations } from 'next-intl/server'
 import { getCurrentUserProfile } from '@/lib/auth/permissions'
-import { getDemos, getUserFavorites, getDemoIndustries, getDemoTypes, getDemoTechStacks } from '@/lib/actions/demos'
-import { DemoMarketplace } from '@/components/dashboard/demos/demo-marketplace'
+import { getDemos, getUserFavorites } from '@/lib/actions/demos'
+import { ShowcaseHero } from '@/components/dashboard/demos/showcase-hero'
+import { ShowcaseStats } from '@/components/dashboard/demos/showcase-stats'
+import { ShowcaseContent } from '@/components/dashboard/demos/showcase-content'
+import { ShowcaseCTA } from '@/components/dashboard/demos/showcase-cta'
 
 export default async function DemosPage({
   params,
@@ -16,55 +18,66 @@ export default async function DemosPage({
     redirect(`/${locale}/auth/login`)
   }
 
-  const t = await getTranslations({ locale, namespace: 'dashboard.demos' })
-
-  const [demos, favorites, industries, types, techStacks] = await Promise.all([
+  const [demos, favorites] = await Promise.all([
     getDemos(),
     getUserFavorites(),
-    getDemoIndustries(),
-    getDemoTypes(),
-    getDemoTechStacks(),
   ])
 
   const favoritedIds = favorites.map((f) => f.demo_id)
-  const featuredDemos = demos.filter((d) => d.is_featured)
+  const heroDemo = demos.find((d) => d.is_featured) ?? demos[0]
+  const industries = [...new Set(demos.map((d) => d.industry))]
+  const types = [...new Set(demos.map((d) => d.demo_type).filter(Boolean))] as string[]
+  const techStacks = [...new Set(demos.flatMap((d) => d.tech_stack))]
 
   return (
-    <div className="space-y-8">
-      {/* Hero Stats Banner */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 md:p-8">
-        <h1 className="text-2xl md:text-3xl font-title font-black tracking-tight text-white">
-          {t('title')}
-        </h1>
-        <p className="text-white/40 mt-2 leading-relaxed text-sm max-w-2xl">
-          {t('subtitle')}
-        </p>
-        <div className="flex gap-6 mt-5">
-          <div>
-            <p className="text-2xl font-bold text-white">{demos.length}</p>
-            <p className="text-xs text-white/30">Demos</p>
-          </div>
-          <div>
-            <p className="text-2xl font-bold text-white">{industries.length}</p>
-            <p className="text-xs text-white/30">{t('marketplace.totalCategories', { count: industries.length }).split(' ').slice(1).join(' ')}</p>
-          </div>
-          <div>
-            <p className="text-2xl font-bold accent-gradient-text">{favoritedIds.length}</p>
-            <p className="text-xs text-white/30">{t('favoriteCount', { count: favoritedIds.length }).split(' ').slice(1).join(' ')}</p>
-          </div>
+    <div className="min-h-full">
+      {/* Page header with ambient glow */}
+      <div className="relative mb-10">
+        {/* Ambient gradient blob */}
+        <div
+          className="absolute -top-20 -left-20 w-80 h-80 pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse at center, rgba(255,85,0,0.08), transparent 70%)',
+          }}
+        />
+        <div className="relative z-10">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-zinc-600 mb-3 font-medium">
+            Portfolio de soluciones
+          </p>
+          <h1 className="font-title text-4xl md:text-5xl font-black tracking-tight text-white leading-none">
+            Demos
+          </h1>
         </div>
       </div>
 
-      {/* Marketplace Grid */}
-      <DemoMarketplace
-        demos={JSON.parse(JSON.stringify(demos))}
+      {/* Stats strip */}
+      <ShowcaseStats
+        totalDemos={demos.length}
+        totalIndustries={industries.length}
+        totalTechStacks={techStacks.length}
+        totalFavorites={favoritedIds.length}
+      />
+
+      {/* Featured hero */}
+      {heroDemo && (
+        <ShowcaseHero
+          demo={heroDemo}
+          locale={locale}
+          isFavorited={favoritedIds.includes(heroDemo.id)}
+        />
+      )}
+
+      {/* Filter + Bento grid */}
+      <ShowcaseContent
+        demos={demos}
         locale={locale}
         favoritedIds={favoritedIds}
         industries={industries}
         types={types}
-        techStacks={techStacks}
-        featuredDemos={JSON.parse(JSON.stringify(featuredDemos))}
       />
+
+      {/* Bottom CTA */}
+      <ShowcaseCTA locale={locale} />
     </div>
   )
 }

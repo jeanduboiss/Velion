@@ -177,7 +177,7 @@ export function CredoSection() {
 
                                 <h2 className="font-title text-[clamp(2.5rem,5vw,5rem)] leading-[0.95] tracking-tighter text-white">
                                     {t("heading")}{" "}<br />
-                                    <span className="italic font-serif font-light text-white/40 bg-clip-text text-transparent bg-gradient-to-r from-white to-white/30 drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                                    <span className="italic font-serif font-light bg-clip-text text-transparent bg-gradient-to-r from-white to-white/30 drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
                                         {t("headingAccent")}
                                     </span>
                                 </h2>

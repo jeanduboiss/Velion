@@ -1,18 +1,22 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, unstable_cache } from 'next/cache'
 import { prisma } from '@/lib/prisma/client'
 import { getUser } from '@/lib/actions/auth'
 
-export async function getDemos(industry?: string) {
-  const where: Record<string, unknown> = { is_published: true }
-  if (industry && industry !== 'all') where.industry = industry
+const getCachedDemos = unstable_cache(
+  async () =>
+    prisma.demo.findMany({
+      where: { is_published: true },
+      orderBy: { sort_order: 'asc' },
+      include: { _count: { select: { favorites: true } } },
+    }),
+  ['demos-list'],
+  { revalidate: 300, tags: ['demos'] }, // 5 min cache
+)
 
-  return prisma.demo.findMany({
-    where,
-    orderBy: { sort_order: 'asc' },
-    include: { _count: { select: { favorites: true } } },
-  })
+export async function getDemos() {
+  return getCachedDemos()
 }
 
 export async function getDemo(slug: string) {
@@ -79,15 +83,15 @@ export async function toggleFavorite(demoId: string) {
 
   if (existing) {
     await prisma.demoFavorite.delete({ where: { id: existing.id } })
-    revalidatePath('/dashboard/demos')
-    revalidatePath('/dashboard/my-demos')
+    revalidatePath('/[locale]/dashboard/demos', 'page')
+    revalidatePath('/[locale]/dashboard/my-demos', 'page')
     return { favorited: false }
   } else {
     await prisma.demoFavorite.create({
       data: { user_id: user.id, demo_id: demoId },
     })
-    revalidatePath('/dashboard/demos')
-    revalidatePath('/dashboard/my-demos')
+    revalidatePath('/[locale]/dashboard/demos', 'page')
+    revalidatePath('/[locale]/dashboard/my-demos', 'page')
     return { favorited: true }
   }
 }
