@@ -11,6 +11,7 @@ export interface Project {
     description: string
     type: ProjectType
     image: string
+    mobileImage?: string
     logo?: string
     video?: string
     bgColor?: string
@@ -20,3 +21,4 @@ export interface Project {
     link?: string
     category?: string
 }
+

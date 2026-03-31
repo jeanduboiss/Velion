@@ -316,7 +316,7 @@
     },
     "demos": {
       "industries": {
-        "all": "All Industries",
+        "all": "All Categories",
         "salud": "Health",
         "saas": "SaaS",
         "ia": "AI",
@@ -326,6 +326,9 @@
         "consultoria": "Consulting",
         "profesionales": "Professional Services",
         "deporte": "Sports"
+      },
+      "marketplace": {
+        "viewAllDemos": "View all DEMOS"
       }
     },
     "process": {

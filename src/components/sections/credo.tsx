@@ -150,7 +150,7 @@ export function CredoSection() {
     return (
         <section
             ref={containerRef}
-            className="relative bg-transparent border-t border-white/5 h-[100vh] md:h-[120vh]"
+            className="relative bg-transparent h-[100vh] md:h-[120vh]"
         >
             {/* Ambient background removido para consistencia global */}
 

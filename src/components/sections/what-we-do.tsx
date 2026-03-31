@@ -1388,8 +1388,8 @@ export function WhatWeDo() {
                                             <span
                                                 className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 ${
                                                     isOpen
-                                                        ? "text-black dark:text-white"
-                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-black dark:group-hover:text-white/80"
+                                                        ? "text-white"
+                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-white/80"
                                                 }`}
                                             >
                                                 {num}
@@ -1397,8 +1397,8 @@ export function WhatWeDo() {
                                             <h3
                                                 className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 ${
                                                     isOpen
-                                                        ? "text-black dark:text-white"
-                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-black dark:group-hover:text-white/80"
+                                                        ? "text-white"
+                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-white/80"
                                                 }`}
                                             >
                                                 {service.title}

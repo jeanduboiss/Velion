@@ -50,7 +50,7 @@ export function Footer() {
   return (
     <footer className="relative z-10 w-full bg-[#050505] overflow-hidden">
       {/* CTA Section */}
-      <div className="flex flex-col items-center justify-center text-center px-6 py-24 sm:py-32 lg:py-40 border-b border-zinc-800/30">
+      <div className="flex flex-col items-center justify-center text-center px-6 py-24 sm:py-32 lg:py-40">
         <h2 className="font-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium text-white max-w-2xl leading-[1.15] tracking-[-0.02em]">
           {t('ctaHeadline')}
         </h2>

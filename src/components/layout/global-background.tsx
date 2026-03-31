@@ -5,7 +5,7 @@ import Image from "next/image"
 import { useTheme } from "next-themes"
 
 const BG_STYLE_DARK = {
-    background: "radial-gradient(circle at center, #0a0a0f 0%, #050608 50%, #020203 100%)",
+    background: "#000000",
 } as const
 
 const BG_STYLE_LIGHT = {
