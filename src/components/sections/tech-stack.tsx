@@ -5,7 +5,7 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion"
 import { AnimatedGradient } from "@/components/ui/stripe-animated-gradient"
 
 if (typeof window !== "undefined") {
@@ -64,13 +64,12 @@ const row3Icons: TechIcon[] = [
   { name: "Premiere", src: `${DEVICONS}/premierepro/premierepro-original.svg`, useImg: true },
 ]
 
-// Pre-computed arrays: enough repetitions so half track > max viewport for seamless loop
+// Pre-computed arrays
 const row1x4 = [...row1Icons, ...row1Icons, ...row1Icons, ...row1Icons] 
 const row1x2 = [...row1Icons, ...row1Icons] 
 const row2x8 = Array(8).fill(row2Icons).flat() 
 const row3x8 = Array(8).fill(row3Icons).flat() 
 
-// Estilo Liquid Glass tipo Navbar
 const GLASS_BAND_STYLE: React.CSSProperties = {
   background: "rgba(255, 255, 255, 0.03)",
   border: "1px solid rgba(255, 255, 255, 0.08)",
@@ -87,7 +86,6 @@ const GLASS_BAND_ACCENT_STYLE: React.CSSProperties = {
   boxShadow: "0 8px 32px rgba(255, 85, 0, 0.1)",
 }
 
-// Edge fade via CSS mask
 const BAND_FADE_MASK: React.CSSProperties = {
   maskImage: "linear-gradient(to right, transparent, black max(6rem, 10vw), black calc(100% - max(6rem, 10vw)), transparent)",
   WebkitMaskImage: "linear-gradient(to right, transparent, black max(6rem, 10vw), black calc(100% - max(6rem, 10vw)), transparent)",
@@ -158,13 +156,21 @@ export function TechStack() {
   const track2 = useRef<HTMLDivElement>(null)
   const track3 = useRef<HTMLDivElement>(null)
   const t = useTranslations("home.techStack")
-  const { resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-  const [isInView, setIsInView] = useState(false)
+  
+  // Lógica de Scroll para Orbes Animados - Optimizada para respuesta inmediata
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end 20%"] 
+  })
 
+  const orb1Y = useTransform(scrollYProgress, [0, 1], [-120, 120])
+  const orb2Y = useTransform(scrollYProgress, [0, 1], [120, -120])
+  const smoothOrb1Y = useSpring(orb1Y, { stiffness: 100, damping: 30 })
+  const smoothOrb2Y = useSpring(orb2Y, { stiffness: 100, damping: 30 })
+
+  const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
-  // Fewer DOM nodes on mobile
   const [isMobile, setIsMobile] = useState(false)
   useEffect(() => {
     setIsMobile(window.matchMedia("(max-width: 767px)").matches)
@@ -176,21 +182,9 @@ export function TechStack() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Animaciones infinitas robustas
-      const tl1 = animateTrack(track1.current, "left", 110, row1Icons.length)
-      const tl2 = animateTrack(track2.current, "right", 125, row2Icons.length)
-      const tl3 = animateTrack(track3.current, "left", 115, row3Icons.length)
-
-      // Solo detectamos visibilidad para el fondo, no pausamos los carruseles para evitar el "stuck"
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top 80%",
-        end: "bottom 20%",
-        onEnter: () => setIsInView(true),
-        onLeave: () => setIsInView(false),
-        onEnterBack: () => setIsInView(true),
-        onLeaveBack: () => setIsInView(false),
-      })
+      animateTrack(track1.current, "left", 110, row1Icons.length)
+      animateTrack(track2.current, "right", 125, row2Icons.length)
+      animateTrack(track3.current, "left", 115, row3Icons.length)
     }, containerRef)
     return () => ctx.revert()
   }, [isMobile])
@@ -199,10 +193,20 @@ export function TechStack() {
     <section
       id="techstack-section"
       ref={containerRef}
-      className="relative w-full py-24 lg:py-32 overflow-x-clip flex flex-col z-10 bg-transparent"
+      className="relative w-full pt-24 pb-64 lg:pt-48 lg:pb-96 overflow-x-clip flex flex-col z-10 bg-transparent"
       aria-labelledby="techstack-heading"
     >
-      <div className="z-40 w-full relative mb-12 md:mb-16 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      {/* Background Animated Orbs - Posicionados para visibilidad inmediata al subir */}
+      <motion.div 
+        className="absolute top-[5%] left-[-15%] w-[700px] h-[700px] bg-[#ff5500]/[0.04] blur-[140px] rounded-full pointer-events-none z-0"
+        style={{ y: smoothOrb1Y }}
+      />
+      <motion.div 
+        className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#4968a9]/[0.03] blur-[120px] rounded-full pointer-events-none z-0"
+        style={{ y: smoothOrb2Y }}
+      />
+
+      <div className="z-40 w-full relative mb-16 md:mb-24 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         <div className="flex items-center gap-3 mb-5">
           <div className="w-5 h-[1px] bg-[#ff5500]" />
           <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">

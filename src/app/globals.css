@@ -10,8 +10,8 @@
   --font-cygrotesk: "CyGrotesk Key", "Outfit", "Inter", system-ui, sans-serif;
   --font-neue-haas: "Neue Haas Grotesk Display Pro", "Inter", system-ui, sans-serif;
 
-  /* Global Scale Factor */
-  font-size: 14px; 
+  /* Global Scale Factor - Simula el 80% de zoom del navegador */
+  font-size: 13px; 
 
   /* Paleta Velion Original */
   --background: #000000;

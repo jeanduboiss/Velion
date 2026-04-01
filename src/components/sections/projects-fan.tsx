@@ -25,12 +25,13 @@ export function ProjectsFan() {
     const [isHovering, setIsHovering] = useState(false)
     const [isPressed, setIsPressed] = useState(false)
     
+    // Mouse Tracking RAW para sincronización total (Zero Delay)
     const mouseX = useMotionValue(0)
     const mouseY = useMotionValue(0)
     
-    // Suavizado de alta fidelidad para el cursor
-    const smoothX = useSpring(mouseX, { stiffness: 900, damping: 50, mass: 0.1 })
-    const smoothY = useSpring(mouseY, { stiffness: 900, damping: 50, mass: 0.1 })
+    // Suavizado ultra-rápido solo para el texto (Efecto estela elegante)
+    const textX = useSpring(mouseX, { stiffness: 800, damping: 40 })
+    const textY = useSpring(mouseY, { stiffness: 800, damping: 40 })
 
     const isDragging = useRef(false)
     const startX = useRef(0)
@@ -89,7 +90,7 @@ export function ProjectsFan() {
 
     return (
         <section 
-            className="relative w-full pt-16 pb-10 -mt-12 md:-mt-20 overflow-visible cursor-none group"
+            className="relative w-full pt-16 pb-24 md:pb-32 overflow-visible cursor-none group bg-transparent"
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
             style={{
@@ -99,43 +100,58 @@ export function ProjectsFan() {
                 WebkitMaskComposite: "destination-in",
             }}
         >
-            {/* VELION CORE CURSOR - Minimalista & Preciso */}
+            {/* VELION SIGNATURE CURSOR - Minimalismo Puro */}
             <div className="fixed top-0 left-0 pointer-events-none z-[999] hidden md:block">
+                
+                {/* Texto "DRAG" con estela elegante */}
                 <motion.div
-                    className="absolute flex items-center justify-center"
+                    className="absolute"
                     style={{
-                        x: smoothX,
-                        y: smoothY,
-                        translateX: "-50%",
+                        x: textX,
+                        y: textY,
+                        translateX: "20px", // Offset lateral elegante
                         translateY: "-50%",
                         opacity: isHovering ? 1 : 0,
                     }}
                 >
-                    {/* El Anillo de Enfoque */}
-                    <motion.div 
-                        className="rounded-full border border-[#ff5500] flex items-center justify-center"
-                        animate={{ 
-                            width: isPressed ? 56 : 44, 
-                            height: isPressed ? 56 : 44,
-                            borderWidth: isPressed ? 2 : 1
-                        }}
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    >
-                        {/* Texto Flotante */}
-                        <motion.span 
-                            className="absolute -top-8 text-[8px] font-bold tracking-[0.4em] uppercase text-[#ff5500] whitespace-nowrap"
-                            animate={{ y: isPressed ? -4 : 0, opacity: isPressed ? 1 : 0.6 }}
-                        >
-                            {isPressed ? "Navigating" : "Explore"}
-                        </motion.span>
-                    </motion.div>
-
-                    {/* El Punto de Mira */}
-                    <motion.div 
-                        className="absolute w-1 h-1 bg-[#ff5500] rounded-full"
-                        animate={{ scale: isPressed ? 2 : 1 }}
-                    />
+                    <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#ff5500] italic">
+                        {isPressed ? "Girar" : "Drag"}
+                    </span>
                 </motion.div>
+
+                {/* El Punto de Precisión (Sincronización Total) */}
+                <motion.div
+                    className="absolute bg-[#ff5500]"
+                    style={{
+                        x: mouseX,
+                        y: mouseY,
+                        translateX: "-50%",
+                        translateY: "-50%",
+                        borderRadius: "999px",
+                        opacity: isHovering ? 1 : 0,
+                    }}
+                    animate={{
+                        width: isPressed ? 40 : 8,
+                        height: isPressed ? 4 : 8,
+                    }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                />
+
+                {/* Círculo de expansión al presionar */}
+                <motion.div
+                    className="absolute border border-[#ff5500]/30 rounded-full"
+                    style={{
+                        x: mouseX,
+                        y: mouseY,
+                        translateX: "-50%",
+                        translateY: "-50%",
+                    }}
+                    animate={{
+                        width: isPressed ? 80 : 0,
+                        height: isPressed ? 80 : 0,
+                        opacity: isPressed ? 1 : 0,
+                    }}
+                />
             </div>
 
             {/* Encabezado */}
@@ -165,7 +181,6 @@ export function ProjectsFan() {
                 style={{ 
                     height: 720, 
                     touchAction: "none", 
-                    cursor: "none",
                     perspective: "1200px" 
                 }}
                 onPointerDown={onPointerDown}
@@ -193,9 +208,7 @@ export function ProjectsFan() {
     )
 }
 
-/* ─────────────────────────────────────────────────────────
-   PaginationDots (Optimizado)
-   ───────────────────────────────────────────────────────── */
+/* ───────────────── PaginationDots & FanCard (Sin cambios) ───────────────── */
 function PaginationDots({ rotation, total }: { rotation: any, total: number }) {
     const [activeIndex, setActiveIndex] = useState(0)
     const SLOT_DEG = 52
@@ -224,9 +237,6 @@ function PaginationDots({ rotation, total }: { rotation: any, total: number }) {
     )
 }
 
-/* ─────────────────────────────────────────────────────────
-   FanCard (Optimizado para GPU)
-   ───────────────────────────────────────────────────────── */
 const FanCard = memo(({
     project,
     index,

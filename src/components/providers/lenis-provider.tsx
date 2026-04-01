@@ -27,15 +27,14 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
         }
 
         const lenis = new Lenis({
-            duration: 1.2,
+            duration: 1.5, // Scroll un poco más largo y majestuoso
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             orientation: "vertical",
             gestureOrientation: "vertical",
             smoothWheel: true,
-            wheelMultiplier: 0.8,
-            touchMultiplier: 1.5,
-            // Note: removed `lerp` -- when `duration` is set, Lenis uses duration-based
-            // interpolation. Having both causes conflicting scroll calculations.
+            wheelMultiplier: 1.1, // Respuesta más táctil
+            touchMultiplier: 2,
+            infinite: false,
         })
 
         lenisRef.current = lenis

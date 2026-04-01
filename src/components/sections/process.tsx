@@ -48,7 +48,7 @@ export function Process() {
     return (
         <section
             id="process-section"
-            className="relative px-6 py-20 sm:px-8 sm:py-24 md:px-12 md:py-28"
+            className="relative px-6 py-24 sm:px-8 sm:py-32 md:px-12 md:py-40 bg-transparent"
             aria-labelledby="process-heading"
         >
             {/* Ambient top glow */}
