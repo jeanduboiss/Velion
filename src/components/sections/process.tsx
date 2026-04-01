@@ -6,9 +6,9 @@ import { motion, AnimatePresence } from "framer-motion"
 
 /* ── Module-level constants (stable references, no re-creation per render) ── */
 
-// Ambient glow background style
+// Ambient glow background style - Suavizado para integración perfecta
 const AMBIENT_GLOW_STYLE: React.CSSProperties = {
-    background: "radial-gradient(ellipse, rgba(255,85,0,0.06) 0%, transparent 70%)",
+    background: "radial-gradient(ellipse at center top, rgba(255,85,0,0.04) 0%, transparent 80%)",
 }
 
 // Shared letter-spacing style used on step numbers, watermark, and heading

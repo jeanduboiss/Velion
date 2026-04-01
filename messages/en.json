@@ -1,89 +1,96 @@
 {
   "metadata": {
-    "title": "Velion Agency — High-Performance Digital Engineering",
+    "title": "Velion Agency — High Performance Digital Engineering",
     "description": "We build scalable architectures and mission-critical software. Elite engineering from the first commit."
   },
   "errors": {
     "somethingWrong": "Something went wrong",
     "retry": "Try again",
-    "unexpected": "Unexpected"
+    "unexpected": "Unexpected error"
   },
   "Navbar": {
     "services": "Services",
-    "works": "Works",
+    "works": "Projects",
     "reviews": "About Us",
     "bookCall": "Book a call"
   },
   "Hero": {
-    "title": "High-Performance Digital Authority Engineering.",
-    "subtext": "We build scalable architectures and mission-critical software. Elevating your vision with elite engineering, eliminating technical debt from the first commit.",
+    "title": "Digital Engineering for Growing Companies",
+    "subtext": "From strategy to development, we create platforms designed to scale.",
     "startProject": "Start Project",
     "explorePortfolio": "Explore Portfolio"
   },
   "Services": {
-    "title": "Core Solutions",
-    "subtitle": "High-fidelity design and development for brand-defining digital products.",
+    "title": "Work Areas",
+    "subtitle": "We work in different areas of digital development and design",
     "item_product_design_title": "Product Design",
-    "item_product_design_description": "We create interfaces that don't just look good, but solve complex problems. UX based on data and user psychology.",
+    "item_product_design_description": "We create interfaces that not only look good but solve complex problems. UX based on data and user psychology.",
     "item_systems_title": "Design Systems",
-    "item_systems_description": "Total visual scalability. We build atomic component libraries that ensure consistency and speed of development.",
+    "item_systems_description": "Total visual scalability. We build atomic component libraries that guarantee consistency and development speed.",
     "item_frontend_title": "Frontend Engineering",
     "item_frontend_description": "High-performance implementations with Next.js and fluid animations that captivate your users in every interaction.",
     "item_backend_title": "Architecture & Cloud",
-    "item_backend_description": "Robust and scalable infrastructure designed to handle millions of requests with minimal latency."
+    "item_backend_description": "Robust and scalable infrastructure designed to support millions of requests with minimum latency."
   },
   "Projects": {
-    "title": "Featured Projects",
-    "subtitle": "Software solutions that transform businesses. Every project is a story of elite engineering.",
-    "headingGray": "How",
-    "headingWhite": "we helped",
-    "headingWhite2": "other succeed",
+    "title": "Our",
+    "subtitle": "Software solutions that transform businesses. Each project is a story of high-level engineering.",
+    "headingGray": "How we help",
+    "headingWhite": "others to",
+    "headingWhite2": "succeed",
     "seeAllProjects": "See all projects",
     "viewProject": "View Project",
     "dragLabel": "Drag label",
-    "eyebrow": "Eyebrow",
-    "titleAccent": "Title accent"
+    "eyebrow": "Projects",
+    "titleAccent": "experience"
   },
   "home": {
     "hero": {
-      "headlineLine1": "High-Performance",
-      "headlineLine2": "Digital Authority",
-      "headlineLine3": "Engineering.",
-      "subheadline": "We build scalable architectures and mission-critical software. Elevating your vision with elite engineering, eliminating technical debt from the first commit.",
+      "headlineLine1": "Digital Engineering",
+      "headlineLine2": "for Growing",
+      "headlineLine3": "Companies.",
+      "subheadline": "From strategy to development, we create platforms designed to scale.",
       "ctaPrimary": "Explore Portfolio",
       "ctaSecondary": "Start Project"
+    },
+    "projects": {
+      "eyebrow": "Portfolio",
+      "titlePrefix": "Our",
+      "titleAccent": "portfolio",
+      "subtitle": "Explore our selection of digital solutions designed to scale and transform businesses.",
+      "dragHint": "Spin the wheel to discover"
     },
     "problem": {
       "eyebrow": "THE PROBLEM",
       "headline": "Your business deserves",
       "headlineAccent": "better technology.",
-      "subtext": "Most companies lose money, time, and opportunities due to software that doesn't measure up. We fix that.",
-      "bridge1": "\"The difference between digital success and failure",
+      "subtext": "Most companies lose money, time, and opportunities because of software that doesn't measure up. We solve it.",
+      "bridge1": "\"The difference between success and digital failure",
       "bridge2": "is the quality of the engineering behind it.\"",
       "items": [
         {
-          "title": "Slow and outdated software",
-          "description": "Systems that slow your operation instead of accelerating it. Critical performance issues affecting revenue and retention."
+          "title": "Slow and obsolete software",
+          "description": "Systems that slow down your operation instead of accelerating it. Critical performance affecting revenue and retention."
         },
         {
           "title": "Accumulated technical debt",
-          "description": "Legacy code and patch solutions that don't scale. Every new feature becomes more expensive and slower to implement."
+          "description": "Legacy code and patch solutions that don't scale. Each new feature becomes more expensive and slower to implement."
         },
         {
           "title": "Lack of scalability",
-          "description": "Architectures that collapse when business grows. Infrastructure that can't support your company's success."
+          "description": "Architectures that collapse when the business grows. Infrastructure that doesn't support the success of your company."
         },
         {
           "title": "Security and compliance",
-          "description": "Security risks and regulations requiring traceability. Vulnerabilities that jeopardize your clients' trust."
+          "description": "Security risks and regulations that require traceability. Vulnerabilities that jeopardize your customers' trust."
         }
       ]
     },
     "whatWeDo": {
       "eyebrow": "SERVICES",
-      "headline": "Core",
-      "headlineAccent": "Solutions.",
-      "subtitle": "High-fidelity design and development for brand-defining digital products.",
+      "headline": "Areas of",
+      "headlineAccent": "Work",
+      "subtitle": "We work in different areas of digital development and design",
       "swipeHint": "Swipe to explore",
       "serviceAriaLabel": "Service {number}",
       "labels": {
@@ -98,33 +105,33 @@
         },
         {
           "title": "SaaS Platforms",
-          "description": "Production-ready SaaS with multi-tenant architecture, SSO/2FA, automated billing, usage analytics, onboarding flows, and admin panels. Built to scale."
+          "description": "Production-ready SaaS with multi-tenant architecture, SSO/2FA, automated billing, usage analytics, onboarding flows, and admin panels. Designed to scale."
         },
         {
           "title": "Native Apps",
-          "description": "Native Swift (iOS) and Kotlin (Android) apps running at 60fps. Full native API access, push notifications, and App Store / Google Play publishing."
+          "description": "Native apps in Swift (iOS) and Kotlin (Android) at 60fps. Full access to native APIs, push notifications, and publishing on App Store and Google Play."
         },
         {
           "title": "Automation & Integrations",
-          "description": "n8n workflows, Slack/Notion/Discord/CRM integrations, web scraping, automated reporting, and data pipelines that eliminate manual tasks."
+          "description": "Workflows with n8n, integrations with Slack, Notion, Discord, and CRMs. Web scraping, automated reports, and data pipelines that eliminate manual tasks."
         },
         {
-          "title": "Brand & Digital Strategy",
-          "description": "Complete brand identity: logo, colors, typography, and guidelines. Plus SEO, landing pages, A/B testing, content strategy, and email sequences."
+          "title": "Branding & Digital Strategy",
+          "description": "Full brand identity: logo, colors, typography, and guidelines. Plus SEO, landing pages, A/B testing, content strategy, and email sequences."
         }
       ]
     },
     "capabilities": {
       "eyebrow": "Our Capabilities",
       "title": "What We Deliver",
-      "description": "A comprehensive suite of services designed to transform your digital presence.",
+      "description": "A comprehensive set of services designed to transform your digital presence.",
       "services": {
         "software": {
           "title": "Software Development",
           "description": "Custom software solutions built with modern technology."
         },
         "mobile": {
-          "title": "Mobile Applications",
+          "title": "Mobile Apps",
           "description": "Native and cross-platform mobile apps."
         },
         "saas": {
@@ -133,7 +140,7 @@
         },
         "automation": {
           "title": "Process Automation",
-          "description": "Streamline your workflows with intelligent automation."
+          "description": "Optimize your workflows with intelligent automation."
         },
         "web": {
           "title": "Web Development",
@@ -162,7 +169,7 @@
         },
         "discord": {
           "title": "Discord Bots",
-          "description": "Custom Discord integrations and automations.",
+          "description": "Custom integrations and automations for Discord.",
           "status": "Coming soon"
         }
       }
@@ -171,12 +178,12 @@
       "eyebrow": "SHOWCASE",
       "heading": "What We",
       "headingAccent": "Create",
-      "description": "A glimpse into our diverse portfolio of digital solutions.",
+      "description": "A look at our diverse portfolio of digital solutions.",
       "identitySystem": "Identity System",
       "cards": {
         "branding": {
           "title": "Branding",
-          "subtitle": "Visual identity that speaks volumes"
+          "subtitle": "Visual identity that speaks for itself"
         },
         "design": {
           "title": "Design",
@@ -188,14 +195,14 @@
         },
         "marketing": {
           "title": "Marketing",
-          "subtitle": "Growth-driven strategies"
+          "subtitle": "Growth-oriented strategies"
         }
       }
     },
     "credo": {
-      "eyebrow": "OUR CREED",
-      "title": "Where logic collides with magic.",
-      "subtitle": "We don't just build websites – we architect digital legacies. Living ecosystems that evolve, adapt and dominate their niche.",
+      "eyebrow": "OUR CREDO",
+      "title": "Where logic meets magic.",
+      "subtitle": "We don't build websites: we architect digital legacies. Living ecosystems that breathe, evolve, and dominate their niche.",
       "code": {
         "title": "Generated by Velion • motivation.ts",
         "header": "// Velion Codegen v1.0",
@@ -204,9 +211,9 @@
         "linesStart": "function generateMessage() {",
         "line1": "  const lines = [",
         "line2": "    \"We don't write code, we write destinies.\",",
-        "line3": "    \"Domesticating digital entropy\",",
+        "line3": "    \"We tame digital entropy\",",
         "line4": "    \"into systems that dominate markets\",",
-        "linesEnd": "    \"and endure over time.\"",
+        "linesEnd": "    \"and last over time.\"",
         "return": "  ];",
         "line6": "  return lines.join(\"\\n\");",
         "fnEnd": "}"
@@ -218,19 +225,19 @@
           "description": "Every delivery is designed to withstand years of growth, iteration, and scale without collapsing under business pressure."
         },
         "duality": {
-          "label": "ART × ENGINEERING",
+          "label": "ART x ENGINEERING",
           "title": "Beautiful experiences on solid architecture.",
           "description": "Aesthetics never sacrifice performance. We design experiences people love, backed by infrastructures built to last."
         },
         "obsession": {
           "label": "PIXEL OBSESSION",
           "title": "Every detail is an intentional decision.",
-          "description": "Animations, loading times, micro-copy, and flows: nothing is random. Everything is driven by strategy, data, and experience."
+          "description": "Animations, loading times, microcopy, and flows: nothing is random. Everything is driven by strategy, data, and experience."
         },
         "allies": {
           "label": "STRATEGIC ALLIES",
           "title": "More than providers, we become your squad.",
-          "description": "We stay for the launch, iterations, and evolution so your digital presence keeps moving forward instead of becoming obsolete."
+          "description": "We stay for launch, iterations, and evolution so your digital presence keeps moving forward instead of becoming obsolete."
         }
       },
       "codeSnippet": "Code snippet",
@@ -250,7 +257,7 @@
       "points": {
         "performance": {
           "title": "Critical Performance",
-          "description": "Slow or outdated software that slows down your operation. We optimize and modernize your stack so it performs on demand."
+          "description": "Slow or outdated software that slows down your operation. We optimize and modernize your stack to perform on demand."
         },
         "techDebt": {
           "title": "Technical Debt",
@@ -262,55 +269,55 @@
         },
         "security": {
           "title": "Security & Compliance",
-          "description": "Security risks and regulations that require traceability. We implement best practices, auditing, and compliance from the design."
+          "description": "Security risks and regulations that require traceability. We implement best practices, auditing, and compliance from the design stage."
         }
       }
     },
     "techStack": {
-      "title": "Digital",
-      "titleAccent": "weaponry",
-      "subtitle": "Raw power. Surgical precision. The tools that build tomorrow.",
-      "eyebrow": "Eyebrow"
+      "title": "Our tech",
+      "titleAccent": "stack",
+      "subtitle": "We work with modern tools to design, develop, and deploy scalable digital products",
+      "eyebrow": "Tools"
     },
     "integrations": {
-      "heading": "Integrated Tools & Services",
+      "heading": "Integrated Tools and Services",
       "description": "We leverage the best platforms to deliver exceptional results."
     },
     "testimonials": {
-      "eyebrow": "What Clients Say",
-      "title": "Trusted by",
-      "titleAccent": "Industry Leaders",
-      "socialProof": "clients trust us with their digital transformation",
+      "eyebrow": "What Our Clients Say",
+      "title": "What",
+      "titleAccent": "our clients think",
+      "socialProof": "clients trust us for their digital transformation",
       "items": [
         {
           "name": "Carlos Mendez",
           "role": "CTO, TechVentures",
-          "text": "Velion transformed our entire digital infrastructure. Their engineering quality is unmatched."
+          "text": "Velion transformed our entire digital infrastructure. Their engineering quality is unparalleled."
         },
         {
           "name": "Ana Rodriguez",
           "role": "CEO, HealthPlus",
-          "text": "Working with Velion was a game-changer for our platform. Performance improved 300%."
+          "text": "Working with Velion was a total game-changer for our platform. Performance improved by 300%."
         },
         {
           "name": "Miguel Torres",
           "role": "Founder, EduScale",
-          "text": "They don't just deliver code — they deliver digital legacies. Highly recommended."
+          "text": "They don't just deliver code, they deliver digital legacies. Highly recommended."
         },
         {
           "name": "Laura Vasquez",
           "role": "VP Product, FinFlow",
-          "text": "The attention to detail and obsession with performance at Velion exceeded all our expectations. Our SaaS scales flawlessly."
+          "text": "Velion's attention to detail and obsession with performance exceeded all our expectations. Our SaaS scales seamlessly."
         },
         {
           "name": "Diego Paredes",
-          "role": "CTO, GreenTech",
+          "role": "Director of Technology, GreenTech",
           "text": "Finding a team that understands both design and architecture is rare. Velion makes it look easy."
         },
         {
           "name": "Sofia Herrera",
           "role": "COO, DataPulse",
-          "text": "From the first sprint they delivered real value. Their process is transparent, efficient, and the results speak for themselves."
+          "text": "They delivered real value from the first sprint. Their process is transparent, efficient, and the results speak for themselves."
         }
       ]
     },
@@ -323,7 +330,7 @@
         "sostenibilidad": "Sustainability",
         "educacion": "Education",
         "creativas": "Creative",
-        "consultoria": "Consulting",
+        "consultoria": "Consultancy",
         "profesionales": "Professional Services",
         "deporte": "Sports"
       },
@@ -334,31 +341,31 @@
     "process": {
       "title": "Our Process",
       "titleUnderline": "Our",
-      "subtitle": "A military-grade execution protocol to transform abstract ideas into digital weaponry.",
+      "subtitle": "Learn about our approach when starting a project",
       "steps": [
         {
-          "mainHeading": "Deep Immersion",
-          "subHeading": "Decoding and Strategy",
-          "description": "We don't assume, we investigate. We decode your brand's DNA and analyze the battlefield to trace an infallible attack route.",
+          "mainHeading": "First Contact",
+          "subHeading": "Decoding & Strategy",
+          "description": "We start with an initial meeting to get to know your business, understand your goals, and evaluate the project scope.",
           "expandedSections": [
             {
               "heading": "Market Analysis",
-              "body": "We thoroughly study your industry, direct and indirect competitors, and emerging market trends. We identify opportunity gaps that your digital product can capitalize on before anyone else."
+              "body": "We study your industry, direct and indirect competitors, and emerging market trends in depth. We identify opportunity gaps that your digital product can capitalize on before anyone else."
             },
             {
               "heading": "Brand Decoding",
-              "body": "We extract the essence of your brand: values, voice, personality, and key differentiators. This DNA becomes the foundation of every design and development decision we make throughout the project."
+              "body": "We extract the essence of your brand: values, voice, personality, and key differentiators. This DNA becomes the foundation for every design and development decision we make during the project."
             },
             {
-              "heading": "Strategic Roadmap",
-              "body": "We build a detailed strategic document defining measurable objectives, success KPIs, preliminary information architecture, and an execution roadmap with clear milestones. Nothing is left to chance."
+              "heading": "Strategic Map",
+              "body": "We build a detailed strategic document that defines measurable goals, success KPIs, preliminary information architecture, and an execution roadmap with clear milestones. Nothing is left to chance."
             }
           ]
         },
         {
-          "mainHeading": "Architecture and Design",
+          "mainHeading": "MVP & Initial Proposal",
           "subHeading": "Technical Planning",
-          "description": "We design the structure and the experience. Technical attack plan and designs ready to execute.",
+          "description": "Based on the initial meeting, we develop a proposal and an MVP that reflect the project's needs. We analyze the competition and use our market experience to build a clear and differentiated value proposition.",
           "expandedSections": [
             {
               "heading": "System Architecture",
@@ -370,18 +377,18 @@
             },
             {
               "heading": "Design System",
-              "body": "We establish a complete design system with reusable components, typography, color palette, spacing, and interaction patterns. This ensures visual consistency across the entire product and accelerates development."
+              "body": "We establish a complete design system with reusable components, typography, color palette, spacing, and interaction patterns. This ensures visual consistency across the product and speeds up development."
             }
           ]
         },
         {
-          "mainHeading": "Construction and Iteration",
+          "mainHeading": "Development",
           "subHeading": "Active Execution",
-          "description": "Construction with iterative deliveries. Continuous feedback and real-time adjustments until victory is achieved.",
+          "description": "With the structure, design, and goals defined, we take care of developing the product and turning the proposal into a functional and implementation-ready solution.",
           "expandedSections": [
             {
               "heading": "Agile Development",
-              "body": "We work in 1-2 week sprints with functional deliveries at the end of each cycle. Each sprint has clear objectives and live demonstrations where you can see, touch, and validate the real progress of the product."
+              "body": "We work in 1-2 week sprints with functional deliveries at the end of each cycle. Each sprint has clear goals and live demos where you can see, touch, and validate the product's real progress."
             },
             {
               "heading": "Integrated Quality",
@@ -394,34 +401,34 @@
           ]
         },
         {
-          "mainHeading": "Deployment and Scale",
+          "mainHeading": "Final Deploy",
           "subHeading": "Deploy & Dominate",
-          "description": "Production rollout, monitoring, and support. We scale with you when the market is already yours.",
+          "description": "In the final stage, we perform exhaustive testing to ensure the product functions correctly. Once validated, we proceed with its launch.",
           "expandedSections": [
             {
               "heading": "Controlled Launch",
-              "body": "We deploy strategically: progressive rollouts, feature flags, and intensive monitoring for the first 72 hours. If anything moves outside parameters, we detect and correct it before it impacts your users."
+              "body": "We deploy with strategy: progressive rollouts, feature flags, and intensive monitoring for the first 72 hours. If anything moves out of parameters, we detect and fix it before it impacts your users."
             },
             {
               "heading": "Continuous Optimization",
-              "body": "Post-launch we analyze real metrics: performance, conversion, engagement, and user satisfaction. Every data point becomes an improvement opportunity that we execute proactively."
+              "body": "Post-launch, we analyze real metrics: performance, conversion, engagement, and user satisfaction. Every piece of data becomes an opportunity for improvement that we execute proactively."
             },
             {
               "heading": "Guaranteed Scalability",
-              "body": "The architecture we build is designed to grow with you. From 100 to 100,000 concurrent users, your product scales without rewrites or painful migrations. Dedicated support so you're never alone."
+              "body": "The architecture we build is designed to grow with you. From 100 to 100,000 concurrent users, your product scales without painful rewrites or migrations. Dedicated support so you're never alone."
             }
           ]
         }
       ],
-      "eyebrow": "Eyebrow",
-      "titleAccent": "Title accent",
-      "titlePrefix": "Title prefix"
+      "eyebrow": "Process",
+      "titleAccent": "process",
+      "titlePrefix": "Our"
     },
     "contact": {
-      "eyebrow": "Get In Touch",
+      "eyebrow": "Contact",
       "heading": "Let's Start",
-      "headingAccent": "Something Great",
-      "description": "Have a project in mind? Let's discuss how we can help bring your ideas to life.",
+      "headingAccent": "Something Big",
+      "description": "Have a project in mind? Let's talk about how we can help you make it a reality.",
       "form": {
         "name": "Your Name",
         "email": "Email Address",
@@ -442,20 +449,20 @@
     },
     "footer": {
       "description": "Building digital solutions that transform businesses.",
-      "ctaHeadline": "Let's make this official, sign up and access the full portfolio",
-      "ctaMembersCount": "295+ people already joined",
-      "ctaButton": "Become a member",
+      "ctaHeadline": "Would you like to see our catalog of web pages?",
+      "ctaMembersCount": "295+ people have already joined",
+      "ctaButton": "Access",
       "sitemapTitle": "SITEMAP",
       "sitemapLinks": {
         "home": "Home",
         "pricing": "Pricing",
-        "login": "Log In",
+        "login": "Login",
         "signup": "Sign Up"
       },
       "companyTitle": "COMPANY",
       "companyLinks": {
         "licensing": "Licensing",
-        "terms": "Terms & Conditions",
+        "terms": "Terms and Conditions",
         "privacy": "Privacy Policy",
         "cookies": "Cookie Policy"
       },
@@ -465,13 +472,13 @@
         "support": "Support"
       },
       "newsletterTitle": "NEWSLETTER",
-      "newsletterDescription": "You read this far, might as well sign up.",
-      "newsletterFirstName": "First name",
-      "newsletterEmail": "john.doe@email.com",
-      "newsletterButton": "Sign up",
+      "newsletterDescription": "You've made it this far, better sign up.",
+      "newsletterFirstName": "Name",
+      "newsletterEmail": "youremail@email.com",
+      "newsletterButton": "Subscribe",
       "copyright": "Velion Agency. All rights reserved.",
       "socials": "LINKEDIN, INSTAGRAM, X/TWITTER",
-      "madeBy": "A thing by Jean Dubois"
+      "madeBy": "Created by Jean Dubois"
     },
     "navbar": {
       "menu": "Menu",
@@ -481,7 +488,7 @@
       "join": "Join",
       "pagesLabel": "Pages",
       "mainLinks": {
-        "about": "About",
+        "about": "About Us",
         "services": "Services",
         "projects": "Projects",
         "process": "Process"
@@ -496,7 +503,7 @@
       "ctaTitle": "Ready to Start",
       "ctaAccent": "Your Project?",
       "ctaSubtitle": "Let's build something extraordinary together.",
-      "ctaButton": "Get In Touch"
+      "ctaButton": "Contact Us"
     }
   },
   "dashboard": {
@@ -506,7 +513,7 @@
       "evening": "Good evening"
     },
     "overview": {
-      "subtitle": "Here's a summary of your account and quick access links.",
+      "subtitle": "Here is a summary of your account and quick access.",
       "stats": {
         "totalUsers": "Total users",
         "newThisMonth": "New this month",
@@ -520,7 +527,7 @@
         "profile": "Manage your profile and preferences",
         "users": "Manage users and roles",
         "config": "Site configuration",
-        "stats": "System statistics and metrics"
+        "stats": "System stats and metrics"
       }
     },
     "sidebar": {
@@ -582,7 +589,7 @@
     "onboarding": {
       "title": "Welcome to Velion",
       "welcomeTitle": "Welcome, {name}",
-      "welcomeDescription": "We'll walk you through the main tools in your dashboard.",
+      "welcomeDescription": "We will guide you through the main tools of your panel.",
       "tourTitle": "Available tools",
       "clientTools": "Client tools",
       "adminTools": "Admin tools",
@@ -592,13 +599,13 @@
       "featureDocs": "Documentation and wiki",
       "featureManageUsers": "User management",
       "featureConfig": "Site configuration",
-      "featureStats": "Statistics and metrics",
+      "featureStats": "Stats and metrics",
       "readyTitle": "All set",
-      "readyDescription": "You're ready to use your dashboard. Explore the tools and customize your experience.",
+      "readyDescription": "You can now start using your panel. Explore the tools and customize your experience.",
       "skip": "Skip",
       "next": "Next",
       "finishing": "Finishing...",
-      "getStarted": "Get started"
+      "getStarted": "Get Started"
     },
     "demos": {
       "title": "Demos",
@@ -623,7 +630,7 @@
         "type": "Filter by type",
         "clearFilters": "Clear filters",
         "allDemos": "All Demos",
-        "noResults": "No demos match your search",
+        "noResults": "No demos matching your search",
         "viewDetail": "View Details",
         "totalCategories": "{count} categories"
       },
@@ -725,7 +732,7 @@
     },
     "metrics": {
       "title": "Metrics",
-      "description": "View your analytics and performance metrics",
+      "description": "Visualize your analytics and performance metrics",
       "notConfigured": "Metrics are not configured",
       "openClarity": "Open Clarity",
       "poweredBy": "Powered by Microsoft Clarity",
@@ -861,7 +868,7 @@
     },
     "docs": {
       "title": "Documentation",
-      "description": "Browse project documentation",
+      "description": "Explore project documentation",
       "noProjects": "No projects available",
       "noDocs": "No documentation found",
       "backToProjects": "Back to Projects",
@@ -911,7 +918,7 @@
         "error": "Error",
         "save": "Save",
         "saved": "Saved",
-        "saving": "Saving",
+        "saving": "Saving...",
         "taxId": "Tax id",
         "taxIdPlaceholder": "Tax id placeholder",
         "title": "Title"
@@ -936,7 +943,7 @@
         },
         "save": "Save",
         "saved": "Saved",
-        "saving": "Saving",
+        "saving": "Saving...",
         "ticketAlerts": {
           "description": "Description",
           "title": "Title"
@@ -956,7 +963,7 @@
         },
         "save": "Save",
         "saved": "Saved",
-        "saving": "Saving",
+        "saving": "Saving...",
         "theme": {
           "description": "Description",
           "title": "Title"
@@ -985,7 +992,7 @@
         "memberSince": "Member since",
         "save": "Save",
         "saved": "Saved",
-        "saving": "Saving",
+        "saving": "Saving...",
         "title": "Title",
         "website": "Website",
         "websitePlaceholder": "Website placeholder"
@@ -1001,7 +1008,7 @@
           "passwordMismatch": "Password mismatch",
           "save": "Save",
           "saved": "Saved",
-          "saving": "Saving",
+          "saving": "Saving...",
           "title": "Title",
           "wrongPassword": "Wrong password"
         },
@@ -1030,9 +1037,9 @@
     },
     "stats": {
       "chart": {
-        "title": "Signup Trends",
+        "title": "Registration Trends",
         "noData": "No data available",
-        "signups": "Signups"
+        "signups": "Registrations"
       },
       "period": {
         "7d": "Last 7 Days",
@@ -1129,7 +1136,7 @@
       "paidOn": "Paid on",
       "paymentLinkReady": "Payment link ready",
       "print": "Print",
-      "saving": "Saving",
+      "saving": "Saving...",
       "subtotal": "Subtotal",
       "taxRate": "Tax rate",
       "title": "Title",
@@ -1150,7 +1157,7 @@
       "statusCancelled": "Cancelled",
       "formCategory": "Category",
       "categoryFeature": "Feature",
-      "categoryBugfix": "Bug Fix",
+      "categoryBugfix": "Bugfix",
       "categoryImprovement": "Improvement",
       "categoryMaintenance": "Maintenance",
       "formStartDate": "Start Date",
@@ -1174,7 +1181,7 @@
       "formContent": "Content",
       "editMode": "Edit Mode",
       "previewMode": "Preview Mode",
-      "contentPlaceholder": "Enter markdown content here",
+      "contentPlaceholder": "Write markdown content here",
       "markdownSupported": "Markdown and GitHub Flavored Markdown supported",
       "published": "Published",
       "noDocs": "No documents found",
@@ -1251,7 +1258,7 @@
       "save": "Save",
       "selectTemplate": "Select template",
       "sendNow": "Send now",
-      "sending": "Sending",
+      "sending": "Sending...",
       "templateBody": "Template body",
       "templateName": "Template name",
       "templateSubject": "Template subject",
@@ -1267,21 +1274,21 @@
         "slugHint": "URL-friendly identifier (lowercase, hyphens only)",
         "industry": "Industry",
         "typeLabel": "Type Label",
-        "sortOrder": "Sort Order",
+        "sortOrder": "Order",
         "isPublished": "Published",
         "titleEs": "Title (Spanish)",
         "titleEn": "Title (English)",
         "descriptionEs": "Description (Spanish)",
         "descriptionEn": "Description (English)",
         "features": "Features",
-        "featuresHint": "Comma-separated list of features",
+        "featuresHint": "Comma-separated list",
         "thumbnailUrl": "Thumbnail URL",
         "previewUrl": "Preview URL",
         "longDescriptionEs": "Long Description (Spanish)",
         "longDescriptionEn": "Long Description (English)",
         "demoType": "Demo Type",
         "priceLabel": "Price Label",
-        "priceLabelHint": "e.g., Free, $99/month",
+        "priceLabelHint": "e.g., Free, $99/mo",
         "techStack": "Tech Stack",
         "techStackHint": "Press Enter or comma to add technologies",
         "screenshots": "Screenshots",
@@ -1330,7 +1337,7 @@
         "progress": "Progress",
         "repoUrl": "Repo url",
         "save": "Save",
-        "saving": "Saving",
+        "saving": "Saving...",
         "sectionDetails": "Section details",
         "sectionInternal": "Section internal",
         "sectionSchedule": "Section schedule",
@@ -1345,7 +1352,7 @@
           "content": "Content",
           "isPublished": "Is published",
           "save": "Save",
-          "saving": "Saving",
+          "saving": "Saving...",
           "title": "Title",
           "type": "Type",
           "version": "Version"
@@ -1382,7 +1389,7 @@
         "noInvoices": "No invoices",
         "notes": "Notes",
         "save": "Save",
-        "saving": "Saving",
+        "saving": "Saving...",
         "subtotal": "Subtotal",
         "taxAmount": "Tax amount",
         "taxRate": "Tax rate",
@@ -1420,19 +1427,19 @@
         "accentColor": "Accent color",
         "branding": "Branding",
         "colors": "Colors",
-        "faviconUrl": "Favicon url",
-        "logoUrl": "Logo url",
+        "faviconUrl": "Favicon URL",
+        "logoUrl": "Logo URL",
         "metaDescription": "Meta description",
         "metaTitle": "Meta title",
-        "ogImageUrl": "Og image url",
+        "ogImageUrl": "OG image URL",
         "primaryColor": "Primary color",
         "secondaryColor": "Secondary color",
-        "seo": "Seo",
+        "seo": "SEO",
         "socialLinks": "Social links"
       },
       "analytics": "Analytics",
       "clarityHint": "Clarity hint",
-      "clarityId": "Clarity id",
+      "clarityId": "Clarity ID",
       "contact": {
         "address": "Address",
         "email": "Email",
@@ -1441,19 +1448,19 @@
       },
       "description": "Description",
       "hero": {
-        "backgroundUrl": "Background url",
-        "ctaPrimary": "Cta primary",
-        "ctaSecondary": "Cta secondary",
+        "backgroundUrl": "Background URL",
+        "ctaPrimary": "CTA Primary",
+        "ctaSecondary": "CTA Secondary",
         "subtitle": "Subtitle",
         "text": "Text",
         "title": "Title",
-        "url": "Url"
+        "url": "URL"
       },
       "preview": {
         "hint": "Hint"
       },
       "save": "Save",
-      "saving": "Saving",
+      "saving": "Saving...",
       "sections": {
         "alwaysVisible": "Always visible",
         "description": "Description",
@@ -1461,22 +1468,22 @@
       },
       "title": "Title",
       "toggles": {
-        "maintenanceDesc": "Maintenance desc",
+        "maintenanceDesc": "Maintenance description",
         "maintenanceMode": "Maintenance mode",
         "showDemos": "Show demos",
-        "showDemosDesc": "Show demos desc",
+        "showDemosDesc": "Show demos description",
         "showProblem": "Show problem",
-        "showProblemDesc": "Show problem desc",
+        "showProblemDesc": "Show problem description",
         "showProcess": "Show process",
-        "showProcessDesc": "Show process desc",
+        "showProcessDesc": "Show process description",
         "showProjects": "Show projects",
-        "showProjectsDesc": "Show projects desc",
+        "showProjectsDesc": "Show projects description",
         "showTechStack": "Show tech stack",
-        "showTechStackDesc": "Show tech stack desc",
+        "showTechStackDesc": "Show tech stack description",
         "showTestimonials": "Show testimonials",
-        "showTestimonialsDesc": "Show testimonials desc",
+        "showTestimonialsDesc": "Show testimonials description",
         "showWhatWeDo": "Show what we do",
-        "showWhatWeDoDesc": "Show what we do desc"
+        "showWhatWeDoDesc": "Show what we do description"
       }
     },
     "sidebar": {
@@ -1491,35 +1498,35 @@
     "form": {
       "success": "Profile updated successfully",
       "email": "Email Address",
-      "emailHint": "Email cannot be changed",
+      "emailHint": "The email cannot be changed",
       "fullName": "Full Name",
       "fullNamePlaceholder": "Enter your full name",
-      "bio": "Biography",
+      "bio": "Bio",
       "bioPlaceholder": "Tell us about yourself",
       "website": "Website",
       "websitePlaceholder": "https://example.com",
       "save": "Save Changes",
       "createdAt": "Account created: ",
-      "updatedAt": "Last updated: "
+      "updatedAt": "Last update: "
     }
   },
   "Auth": {
     "home": "Home",
     "login": {
-      "title": "Welcome Back",
-      "description": "Login to your account to continue",
-      "submit": "Login",
+      "title": "Welcome",
+      "description": "Log in to your account to continue",
+      "submit": "Log In",
       "loading": "Logging in...",
-      "switchText": "New to our platform?",
+      "switchText": "Are you new to our platform?",
       "switchLink": "Create Account"
     },
     "register": {
       "title": "Create Account",
       "description": "Join us and start your journey today",
-      "submit": "Register",
+      "submit": "Create Account",
       "loading": "Creating account...",
       "switchText": "Already have an account?",
-      "switchLink": "Login"
+      "switchLink": "Log In"
     },
     "labels": {
       "fullName": "Full Name",
@@ -1528,10 +1535,10 @@
     },
     "placeholders": {
       "fullName": "Enter your full name",
-      "email": "Enter your email",
+      "email": "Enter your email address",
       "password": "Enter your password"
     },
-    "rememberMe": "Remember me",
+    "rememberMe": "Keep me logged in",
     "resetPassword": "Reset password",
     "orContinueWith": "Or continue with",
     "continueWithGoogle": "Continue with Google",

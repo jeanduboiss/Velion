@@ -53,6 +53,13 @@
       "ctaPrimary": "Explorar Portafolio",
       "ctaSecondary": "Iniciar Proyecto"
     },
+    "projects": {
+      "eyebrow": "Portfolio",
+      "titlePrefix": "Nuestro",
+      "titleAccent": "portafolio",
+      "subtitle": "Explora nuestra selección de soluciones digitales diseñadas para escalar y transformar negocios.",
+      "dragHint": "Gira la ruleta para descubrir"
+    },
     "problem": {
       "eyebrow": "EL PROBLEMA",
       "headline": "Tu negocio merece",

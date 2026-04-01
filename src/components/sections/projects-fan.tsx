@@ -1,118 +1,309 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { gsap } from "gsap"
-import { Draggable } from "gsap/Draggable"
+import { useState, useCallback, useRef, useEffect, memo } from "react"
 import { useTranslations } from "next-intl"
+import {
+    motion,
+    useMotionValue,
+    useTransform,
+    animate,
+    useSpring,
+} from "framer-motion"
 import { projects } from "@/data/projects"
-import { AppleDisplayMockup, IPhoneMockup } from "@/components/ui/device-mockups"
-import { cn } from "@/lib/utils"
+import { AppleDisplayMockup } from "@/components/ui/device-mockups"
 
-// Registrar plugin de GSAP
-if (typeof window !== "undefined") {
-    gsap.registerPlugin(Draggable)
-}
+const CARD_W    = 820
+const PIVOT     = 1200
+const SLOT_DEG  = 52
+const DRAG_PX_DEG = 0.08
 
 export function ProjectsFan() {
-    const t = useTranslations("Projects")
-    const [currentIndex, setCurrentIndex] = useState(0)
-    const containerRef = useRef<HTMLDivElement>(null)
-
-    useEffect(() => {
-        if (!containerRef.current) return
-
-        const draggable = Draggable.create(containerRef.current, {
-            type: "x",
-            trigger: containerRef.current,
-            onDragEnd() {
-                const threshold = 50 
-                const total = projects.length
-                
-                if (total === 0) return
-
-                if (this.x < -threshold) {
-                    // Siguiente (Infinito)
-                    setCurrentIndex((prev) => (prev + 1) % total)
-                } else if (this.x > threshold) {
-                    // Anterior (Infinito)
-                    setCurrentIndex((prev) => (prev - 1 + total) % total)
-                }
-                
-                // Reset instantáneo
-                gsap.set(this.target, { x: 0 })
-            }
-        })[0]
-
-        return () => {
-            draggable?.kill()
-        }
-    }, [])
-
-    if (!projects || projects.length === 0) return null
+    const t = useTranslations("home.projects")
+    const total = projects.length
+    const rotation = useMotionValue(0)
     
-    const project = projects[currentIndex]
-    if (!project) return null
+    const [isHovering, setIsHovering] = useState(false)
+    const [isPressed, setIsPressed] = useState(false)
+    
+    const mouseX = useMotionValue(0)
+    const mouseY = useMotionValue(0)
+    
+    // Suavizado de alta fidelidad para el cursor
+    const smoothX = useSpring(mouseX, { stiffness: 900, damping: 50, mass: 0.1 })
+    const smoothY = useSpring(mouseY, { stiffness: 900, damping: 50, mass: 0.1 })
+
+    const isDragging = useRef(false)
+    const startX = useRef(0)
+    const startRotation = useRef(0)
+    const lastX = useRef(0)
+    const lastTime = useRef(0)
+    const velocity = useRef(0)
+
+    const onPointerDown = useCallback((e: React.PointerEvent) => {
+        if (!projects.length) return
+        isDragging.current = true
+        setIsPressed(true)
+        startX.current = e.clientX
+        lastX.current = e.clientX
+        lastTime.current = performance.now()
+        velocity.current = 0
+        startRotation.current = rotation.get()
+        ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+        rotation.stop()
+    }, [rotation])
+
+    const onPointerMove = useCallback((e: React.PointerEvent) => {
+        mouseX.set(e.clientX)
+        mouseY.set(e.clientY)
+
+        if (!isDragging.current) return
+        const now = performance.now()
+        const deltaX = e.clientX - startX.current
+        const dt = now - lastTime.current
+        if (dt > 0) velocity.current = (e.clientX - lastX.current) / dt
+        lastX.current = e.clientX
+        lastTime.current = now
+        rotation.set(startRotation.current + deltaX * DRAG_PX_DEG)
+    }, [rotation, mouseX, mouseY])
+
+    const onPointerUp = useCallback(() => {
+        isDragging.current = false
+        setIsPressed(false)
+        const currentRotation = rotation.get()
+        if (Math.abs(velocity.current) > 0.2) {
+            const momentum = velocity.current * 150
+            const targetSnap = Math.round((currentRotation + momentum) / SLOT_DEG) * SLOT_DEG
+            animate(rotation, targetSnap, {
+                type: "spring", stiffness: 40, damping: 20, mass: 1,
+                velocity: velocity.current * DRAG_PX_DEG * 100,
+                restDelta: 0.01
+            })
+        } else {
+            animate(rotation, Math.round(currentRotation / SLOT_DEG) * SLOT_DEG, {
+                type: "spring", stiffness: 150, damping: 25, mass: 0.8
+            })
+        }
+    }, [rotation])
+
+    if (!projects.length) return null
 
     return (
-        <section className="relative w-full py-12 lg:py-16 overflow-hidden bg-transparent">
-            {/* Hardware Showcase - Compact */}
-            <div
-                ref={containerRef}
-                className="relative flex items-center justify-center w-full h-[300px] sm:h-[450px] lg:h-[550px] cursor-grab active:cursor-grabbing select-none px-6 max-w-6xl mx-auto"
-            >
-                <div key={project.id} className="relative w-full flex items-center justify-center">
-                    <div className="relative w-full max-w-[300px] sm:max-w-[550px] lg:max-w-[850px]">
-                        <AppleDisplayMockup
-                            src={project.image}
-                            alt={project.title}
-                            className="w-full"
-                        />
-                        
-                        <div className="absolute -right-[6%] -bottom-[4%] w-[22%] sm:w-[20%] z-20">
-                            <IPhoneMockup
-                                src={project.mobileImage || project.image}
-                                alt={`${project.title} mobile`}
-                                className="w-full"
-                            />
-                        </div>
+        <section 
+            className="relative w-full pt-16 pb-10 -mt-12 md:-mt-20 overflow-visible cursor-none group"
+            onMouseEnter={() => setIsHovering(true)}
+            onMouseLeave={() => setIsHovering(false)}
+            style={{
+                maskImage: "linear-gradient(to bottom, black 80%, transparent 100%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
+                WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
+                maskComposite: "intersect",
+                WebkitMaskComposite: "destination-in",
+            }}
+        >
+            {/* VELION CORE CURSOR - Minimalista & Preciso */}
+            <div className="fixed top-0 left-0 pointer-events-none z-[999] hidden md:block">
+                <motion.div
+                    className="absolute flex items-center justify-center"
+                    style={{
+                        x: smoothX,
+                        y: smoothY,
+                        translateX: "-50%",
+                        translateY: "-50%",
+                        opacity: isHovering ? 1 : 0,
+                    }}
+                >
+                    {/* El Anillo de Enfoque */}
+                    <motion.div 
+                        className="rounded-full border border-[#ff5500] flex items-center justify-center"
+                        animate={{ 
+                            width: isPressed ? 56 : 44, 
+                            height: isPressed ? 56 : 44,
+                            borderWidth: isPressed ? 2 : 1
+                        }}
+                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    >
+                        {/* Texto Flotante */}
+                        <motion.span 
+                            className="absolute -top-8 text-[8px] font-bold tracking-[0.4em] uppercase text-[#ff5500] whitespace-nowrap"
+                            animate={{ y: isPressed ? -4 : 0, opacity: isPressed ? 1 : 0.6 }}
+                        >
+                            {isPressed ? "Navigating" : "Explore"}
+                        </motion.span>
+                    </motion.div>
+
+                    {/* El Punto de Mira */}
+                    <motion.div 
+                        className="absolute w-1 h-1 bg-[#ff5500] rounded-full"
+                        animate={{ scale: isPressed ? 2 : 1 }}
+                    />
+                </motion.div>
+            </div>
+
+            {/* Encabezado */}
+            <div className="container mx-auto max-w-6xl px-6 mb-12">
+                <div className="flex flex-col items-center text-center">
+                    <div className="flex items-center gap-3 mb-5">
+                        <div className="w-5 h-[1px] bg-[#ff5500]" />
+                        <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+                            {t("eyebrow")}
+                        </span>
+                        <div className="w-5 h-[1px] bg-[#ff5500]" />
                     </div>
+                    <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
+                        {t("titlePrefix")}{" "}
+                        <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                            {t("titleAccent")}
+                        </span>
+                    </h2>
+                    <p className="mt-5 font-sans text-base text-white/40 max-w-lg leading-relaxed">
+                        {t("subtitle")}
+                    </p>
                 </div>
             </div>
 
-            {/* Dynamic Header - Now Below Hardware */}
-            <div className="text-center mt-12 lg:mt-16 z-50 pointer-events-none px-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/5 bg-white/5 backdrop-blur-md mb-4">
-                    <span className="w-1 h-1 rounded-full bg-[#ff5500]" />
-                    <span className="text-[8px] font-mono uppercase tracking-[0.4em] text-white/40">
-                        {project.category || "Project"}
-                    </span>
-                </div>
-                <h2 className="text-4xl md:text-6xl lg:text-7xl font-title tracking-tighter text-white leading-tight">
-                    {project.title.split(' ')[0]}{" "}
-                    <span className="font-serif italic font-normal text-[#ff5500]">
-                        {project.title.split(' ').slice(1).join(' ')}
-                    </span>
-                </h2>
-            </div>
-
-            {/* Navigation Dots */}
-            <div className="mt-8 flex justify-center gap-2.5 z-50">
-                {projects.map((_, i) => (
-                    <button
-                        key={i}
-                        onClick={() => setCurrentIndex(i)}
-                        className={cn(
-                            "h-1 rounded-full transition-all duration-300",
-                            currentIndex === i ? "w-10 bg-[#ff5500]" : "w-4 bg-white/5 hover:bg-white/10"
-                        )}
+            <div
+                className="relative flex items-center justify-center"
+                style={{ 
+                    height: 720, 
+                    touchAction: "none", 
+                    cursor: "none",
+                    perspective: "1200px" 
+                }}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerUp}
+                onPointerCancel={onPointerUp}
+            >
+                {projects.map((project, i) => (
+                    <FanCard
+                        key={project.id}
+                        project={project}
+                        index={i}
+                        rotation={rotation}
+                        total={total}
                     />
                 ))}
             </div>
 
-            {/* Atmosphere */}
-            <div className="absolute inset-0 -z-10 pointer-events-none">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,85,0,0.01)_0%,transparent_60%)] opacity-30" />
-            </div>
+            <PaginationDots rotation={rotation} total={total} />
+
+            <p className="text-center text-[10px] font-mono tracking-[0.4em] uppercase text-white/20 mt-4 select-none pointer-events-none">
+                {t("dragHint")}
+            </p>
         </section>
     )
 }
+
+/* ─────────────────────────────────────────────────────────
+   PaginationDots (Optimizado)
+   ───────────────────────────────────────────────────────── */
+function PaginationDots({ rotation, total }: { rotation: any, total: number }) {
+    const [activeIndex, setActiveIndex] = useState(0)
+    const SLOT_DEG = 52
+
+    useEffect(() => {
+        return rotation.on("change", (v: number) => {
+            const normalizedRotation = ((-v % (total * SLOT_DEG)) + (total * SLOT_DEG)) % (total * SLOT_DEG)
+            const index = Math.round(normalizedRotation / SLOT_DEG) % total
+            if (index !== activeIndex) setActiveIndex(index)
+        })
+    }, [rotation, total, activeIndex])
+
+    return (
+        <div className="flex justify-center gap-2 mt-6">
+            {Array.from({ length: total }).map((_, i) => (
+                <div
+                    key={i}
+                    className="h-1 rounded-full transition-all duration-300"
+                    style={{
+                        width:      activeIndex === i ? 28 : 8,
+                        background: activeIndex === i ? "#ff5500" : "rgba(255,255,255,0.12)",
+                    }}
+                />
+            ))}
+        </div>
+    )
+}
+
+/* ─────────────────────────────────────────────────────────
+   FanCard (Optimizado para GPU)
+   ───────────────────────────────────────────────────────── */
+const FanCard = memo(({
+    project,
+    index,
+    rotation,
+    total,
+}: {
+    project:  any
+    index:    number
+    rotation: any
+    total:    number
+}) => {
+    const SLOT_DEG = 52
+    const PIVOT = 1200
+    
+    const effDeg = useTransform(rotation, (r: number) => {
+        let d = (index * SLOT_DEG + r) % (total * SLOT_DEG)
+        const halfTotal = (total * SLOT_DEG) / 2
+        if (d > halfTotal) d -= total * SLOT_DEG
+        if (d < -halfTotal) d += total * SLOT_DEG
+        return d
+    })
+
+    const x = useTransform(effDeg, (d: number) => PIVOT * Math.sin((d * Math.PI) / 180))
+    const y = useTransform(effDeg, (d: number) => PIVOT * (1 - Math.cos((d * Math.PI) / 180)))
+    const rotate = effDeg
+    const scale = useTransform(effDeg, (d: number) => Math.max(0.6, 1 - Math.abs(d) * 0.0045))
+    
+    const opacity = useTransform(effDeg, (d: number) => {
+        const a = Math.abs(d)
+        if (a >= SLOT_DEG) return 0
+        if (a <= SLOT_DEG * 0.4) return 1
+        return 1 - (a - SLOT_DEG * 0.4) / (SLOT_DEG * 0.6)
+    })
+
+    const zIndex = useTransform(effDeg, (d: number) => Math.round(100 - Math.abs(d)))
+
+    const words = project.title.split(" ")
+    const firstWord = words[0]
+    const remainingWords = words.slice(1).join(" ")
+
+    return (
+        <motion.div
+            style={{
+                x, y, rotate, scale, opacity, zIndex,
+                pointerEvents:    "none",
+                userSelect:       "none",
+                WebkitUserSelect: "none",
+                position:         "absolute",
+                width:            CARD_W,
+                left:             `calc(50% - ${CARD_W / 2}px)`,
+                top:              "calc(50% - 335px)",
+                willChange:       "transform, opacity",
+                transformZ:       0
+            }}
+        >
+            <div style={{ filter: "drop-shadow(0 44px 90px rgba(0,0,0,0.9))" }}>
+                <AppleDisplayMockup src={project.image} alt={project.title} />
+            </div>
+
+            <div className="mt-10 text-center px-4">
+                <h3 className="block font-title font-medium text-[clamp(2.5rem,5vw,4rem)] leading-[0.95] tracking-[-0.04em] drop-shadow-md mb-2">
+                    <span className="text-white">{firstWord}</span>
+                    {remainingWords && (
+                        <>
+                            {" "}
+                            <span className="inline-block bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent italic pr-4 pb-1">
+                                {remainingWords}
+                            </span>
+                        </>
+                    )}
+                </h3>
+                <span className="block text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+                    {project.category}
+                </span>
+            </div>
+        </motion.div>
+    )
+})
+
+FanCard.displayName = "FanCard"

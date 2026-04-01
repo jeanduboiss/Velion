@@ -3,10 +3,11 @@
 import { useState, useRef, useCallback, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { motion, animate, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { ArrowUpRight } from "lucide-react"
+import gsap from "gsap"
 import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
 
@@ -125,63 +126,79 @@ export function Navbar() {
         }
     }, [isOpen])
 
-    const waitFrames = () =>
-        new Promise<void>((resolve) =>
-            requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-        )
-
-    const openMenu = useCallback(async () => {
-        // Mobile: just open the overlay, no pill animation
+    const openMenu = useCallback(() => {
         if (typeof window !== "undefined" && window.innerWidth < 640) {
             setIsOpen(true)
             return
         }
-        // Desktop: pill expansion animation
         if (busy.current) return
         busy.current = true
         setIsOpen(true)
 
-        await waitFrames()
-        const el = panelRef.current
-        if (!el) { busy.current = false; return }
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+                const el = panelRef.current
+                if (!el) { busy.current = false; return }
 
-        const targetW = Math.min(window.innerWidth - 80, 1600)
-        const targetH = Math.round(window.innerHeight * 0.72)
+                const targetW = Math.min(window.innerWidth - 80, 1600)
+                const targetH = Math.round(window.innerHeight * 0.72)
 
-        try {
-            await animate(el, { width: targetW, borderRadius: 14 }, { duration: 0.3, ease: EASE })
-            await animate(el, { height: targetH, borderRadius: 18 }, { duration: 0.35, ease: EASE })
-            setShowContent(true)
-        } finally {
-            busy.current = false
-        }
+                // Width y height se animan en paralelo via el ticker de GSAP —
+                // height arranca 60ms después para que la expansión lateral lidere.
+                gsap.to(el, {
+                    width: targetW,
+                    borderRadius: 16,
+                    duration: 0.48,
+                    ease: "power4.out",
+                })
+                gsap.to(el, {
+                    height: targetH,
+                    borderRadius: 20,
+                    duration: 0.52,
+                    ease: "power4.out",
+                    delay: 0.06,
+                    onComplete: () => {
+                        setShowContent(true)
+                        busy.current = false
+                    },
+                })
+            })
+        )
     }, [])
 
-    const closeMenu = useCallback(async () => {
-        // Mobile: just close overlay
+    const closeMenu = useCallback(() => {
         if (typeof window !== "undefined" && window.innerWidth < 640) {
             setIsOpen(false)
             return
         }
-        // Desktop: reverse pill animation
         if (busy.current) return
         busy.current = true
 
         setShowContent(false)
-        await new Promise<void>((r) => setTimeout(r, 150))
 
-        const el = panelRef.current
-        if (!el) { busy.current = false; return }
+        setTimeout(() => {
+            const el = panelRef.current
+            if (!el) { busy.current = false; return }
 
-        const initW = Math.min(window.innerWidth * 0.55, 600)
+            const initW = Math.min(window.innerWidth * 0.55, 600)
 
-        try {
-            await animate(el, { height: PILL_H, borderRadius: 16 }, { duration: 0.25, ease: EASE })
-            await animate(el, { width: initW, borderRadius: 16 }, { duration: 0.2, ease: EASE })
-            setIsOpen(false)
-        } finally {
-            busy.current = false
-        }
+            gsap.to(el, {
+                height: PILL_H,
+                borderRadius: 16,
+                duration: 0.32,
+                ease: "power3.inOut",
+            })
+            gsap.to(el, {
+                width: initW,
+                duration: 0.28,
+                ease: "power3.inOut",
+                delay: 0.06,
+                onComplete: () => {
+                    setIsOpen(false)
+                    busy.current = false
+                },
+            })
+        }, 100)
     }, [])
 
     return (
@@ -222,23 +239,8 @@ export function Navbar() {
                         </div>
                     </Link>
 
-                    {/* Login + Join */}
-                    <div className="relative z-10 flex items-center gap-2">
-                        {/* Login — solo en desktop */}
-                        <Link href={`/${locale}/auth/login`} className="hidden sm:block">
-                            <motion.div
-                                whileHover={{ scale: 1.04 }}
-                                whileTap={{ scale: 0.96 }}
-                                className={`h-9 px-5 rounded-xl flex items-center cursor-pointer transition-all duration-300 ${
-                                    isOpen
-                                        ? "bg-[rgba(50,10,2,0.6)] border border-white/[0.1] hover:bg-[rgba(70,15,3,0.75)]"
-                                        : "bg-white/10 border border-white/[0.08] hover:bg-white/15 hover:border-white/15"
-                                }`}
-                            >
-                                <span className="text-[15px] font-medium text-white/90">{t("login")}</span>
-                            </motion.div>
-                        </Link>
-                        {/* Join — siempre visible */}
+                    {/* Join */}
+                    <div className="relative z-10 flex items-center">
                         <Link href={`/${locale}/auth/register`}>
                             <motion.div
                                 whileHover={{ scale: 1.04 }}
@@ -393,18 +395,7 @@ export function Navbar() {
                             </div>
 
                             {/* CTAs */}
-                            <div className="flex flex-col gap-2 pt-1 pb-2" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-                                <Link href={`/${locale}/auth/login`} onClick={closeMenu} className="block">
-                                    <div
-                                        className="w-full h-11 rounded-xl flex items-center justify-center text-white text-[14px] font-medium transition-colors duration-200 active:opacity-80"
-                                        style={{
-                                            background: "rgba(255,255,255,0.07)",
-                                            border: "1px solid rgba(255,255,255,0.10)",
-                                        }}
-                                    >
-                                        {t("login")}
-                                    </div>
-                                </Link>
+                            <div className="pt-1 pb-2" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
                                 <Link href={`/${locale}/auth/register`} onClick={closeMenu} className="block">
                                     <div className="w-full h-11 rounded-xl bg-[#ff5500] hover:bg-[#e04800] active:bg-[#cc4300] transition-colors duration-200 flex items-center justify-center text-white text-[14px] font-medium">
                                         {t("join")}
@@ -473,7 +464,7 @@ export function Navbar() {
                                                         onClick={closeMenu}
                                                         className="group flex items-center justify-between py-4 border-b border-white/[0.07] last:border-0 hover:pl-1.5 transition-all duration-200"
                                                     >
-                                                        <span className="text-[2.2rem] font-title font-medium tracking-[-0.03em] text-white/70 group-hover:text-white transition-colors duration-200 leading-tight">
+                                                        <span className="text-[2.2rem] font-title font-medium tracking-[-0.03em] text-white/70 group-hover:text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text transition-colors duration-300 leading-tight">
                                                             {t(`mainLinks.${link.key}`)}
                                                         </span>
                                                         <ArrowUpRight size={18} className="text-white/20 group-hover:text-white/60 transition-colors duration-200 flex-shrink-0" />
@@ -502,7 +493,7 @@ export function Navbar() {
                                                             onClick={closeMenu}
                                                             className="group flex items-center justify-between py-4 border-b border-white/[0.07] last:border-0 hover:pl-1.5 transition-all duration-200"
                                                         >
-                                                            <span className="text-[2.2rem] font-title font-medium tracking-[-0.03em] text-white/70 group-hover:text-white transition-colors duration-200 leading-tight">
+                                                            <span className="text-[2.2rem] font-title font-medium tracking-[-0.03em] text-white/70 group-hover:text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text transition-colors duration-300 leading-tight">
                                                                 {t(`exploreLinks.${link.key}`)}
                                                             </span>
                                                             <ArrowUpRight size={18} className="text-white/20 group-hover:text-white/60 transition-colors duration-200 flex-shrink-0" />

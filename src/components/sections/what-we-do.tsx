@@ -1386,19 +1386,19 @@ export function WhatWeDo() {
                                     >
                                         <div className="flex items-center gap-4 md:gap-5">
                                             <span
-                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 ${
+                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text ${
                                                     isOpen
-                                                        ? "text-white"
-                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-white/80"
+                                                        ? "text-transparent"
+                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-transparent"
                                                 }`}
                                             >
                                                 {num}
                                             </span>
                                             <h3
-                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 ${
+                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text ${
                                                     isOpen
-                                                        ? "text-white"
-                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-white/80"
+                                                        ? "text-transparent"
+                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-transparent"
                                                 }`}
                                             >
                                                 {service.title}
