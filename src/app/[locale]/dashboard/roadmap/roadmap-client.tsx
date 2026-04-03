@@ -9,7 +9,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -219,28 +218,28 @@ export function RoadmapClient({
             </Select>
           )}
 
-          <Tabs value={statusFilter} onValueChange={setStatusFilter}>
-            <TabsList className="h-9 bg-[#141414] border border-white/[0.06] shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] p-1 rounded-xl gap-0.5">
-              {[
-                { value: "all", label: t("allStatuses"), dot: null },
-                { value: "planned", label: t("statusPlanned"), dot: "bg-zinc-500" },
-                { value: "in_progress", label: t("statusInProgress"), dot: "bg-[#e87121]" },
-                { value: "completed", label: t("statusCompleted"), dot: "bg-emerald-500" },
-                { value: "cancelled", label: t("statusCancelled"), dot: "bg-red-500" },
-              ].map(({ value, label, dot }) => (
-                <TabsTrigger
-                  key={value}
-                  value={value}
-                  className="h-7 px-3 text-xs rounded-lg text-white/40 hover:text-white/70 transition-colors data-[state=active]:bg-white/[0.08] data-[state=active]:text-white data-[state=active]:shadow-md data-[state=active]:shadow-black/30"
-                >
-                  {dot && (
-                    <span className={cn("w-1.5 h-1.5 rounded-full mr-1.5 shrink-0", dot)} />
-                  )}
-                  {label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+          <div className="flex gap-0 border-b border-white/[0.06]">
+            {[
+              { value: "all", label: t("allStatuses"), dot: null },
+              { value: "planned", label: t("statusPlanned"), dot: "bg-zinc-500" },
+              { value: "in_progress", label: t("statusInProgress"), dot: "bg-[#e87121]" },
+              { value: "completed", label: t("statusCompleted"), dot: "bg-emerald-500" },
+              { value: "cancelled", label: t("statusCancelled"), dot: "bg-red-500" },
+            ].map(({ value, label, dot }) => (
+              <button
+                key={value}
+                onClick={() => setStatusFilter(value)}
+                className={`flex items-center px-4 py-2.5 text-[13px] font-medium whitespace-nowrap transition-all border-b-2 -mb-px ${
+                  statusFilter === value
+                    ? 'border-[#ff7a2e] text-white'
+                    : 'border-transparent text-white/35 hover:text-white/60'
+                }`}
+              >
+                {dot && <span className={cn("w-1.5 h-1.5 rounded-full mr-1.5 shrink-0", dot)} />}
+                {label}
+              </button>
+            ))}
+          </div>
 
           {/* Spacer */}
           <div className="flex-1" />
