@@ -109,7 +109,7 @@ export function InvoiceFormClient({
   return (
     <div className="max-w-3xl space-y-6">
       {/* Project & dates */}
-      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4">
+      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl px-3 py-3 md:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4">
         <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <div className="space-y-2">
           <Label className="text-white/60">{t("formProject")}</Label>
@@ -127,7 +127,7 @@ export function InvoiceFormClient({
           </Select>
         </div>
 
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="space-y-2">
             <Label className="text-white/60">{t("formIssueDate")}</Label>
             <Input
@@ -163,7 +163,7 @@ export function InvoiceFormClient({
       </div>
 
       {/* Line items */}
-      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4">
+      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl px-3 py-3 md:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4">
         <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-white/70 uppercase tracking-wider">
@@ -181,8 +181,9 @@ export function InvoiceFormClient({
         </div>
 
         <div className="space-y-2">
+          <div className="overflow-x-auto -mx-1 px-1">
           {/* Header */}
-          <div className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 text-[10px] text-white/40 uppercase tracking-wider px-1">
+          <div className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 text-[10px] text-white/40 uppercase tracking-wider px-1 min-w-[480px]">
             <span>{t("itemDescription")}</span>
             <span>{t("itemQty")}</span>
             <span>{t("itemUnitPrice")}</span>
@@ -193,7 +194,7 @@ export function InvoiceFormClient({
           {items.map((item, i) => (
             <div
               key={i}
-              className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 items-center"
+              className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 items-center min-w-[480px]"
             >
               <Input
                 value={item.description}
@@ -232,6 +233,7 @@ export function InvoiceFormClient({
               )}
             </div>
           ))}
+          </div>
         </div>
 
         {/* Totals */}
@@ -264,7 +266,7 @@ export function InvoiceFormClient({
       </div>
 
       {/* Notes */}
-      <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-2">
+      <div className="bg-[#141414] border border-white/[0.05] rounded-xl px-3 py-3 md:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-2">
         <Label className="text-white/60">{t("formNotes")}</Label>
         <Textarea
           value={notes}

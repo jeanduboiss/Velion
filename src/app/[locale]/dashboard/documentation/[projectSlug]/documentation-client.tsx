@@ -64,18 +64,18 @@ export function DocumentationClient({
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-xl font-semibold text-white">
+        <h1 className="text-lg md:text-xl font-semibold text-white">
           {t('title')} — {project.name}
         </h1>
       </div>
 
       {/* Tab bar */}
-      <div className="flex gap-0 border-b border-white/[0.06]">
+      <div className="flex gap-0 border-b border-white/[0.06] overflow-x-auto scrollbar-none -mx-1 px-1">
         {TABS.map((tab) => (
           <button
             key={tab}
             onClick={() => handleTabChange(tab)}
-            className={`px-5 py-3 text-[13px] font-medium whitespace-nowrap transition-all border-b-2 -mb-px ${
+            className={`px-4 sm:px-5 py-3 text-[12px] sm:text-[13px] font-medium whitespace-nowrap transition-all border-b-2 -mb-px shrink-0 ${
               activeTab === tab
                 ? 'border-[#ff7a2e] text-white'
                 : 'border-transparent text-white/35 hover:text-white/60'

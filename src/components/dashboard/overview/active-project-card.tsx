@@ -7,7 +7,7 @@ export function ActiveProjectCard() {
   const t = useTranslations("dashboard.overview")
 
   return (
-    <VelionCard className="p-8 md:p-10">
+    <VelionCard className="p-5 sm:p-8 md:p-10">
       <div className="flex flex-col sm:flex-row sm:items-start gap-6">
         {/* Main content */}
         <div className="flex-1 min-w-0">

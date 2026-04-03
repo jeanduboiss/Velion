@@ -61,7 +61,7 @@ export default async function AdminConfigPage({
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-title font-black tracking-tight text-white">
+        <h1 className="text-xl md:text-2xl lg:text-3xl font-title font-black tracking-tight text-white">
           {t('title')}
         </h1>
         <p className="text-white/40 mt-2 leading-relaxed text-sm">

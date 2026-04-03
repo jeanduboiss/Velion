@@ -101,9 +101,9 @@ export function EmailDashboardClient({
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-title font-black tracking-tight text-white">
+          <h1 className="text-xl md:text-2xl lg:text-3xl font-title font-black tracking-tight text-white">
             {t("title")}
           </h1>
           <p className="text-white/40 text-sm mt-1">{t("description")}</p>
@@ -112,20 +112,20 @@ export function EmailDashboardClient({
           <Button variant="outline" asChild className="border-white/[0.05]">
             <Link href={`${basePath}/templates`}>
               <FileText className="h-4 w-4 mr-2" />
-              {t("templates")}
+              <span className="hidden sm:inline">{t("templates")}</span>
             </Link>
           </Button>
           <Button asChild className="accent-gradient hover:brightness-110 text-white">
             <Link href={`${basePath}/campaigns/new`}>
               <Plus className="h-4 w-4 mr-2" />
-              {t("newCampaign")}
+              <span className="hidden sm:inline">{t("newCampaign")}</span>
             </Link>
           </Button>
         </div>
       </div>
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-4">
+      <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
         <Card className="relative overflow-hidden bg-[#141414] border-white/[0.05] shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <CardHeader className="pb-2">
             <CardDescription className="text-white/40 text-xs">
@@ -184,10 +184,10 @@ export function EmailDashboardClient({
               <TableHeader>
                 <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
                   <TableHead className="text-white/35">{t("colName")}</TableHead>
-                  <TableHead className="text-white/35">{t("colTemplate")}</TableHead>
+                  <TableHead className="hidden sm:table-cell text-white/35">{t("colTemplate")}</TableHead>
                   <TableHead className="text-white/35">{t("colStatus")}</TableHead>
-                  <TableHead className="text-white/35">{t("colRecipients")}</TableHead>
-                  <TableHead className="text-white/35 text-right">
+                  <TableHead className="hidden md:table-cell text-white/35">{t("colRecipients")}</TableHead>
+                  <TableHead className="hidden sm:table-cell text-white/35 text-right">
                     {t("colSent")}
                   </TableHead>
                   <TableHead className="text-white/35 text-right">
@@ -211,7 +211,7 @@ export function EmailDashboardClient({
                           {c.subject}
                         </p>
                       </TableCell>
-                      <TableCell className="text-white/40 text-sm">
+                      <TableCell className="hidden sm:table-cell text-white/40 text-sm">
                         {c.template.name}
                       </TableCell>
                       <TableCell>
@@ -225,12 +225,12 @@ export function EmailDashboardClient({
                           )}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-white/40 text-sm capitalize">
+                      <TableCell className="hidden md:table-cell text-white/40 text-sm capitalize">
                         {t(
                           `filter${c.recipient_filter.charAt(0).toUpperCase() + c.recipient_filter.slice(1)}` as Parameters<typeof t>[0]
                         )}
                       </TableCell>
-                      <TableCell className="text-right text-white/60 text-sm">
+                      <TableCell className="hidden sm:table-cell text-right text-white/60 text-sm">
                         {c.total_sent}
                         {c.total_failed > 0 && (
                           <span className="text-red-400 ml-1">

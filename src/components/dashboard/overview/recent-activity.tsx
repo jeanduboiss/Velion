@@ -32,7 +32,7 @@ export function RecentActivity() {
   const t = useTranslations("dashboard.overview")
 
   return (
-    <VelionCard className="p-6">
+    <VelionCard className="p-4 sm:p-6">
       <p className="text-[10px] uppercase tracking-[0.12em] text-white/25 mb-5">
         {t("recentActivity")}
       </p>

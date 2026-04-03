@@ -93,11 +93,11 @@ export function InvoicesAdminClient({
   return (
     <div className="space-y-4">
       {/* Toolbar */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className={`${selectClass} w-[160px]`}
+          className={`${selectClass} w-full sm:w-[160px]`}
         >
           <option value="all">{t("allStatuses")}</option>
           <option value="draft">{t("statusDraft")}</option>
@@ -118,6 +118,7 @@ export function InvoicesAdminClient({
 
       {/* Table */}
       <div className="bg-[#141414] border border-white/[0.06] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+        <div className="overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow className="border-white/[0.05] hover:bg-transparent">
@@ -194,6 +195,7 @@ export function InvoicesAdminClient({
             )}
           </TableBody>
         </Table>
+        </div>
       </div>
     </div>
   )

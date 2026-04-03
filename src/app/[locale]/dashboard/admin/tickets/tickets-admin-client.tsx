@@ -111,7 +111,7 @@ export function TicketsAdminClient({
   return (
     <div className="space-y-4">
       {/* ── Filters ── */}
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
@@ -137,6 +137,7 @@ export function TicketsAdminClient({
 
       {/* ── Table ── */}
       <div className="bg-[#141414] border border-white/[0.06] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+        <div className="overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow className="border-white/[0.05] hover:bg-transparent">
@@ -237,6 +238,7 @@ export function TicketsAdminClient({
             )}
           </TableBody>
         </Table>
+        </div>
       </div>
     </div>
   )

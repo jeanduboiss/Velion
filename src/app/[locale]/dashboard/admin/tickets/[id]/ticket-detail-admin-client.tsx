@@ -356,7 +356,7 @@ export function TicketDetailAdminClient({
           <div className="h-full flex flex-col bg-[#141414] border border-white/[0.06] rounded-2xl shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] overflow-hidden">
 
             {/* Description */}
-            <div className="flex-none px-5 py-4 border-b border-white/[0.05]">
+            <div className="flex-none px-3 py-3 md:px-5 md:py-4 border-b border-white/[0.05]">
               <p className="text-[11px] font-semibold text-white/35 uppercase tracking-wider mb-2">
                 {t("description")}
               </p>
@@ -368,7 +368,7 @@ export function TicketDetailAdminClient({
             </div>
 
             {/* Comments header */}
-            <div className="flex-none flex items-center gap-2 px-5 py-3 border-b border-white/[0.05]">
+            <div className="flex-none flex items-center gap-2 px-3 py-3 md:px-5 border-b border-white/[0.05]">
               <MessageSquare className="h-3.5 w-3.5 text-white/30" />
               <span className="text-[11px] font-semibold text-white/35 uppercase tracking-wider">
                 {t("comments")}
@@ -379,7 +379,7 @@ export function TicketDetailAdminClient({
             </div>
 
             {/* Comments thread — scrollable, grows to fill */}
-            <div className="flex-1 overflow-y-auto scrollbar-none px-5 py-4 space-y-5 min-h-[120px]">
+            <div className="flex-1 overflow-y-auto scrollbar-none px-3 py-3 md:px-5 md:py-4 space-y-5 min-h-[120px]">
               {ticket.comments.length === 0 ? (
                 <p className="text-sm text-white/25 italic">{t("noComments")}</p>
               ) : (
@@ -407,7 +407,7 @@ export function TicketDetailAdminClient({
             </div>
 
             {/* Reply box — anchored to bottom */}
-            <div className="flex-none border-t border-white/[0.05] px-5 py-4 bg-white/[0.01]">
+            <div className="flex-none border-t border-white/[0.05] px-3 py-3 md:px-5 md:py-4 bg-white/[0.01]">
               <Textarea
                 ref={replyRef}
                 value={replyContent}
@@ -437,11 +437,11 @@ export function TicketDetailAdminClient({
 
             {/* Properties — fixed rows */}
             <div className="flex-none">
-              <div className="px-5 py-3 border-b border-white/[0.05]">
+              <div className="px-3 py-3 md:px-5 border-b border-white/[0.05]">
                 <p className="text-[11px] font-semibold text-white/35 uppercase tracking-wider">{t("properties")}</p>
               </div>
               <div className="divide-y divide-white/[0.05]">
-                <div className="flex items-center justify-between px-5 py-2.5">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-5">
                   <span className="text-xs text-white/40">{t("statusLabel")}</span>
                   <select value={status} onChange={(e) => handleStatusChange(e.target.value)}
                     className="text-xs text-white bg-transparent border-0 outline-none cursor-pointer">
@@ -450,7 +450,7 @@ export function TicketDetailAdminClient({
                     ))}
                   </select>
                 </div>
-                <div className="flex items-center justify-between px-5 py-2.5">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-5">
                   <span className="text-xs text-white/40">{t("priorityLabel")}</span>
                   <select value={priority} onChange={(e) => handlePriorityChange(e.target.value)}
                     className="text-xs text-white bg-transparent border-0 outline-none cursor-pointer">
@@ -459,7 +459,7 @@ export function TicketDetailAdminClient({
                     ))}
                   </select>
                 </div>
-                <div className="flex items-center justify-between px-5 py-2.5">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-5">
                   <span className="text-xs text-white/40">{t("categoryLabel")}</span>
                   <select value={category} onChange={(e) => handleCategoryChange(e.target.value)}
                     className="text-xs text-white bg-transparent border-0 outline-none cursor-pointer">
@@ -468,7 +468,7 @@ export function TicketDetailAdminClient({
                     ))}
                   </select>
                 </div>
-                <div className="flex items-center justify-between px-5 py-2.5">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-5">
                   <span className="text-xs text-white/40">{t("typeLabel")}</span>
                   <select value={type} onChange={(e) => handleTypeChange(e.target.value)}
                     className="text-xs text-white bg-transparent border-0 outline-none cursor-pointer">
@@ -477,7 +477,7 @@ export function TicketDetailAdminClient({
                     ))}
                   </select>
                 </div>
-                <div className="flex items-center justify-between px-5 py-2.5">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-5">
                   <span className="text-xs text-white/40">{t("assigneeLabel")}</span>
                   <select value={assigneeId} onChange={(e) => handleAssigneeChange(e.target.value)}
                     className="text-xs text-white bg-transparent border-0 outline-none cursor-pointer max-w-[130px] truncate">
@@ -487,19 +487,19 @@ export function TicketDetailAdminClient({
                     ))}
                   </select>
                 </div>
-                <div className="flex items-center justify-between px-5 py-2.5">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-5">
                   <span className="text-xs text-white/40 flex items-center gap-1.5"><FolderOpen className="h-3 w-3" />{t("project")}</span>
                   <span className="text-xs text-white/60 font-medium truncate max-w-[130px]">{ticket.project.project_name}</span>
                 </div>
-                <div className="flex items-center justify-between px-5 py-2.5">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-5">
                   <span className="text-xs text-white/40 flex items-center gap-1.5"><User className="h-3 w-3" />{t("author")}</span>
                   <span className="text-xs text-white/60 truncate max-w-[130px]">{getDisplayName(ticket.author)}</span>
                 </div>
-                <div className="flex items-center justify-between px-5 py-2.5">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-5">
                   <span className="text-xs text-white/40 flex items-center gap-1.5"><Calendar className="h-3 w-3" />{t("createdAt")}</span>
                   <span className="text-xs text-white/50">{formatDate(ticket.created_at)}</span>
                 </div>
-                <div className="flex items-center justify-between px-5 py-2.5">
+                <div className="flex items-center justify-between px-3 py-2.5 md:px-5">
                   <span className="text-xs text-white/40 flex items-center gap-1.5"><MessageSquare className="h-3 w-3" />{t("commentsCount")}</span>
                   <span className="text-xs text-white/50">{ticket.comments.length}</span>
                 </div>
@@ -508,13 +508,13 @@ export function TicketDetailAdminClient({
 
             {/* Admin notes — grows to fill remaining height */}
             <div className="flex-1 flex flex-col min-h-0 border-t border-amber-500/[0.10]">
-              <div className="flex-none flex items-center gap-2 px-5 py-3 border-b border-amber-500/[0.08]">
+              <div className="flex-none flex items-center gap-2 px-3 py-3 md:px-5 border-b border-amber-500/[0.08]">
                 <ShieldAlert className="h-3.5 w-3.5 text-amber-500/50" />
                 <span className="text-[11px] font-semibold text-amber-500/50 uppercase tracking-wider">{t("adminNotes")}</span>
               </div>
 
               {/* Notes list — scrollable */}
-              <div className="flex-1 overflow-y-auto scrollbar-none px-5 py-3 space-y-2 min-h-0">
+              <div className="flex-1 overflow-y-auto scrollbar-none px-3 py-3 md:px-5 space-y-2 min-h-0">
                 {adminNotes.length === 0 ? (
                   <p className="text-xs text-white/25 italic">{t("noNotes")}</p>
                 ) : (
@@ -531,7 +531,7 @@ export function TicketDetailAdminClient({
               </div>
 
               {/* Note input — anchored to bottom */}
-              <div className="flex-none px-5 py-3 border-t border-amber-500/[0.08]">
+              <div className="flex-none px-3 py-3 md:px-5 border-t border-amber-500/[0.08]">
                 <Textarea
                   ref={noteRef}
                   value={noteContent}

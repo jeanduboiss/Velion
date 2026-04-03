@@ -86,7 +86,7 @@ export function MetricsGrid({ metrics }: MetricsGridProps) {
             <p className="text-[10px] uppercase tracking-[0.14em] text-white/30 mb-2">
               {metric.label}
             </p>
-            <p className="font-title text-3xl font-black text-white leading-none mb-3">
+            <p className="font-title text-2xl sm:text-3xl font-black text-white leading-none mb-3">
               {metric.value}
             </p>
             <div className="flex items-center justify-between mb-2">

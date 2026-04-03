@@ -65,7 +65,7 @@ const UserRow = memo(function UserRow({
       </td>
 
       {/* Email */}
-      <td className="px-4 py-3 text-sm text-white/60">{user.email ?? '—'}</td>
+      <td className="hidden sm:table-cell px-4 py-3 text-sm text-white/60 truncate max-w-[200px]">{user.email ?? '—'}</td>
 
       {/* Role badge */}
       <td className="px-4 py-3">
@@ -96,10 +96,10 @@ const UserRow = memo(function UserRow({
       </td>
 
       {/* Registered */}
-      <td className="px-4 py-3 text-sm text-white/50">{fmtDate(user.created_at) ?? '—'}</td>
+      <td className="hidden md:table-cell px-4 py-3 text-sm text-white/50">{fmtDate(user.created_at) ?? '—'}</td>
 
       {/* Last access */}
-      <td className="px-4 py-3 text-sm text-white/50">{fmtDate(user.last_sign_in_at) ?? never}</td>
+      <td className="hidden lg:table-cell px-4 py-3 text-sm text-white/50">{fmtDate(user.last_sign_in_at) ?? never}</td>
 
       {/* Actions — inline buttons, no Radix portal */}
       <td className="px-4 py-3">
@@ -226,19 +226,19 @@ export function UsersTableClient({ users }: { users: ProfileWithRole[] }) {
                     {t('columns.user')}<ArrowUpDown className={`h-3 w-3 ${sortField === 'full_name' ? 'text-[#ff7a2e]' : ''}`} />
                   </button>
                 </th>
-                <th className="px-4 py-3 text-left">
+                <th className="hidden sm:table-cell px-4 py-3 text-left">
                   <button onClick={() => handleSort('email')} className="flex items-center gap-1 text-[11px] font-semibold text-white/35 uppercase tracking-wider hover:text-white/60">
                     {t('columns.email')}<ArrowUpDown className={`h-3 w-3 ${sortField === 'email' ? 'text-[#ff7a2e]' : ''}`} />
                   </button>
                 </th>
                 <th className="px-4 py-3 text-left text-[11px] font-semibold text-white/35 uppercase tracking-wider">{t('columns.role')}</th>
                 <th className="px-4 py-3 text-left text-[11px] font-semibold text-white/35 uppercase tracking-wider">{t('columns.client')}</th>
-                <th className="px-4 py-3 text-left">
+                <th className="hidden md:table-cell px-4 py-3 text-left">
                   <button onClick={() => handleSort('created_at')} className="flex items-center gap-1 text-[11px] font-semibold text-white/35 uppercase tracking-wider hover:text-white/60">
                     {t('columns.registered')}<ArrowUpDown className={`h-3 w-3 ${sortField === 'created_at' ? 'text-[#ff7a2e]' : ''}`} />
                   </button>
                 </th>
-                <th className="px-4 py-3 text-left text-[11px] font-semibold text-white/35 uppercase tracking-wider">{t('columns.lastAccess')}</th>
+                <th className="hidden lg:table-cell px-4 py-3 text-left text-[11px] font-semibold text-white/35 uppercase tracking-wider">{t('columns.lastAccess')}</th>
                 <th className="px-4 py-3 text-right text-[11px] font-semibold text-white/35 uppercase tracking-wider">{t('columns.actions')}</th>
               </tr>
             </thead>
@@ -269,7 +269,7 @@ export function UsersTableClient({ users }: { users: ProfileWithRole[] }) {
       </div>
 
       {/* Pagination */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-white/40">
           {t('pagination.showing', { count: sorted.length, total: users.length })}
         </p>

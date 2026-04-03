@@ -203,11 +203,11 @@ export function RoadmapClient({
     <TooltipProvider delayDuration={150}>
       <div className="space-y-4 w-full">
         {/* ─── Toolbar ─── */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
           {/* Filters */}
           {projects.length > 1 && (
             <Select value={selectedProject} onValueChange={setSelectedProject}>
-              <SelectTrigger className="w-[200px] bg-[#1c1c1c] border-white/[0.06] h-9 text-sm">
+              <SelectTrigger className="w-full sm:w-[200px] bg-[#1c1c1c] border-white/[0.06] h-9 text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -218,7 +218,7 @@ export function RoadmapClient({
             </Select>
           )}
 
-          <div className="flex gap-0 border-b border-white/[0.06]">
+          <div className="flex gap-0 border-b border-white/[0.06] overflow-x-auto scrollbar-none -mx-1 px-1">
             {[
               { value: "all", label: t("allStatuses"), dot: null },
               { value: "planned", label: t("statusPlanned"), dot: "bg-zinc-500" },
@@ -229,7 +229,7 @@ export function RoadmapClient({
               <button
                 key={value}
                 onClick={() => setStatusFilter(value)}
-                className={`flex items-center px-4 py-2.5 text-[13px] font-medium whitespace-nowrap transition-all border-b-2 -mb-px ${
+                className={`flex items-center px-3 sm:px-4 py-2.5 text-[12px] sm:text-[13px] font-medium whitespace-nowrap transition-all border-b-2 -mb-px shrink-0 ${
                   statusFilter === value
                     ? 'border-[#ff7a2e] text-white'
                     : 'border-transparent text-white/35 hover:text-white/60'
@@ -242,10 +242,10 @@ export function RoadmapClient({
           </div>
 
           {/* Spacer */}
-          <div className="flex-1" />
+          <div className="hidden sm:block flex-1" />
 
           {/* Navigation */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 self-end sm:self-auto">
             <Button
               variant="ghost"
               size="icon"
@@ -281,7 +281,7 @@ export function RoadmapClient({
 
         {/* ─── Gantt Chart ─── */}
         {filteredItems.length === 0 ? (
-          <div className="relative bg-[#1c1c1c] border border-white/[0.06] rounded-xl p-12 text-center shadow-[0_0_40px_8px_rgba(0,0,0,0.8)] overflow-hidden">
+          <div className="relative bg-[#1c1c1c] border border-white/[0.06] rounded-xl p-8 md:p-12 text-center shadow-[0_0_40px_8px_rgba(0,0,0,0.8)] overflow-hidden">
             <div className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none" />
             <CalendarDays className="h-8 w-8 text-white/20 mx-auto mb-3" />
             <p className="text-white/40 text-sm">{t("noItems")}</p>
@@ -289,7 +289,7 @@ export function RoadmapClient({
         ) : (
           <div className="relative w-full bg-[#1c1c1c] border border-white/[0.06] rounded-xl overflow-hidden shadow-[0_0_40px_8px_rgba(0,0,0,0.8)]">
             <div className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-20" />
-            <div>
+            <div className="overflow-x-auto">
               {/* Grid container */}
               <div
                 className="relative"
@@ -298,6 +298,7 @@ export function RoadmapClient({
                   gridTemplateColumns: `${LABEL_COL_WIDTH}px repeat(${visibleDays}, 1fr)`,
                   gridTemplateRows: `auto repeat(${filteredItems.length}, 1fr)`,
                   minHeight: "calc(100vh - 340px)",
+                  minWidth: `${LABEL_COL_WIDTH + visibleDays * 36}px`,
                 }}
               >
                 {/* ── Day header row ── */}

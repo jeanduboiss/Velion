@@ -102,7 +102,7 @@ export function TemplatesClient({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Link
             href={`/${locale}/dashboard/admin/email`}
@@ -111,7 +111,7 @@ export function TemplatesClient({
             <ArrowLeft className="h-5 w-5" />
           </Link>
           <div>
-            <h1 className="text-2xl font-title font-black tracking-tight text-white">
+            <h1 className="text-xl md:text-2xl font-title font-black tracking-tight text-white">
               {t("templates")}
             </h1>
             <p className="text-white/40 text-sm">{t("templatesDescription")}</p>
@@ -214,8 +214,8 @@ export function TemplatesClient({
             <TableHeader>
               <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
                 <TableHead className="text-white/35">{t("templateName")}</TableHead>
-                <TableHead className="text-white/35">{t("templateSubject")}</TableHead>
-                <TableHead className="text-white/35">{t("colCampaigns")}</TableHead>
+                <TableHead className="hidden sm:table-cell text-white/35">{t("templateSubject")}</TableHead>
+                <TableHead className="hidden sm:table-cell text-white/35">{t("colCampaigns")}</TableHead>
                 <TableHead className="text-white/35 text-right">
                   {t("colActions")}
                 </TableHead>
@@ -227,10 +227,10 @@ export function TemplatesClient({
                   <TableCell className="text-white font-medium">
                     {tmpl.name}
                   </TableCell>
-                  <TableCell className="text-white/40 text-sm">
+                  <TableCell className="hidden sm:table-cell text-white/40 text-sm">
                     {tmpl.subject}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     <Badge
                       variant="outline"
                       className="border-white/[0.05] text-white/50 text-[10px]"

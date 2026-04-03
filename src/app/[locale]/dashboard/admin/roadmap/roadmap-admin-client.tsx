@@ -152,6 +152,7 @@ export function RoadmapAdminClient({
 
       {/* Table */}
       <div className="bg-[#141414] border border-white/[0.06] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+        <div className="overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow className="border-white/[0.05] hover:bg-transparent">
@@ -173,7 +174,7 @@ export function RoadmapAdminClient({
             ) : (
               items.map((item) => (
                 <TableRow key={item.id} className="border-white/[0.05] hover:bg-white/[0.02] transition-colors">
-                  <TableCell className="px-4 py-3 text-white font-medium text-sm">{item.title}</TableCell>
+                  <TableCell className="px-4 py-3 text-white font-medium text-sm max-w-[200px] truncate">{item.title}</TableCell>
                   <TableCell className="px-4 py-3 text-white/50 text-sm hidden md:table-cell">{item.project.project_name}</TableCell>
                   <TableCell className="px-4 py-3">
                     <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border ${STATUS_COLORS[item.status] ?? ""}`}>
@@ -214,6 +215,7 @@ export function RoadmapAdminClient({
             )}
           </TableBody>
         </Table>
+        </div>
       </div>
 
       {/* Create / Edit Dialog */}
@@ -263,7 +265,7 @@ export function RoadmapAdminClient({
             </div>
 
             {/* Status + Category */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className={labelClass}>{t("formStatus")}</label>
                 <select
@@ -293,7 +295,7 @@ export function RoadmapAdminClient({
             </div>
 
             {/* Start + End date */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className={labelClass}>{t("formStartDate")}</label>
                 <DatePickerInput

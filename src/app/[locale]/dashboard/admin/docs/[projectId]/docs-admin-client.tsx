@@ -142,7 +142,7 @@ export function DocsAdminClient({
           {docs.map((doc, i) => (
             <div
               key={doc.id}
-              className={`flex items-center justify-between px-4 py-3 hover:bg-white/[0.02] transition-colors ${
+              className={`flex items-center justify-between px-3 py-3 md:px-4 hover:bg-white/[0.02] transition-colors ${
                 i < docs.length - 1 ? "border-b border-white/[0.05]" : ""
               }`}
             >
@@ -190,7 +190,7 @@ export function DocsAdminClient({
 
           <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1">
             {/* Title + Slug */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className={labelClass}>{t("formTitle")}</label>
                 <Input

@@ -88,17 +88,17 @@ export function TicketNewClient({ projects, locale, isAdmin }: TicketNewClientPr
           <ArrowLeft className="h-4 w-4" />
           {t("backToTickets")}
         </Link>
-        <h1 className="text-2xl font-title font-black tracking-tight text-white">
+        <h1 className="text-xl md:text-2xl font-title font-black tracking-tight text-white">
           {t("newTicket")}
         </h1>
         <p className="text-white/40 mt-1 text-sm">{t("newTicketDescription")}</p>
       </div>
 
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-3 gap-5 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
 
           {/* ── Left: Title + Description ── */}
-          <div className="col-span-2 bg-[#141414] border border-white/[0.06] rounded-2xl p-5 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4 relative overflow-hidden">
+          <div className="col-span-1 lg:col-span-2 bg-[#141414] border border-white/[0.06] rounded-2xl p-4 md:p-5 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4 relative overflow-hidden">
             <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none" />
 
             <div>
@@ -126,7 +126,7 @@ export function TicketNewClient({ projects, locale, isAdmin }: TicketNewClientPr
 
           {/* ── Right: Metadata + Submit ── */}
           <div className="col-span-1 space-y-4">
-            <div className="bg-[#141414] border border-white/[0.06] rounded-2xl p-5 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4 relative overflow-hidden">
+            <div className="bg-[#141414] border border-white/[0.06] rounded-2xl p-4 md:p-5 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4 relative overflow-hidden">
               <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none" />
 
               {/* Project */}

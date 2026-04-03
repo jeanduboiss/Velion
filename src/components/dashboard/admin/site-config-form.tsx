@@ -100,13 +100,13 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <div className="w-full">
         {/* Tab bar */}
-        <div className="flex gap-0 border-b border-white/[0.06]">
+        <div className="flex gap-0 border-b border-white/[0.06] overflow-x-auto scrollbar-none">
           {CONFIG_TABS.map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`px-5 py-3 text-[13px] font-medium whitespace-nowrap border-b-2 -mb-px ${
+              className={`px-3 sm:px-5 py-3 text-xs sm:text-[13px] font-medium whitespace-nowrap border-b-2 -mb-px ${
                 activeTab === tab
                   ? 'border-[#ff7a2e] text-white'
                   : 'border-transparent text-white/35 hover:text-white/60'
@@ -120,7 +120,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
         {/* Tab 1: General */}
         {activeTab === 'general' && <div className="mt-6 space-y-8">
           {/* Site Name */}
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <div className="space-y-2">
               <Label htmlFor="site_name" className="text-white/70">
                 {t('general.siteName')}
@@ -137,7 +137,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* Colors */}
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('general.colors')}
             </h3>
@@ -169,7 +169,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* Branding */}
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('general.branding')}
             </h3>
@@ -202,7 +202,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* SEO */}
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('general.seo')}
             </h3>
@@ -244,7 +244,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* Social Links */}
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('general.socialLinks')}
             </h3>
@@ -310,7 +310,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* Analytics */}
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white/70 uppercase tracking-wider">{t('analytics')}</h3>
             <div className="space-y-2">
               <Label htmlFor="clarity_project_id" className="text-white/70">
@@ -329,7 +329,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
         {/* Tab 2: Hero */}
         {activeTab === 'hero' && <div className="mt-6 space-y-8">
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <div className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="hero_title" className="text-white/70">
@@ -355,7 +355,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* CTA Primary */}
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('hero.ctaPrimary')}
             </h3>
@@ -387,7 +387,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* CTA Secondary */}
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('hero.ctaSecondary')}
             </h3>
@@ -419,7 +419,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* Background Image */}
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <div className="space-y-2">
               <Label htmlFor="hero_background_url" className="text-white/70">
                 {t('hero.backgroundUrl')}
@@ -436,7 +436,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
         {/* Tab 3: Toggles */}
         {activeTab === 'toggles' && <div className="mt-6 space-y-8">
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-6"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-6"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <ToggleField
               id="maintenance_mode"
               label={t('toggles.maintenanceMode')}
@@ -519,7 +519,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
         {/* Tab: Sections -- visual section order info */}
         {activeTab === 'sections' && <div className="mt-6 space-y-8">
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('sections.title')}
             </h3>
@@ -568,7 +568,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
         {/* Tab: Contact */}
         {activeTab === 'contact' && <div className="mt-6 space-y-8">
-          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('contact.title')}
             </h3>

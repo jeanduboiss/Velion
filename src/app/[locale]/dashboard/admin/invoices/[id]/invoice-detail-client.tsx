@@ -82,23 +82,23 @@ export function InvoiceDetailClient({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3 min-w-0">
           <Link
             href={`/${locale}/dashboard/admin/invoices`}
-            className="text-white/40 hover:text-white transition-colors"
+            className="text-white/40 hover:text-white transition-colors shrink-0"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <div>
-            <h1 className="text-2xl font-title font-black tracking-tight text-white">
+          <div className="min-w-0">
+            <h1 className="text-xl md:text-2xl font-title font-black tracking-tight text-white truncate">
               {invoice.invoice_number}
             </h1>
-            <p className="text-white/40 text-sm">{invoice.project.project_name}</p>
+            <p className="text-white/40 text-sm truncate">{invoice.project.project_name}</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap shrink-0">
           {/* Status select */}
           <div className="relative inline-flex items-center">
             <select
@@ -151,15 +151,15 @@ export function InvoiceDetailClient({
 
       {/* Stripe URL banner */}
       {invoice.stripe_checkout_url && invoice.status !== "paid" && (
-        <div className="bg-[#635bff]/10 border border-[#635bff]/20 rounded-xl p-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="bg-[#635bff]/10 border border-[#635bff]/20 rounded-xl p-3 md:p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 min-w-0">
             <CreditCard className="h-5 w-5 text-[#635bff] shrink-0" />
             <div className="min-w-0">
               <p className="text-sm font-medium text-white">{t("paymentLinkReady")}</p>
-              <p className="text-xs text-white/40 truncate max-w-md">{invoice.stripe_checkout_url}</p>
+              <p className="text-xs text-white/40 truncate max-w-[200px] sm:max-w-md">{invoice.stripe_checkout_url}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0 ml-4">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => {
                 navigator.clipboard.writeText(invoice.stripe_checkout_url!)
@@ -192,7 +192,7 @@ export function InvoiceDetailClient({
         <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10 print:hidden" />
 
         {/* Dates row */}
-        <div className="flex justify-between px-8 py-5 border-b border-white/[0.05] text-sm">
+        <div className="flex flex-col gap-2 sm:flex-row sm:justify-between px-4 py-4 md:px-8 md:py-5 border-b border-white/[0.05] text-sm">
           <div>
             <span className="text-white/40 print:text-gray-500">{t("issueDate")}: </span>
             <span className="text-white print:text-black font-medium">
@@ -208,7 +208,7 @@ export function InvoiceDetailClient({
         </div>
 
         {/* Items table */}
-        <div className="px-8 py-6">
+        <div className="px-4 py-4 md:px-8 md:py-6 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-white/[0.05] print:border-gray-200">
@@ -246,7 +246,7 @@ export function InvoiceDetailClient({
         </div>
 
         {/* Totals */}
-        <div className="px-8 pb-6 border-t border-white/[0.05] print:border-gray-200 pt-5 space-y-2">
+        <div className="px-4 pb-4 md:px-8 md:pb-6 border-t border-white/[0.05] print:border-gray-200 pt-5 space-y-2">
           <div className="flex justify-between text-sm">
             <span className="text-white/50 print:text-gray-500">{t("subtotal")}</span>
             <span className="text-white print:text-black">{fmt(invoice.subtotal)}</span>
@@ -267,7 +267,7 @@ export function InvoiceDetailClient({
 
         {/* Notes */}
         {invoice.notes && (
-          <div className="px-8 pb-6 border-t border-white/[0.05] print:border-gray-200 pt-5">
+          <div className="px-4 pb-4 md:px-8 md:pb-6 border-t border-white/[0.05] print:border-gray-200 pt-5">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-white/35 mb-2">
               {t("formNotes")}
             </p>
@@ -277,7 +277,7 @@ export function InvoiceDetailClient({
 
         {/* Paid badge */}
         {invoice.paid_at && (
-          <div className="px-8 pb-6 flex justify-center">
+          <div className="px-4 pb-4 md:px-8 md:pb-6 flex justify-center">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border text-emerald-400 bg-emerald-500/10 border-emerald-500/20 print:bg-green-100 print:text-green-800">
               {t("paidOn")} {new Date(invoice.paid_at).toLocaleDateString(locale)}
             </span>

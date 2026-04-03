@@ -227,10 +227,10 @@ export function DashboardOverview({ userName, isAdmin: isAdminUser }: DashboardO
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-4">
         <div>
           <p ref={labelRef} className="text-[11px] uppercase tracking-[0.2em] text-white/50 mb-2">Panel de control</p>
-          <h1 ref={titleRef} className="font-title text-3xl md:text-4xl font-black tracking-tight text-white leading-none">Overview</h1>
+          <h1 ref={titleRef} className="font-title text-xl sm:text-3xl md:text-4xl font-black tracking-tight text-white leading-none">Overview</h1>
         </div>
 
-        <div ref={filtersRef} className="flex items-center gap-3">
+        <div ref={filtersRef} className="flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none pb-1">
           <button className="flex items-center gap-2 px-3 py-2 rounded-lg border border-white/[0.08] bg-white/[0.04] text-white/70 hover:text-white/90 hover:border-white/[0.12] transition-all text-xs">
             <Calendar className="h-3.5 w-3.5" />
           </button>
@@ -239,7 +239,7 @@ export function DashboardOverview({ userName, isAdmin: isAdminUser }: DashboardO
               {d}
             </button>
           ))}
-          <button className="flex items-center gap-2 px-3 py-2 rounded-lg border border-white/[0.08] bg-white/[0.04] text-white/80 hover:text-white hover:border-white/[0.12] transition-all text-xs font-medium">
+          <button className="flex items-center gap-2 px-3 py-2 rounded-lg border border-white/[0.08] bg-white/[0.04] text-white/80 hover:text-white hover:border-white/[0.12] transition-all text-xs font-medium whitespace-nowrap">
             Todos los proyectos
             <ChevronDown className="h-3 w-3" />
           </button>
@@ -263,7 +263,7 @@ export function DashboardOverview({ userName, isAdmin: isAdminUser }: DashboardO
         <div ref={setCard1Ref(0)} className="lg:col-span-5 min-h-0">
           <VelionCard className="h-full p-6 md:p-8 flex flex-col" expandable>
             <div className="flex-1" />
-            <h2 ref={greetingRef} className="font-title text-4xl md:text-5xl font-black text-white tracking-tight leading-none">
+            <h2 ref={greetingRef} className="font-title text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-none">
               {greeting}, <span className="accent-gradient-text">{userName}</span>
             </h2>
           </VelionCard>

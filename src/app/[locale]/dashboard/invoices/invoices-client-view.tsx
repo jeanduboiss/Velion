@@ -111,13 +111,13 @@ function InvoiceRow({ inv, locale, i }: { inv: InvoiceData; locale: string; i: n
       {/* Header row — click to expand */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-full text-left px-5 py-4 hover:bg-white/[0.02] transition-colors"
+        className="w-full text-left px-3 sm:px-5 py-3 sm:py-4 hover:bg-white/[0.02] transition-colors"
       >
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3 sm:gap-6">
           {/* Number + project */}
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <p className="text-[13px] font-mono text-white font-medium">{inv.invoice_number}</p>
+            <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+              <p className="text-[12px] sm:text-[13px] font-mono text-white font-medium">{inv.invoice_number}</p>
               <div className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full ${cfg.bg}`}>
                 <span className={`size-1.5 rounded-full shrink-0 ${cfg.dot}`} />
                 <span className={`text-[10px] font-semibold ${cfg.text}`}>
@@ -143,7 +143,7 @@ function InvoiceRow({ inv, locale, i }: { inv: InvoiceData; locale: string; i: n
           </div>
 
           {/* Total */}
-          <p className="text-[17px] font-bold text-white tabular-nums shrink-0">
+          <p className="text-[15px] sm:text-[17px] font-bold text-white tabular-nums shrink-0">
             {fmt(totalNum, inv.currency)}
           </p>
 
@@ -163,17 +163,17 @@ function InvoiceRow({ inv, locale, i }: { inv: InvoiceData; locale: string; i: n
             transition={{ duration: 0.25, ease: 'easeInOut' }}
             className="overflow-hidden"
           >
-            <div className="border-t border-white/[0.05] px-5 pb-5 pt-4 space-y-4">
+            <div className="border-t border-white/[0.05] px-3 sm:px-5 pb-4 sm:pb-5 pt-3 sm:pt-4 space-y-4">
               {/* Line items table */}
               {inv.items && inv.items.length > 0 && (
-                <div>
+                <div className="overflow-x-auto">
                   {(() => {
                     const hasMultiQty = inv.items!.some((item) => toNum(item.quantity) > 1)
                     const cols = hasMultiQty
                       ? 'grid-cols-[1fr_60px_110px_110px]'
                       : 'grid-cols-[1fr_110px]'
                     return (
-                      <>
+                      <div className={hasMultiQty ? 'min-w-[400px]' : 'min-w-0'}>
                         {/* Table header */}
                         <div className={`grid ${cols} gap-3 pb-2 mb-1`}>
                           <span className="text-[10px] text-white/25 uppercase tracking-widest">Descripción</span>
@@ -187,7 +187,7 @@ function InvoiceRow({ inv, locale, i }: { inv: InvoiceData; locale: string; i: n
                             key={item.id}
                             className={`grid ${cols} gap-3 py-2.5 border-t border-white/[0.04] items-center`}
                           >
-                            <span className="text-[13px] text-white/70 leading-snug">{item.description}</span>
+                            <span className="text-[12px] sm:text-[13px] text-white/70 leading-snug">{item.description}</span>
                             {hasMultiQty && <span className="text-[12px] text-white/40 tabular-nums text-center">{toNum(item.quantity)}</span>}
                             {hasMultiQty && <span className="text-[12px] text-white/40 tabular-nums text-right">{fmt(item.unit_price, inv.currency)}</span>}
                             <span className="text-[13px] text-white font-medium tabular-nums text-right">
@@ -201,18 +201,32 @@ function InvoiceRow({ inv, locale, i }: { inv: InvoiceData; locale: string; i: n
                           <span className="text-[12px] text-white/40">Total</span>
                           {hasMultiQty && <span />}
                           {hasMultiQty && <span />}
-                          <span className="text-[16px] font-bold text-white tabular-nums text-right">
+                          <span className="text-[15px] sm:text-[16px] font-bold text-white tabular-nums text-right">
                             {fmt(totalNum, inv.currency)}
                           </span>
                         </div>
-                      </>
+                      </div>
                     )
                   })()}
                 </div>
               )}
 
+              {/* Dates — mobile only (shown in expanded view) */}
+              <div className="flex gap-6 lg:hidden">
+                <div>
+                  <p className="text-[9px] text-white/20 uppercase tracking-widest mb-0.5">{t('colIssueDate')}</p>
+                  <p className="text-[12px] text-white/40 tabular-nums">{fmtDate(inv.issue_date)}</p>
+                </div>
+                <div>
+                  <p className="text-[9px] text-white/20 uppercase tracking-widest mb-0.5">{t('colDueDate')}</p>
+                  <p className={`text-[12px] tabular-nums ${inv.status === 'overdue' ? 'text-red-400' : 'text-white/40'}`}>
+                    {fmtDate(inv.due_date)}
+                  </p>
+                </div>
+              </div>
+
               {/* Action bar */}
-              <div className="flex items-center justify-between gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-1">
                 <p className="text-[11px] text-white/25">
                   {inv.paid_at
                     ? `Pagado el ${fmtDate(inv.paid_at)}`
@@ -256,7 +270,7 @@ export function InvoicesClientView({
 
   if (invoices.length === 0) {
     return (
-      <div className="bg-[#141414] border border-white/[0.05] rounded-2xl p-16 text-center shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+      <div className="bg-[#141414] border border-white/[0.05] rounded-2xl p-8 sm:p-16 text-center shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
         <div className="flex flex-col items-center gap-3">
           <div className="bg-white/[0.04] rounded-2xl p-4">
             <FileText className="size-6 text-white/20" />

@@ -46,9 +46,9 @@ export default async function AdminProjectsPage({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl md:text-3xl font-title font-black tracking-tight text-white">
+          <h1 className="text-xl md:text-2xl lg:text-3xl font-title font-black tracking-tight text-white">
             {t('title')}
           </h1>
           <p className="text-white/40 mt-2 leading-relaxed text-sm">
@@ -68,10 +68,10 @@ export default async function AdminProjectsPage({
           {projects.map((project) => (
             <div
               key={project.id}
-              className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-5 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-3"
+              className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-5 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-3"
             >
               <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <Link

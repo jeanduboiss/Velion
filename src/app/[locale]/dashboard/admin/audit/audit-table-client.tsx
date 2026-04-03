@@ -121,12 +121,12 @@ export function AuditTableClient({
   return (
     <div className="space-y-4">
       {/* Filters */}
-      <div className="flex flex-wrap gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 sm:flex sm:flex-wrap gap-3">
         <Select
           value={currentEntity || "all"}
           onValueChange={(v) => updateFilter("entity", v)}
         >
-          <SelectTrigger className="w-[180px] bg-[#1a1a1a] border-white/[0.08]">
+          <SelectTrigger className="w-full sm:w-[180px] bg-[#1a1a1a] border-white/[0.08]">
             <SelectValue placeholder={t("filterEntity")} />
           </SelectTrigger>
           <SelectContent>
@@ -143,7 +143,7 @@ export function AuditTableClient({
           value={currentAction || "all"}
           onValueChange={(v) => updateFilter("action", v)}
         >
-          <SelectTrigger className="w-[160px] bg-[#1a1a1a] border-white/[0.08]">
+          <SelectTrigger className="w-full sm:w-[160px] bg-[#1a1a1a] border-white/[0.08]">
             <SelectValue placeholder={t("filterAction")} />
           </SelectTrigger>
           <SelectContent>
@@ -163,8 +163,8 @@ export function AuditTableClient({
               <TableHead className="text-white/35">{t("colDate")}</TableHead>
               <TableHead className="text-white/35">{t("colUser")}</TableHead>
               <TableHead className="text-white/35">{t("colAction")}</TableHead>
-              <TableHead className="text-white/35">{t("colEntity")}</TableHead>
-              <TableHead className="text-white/35">{t("colDetail")}</TableHead>
+              <TableHead className="hidden sm:table-cell text-white/35">{t("colEntity")}</TableHead>
+              <TableHead className="hidden md:table-cell text-white/35">{t("colDetail")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -200,12 +200,12 @@ export function AuditTableClient({
                       {t(`action${log.action.charAt(0).toUpperCase()}${log.action.slice(1)}` as Parameters<typeof t>[0])}
                     </Badge>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     <span className="text-sm text-white/60 font-mono">
                       {log.entity_type}
                     </span>
                   </TableCell>
-                  <TableCell className="text-white/50 text-sm max-w-[200px] truncate">
+                  <TableCell className="hidden md:table-cell text-white/50 text-sm max-w-[200px] truncate">
                     {getMetadataSummary(log.metadata)}
                   </TableCell>
                 </TableRow>
@@ -217,7 +217,7 @@ export function AuditTableClient({
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-sm text-white/40">
             {t("page")} {currentPage} / {totalPages}
           </span>

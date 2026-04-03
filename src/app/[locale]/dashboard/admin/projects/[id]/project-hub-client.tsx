@@ -72,12 +72,12 @@ export function ProjectHubClient({
   return (
     <div className="space-y-6">
       {/* Tab Bar */}
-      <div className="flex gap-0 border-b border-white/[0.06] overflow-x-auto">
+      <div className="flex gap-0 border-b border-white/[0.06] overflow-x-auto scrollbar-none -mx-1 px-1">
         {tabs.map((tab) => (
           <button
             key={tab}
             onClick={() => handleTabChange(tab)}
-            className={`px-5 py-3 text-[13px] font-medium whitespace-nowrap transition-all border-b-2 -mb-px ${
+            className={`px-3 sm:px-5 py-3 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-all border-b-2 -mb-px ${
               activeTab === tab
                 ? 'border-[#ff7a2e] text-white'
                 : 'border-transparent text-white/35 hover:text-white/60'

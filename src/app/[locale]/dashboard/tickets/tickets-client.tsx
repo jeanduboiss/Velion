@@ -623,7 +623,7 @@ export function TicketsClient({
       {/* ── Header ── */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-[28px] font-black text-white tracking-tight leading-none">
+          <h1 className="text-xl md:text-[28px] font-black text-white tracking-tight leading-none">
             {t('title')}
           </h1>
           <p className="text-[13px] text-white/25 mt-1.5 capitalize">{today}</p>
@@ -704,7 +704,7 @@ export function TicketsClient({
           <div className="flex flex-wrap gap-2">
             {projects.length > 0 && (
               <Select value={category || 'all'} onValueChange={(v) => { setCategory(v === 'all' ? null : v); setPage(1) }}>
-                <SelectTrigger className="w-[160px] bg-white/[0.03] border-white/[0.06] text-[11px] h-8">
+                <SelectTrigger className="w-full sm:w-[160px] bg-white/[0.03] border-white/[0.06] text-[11px] h-8">
                   <SelectValue placeholder={t('allCategories')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -716,7 +716,7 @@ export function TicketsClient({
               </Select>
             )}
             <Select value={type || 'all'} onValueChange={(v) => { setType(v === 'all' ? null : v); setPage(1) }}>
-              <SelectTrigger className="w-[160px] bg-white/[0.03] border-white/[0.06] text-[11px] h-8">
+              <SelectTrigger className="w-full sm:w-[160px] bg-white/[0.03] border-white/[0.06] text-[11px] h-8">
                 <SelectValue placeholder={t('allTypes')} />
               </SelectTrigger>
               <SelectContent>
@@ -728,7 +728,7 @@ export function TicketsClient({
             </Select>
             {isAdmin && (
               <Select value={assigneeId || 'all'} onValueChange={(v) => { setAssigneeId(v === 'all' ? null : v); setPage(1) }}>
-                <SelectTrigger className="w-[160px] bg-white/[0.03] border-white/[0.06] text-[11px] h-8">
+                <SelectTrigger className="w-full sm:w-[160px] bg-white/[0.03] border-white/[0.06] text-[11px] h-8">
                   <SelectValue placeholder={t('allAssignees')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -739,13 +739,13 @@ export function TicketsClient({
                 </SelectContent>
               </Select>
             )}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 w-full sm:w-auto">
               <Input
                 type="date"
                 value={dateFrom}
                 onChange={(e) => { setDateFrom(e.target.value || null); setPage(1) }}
                 placeholder={t('filterDateFrom')}
-                className="w-[140px] bg-white/[0.03] border-white/[0.06] text-[11px] h-8 text-white/50"
+                className="flex-1 sm:w-[140px] sm:flex-none bg-white/[0.03] border-white/[0.06] text-[11px] h-8 text-white/50"
               />
               <span className="text-white/25 text-[11px]">-</span>
               <Input
@@ -753,7 +753,7 @@ export function TicketsClient({
                 value={dateTo}
                 onChange={(e) => { setDateTo(e.target.value || null); setPage(1) }}
                 placeholder={t('filterDateTo')}
-                className="w-[140px] bg-white/[0.03] border-white/[0.06] text-[11px] h-8 text-white/50"
+                className="flex-1 sm:w-[140px] sm:flex-none bg-white/[0.03] border-white/[0.06] text-[11px] h-8 text-white/50"
               />
             </div>
           </div>
@@ -788,8 +788,8 @@ export function TicketsClient({
         <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none rounded-2xl" />
         <div className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
 
-        <div className="rounded-2xl">
-          <Table>
+        <div className="rounded-2xl overflow-x-auto">
+          <Table className="min-w-[640px]">
             <TableHeader>
               <TableRow className="border-b border-white/[0.06] hover:bg-transparent bg-black/20">
                 {/* Checkbox */}
@@ -1033,7 +1033,7 @@ export function TicketsClient({
         </div>
 
         {/* ── Pagination ── */}
-        <div className="flex items-center justify-between px-4 py-3 border-t border-white/[0.06] relative">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 px-4 py-3 border-t border-white/[0.06] relative">
           <span className="text-xs text-white/40">
             {t('showing', {
               from: total === 0 ? 0 : (serverPage - 1) * serverPageSize + 1,
@@ -1074,7 +1074,7 @@ export function TicketsClient({
 
       {/* ── Bulk action bar ── */}
       {isAdmin && selected.size > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-black/80 backdrop-blur-xl border border-white/[0.1] rounded-2xl px-5 py-3 flex items-center gap-3 shadow-[0_8px_32px_rgba(0,0,0,0.8)] animate-in slide-in-from-bottom-4 duration-200">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-black/80 backdrop-blur-xl border border-white/[0.1] rounded-2xl px-3 sm:px-5 py-3 flex flex-wrap items-center justify-center gap-2 sm:gap-3 shadow-[0_8px_32px_rgba(0,0,0,0.8)] animate-in slide-in-from-bottom-4 duration-200 max-w-[calc(100vw-2rem)] w-auto">
           <span className="text-sm text-white/70 mr-2">
             {t('bulkSelected', { count: selected.size })}
           </span>

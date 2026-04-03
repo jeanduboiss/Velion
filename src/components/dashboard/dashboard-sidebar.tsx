@@ -54,7 +54,7 @@ interface DashboardSidebarProps {
 /* ─── Shared item class ─── */
 
 const ITEM_CLASS =
-  "h-auto py-2 px-3 text-[13px] gap-2.5 text-white/60 hover:text-white hover:bg-white/[0.04] data-[active=true]:text-white [&>svg]:size-4"
+  "h-auto py-2 px-3 text-[13px] gap-2.5 text-white/60 hover:text-white hover:bg-white/[0.04] data-[active=true]:text-white [&>svg]:size-5 group-data-[collapsible=icon]:py-5"
 
 /* ─── Component ─── */
 
@@ -157,7 +157,7 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
           <SidebarGroupLabel className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/30">
             {t("principal")}
           </SidebarGroupLabel>
-          <SidebarMenu className="gap-px">
+          <SidebarMenu className="gap-px group-data-[collapsible=icon]:gap-1">
             {renderItems(principalItems)}
           </SidebarMenu>
         </SidebarGroup>
@@ -168,7 +168,7 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
             <SidebarGroupLabel className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/30">
               {t("client")}
             </SidebarGroupLabel>
-            <SidebarMenu className="gap-px">
+            <SidebarMenu className="gap-px group-data-[collapsible=icon]:gap-1">
               {renderItems(clientItems)}
             </SidebarMenu>
           </SidebarGroup>
@@ -180,7 +180,7 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
             <SidebarGroupLabel className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/30">
               {t("admin")}
             </SidebarGroupLabel>
-            <SidebarMenu className="gap-px">
+            <SidebarMenu className="gap-px group-data-[collapsible=icon]:gap-1">
               {renderItems(adminItems)}
             </SidebarMenu>
           </SidebarGroup>
@@ -188,7 +188,7 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
 
         {/* Back to site — standalone */}
         <SidebarGroup className="py-2 border-t border-white/[0.06]">
-          <SidebarMenu className="gap-px">
+          <SidebarMenu className="gap-px group-data-[collapsible=icon]:gap-1">
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
