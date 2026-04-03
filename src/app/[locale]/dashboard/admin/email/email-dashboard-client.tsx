@@ -66,7 +66,7 @@ const STATUS_ICON: Record<string, React.ElementType> = {
 
 const STATUS_COLOR: Record<string, string> = {
   draft: "border-zinc-500/30 text-zinc-400",
-  scheduled: "border-blue-500/30 text-blue-400",
+  scheduled: "border-[#ff7a2e]/30 text-[#ff7a2e]",
   sending: "border-yellow-500/30 text-yellow-400",
   sent: "border-emerald-500/30 text-emerald-400",
   failed: "border-red-500/30 text-red-400",
@@ -109,7 +109,7 @@ export function EmailDashboardClient({
           <p className="text-white/40 text-sm mt-1">{t("description")}</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" asChild className="border-white/[0.06]">
+          <Button variant="outline" asChild className="border-white/[0.05]">
             <Link href={`${basePath}/templates`}>
               <FileText className="h-4 w-4 mr-2" />
               {t("templates")}
@@ -126,7 +126,7 @@ export function EmailDashboardClient({
 
       {/* Stats */}
       <div className="grid gap-4 md:grid-cols-4">
-        <Card className="bg-[#16181f] border-white/[0.06]">
+        <Card className="relative overflow-hidden bg-[#141414] border-white/[0.05] shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <CardHeader className="pb-2">
             <CardDescription className="text-white/40 text-xs">
               {t("statTemplates")}
@@ -136,7 +136,7 @@ export function EmailDashboardClient({
             <p className="text-2xl font-bold text-white">{templates.length}</p>
           </CardContent>
         </Card>
-        <Card className="bg-[#16181f] border-white/[0.06]">
+        <Card className="relative overflow-hidden bg-[#141414] border-white/[0.05] shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <CardHeader className="pb-2">
             <CardDescription className="text-white/40 text-xs">
               {t("statCampaigns")}
@@ -146,7 +146,7 @@ export function EmailDashboardClient({
             <p className="text-2xl font-bold text-white">{campaigns.length}</p>
           </CardContent>
         </Card>
-        <Card className="bg-[#16181f] border-white/[0.06]">
+        <Card className="relative overflow-hidden bg-[#141414] border-white/[0.05] shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <CardHeader className="pb-2">
             <CardDescription className="text-white/40 text-xs">
               {t("statSent")}
@@ -156,7 +156,7 @@ export function EmailDashboardClient({
             <p className="text-2xl font-bold text-emerald-400">{totalSent}</p>
           </CardContent>
         </Card>
-        <Card className="bg-[#16181f] border-white/[0.06]">
+        <Card className="relative overflow-hidden bg-[#141414] border-white/[0.05] shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <CardHeader className="pb-2">
             <CardDescription className="text-white/40 text-xs">
               {t("statFailed")}
@@ -174,23 +174,23 @@ export function EmailDashboardClient({
           {t("recentCampaigns")}
         </h2>
         {campaigns.length === 0 ? (
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-12 text-center">
+          <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-12 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
             <Mail className="h-10 w-10 text-white/20 mx-auto mb-3" />
             <p className="text-white/40">{t("noCampaigns")}</p>
           </div>
         ) : (
-          <div className="rounded-xl border border-white/[0.06] bg-[#16181f] overflow-hidden">
+          <div className="bg-black/40 backdrop-blur-xl border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
             <Table>
               <TableHeader>
-                <TableRow className="border-white/[0.06] hover:bg-transparent">
-                  <TableHead className="text-white/50">{t("colName")}</TableHead>
-                  <TableHead className="text-white/50">{t("colTemplate")}</TableHead>
-                  <TableHead className="text-white/50">{t("colStatus")}</TableHead>
-                  <TableHead className="text-white/50">{t("colRecipients")}</TableHead>
-                  <TableHead className="text-white/50 text-right">
+                <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
+                  <TableHead className="text-white/35">{t("colName")}</TableHead>
+                  <TableHead className="text-white/35">{t("colTemplate")}</TableHead>
+                  <TableHead className="text-white/35">{t("colStatus")}</TableHead>
+                  <TableHead className="text-white/35">{t("colRecipients")}</TableHead>
+                  <TableHead className="text-white/35 text-right">
                     {t("colSent")}
                   </TableHead>
-                  <TableHead className="text-white/50 text-right">
+                  <TableHead className="text-white/35 text-right">
                     {t("colActions")}
                   </TableHead>
                 </TableRow>
@@ -199,7 +199,7 @@ export function EmailDashboardClient({
                 {campaigns.map((c) => {
                   const StatusIcon = STATUS_ICON[c.status] ?? Clock
                   return (
-                    <TableRow key={c.id} className="border-white/[0.06]">
+                    <TableRow key={c.id} className="border-white/[0.05]">
                       <TableCell>
                         <Link
                           href={`${basePath}/campaigns/${c.id}`}

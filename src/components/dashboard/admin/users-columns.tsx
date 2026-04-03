@@ -92,7 +92,7 @@ function ActionsCell({ row }: { row: { original: ProfileWithRole } }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="bg-[#1e2028] border-white/[0.06] text-white"
+        className="bg-[#1a1a1a] border-white/[0.05] text-white"
       >
         <DropdownMenuLabel className="text-white/50 text-xs">
           {t("columns.actions")}
@@ -192,7 +192,7 @@ export function useUsersColumns(): ColumnDef<ProfileWithRole>[] {
             className={
               role === "admin"
                 ? "bg-[#ff7a2e]/15 accent-gradient-text border-[#ff7a2e]/20 hover:bg-[#ff7a2e]/25"
-                : "bg-white/[0.06] text-white/50 border-white/[0.06] hover:bg-white/[0.1]"
+                : "bg-white/[0.06] text-white/50 border-white/[0.05] hover:bg-white/[0.1]"
             }
           >
             {role === "admin" ? "Admin" : "User"}

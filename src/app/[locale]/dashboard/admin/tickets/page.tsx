@@ -19,7 +19,7 @@ export default async function AdminTicketsPage({
     redirect(`/${locale}/dashboard`)
   }
 
-  const tickets = await getAllTickets()
+  const ticketResult = await getAllTickets()
   const t = await getTranslations({ locale, namespace: "admin.tickets" })
 
   return (
@@ -33,17 +33,17 @@ export default async function AdminTicketsPage({
             {t("description")}
           </p>
         </div>
-        <div className="flex items-center gap-2 bg-[#16181f] border border-white/[0.06] rounded-xl px-4 py-2.5">
+        <div className="flex items-center gap-2 bg-[#141414] border border-white/[0.05] rounded-xl px-4 py-2.5">
           <TicketCheck className="h-4 w-4 accent-gradient-text" />
           <span className="text-sm text-white/70">
             {t("total")}{" "}
-            <span className="text-white font-semibold">{tickets.length}</span>
+            <span className="text-white font-semibold">{ticketResult.total}</span>
           </span>
         </div>
       </div>
 
       <TicketsAdminClient
-        tickets={JSON.parse(JSON.stringify(tickets))}
+        tickets={JSON.parse(JSON.stringify(ticketResult.items))}
         locale={locale}
       />
     </div>

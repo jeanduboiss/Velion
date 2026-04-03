@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { getSiteConfig } from "@/lib/actions/config"
 import { ClarityScript } from "@/components/clarity-script"
 import { LoadingScreen } from "@/components/loading-screen"
+import { NuqsAdapter } from "nuqs/adapters/next/app"
 import "../globals.css"
 
 const outfit = Outfit({
@@ -78,9 +79,11 @@ export default async function RootLayout({
                         disableTransitionOnChange
                     >
                         <LenisProvider>
-                            <LoadingScreen />
-                            <GlobalBackground />
-                            {children}
+                            <NuqsAdapter>
+                                <LoadingScreen />
+                                <GlobalBackground />
+                                {children}
+                            </NuqsAdapter>
                         </LenisProvider>
                         <Toaster />
                         {config.clarity_project_id && (

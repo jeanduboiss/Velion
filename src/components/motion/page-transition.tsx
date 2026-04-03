@@ -20,7 +20,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   }, [pathname])
 
   return (
-    <div ref={ref} style={{ opacity: 0 }}>
+    <div ref={ref} style={{ opacity: 0 }} className="h-full">
       {children}
     </div>
   )

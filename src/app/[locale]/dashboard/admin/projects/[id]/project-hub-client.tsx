@@ -72,7 +72,7 @@ export function ProjectHubClient({
   return (
     <div className="space-y-6">
       {/* Tab Bar */}
-      <div className="flex gap-1 p-1 bg-[#16181f] border border-white/[0.06] rounded-xl overflow-x-auto">
+      <div className="flex gap-1 p-1 bg-[#141414] border border-white/[0.05] rounded-xl overflow-x-auto shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
         {tabs.map((tab) => (
           <button
             key={tab}

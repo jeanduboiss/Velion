@@ -30,7 +30,7 @@ export function ProjectCreateDialog({ clients }: ProjectCreateDialogProps) {
           {t('create')}
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-[#10121a] border-white/[0.06] max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="bg-[#1a1a1a] border-white/[0.05] max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-white font-title font-bold text-xl">
             {t('create')}

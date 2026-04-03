@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { LogOut } from "lucide-react"
+import { AdminViewButton } from "./admin/admin-view-button"
 import { signOut } from "@/lib/actions/auth"
 import { useBreadcrumbs } from "@/hooks/use-breadcrumbs"
 import { SidebarTrigger } from "@/components/ui/sidebar"
@@ -24,7 +25,11 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export function DashboardHeader() {
+interface DashboardHeaderProps {
+  isAdmin?: boolean
+}
+
+export function DashboardHeader({ isAdmin: isAdminUser }: DashboardHeaderProps) {
   const t = useTranslations("dashboard.header")
   const params = useParams()
   const locale = params.locale as string
@@ -62,8 +67,9 @@ export function DashboardHeader() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      {/* Right side: sign out */}
+      {/* Right side: admin + sign out */}
       <div className="ml-auto flex items-center gap-2">
+        {isAdminUser && <AdminViewButton />}
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>

@@ -95,7 +95,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       <Tabs defaultValue="general" className="w-full">
-        <TabsList className="bg-white/[0.04] border border-white/[0.06]">
+        <TabsList className="bg-white/[0.04] border border-white/[0.05]">
           <TabsTrigger
             value="general"
             className="accent-gradient-state data-[state=active]:text-white text-white/50"
@@ -137,7 +137,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
         {/* Tab 1: General */}
         <TabsContent value="general" className="mt-6 space-y-8">
           {/* Site Name */}
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <div className="space-y-2">
               <Label htmlFor="site_name" className="text-white/70">
                 {t('general.siteName')}
@@ -145,7 +145,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
               <Input
                 id="site_name"
                 {...register('site_name')}
-                className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
               />
               {errors.site_name && (
                 <p className="text-sm text-red-400">{errors.site_name.message}</p>
@@ -154,7 +154,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* Colors */}
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('general.colors')}
             </h3>
@@ -186,7 +186,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
           </div>
 
           {/* Branding */}
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('general.branding')}
             </h3>
@@ -201,7 +201,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="logo_url"
                   {...register('logo_url')}
                   placeholder="https://..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -212,14 +212,14 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="favicon_url"
                   {...register('favicon_url')}
                   placeholder="https://..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
             </div>
           </div>
 
           {/* SEO */}
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('general.seo')}
             </h3>
@@ -233,7 +233,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                 <Input
                   id="meta_title"
                   {...register('meta_title')}
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -243,7 +243,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                 <Input
                   id="meta_description"
                   {...register('meta_description')}
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -254,14 +254,14 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="og_image_url"
                   {...register('og_image_url')}
                   placeholder="https://..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
             </div>
           </div>
 
           {/* Social Links */}
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('general.socialLinks')}
             </h3>
@@ -276,7 +276,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="social_github"
                   {...register('social_github')}
                   placeholder="https://github.com/..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -287,7 +287,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="social_twitter"
                   {...register('social_twitter')}
                   placeholder="https://x.com/..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -298,7 +298,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="social_linkedin"
                   {...register('social_linkedin')}
                   placeholder="https://linkedin.com/..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -309,7 +309,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="social_instagram"
                   {...register('social_instagram')}
                   placeholder="https://instagram.com/..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -320,14 +320,14 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="social_discord"
                   {...register('social_discord')}
                   placeholder="https://discord.gg/..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
             </div>
           </div>
 
           {/* Analytics */}
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white/70 uppercase tracking-wider">{t('analytics')}</h3>
             <div className="space-y-2">
               <Label htmlFor="clarity_project_id" className="text-white/70">
@@ -337,7 +337,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                 id="clarity_project_id"
                 {...register('clarity_project_id')}
                 placeholder="abc123xyz"
-                className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
               />
               <p className="text-[10px] text-white/30">{t('clarityHint')}</p>
             </div>
@@ -346,7 +346,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
         {/* Tab 2: Hero */}
         <TabsContent value="hero" className="mt-6 space-y-8">
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <div className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="hero_title" className="text-white/70">
@@ -355,7 +355,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                 <Input
                   id="hero_title"
                   {...register('hero_title')}
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -365,14 +365,14 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                 <Input
                   id="hero_subtitle"
                   {...register('hero_subtitle')}
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
             </div>
           </div>
 
           {/* CTA Primary */}
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('hero.ctaPrimary')}
             </h3>
@@ -386,7 +386,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                 <Input
                   id="hero_cta_primary_text"
                   {...register('hero_cta_primary_text')}
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -397,14 +397,14 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="hero_cta_primary_url"
                   {...register('hero_cta_primary_url')}
                   placeholder="https://..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
             </div>
           </div>
 
           {/* CTA Secondary */}
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('hero.ctaSecondary')}
             </h3>
@@ -418,7 +418,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                 <Input
                   id="hero_cta_secondary_text"
                   {...register('hero_cta_secondary_text')}
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -429,14 +429,14 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="hero_cta_secondary_url"
                   {...register('hero_cta_secondary_url')}
                   placeholder="https://..."
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
             </div>
           </div>
 
           {/* Background Image */}
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <div className="space-y-2">
               <Label htmlFor="hero_background_url" className="text-white/70">
                 {t('hero.backgroundUrl')}
@@ -445,7 +445,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                 id="hero_background_url"
                 {...register('hero_background_url')}
                 placeholder="https://..."
-                className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
               />
             </div>
           </div>
@@ -453,7 +453,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
         {/* Tab 3: Toggles */}
         <TabsContent value="toggles" className="mt-6 space-y-8">
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-6">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-6"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <ToggleField
               id="maintenance_mode"
               label={t('toggles.maintenanceMode')}
@@ -536,7 +536,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
         {/* Tab: Sections -- visual section order info */}
         <TabsContent value="sections" className="mt-6 space-y-8">
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('sections.title')}
             </h3>
@@ -585,7 +585,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
         {/* Tab: Contact */}
         <TabsContent value="contact" className="mt-6 space-y-8">
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('contact.title')}
             </h3>
@@ -600,7 +600,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   type="email"
                   {...register('contact_email')}
                   placeholder="hello@velion.studio"
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -611,7 +611,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="contact_phone"
                   {...register('contact_phone')}
                   placeholder="+1 (555) 000-0000"
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
                 />
               </div>
               <div className="space-y-2">
@@ -622,7 +622,7 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
                   id="contact_address"
                   {...register('contact_address')}
                   placeholder="123 Main St, City, Country"
-                  className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e] min-h-[80px]"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50 min-h-[80px]"
                 />
               </div>
             </div>
@@ -631,9 +631,10 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
         {/* Tab: Preview */}
         <TabsContent value="preview" className="mt-6 space-y-4">
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-4">
+          <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+            <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <p className="text-xs text-white/40 mb-3">{t('preview.hint')}</p>
-            <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-white/[0.06] bg-[#0c0d14]">
+            <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-white/[0.05] bg-[#0a0a0a]">
               <iframe
                 src={`/${locale}`}
                 className="w-full h-full border-0"
@@ -691,7 +692,7 @@ function ColorField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           maxLength={7}
-          className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e] font-mono"
+          className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50 font-mono"
         />
       </div>
       {error && <p className="text-sm text-red-400">{error}</p>}

@@ -124,7 +124,7 @@ export function DocsAdminClient({
               {t("create")}
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-[#16181f] border-white/[0.06] max-w-3xl max-h-[85vh] overflow-y-auto">
+          <DialogContent className="bg-[#141414] border-white/[0.05] max-w-3xl max-h-[85vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className="text-white">
                 {editDoc ? t("edit") : t("create")}
@@ -137,7 +137,7 @@ export function DocsAdminClient({
                   <Input
                     value={form.title}
                     onChange={(e) => handleTitleChange(e.target.value)}
-                    className="bg-[#10121a] border-white/[0.06] text-white"
+                    className="bg-[#1a1a1a] border-white/[0.05] text-white"
                   />
                 </div>
                 <div className="space-y-2">
@@ -147,7 +147,7 @@ export function DocsAdminClient({
                     onChange={(e) =>
                       setForm({ ...form, slug: slugify(e.target.value) })
                     }
-                    className="bg-[#10121a] border-white/[0.06] text-white"
+                    className="bg-[#1a1a1a] border-white/[0.05] text-white"
                   />
                 </div>
               </div>
@@ -176,7 +176,7 @@ export function DocsAdminClient({
                   </Button>
                 </div>
                 {previewMode ? (
-                  <div className="bg-[#10121a] border border-white/[0.06] rounded-md p-4 min-h-[300px] prose prose-invert prose-sm max-w-none prose-headings:font-title prose-a:text-[#ff7a2e] prose-code:text-[#ff7a2e]/80">
+                  <div className="bg-[#1a1a1a] border border-white/[0.05] rounded-md p-4 min-h-[300px] prose prose-invert prose-sm max-w-none prose-headings:font-title prose-a:text-[#ff7a2e] prose-code:text-[#ff7a2e]/80">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {form.content || "*No content*"}
                     </ReactMarkdown>
@@ -187,7 +187,7 @@ export function DocsAdminClient({
                     onChange={(e) =>
                       setForm({ ...form, content: e.target.value })
                     }
-                    className="bg-[#10121a] border-white/[0.06] text-white min-h-[300px] font-mono text-sm"
+                    className="bg-[#1a1a1a] border-white/[0.05] text-white min-h-[300px] font-mono text-sm"
                     placeholder={t("contentPlaceholder")}
                   />
                 )}
@@ -219,7 +219,7 @@ export function DocsAdminClient({
       </div>
 
       {docs.length === 0 ? (
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-12 text-center">
+        <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-12 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
           <p className="text-white/40">{t("noDocs")}</p>
         </div>
       ) : (
@@ -227,7 +227,7 @@ export function DocsAdminClient({
           {docs.map((doc) => (
             <div
               key={doc.id}
-              className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#16181f] p-4"
+              className="relative overflow-hidden flex items-center justify-between rounded-xl border border-white/[0.05] bg-[#141414] p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"
             >
               <div className="flex items-center gap-3">
                 <FileText className="h-4 w-4 text-white/30" />

@@ -50,8 +50,8 @@ const METRIC_EMOJIS: Record<string, string> = {
 
 const SPARK_COLORS: Record<string, string> = {
   revenue: "#ff7a2e",
-  activeUsers: "#818cf8",
-  activeProjects: "#38bdf8",
+  activeUsers: "#f97316",
+  activeProjects: "#fb923c",
   openTickets: "#fbbf24",
 }
 
@@ -59,7 +59,7 @@ const SIGNAL_STYLES: Record<string, { dot: string; bg: string }> = {
   success: { dot: "bg-emerald-400", bg: "bg-emerald-400/5" },
   warning: { dot: "bg-amber-400", bg: "bg-amber-400/5" },
   error: { dot: "bg-red-400", bg: "bg-red-400/5" },
-  info: { dot: "bg-blue-400", bg: "bg-blue-400/5" },
+  info: { dot: "bg-[#ff7a2e]", bg: "bg-[#ff7a2e]/5" },
 }
 
 // --- Helpers ---
@@ -131,12 +131,14 @@ function KpiCard({
   return (
     <div
       className={`
-        relative bg-[#16181f] border border-white/[0.06] rounded-xl
+        relative bg-[#141414] border border-white/[0.05] rounded-xl
         hover:bg-[#181818] hover:-translate-y-0.5
         transition-all duration-200 cursor-default overflow-hidden
+        shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]
         ${wide ? "sm:col-span-2" : "col-span-1"}
       `}
     >
+      <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
       <div
         className={`absolute top-0 right-0 ${wide ? "w-[180px] h-[80px]" : "w-[120px] h-[60px]"} opacity-60`}
       >
@@ -233,8 +235,8 @@ function ActivityTrend({ metrics }: { metrics: AnalyticsMetric[] }) {
   })
 
   const chartConfig = {
-    users: { label: t("users"), color: "#818cf8" },
-    projects: { label: t("projects"), color: "#38bdf8" },
+    users: { label: t("users"), color: "#f97316" },
+    projects: { label: t("projects"), color: "#fb923c" },
     tickets: { label: t("tickets"), color: "#fbbf24" },
   } satisfies ChartConfig
 
@@ -248,11 +250,12 @@ function ActivityTrend({ metrics }: { metrics: AnalyticsMetric[] }) {
   )
 
   return (
-    <div className="bg-[#16181f] border border-white/[0.06] rounded-xl overflow-hidden">
+    <div className="relative bg-[#141414] border border-white/[0.05] rounded-xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+      <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
       {/* Header */}
       <div className="flex flex-col sm:flex-row">
         {/* Title + description */}
-        <div className="flex-1 px-6 py-5 border-b sm:border-b-0 sm:border-r border-white/[0.06]">
+        <div className="flex-1 px-6 py-5 border-b sm:border-b-0 sm:border-r border-white/[0.05]">
           <h3 className="text-[15px] font-semibold text-white">{t("title")}</h3>
           <p className="text-[13px] text-white/30 mt-0.5">{t("subtitle")}</p>
         </div>
@@ -262,7 +265,7 @@ function ActivityTrend({ metrics }: { metrics: AnalyticsMetric[] }) {
           <button
             key={key}
             onClick={() => setActiveChart(key)}
-            className={`relative flex flex-1 flex-col items-center justify-center gap-1 px-6 py-4 border-b sm:border-b-0 sm:border-r last:border-r-0 border-white/[0.06] transition-colors ${
+            className={`relative flex flex-1 flex-col items-center justify-center gap-1 px-6 py-4 border-b sm:border-b-0 sm:border-r last:border-r-0 border-white/[0.05] transition-colors ${
               activeChart === key
                 ? "bg-white/[0.04]"
                 : "hover:bg-white/[0.02]"
@@ -307,7 +310,7 @@ function ActivityTrend({ metrics }: { metrics: AnalyticsMetric[] }) {
             <ChartTooltip
               content={
                 <ChartTooltipContent
-                  className="bg-[#1e2028] border-white/[0.08] text-white shadow-2xl rounded-lg"
+                  className="bg-[#1a1a1a] border-white/[0.08] text-white shadow-2xl rounded-lg"
                   labelClassName="text-white/50"
                   nameKey={activeChart}
                 />
@@ -349,7 +352,8 @@ function FunnelSection({ funnel }: { funnel: FunnelStep[] }) {
   }
 
   return (
-    <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 lg:col-span-2">
+    <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] lg:col-span-2">
+      <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
       <div className="flex items-start justify-between mb-6">
         <div className="flex items-center gap-2">
           <h3 className="text-[15px] font-semibold text-white">{t("title")}</h3>
@@ -432,7 +436,8 @@ function SignalsSection({ signals }: { signals: Signal[] }) {
   const t = useTranslations("dashboard.metrics.signals")
 
   return (
-    <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 lg:col-span-1">
+    <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] lg:col-span-1">
+      <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
           <h3 className="text-[15px] font-semibold text-white">{t("title")}</h3>
@@ -499,9 +504,9 @@ function EventFeed({ events }: { events: EventRow[] }) {
       bg: "bg-emerald-400/10",
     },
     update: {
-      dot: "bg-blue-400",
-      text: "text-blue-400",
-      bg: "bg-blue-400/10",
+      dot: "bg-[#ff7a2e]",
+      text: "text-[#ff7a2e]",
+      bg: "bg-[#ff7a2e]/10",
     },
     delete: {
       dot: "bg-red-400",
@@ -511,7 +516,8 @@ function EventFeed({ events }: { events: EventRow[] }) {
   }
 
   return (
-    <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6">
+    <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+      <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
           <LiveBadge />
@@ -532,7 +538,7 @@ function EventFeed({ events }: { events: EventRow[] }) {
         <div className="overflow-x-auto scrollbar-none">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="border-b border-white/[0.06]">
+              <tr className="border-b border-white/[0.05]">
                 <th className="text-left text-[11px] text-white/25 font-medium pb-3 pr-6 tracking-wider">
                   {t("colAction")}
                 </th>

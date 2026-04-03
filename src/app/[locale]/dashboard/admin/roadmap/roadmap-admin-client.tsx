@@ -52,7 +52,7 @@ interface Project {
 
 const STATUS_COLORS: Record<string, string> = {
   planned: "border-zinc-500/30 text-zinc-400",
-  in_progress: "border-blue-500/30 text-blue-400",
+  in_progress: "border-[#ff7a2e]/30 text-[#ff7a2e]",
   completed: "border-emerald-500/30 text-emerald-400",
   cancelled: "border-red-500/30 text-red-400",
 }
@@ -144,7 +144,7 @@ export function RoadmapAdminClient({
               {t("create")}
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-[#16181f] border-white/[0.06] max-w-lg">
+          <DialogContent className="bg-[#141414] border-white/[0.05] max-w-lg">
             <DialogHeader>
               <DialogTitle className="text-white">
                 {editItem ? t("edit") : t("create")}
@@ -154,7 +154,7 @@ export function RoadmapAdminClient({
               <div className="space-y-2">
                 <Label className="text-white/60">{t("formProject")}</Label>
                 <Select value={form.project_id} onValueChange={(v) => setForm({ ...form, project_id: v })} disabled={!!editItem}>
-                  <SelectTrigger className="bg-[#10121a] border-white/[0.06]">
+                  <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -166,17 +166,17 @@ export function RoadmapAdminClient({
               </div>
               <div className="space-y-2">
                 <Label className="text-white/60">{t("formTitle")}</Label>
-                <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="bg-[#10121a] border-white/[0.06] text-white" />
+                <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
               </div>
               <div className="space-y-2">
                 <Label className="text-white/60">{t("formDescription")}</Label>
-                <Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="bg-[#10121a] border-white/[0.06] text-white" />
+                <Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label className="text-white/60">{t("formStatus")}</Label>
                   <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
-                    <SelectTrigger className="bg-[#10121a] border-white/[0.06]"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="planned">{t("statusPlanned")}</SelectItem>
                       <SelectItem value="in_progress">{t("statusInProgress")}</SelectItem>
@@ -188,7 +188,7 @@ export function RoadmapAdminClient({
                 <div className="space-y-2">
                   <Label className="text-white/60">{t("formCategory")}</Label>
                   <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
-                    <SelectTrigger className="bg-[#10121a] border-white/[0.06]"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="feature">{t("categoryFeature")}</SelectItem>
                       <SelectItem value="bugfix">{t("categoryBugfix")}</SelectItem>
@@ -201,11 +201,11 @@ export function RoadmapAdminClient({
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label className="text-white/60">{t("formStartDate")}</Label>
-                  <Input type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} className="bg-[#10121a] border-white/[0.06] text-white" />
+                  <Input type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-white/60">{t("formEndDate")}</Label>
-                  <Input type="date" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} className="bg-[#10121a] border-white/[0.06] text-white" />
+                  <Input type="date" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
                 </div>
               </div>
               <Button onClick={handleSubmit} disabled={isPending || !form.title.trim()} className="w-full accent-gradient hover:brightness-110">
@@ -216,16 +216,16 @@ export function RoadmapAdminClient({
         </Dialog>
       </div>
 
-      <div className="rounded-xl border border-white/[0.06] bg-[#16181f] overflow-hidden">
+      <div className="bg-black/40 backdrop-blur-xl border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
         <Table>
           <TableHeader>
-            <TableRow className="border-white/[0.06] hover:bg-transparent">
-              <TableHead className="text-white/50">{t("colTitle")}</TableHead>
-              <TableHead className="text-white/50">{t("colProject")}</TableHead>
-              <TableHead className="text-white/50">{t("colStatus")}</TableHead>
-              <TableHead className="text-white/50">{t("colCategory")}</TableHead>
-              <TableHead className="text-white/50">{t("colDates")}</TableHead>
-              <TableHead className="text-white/50 w-[80px]" />
+            <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
+              <TableHead className="text-white/35">{t("colTitle")}</TableHead>
+              <TableHead className="text-white/35">{t("colProject")}</TableHead>
+              <TableHead className="text-white/35">{t("colStatus")}</TableHead>
+              <TableHead className="text-white/35">{t("colCategory")}</TableHead>
+              <TableHead className="text-white/35">{t("colDates")}</TableHead>
+              <TableHead className="text-white/35 w-[80px]" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -237,7 +237,7 @@ export function RoadmapAdminClient({
               </TableRow>
             ) : (
               items.map((item) => (
-                <TableRow key={item.id} className="border-white/[0.06]">
+                <TableRow key={item.id} className="border-white/[0.05]">
                   <TableCell className="text-white font-medium">{item.title}</TableCell>
                   <TableCell className="text-white/50 text-sm">{item.project.project_name}</TableCell>
                   <TableCell>

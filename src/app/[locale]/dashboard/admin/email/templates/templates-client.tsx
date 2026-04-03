@@ -130,7 +130,7 @@ export function TemplatesClient({
               {t("newTemplate")}
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-[#16181f] border-white/[0.06] max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="bg-[#141414] border-white/[0.05] max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className="text-white">
                 {editing ? t("editTemplate") : t("newTemplate")}
@@ -142,7 +142,7 @@ export function TemplatesClient({
                 <Input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="bg-[#10121a] border-white/[0.06] text-white mt-1"
+                  className="bg-[#1a1a1a] border-white/[0.05] text-white mt-1"
                   placeholder="Welcome email"
                 />
               </div>
@@ -151,7 +151,7 @@ export function TemplatesClient({
                 <Input
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="bg-[#10121a] border-white/[0.06] text-white mt-1"
+                  className="bg-[#1a1a1a] border-white/[0.05] text-white mt-1"
                   placeholder="Welcome to Velion"
                 />
               </div>
@@ -162,7 +162,7 @@ export function TemplatesClient({
                 <Textarea
                   value={bodyHtml}
                   onChange={(e) => setBodyHtml(e.target.value)}
-                  className="bg-[#10121a] border-white/[0.06] text-white mt-1 font-mono text-xs min-h-[200px]"
+                  className="bg-[#1a1a1a] border-white/[0.05] text-white mt-1 font-mono text-xs min-h-[200px]"
                   placeholder="<h1>Hello!</h1><p>Welcome to our platform.</p>"
                 />
               </div>
@@ -205,25 +205,25 @@ export function TemplatesClient({
 
       {/* Table */}
       {templates.length === 0 ? (
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-12 text-center">
+        <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-12 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
           <p className="text-white/40">{t("noTemplates")}</p>
         </div>
       ) : (
-        <div className="rounded-xl border border-white/[0.06] bg-[#16181f] overflow-hidden">
+        <div className="bg-black/40 backdrop-blur-xl border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
           <Table>
             <TableHeader>
-              <TableRow className="border-white/[0.06] hover:bg-transparent">
-                <TableHead className="text-white/50">{t("templateName")}</TableHead>
-                <TableHead className="text-white/50">{t("templateSubject")}</TableHead>
-                <TableHead className="text-white/50">{t("colCampaigns")}</TableHead>
-                <TableHead className="text-white/50 text-right">
+              <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
+                <TableHead className="text-white/35">{t("templateName")}</TableHead>
+                <TableHead className="text-white/35">{t("templateSubject")}</TableHead>
+                <TableHead className="text-white/35">{t("colCampaigns")}</TableHead>
+                <TableHead className="text-white/35 text-right">
                   {t("colActions")}
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {templates.map((tmpl) => (
-                <TableRow key={tmpl.id} className="border-white/[0.06]">
+                <TableRow key={tmpl.id} className="border-white/[0.05]">
                   <TableCell className="text-white font-medium">
                     {tmpl.name}
                   </TableCell>
@@ -233,7 +233,7 @@ export function TemplatesClient({
                   <TableCell>
                     <Badge
                       variant="outline"
-                      className="border-white/[0.06] text-white/50 text-[10px]"
+                      className="border-white/[0.05] text-white/50 text-[10px]"
                     >
                       {tmpl._count.campaigns}
                     </Badge>

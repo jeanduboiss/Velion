@@ -37,7 +37,7 @@ interface AdminTicket {
 
 const STATUS_COLORS: Record<string, string> = {
   open: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-  in_progress: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+  in_progress: "bg-[#ff7a2e]/10 text-[#ff7a2e] border-[#ff7a2e]/20",
   closed: "bg-zinc-500/10 text-zinc-400 border-zinc-500/20",
 }
 
@@ -73,7 +73,7 @@ export function TicketsAdminClient({
     <div className="space-y-4">
       <div className="flex gap-3">
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-[160px] bg-[#16181f] border-white/[0.06]">
+          <SelectTrigger className="w-[160px] bg-[#1a1a1a] border-white/[0.05]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -85,7 +85,7 @@ export function TicketsAdminClient({
         </Select>
 
         <Select value={priorityFilter} onValueChange={setPriorityFilter}>
-          <SelectTrigger className="w-[160px] bg-[#16181f] border-white/[0.06]">
+          <SelectTrigger className="w-[160px] bg-[#1a1a1a] border-white/[0.05]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -98,20 +98,20 @@ export function TicketsAdminClient({
         </Select>
       </div>
 
-      <div className="rounded-xl border border-white/[0.06] bg-[#16181f] overflow-hidden">
+      <div className="bg-black/40 backdrop-blur-xl border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
         <Table>
           <TableHeader>
-            <TableRow className="border-white/[0.06] hover:bg-transparent">
-              <TableHead className="text-white/50 w-[60px]">#</TableHead>
-              <TableHead className="text-white/50">{t("colTitle")}</TableHead>
-              <TableHead className="text-white/50">{t("colProject")}</TableHead>
-              <TableHead className="text-white/50">{t("colAuthor")}</TableHead>
-              <TableHead className="text-white/50">{t("colStatus")}</TableHead>
-              <TableHead className="text-white/50">{t("colPriority")}</TableHead>
-              <TableHead className="text-white/50 w-[50px]">
+            <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
+              <TableHead className="text-white/35 w-[60px]">#</TableHead>
+              <TableHead className="text-white/35">{t("colTitle")}</TableHead>
+              <TableHead className="text-white/35">{t("colProject")}</TableHead>
+              <TableHead className="text-white/35">{t("colAuthor")}</TableHead>
+              <TableHead className="text-white/35">{t("colStatus")}</TableHead>
+              <TableHead className="text-white/35">{t("colPriority")}</TableHead>
+              <TableHead className="text-white/35 w-[50px]">
                 <MessageSquare className="h-4 w-4" />
               </TableHead>
-              <TableHead className="text-white/50">{t("colDate")}</TableHead>
+              <TableHead className="text-white/35">{t("colDate")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -123,7 +123,7 @@ export function TicketsAdminClient({
               </TableRow>
             ) : (
               filtered.map((ticket) => (
-                <TableRow key={ticket.id} className="border-white/[0.06]">
+                <TableRow key={ticket.id} className="border-white/[0.05]">
                   <TableCell className="text-white/40 font-mono text-xs">
                     {ticket.number}
                   </TableCell>

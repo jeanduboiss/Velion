@@ -6,13 +6,10 @@ import { useParams, usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
 import {
   LayoutDashboard,
-  Layers,
-  Heart,
   FileText,
   Users,
   Settings,
   BarChart3,
-  Package,
   FolderKanban,
   Home,
   ScrollText,
@@ -22,7 +19,6 @@ import {
   Activity,
   Receipt,
   Mail,
-  ChevronRight,
 } from "lucide-react"
 import type { ProfileWithRole } from "@/lib/auth/types"
 import {
@@ -80,15 +76,13 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
 
   const principalItems: NavItem[] = [
     { titleKey: "overview", icon: LayoutDashboard, href: basePath },
-    { titleKey: "demos", icon: Layers, href: `${basePath}/demos` },
-    { titleKey: "myDemos", icon: Heart, href: `${basePath}/my-demos` },
   ]
 
   const clientItems: NavItem[] = [
     { titleKey: "changelog", icon: FileText, href: `${basePath}/changelog` },
     { titleKey: "tickets", icon: TicketCheck, href: `${basePath}/tickets` },
     { titleKey: "roadmap", icon: Milestone, href: `${basePath}/roadmap` },
-    { titleKey: "docs", icon: BookOpen, href: `${basePath}/docs` },
+    { titleKey: "docs", icon: BookOpen, href: `${basePath}/documentation` },
     { titleKey: "metrics", icon: Activity, href: `${basePath}/metrics` },
     { titleKey: "invoices", icon: Receipt, href: `${basePath}/invoices` },
   ]
@@ -97,8 +91,7 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
     { titleKey: "users", icon: Users, href: `${basePath}/admin/users` },
     { titleKey: "config", icon: Settings, href: `${basePath}/admin/config` },
     { titleKey: "stats", icon: BarChart3, href: `${basePath}/admin/stats` },
-    { titleKey: "manageDemos", icon: Package, href: `${basePath}/admin/demos` },
-    { titleKey: "projects", icon: FolderKanban, href: `${basePath}/admin/projects` },
+{ titleKey: "projects", icon: FolderKanban, href: `${basePath}/admin/projects` },
     { titleKey: "adminTickets", icon: TicketCheck, href: `${basePath}/admin/tickets` },
     { titleKey: "adminRoadmap", icon: Milestone, href: `${basePath}/admin/roadmap` },
     { titleKey: "adminDocs", icon: BookOpen, href: `${basePath}/admin/docs` },

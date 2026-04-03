@@ -18,5 +18,5 @@ export default async function DashboardPage({
 
   const displayName = profile.full_name?.split(" ")[0] || profile.email?.split("@")[0] || ""
 
-  return <DashboardOverview userName={displayName} />
+  return <DashboardOverview userName={displayName} isAdmin={profile.role === 'admin'} />
 }

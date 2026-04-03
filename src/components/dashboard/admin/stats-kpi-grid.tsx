@@ -24,7 +24,7 @@ export function StatsKpiGrid({ stats, labels }: StatsKpiGridProps) {
   ]
 
   return (
-    <div className="border-b border-white/[0.06]">
+    <div className="border-b border-white/[0.05]">
       <InlineMetrics metrics={metrics} />
     </div>
   )

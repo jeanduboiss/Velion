@@ -19,6 +19,13 @@ import {
 } from "@/components/ui/select"
 import { createTicket, getAssignableUsers } from "@/lib/actions/tickets"
 
+function capitalize(s: string): string {
+  return s
+    .split("_")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join("")
+}
+
 interface AssignableUser {
   id: string
   full_name: string | null
@@ -42,6 +49,8 @@ export function TicketNewClient({ projects, locale, isAdmin }: TicketNewClientPr
   const [title, setTitle] = useState("")
   const [description, setDescription] = useState("")
   const [priority, setPriority] = useState("medium")
+  const [category, setCategory] = useState("product")
+  const [type, setType] = useState("bug")
   const [assigneeId, setAssigneeId] = useState("")
   const [assignableUsers, setAssignableUsers] = useState<AssignableUser[]>([])
 
@@ -62,6 +71,8 @@ export function TicketNewClient({ projects, locale, isAdmin }: TicketNewClientPr
         title: title.trim(),
         description: description.trim(),
         priority,
+        category,
+        type,
         assigned_to_id: assigneeId || undefined,
       })
 
@@ -144,6 +155,40 @@ export function TicketNewClient({ projects, locale, isAdmin }: TicketNewClientPr
                 <SelectItem value="medium">{t("priorityMedium")}</SelectItem>
                 <SelectItem value="high">{t("priorityHigh")}</SelectItem>
                 <SelectItem value="urgent">{t("priorityUrgent")}</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Category */}
+          <div className="space-y-2">
+            <Label className="text-white/60">{t("formCategory")}</Label>
+            <Select value={category} onValueChange={setCategory}>
+              <SelectTrigger className="bg-[#10121a] border-white/[0.06]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {["product", "system", "emails", "planner", "integrations", "files"].map((c) => (
+                  <SelectItem key={c} value={c}>
+                    {t(`category${capitalize(c)}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Type */}
+          <div className="space-y-2">
+            <Label className="text-white/60">{t("formType")}</Label>
+            <Select value={type} onValueChange={setType}>
+              <SelectTrigger className="bg-[#10121a] border-white/[0.06]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {["bug", "feature", "improvement", "task", "question"].map((tp) => (
+                  <SelectItem key={tp} value={tp}>
+                    {t(`type${capitalize(tp)}`)}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>

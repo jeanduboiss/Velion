@@ -44,7 +44,7 @@ interface InvoiceData {
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "border-zinc-500/30 text-zinc-400",
-  sent: "border-blue-500/30 text-blue-400",
+  sent: "border-[#ff7a2e]/30 text-[#ff7a2e]",
   paid: "border-emerald-500/30 text-emerald-400",
   overdue: "border-yellow-500/30 text-yellow-400",
   cancelled: "border-red-500/30 text-red-400",
@@ -104,7 +104,7 @@ export function InvoiceDetailClient({
             onValueChange={handleStatusChange}
             disabled={isPending}
           >
-            <SelectTrigger className="w-[130px] bg-[#16181f] border-white/[0.06]">
+            <SelectTrigger className="w-[130px] bg-[#1a1a1a] border-white/[0.05]">
               <Badge
                 variant="outline"
                 className={`text-[10px] ${STATUS_COLORS[invoice.status] ?? ""}`}
@@ -208,9 +208,10 @@ export function InvoiceDetailClient({
 
       {/* Invoice body (printable) */}
       <div
-        className="bg-[#16181f] border border-white/[0.06] rounded-xl p-8 space-y-6 print:bg-white print:text-black print:border-gray-200"
+        className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-8 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-6 print:bg-white print:text-black print:border-gray-200"
         id="invoice-print"
       >
+        <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10 print:hidden" />
         {/* Dates */}
         <div className="flex justify-between text-sm">
           <div>
@@ -234,7 +235,7 @@ export function InvoiceDetailClient({
         {/* Items table */}
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-white/[0.06] print:border-gray-200">
+            <tr className="border-b border-white/[0.05] print:border-gray-200">
               <th className="text-left py-2 text-white/50 print:text-gray-500 font-medium">
                 {t("itemDescription")}
               </th>
@@ -273,7 +274,7 @@ export function InvoiceDetailClient({
         </table>
 
         {/* Totals */}
-        <div className="border-t border-white/[0.06] print:border-gray-200 pt-4 space-y-2">
+        <div className="border-t border-white/[0.05] print:border-gray-200 pt-4 space-y-2">
           <div className="flex justify-between text-sm">
             <span className="text-white/50 print:text-gray-500">
               {t("subtotal")}
@@ -292,7 +293,7 @@ export function InvoiceDetailClient({
               </span>
             </div>
           )}
-          <div className="flex justify-between text-lg font-bold border-t border-white/[0.06] print:border-gray-200 pt-2">
+          <div className="flex justify-between text-lg font-bold border-t border-white/[0.05] print:border-gray-200 pt-2">
             <span className="text-white print:text-black">{t("total")}</span>
             <span className="accent-gradient-text print:text-black">
               {fmt(invoice.total)}
@@ -302,7 +303,7 @@ export function InvoiceDetailClient({
 
         {/* Notes */}
         {invoice.notes && (
-          <div className="border-t border-white/[0.06] print:border-gray-200 pt-4">
+          <div className="border-t border-white/[0.05] print:border-gray-200 pt-4">
             <p className="text-xs text-white/40 print:text-gray-500 mb-1">
               {t("formNotes")}
             </p>

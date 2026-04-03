@@ -81,18 +81,18 @@ export function UsersDataTable<TData, TValue>({
           placeholder={t("searchPlaceholder")}
           value={globalFilter}
           onChange={(e) => setGlobalFilter(e.target.value)}
-          className="pl-10 bg-white/[0.03] border-white/[0.06] text-white placeholder:text-white/30 focus-visible:ring-[#ff7a2e]/30 focus-visible:border-[#ff7a2e]/30"
+          className="pl-10 bg-white/[0.03] border-white/[0.05] text-white placeholder:text-white/30 focus-visible:ring-[#ff7a2e]/30 focus-visible:border-[#ff7a2e]/30"
         />
       </div>
 
       {/* Table */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl overflow-hidden">
+      <div className="bg-black/40 backdrop-blur-xl border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
                 key={headerGroup.id}
-                className="border-white/[0.06] hover:bg-transparent"
+                className="border-white/[0.05] hover:bg-transparent bg-black/20"
               >
                 {headerGroup.headers.map((header) => (
                   <TableHead
@@ -115,7 +115,7 @@ export function UsersDataTable<TData, TValue>({
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  className="border-white/[0.06] hover:bg-white/[0.02] transition-colors"
+                  className="border-white/[0.05] hover:bg-white/[0.02] transition-colors"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className="py-3">
@@ -155,7 +155,7 @@ export function UsersDataTable<TData, TValue>({
             size="sm"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
-            className="bg-transparent border-white/[0.06] text-white/50 hover:text-white hover:bg-white/[0.04] disabled:opacity-30"
+            className="bg-transparent border-white/[0.05] text-white/50 hover:text-white hover:bg-white/[0.04] disabled:opacity-30"
           >
             <ChevronLeft className="h-4 w-4 mr-1" />
             {t("pagination.previous")}
@@ -171,7 +171,7 @@ export function UsersDataTable<TData, TValue>({
             size="sm"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
-            className="bg-transparent border-white/[0.06] text-white/50 hover:text-white hover:bg-white/[0.04] disabled:opacity-30"
+            className="bg-transparent border-white/[0.05] text-white/50 hover:text-white hover:bg-white/[0.04] disabled:opacity-30"
           >
             {t("pagination.next")}
             <ChevronRight className="h-4 w-4 ml-1" />

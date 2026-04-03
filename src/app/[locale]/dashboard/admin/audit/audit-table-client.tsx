@@ -47,9 +47,9 @@ interface AuditTableClientProps {
 }
 
 const ACTION_COLORS: Record<string, string> = {
-  create: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-  update: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-  delete: "bg-red-500/10 text-red-400 border-red-500/20",
+  create: "bg-emerald-400/10 text-emerald-400 border-emerald-500/20",
+  update: "bg-amber-400/10 text-amber-400 border-amber-400/20",
+  delete: "bg-red-400/10 text-red-400 border-red-500/20",
 }
 
 export function AuditTableClient({
@@ -126,7 +126,7 @@ export function AuditTableClient({
           value={currentEntity || "all"}
           onValueChange={(v) => updateFilter("entity", v)}
         >
-          <SelectTrigger className="w-[180px] bg-[#16181f] border-white/[0.06]">
+          <SelectTrigger className="w-[180px] bg-[#1a1a1a] border-white/[0.08]">
             <SelectValue placeholder={t("filterEntity")} />
           </SelectTrigger>
           <SelectContent>
@@ -143,7 +143,7 @@ export function AuditTableClient({
           value={currentAction || "all"}
           onValueChange={(v) => updateFilter("action", v)}
         >
-          <SelectTrigger className="w-[160px] bg-[#16181f] border-white/[0.06]">
+          <SelectTrigger className="w-[160px] bg-[#1a1a1a] border-white/[0.08]">
             <SelectValue placeholder={t("filterAction")} />
           </SelectTrigger>
           <SelectContent>
@@ -156,15 +156,15 @@ export function AuditTableClient({
       </div>
 
       {/* Table */}
-      <div className="rounded-xl border border-white/[0.06] bg-[#16181f] overflow-hidden">
+      <div className="bg-black/40 backdrop-blur-xl border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
         <Table>
           <TableHeader>
-            <TableRow className="border-white/[0.06] hover:bg-transparent">
-              <TableHead className="text-white/50">{t("colDate")}</TableHead>
-              <TableHead className="text-white/50">{t("colUser")}</TableHead>
-              <TableHead className="text-white/50">{t("colAction")}</TableHead>
-              <TableHead className="text-white/50">{t("colEntity")}</TableHead>
-              <TableHead className="text-white/50">{t("colDetail")}</TableHead>
+            <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
+              <TableHead className="text-white/35">{t("colDate")}</TableHead>
+              <TableHead className="text-white/35">{t("colUser")}</TableHead>
+              <TableHead className="text-white/35">{t("colAction")}</TableHead>
+              <TableHead className="text-white/35">{t("colEntity")}</TableHead>
+              <TableHead className="text-white/35">{t("colDetail")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -176,7 +176,7 @@ export function AuditTableClient({
               </TableRow>
             ) : (
               logs.map((log) => (
-                <TableRow key={log.id} className="border-white/[0.06]">
+                <TableRow key={log.id} className="border-white/[0.05]">
                   <TableCell className="text-white/60 text-xs whitespace-nowrap">
                     {formatDate(log.created_at)}
                   </TableCell>
@@ -227,7 +227,7 @@ export function AuditTableClient({
               size="sm"
               disabled={currentPage <= 1}
               onClick={() => goToPage(currentPage - 1)}
-              className="bg-[#16181f] border-white/[0.06]"
+              className="bg-[#1a1a1a] border-white/[0.08]"
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
@@ -236,7 +236,7 @@ export function AuditTableClient({
               size="sm"
               disabled={currentPage >= totalPages}
               onClick={() => goToPage(currentPage + 1)}
-              className="bg-[#16181f] border-white/[0.06]"
+              className="bg-[#1a1a1a] border-white/[0.08]"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>

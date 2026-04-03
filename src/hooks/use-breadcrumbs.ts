@@ -1,7 +1,7 @@
 "use client"
 
 import { usePathname, useParams } from "next/navigation"
-import { useTranslations } from "next-intl"
+import { useTranslations, useMessages } from "next-intl"
 
 export interface BreadcrumbSegment {
   label: string
@@ -13,6 +13,10 @@ export function useBreadcrumbs(): BreadcrumbSegment[] {
   const pathname = usePathname()
   const params = useParams()
   const t = useTranslations("dashboard.breadcrumbs")
+  const messages = useMessages()
+  const breadcrumbKeys = Object.keys(
+    ((messages.dashboard as Record<string, unknown>)?.breadcrumbs ?? {}) as Record<string, unknown>
+  )
   const locale = params.locale as string
 
   const prefix = `/${locale}/dashboard`
@@ -41,12 +45,10 @@ export function useBreadcrumbs(): BreadcrumbSegment[] {
     const isDynamic = /^[0-9a-f]{8}-|^[0-9a-f]{12,}$/i.test(segment)
     if (isDynamic) {
       label = segment.slice(0, 8) + '...'
+    } else if (breadcrumbKeys.includes(segment)) {
+      label = t(segment as Parameters<typeof t>[0])
     } else {
-      try {
-        label = t(segment as Parameters<typeof t>[0])
-      } catch {
-        label = segment.charAt(0).toUpperCase() + segment.slice(1)
-      }
+      label = segment.charAt(0).toUpperCase() + segment.slice(1)
     }
 
     breadcrumbs.push({

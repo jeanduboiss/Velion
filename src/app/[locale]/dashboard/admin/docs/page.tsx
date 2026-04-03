@@ -34,7 +34,7 @@ export default async function AdminDocsListPage({
       </div>
 
       {projects.length === 0 ? (
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-12 text-center">
+        <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-12 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
           <p className="text-white/40">{t("noProjects")}</p>
         </div>
       ) : (
@@ -43,8 +43,9 @@ export default async function AdminDocsListPage({
             <Link
               key={project.id}
               href={`/${locale}/dashboard/admin/docs/${project.id}`}
-              className="group rounded-xl border border-white/[0.06] bg-[#16181f] p-5 hover:border-white/[0.12] transition-colors"
+              className="group relative overflow-hidden rounded-xl border border-white/[0.05] bg-[#141414] p-5 hover:border-white/[0.12] transition-colors shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"
             >
+              <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ff7a2e]/10">
                   <FileText className="h-5 w-5 accent-gradient-text" />

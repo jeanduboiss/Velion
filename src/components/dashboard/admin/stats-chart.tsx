@@ -50,17 +50,18 @@ export function StatsChart({ initialData }: StatsChartProps) {
   const hasData = data.some((d) => d.count > 0)
 
   return (
-    <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6">
+    <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+      <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <h3 className="text-lg font-title font-bold text-white">
           {t('chart.title')}
         </h3>
         <Select value={period} onValueChange={handlePeriodChange}>
-          <SelectTrigger className="w-[130px] bg-white/[0.04] border-white/[0.06] text-white text-sm">
+          <SelectTrigger className="w-[130px] bg-white/[0.04] border-white/[0.05] text-white text-sm">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className="bg-[#1e2028] border-white/[0.06]">
+          <SelectContent className="bg-[#1a1a1a] border-white/[0.05]">
             <SelectItem value="7d" className="text-white/80 focus:bg-white/[0.06] focus:text-white">
               {t('period.7d')}
             </SelectItem>

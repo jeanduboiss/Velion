@@ -109,11 +109,12 @@ export function InvoiceFormClient({
   return (
     <div className="max-w-3xl space-y-6">
       {/* Project & dates */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 space-y-4">
+      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4">
+        <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <div className="space-y-2">
           <Label className="text-white/60">{t("formProject")}</Label>
           <Select value={projectId} onValueChange={setProjectId}>
-            <SelectTrigger className="bg-[#10121a] border-white/[0.06]">
+            <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -133,7 +134,7 @@ export function InvoiceFormClient({
               type="date"
               value={issueDate}
               onChange={(e) => setIssueDate(e.target.value)}
-              className="bg-[#10121a] border-white/[0.06] text-white"
+              className="bg-[#1a1a1a] border-white/[0.05] text-white"
             />
           </div>
           <div className="space-y-2">
@@ -142,13 +143,13 @@ export function InvoiceFormClient({
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="bg-[#10121a] border-white/[0.06] text-white"
+              className="bg-[#1a1a1a] border-white/[0.05] text-white"
             />
           </div>
           <div className="space-y-2">
             <Label className="text-white/60">{t("formCurrency")}</Label>
             <Select value={currency} onValueChange={setCurrency}>
-              <SelectTrigger className="bg-[#10121a] border-white/[0.06]">
+              <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -162,7 +163,8 @@ export function InvoiceFormClient({
       </div>
 
       {/* Line items */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 space-y-4">
+      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4">
+        <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-white/70 uppercase tracking-wider">
             {t("lineItems")}
@@ -197,7 +199,7 @@ export function InvoiceFormClient({
                 value={item.description}
                 onChange={(e) => updateItem(i, "description", e.target.value)}
                 placeholder={t("itemDescPlaceholder")}
-                className="bg-[#10121a] border-white/[0.06] text-white text-sm h-9"
+                className="bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-9"
               />
               <Input
                 type="number"
@@ -205,7 +207,7 @@ export function InvoiceFormClient({
                 onChange={(e) => updateItem(i, "quantity", e.target.value)}
                 min={1}
                 step={1}
-                className="bg-[#10121a] border-white/[0.06] text-white text-sm h-9"
+                className="bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-9"
               />
               <Input
                 type="number"
@@ -213,7 +215,7 @@ export function InvoiceFormClient({
                 onChange={(e) => updateItem(i, "unit_price", e.target.value)}
                 min={0}
                 step={0.01}
-                className="bg-[#10121a] border-white/[0.06] text-white text-sm h-9"
+                className="bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-9"
               />
               <div className="text-sm text-white/60 text-right pr-1">
                 {formatCurrency(item.quantity * item.unit_price)}
@@ -233,14 +235,14 @@ export function InvoiceFormClient({
         </div>
 
         {/* Totals */}
-        <div className="border-t border-white/[0.06] pt-4 space-y-2">
+        <div className="border-t border-white/[0.05] pt-4 space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="text-white/50">{t("subtotal")}</span>
+            <span className="text-white/35">{t("subtotal")}</span>
             <span className="text-white">{formatCurrency(subtotal)}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
-              <span className="text-white/50">{t("taxRate")}</span>
+              <span className="text-white/35">{t("taxRate")}</span>
               <Input
                 type="number"
                 value={taxRate}
@@ -248,13 +250,13 @@ export function InvoiceFormClient({
                 min={0}
                 max={100}
                 step={0.5}
-                className="w-20 bg-[#10121a] border-white/[0.06] text-white text-sm h-7"
+                className="w-20 bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-7"
               />
               <span className="text-white/30">%</span>
             </div>
             <span className="text-white">{formatCurrency(taxAmount)}</span>
           </div>
-          <div className="flex justify-between text-base font-bold border-t border-white/[0.06] pt-2">
+          <div className="flex justify-between text-base font-bold border-t border-white/[0.05] pt-2">
             <span className="text-white">{t("total")}</span>
             <span className="accent-gradient-text">{formatCurrency(total)}</span>
           </div>
@@ -262,13 +264,13 @@ export function InvoiceFormClient({
       </div>
 
       {/* Notes */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 space-y-2">
+      <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-2">
         <Label className="text-white/60">{t("formNotes")}</Label>
         <Textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder={t("notesPlaceholder")}
-          className="bg-[#10121a] border-white/[0.06] text-white"
+          className="bg-[#1a1a1a] border-white/[0.05] text-white"
         />
       </div>
 

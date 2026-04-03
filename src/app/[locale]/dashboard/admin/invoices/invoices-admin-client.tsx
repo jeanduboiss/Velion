@@ -44,7 +44,7 @@ interface Project {
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "border-zinc-500/30 text-zinc-400",
-  sent: "border-blue-500/30 text-blue-400",
+  sent: "border-[#ff7a2e]/30 text-[#ff7a2e]",
   paid: "border-emerald-500/30 text-emerald-400",
   overdue: "border-yellow-500/30 text-yellow-400",
   cancelled: "border-red-500/30 text-red-400",
@@ -94,7 +94,7 @@ export function InvoicesAdminClient({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-[160px] bg-[#16181f] border-white/[0.06]">
+          <SelectTrigger className="w-[160px] bg-[#1a1a1a] border-white/[0.05]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -115,17 +115,17 @@ export function InvoicesAdminClient({
         </Button>
       </div>
 
-      <div className="rounded-xl border border-white/[0.06] bg-[#16181f] overflow-hidden">
+      <div className="bg-black/40 backdrop-blur-xl border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
         <Table>
           <TableHeader>
-            <TableRow className="border-white/[0.06] hover:bg-transparent">
-              <TableHead className="text-white/50">{t("colNumber")}</TableHead>
-              <TableHead className="text-white/50">{t("colProject")}</TableHead>
-              <TableHead className="text-white/50">{t("colStatus")}</TableHead>
-              <TableHead className="text-white/50">{t("colIssueDate")}</TableHead>
-              <TableHead className="text-white/50">{t("colDueDate")}</TableHead>
-              <TableHead className="text-white/50 text-right">{t("colTotal")}</TableHead>
-              <TableHead className="text-white/50 w-[120px]" />
+            <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
+              <TableHead className="text-white/35">{t("colNumber")}</TableHead>
+              <TableHead className="text-white/35">{t("colProject")}</TableHead>
+              <TableHead className="text-white/35">{t("colStatus")}</TableHead>
+              <TableHead className="text-white/35">{t("colIssueDate")}</TableHead>
+              <TableHead className="text-white/35">{t("colDueDate")}</TableHead>
+              <TableHead className="text-white/35 text-right">{t("colTotal")}</TableHead>
+              <TableHead className="text-white/35 w-[120px]" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -137,7 +137,7 @@ export function InvoicesAdminClient({
               </TableRow>
             ) : (
               filtered.map((inv) => (
-                <TableRow key={inv.id} className="border-white/[0.06]">
+                <TableRow key={inv.id} className="border-white/[0.05]">
                   <TableCell className="text-white font-mono text-sm">
                     {inv.invoice_number}
                   </TableCell>
