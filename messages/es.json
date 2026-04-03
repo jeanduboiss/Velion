@@ -1373,7 +1373,10 @@
       "noProjects": "No projects",
       "selectProject": "Select project",
       "title": "Titulo",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "totalProjects": "Proyectos",
+      "docSingular": "doc",
+      "docPlural": "docs"
     },
     "audit": {
       "filterEntity": "Filtrar por entidad",
