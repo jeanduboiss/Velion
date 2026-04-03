@@ -9,7 +9,7 @@ import {
   FileText,
   Users,
   Settings,
-  BarChart3,
+
   FolderKanban,
   Home,
   ScrollText,
@@ -90,7 +90,7 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
   const adminItems: NavItem[] = [
     { titleKey: "users", icon: Users, href: `${basePath}/admin/users` },
     { titleKey: "config", icon: Settings, href: `${basePath}/admin/config` },
-    { titleKey: "stats", icon: BarChart3, href: `${basePath}/admin/stats` },
+
 { titleKey: "projects", icon: FolderKanban, href: `${basePath}/admin/projects` },
     { titleKey: "adminTickets", icon: TicketCheck, href: `${basePath}/admin/tickets` },
     { titleKey: "adminRoadmap", icon: Milestone, href: `${basePath}/admin/roadmap` },
