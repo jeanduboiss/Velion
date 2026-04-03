@@ -1350,7 +1350,8 @@
       "colDates": "Dates",
       "noItems": "No roadmap items found",
       "description": "Description",
-      "title": "Title"
+      "title": "Title",
+      "cancel": "Cancel"
     },
     "docs": {
       "create": "Create Document",
@@ -1640,7 +1641,6 @@
         "phone": "Phone",
         "title": "Title"
       },
-      "description": "Manage the site's content, appearance and behavior.",
       "hero": {
         "backgroundUrl": "Background url",
         "ctaPrimary": "Cta primary",
@@ -1660,7 +1660,6 @@
         "description": "Description",
         "title": "Title"
       },
-      "title": "Configuration",
       "toggles": {
         "maintenanceDesc": "Maintenance desc",
         "maintenanceMode": "Maintenance mode",
