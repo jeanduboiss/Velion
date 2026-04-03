@@ -52,7 +52,7 @@ export function ChangelogEntry({
 
       {/* Date */}
       <p className="text-xs text-white/30 mb-4">
-        {publishedAtLabel.replace('{date}', formatDate(entry.published_at, locale))}
+        {publishedAtLabel} {formatDate(entry.published_at, locale)}
       </p>
 
       {/* Markdown content */}

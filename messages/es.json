@@ -1003,7 +1003,7 @@
       "latestUpdate": "Última actualización",
       "noEntries": "Sin entradas aún",
       "noProjects": "Sin proyectos asignados",
-      "publishedAt": "Publicado el {date}",
+      "publishedAt": "Publicado el",
       "subtitle": "Historial de cambios y actualizaciones de tus proyectos",
       "title": "Changelog",
       "types": {
