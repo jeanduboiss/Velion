@@ -1433,6 +1433,13 @@
     },
     "manageProjects": {
       "title": "Gestionar Proyectos",
+      "tabs": {
+        "overview": "General",
+        "changelog": "Changelog",
+        "docs": "Documentos",
+        "invoices": "Facturas",
+        "roadmap": "Roadmap"
+      },
       "description": "Crea y gestiona proyectos de clientes",
       "noProjects": "No se encontraron proyectos",
       "confirmDelete": "Estas seguro de que deseas eliminar este proyecto?",
