@@ -70,16 +70,16 @@ export function DocumentationClient({
       </div>
 
       {/* Tab bar */}
-      <div className="flex items-center gap-1 p-1.5 bg-[#141414] border border-white/[0.06] rounded-xl shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] w-fit">
+      <div className="flex gap-0 border-b border-white/[0.06]">
         {TABS.map((tab) => (
           <button
             key={tab}
             onClick={() => handleTabChange(tab)}
-            className={
+            className={`px-5 py-3 text-[13px] font-medium whitespace-nowrap transition-all border-b-2 -mb-px ${
               activeTab === tab
-                ? 'px-5 h-9 rounded-lg text-sm font-semibold bg-white/[0.08] text-white shadow-md shadow-black/30 transition-all'
-                : 'px-5 h-9 rounded-lg text-sm font-medium text-white/40 hover:text-white/70 transition-colors'
-            }
+                ? 'border-[#ff7a2e] text-white'
+                : 'border-transparent text-white/35 hover:text-white/60'
+            }`}
           >
             {t(`tabs.${tab}` as Parameters<typeof t>[0])}
           </button>
