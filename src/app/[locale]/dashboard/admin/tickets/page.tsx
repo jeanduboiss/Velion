@@ -36,7 +36,7 @@ export default async function AdminTicketsPage({
             {t("description")}
           </p>
         </div>
-        <div className="flex items-center gap-2 bg-[#141414] border border-white/[0.05] rounded-xl px-4 py-2.5">
+        <div className="flex items-center gap-2 bg-[#141414] border border-white/[0.05] rounded-xl px-5 py-3">
           <TicketCheck className="h-4 w-4 accent-gradient-text" />
           <span className="text-sm text-white/70">
             {t("total")}{" "}
