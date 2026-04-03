@@ -1172,7 +1172,9 @@
         "7d": "Last 7 Days",
         "30d": "Last 30 Days",
         "90d": "Last 90 Days"
-      }
+      },
+      "title": "Statistics",
+      "description": "General usage and activity metrics for the platform."
     },
     "users": {
       "columns": {
@@ -1189,7 +1191,7 @@
       "makeAdmin": "Make Admin",
       "noName": "No Name",
       "never": "Never",
-      "description": "Description",
+      "description": "Manage users and their permissions on the platform.",
       "noUsers": "No users",
       "pagination": {
         "next": "Next",
@@ -1198,7 +1200,7 @@
         "showing": "Showing"
       },
       "searchPlaceholder": "Search placeholder",
-      "title": "Title",
+      "title": "Users",
       "totalUsers": "Total users"
     },
     "tickets": {
@@ -1220,8 +1222,8 @@
       "colAssignee": "Assignee",
       "colDate": "Date",
       "noTickets": "No tickets found",
-      "description": "Description",
-      "title": "Title",
+      "description": "Manage and respond to all client support requests.",
+      "title": "Support Tickets",
       "total": "Total",
       "sheetTitle": "Ticket Detail",
       "properties": "Properties",
@@ -1297,7 +1299,7 @@
       "createDescription": "Create description",
       "createInvoice": "Create invoice",
       "createTitle": "Create title",
-      "description": "Description",
+      "description": "Manage and track all project invoices.",
       "dueDate": "Due date",
       "formCurrency": "Form currency",
       "formDueDate": "Form due date",
@@ -1320,7 +1322,7 @@
       "saving": "Saving",
       "subtotal": "Subtotal",
       "taxRate": "Tax rate",
-      "title": "Title",
+      "title": "Invoices",
       "total": "Total"
     },
     "roadmap": {
@@ -1349,8 +1351,8 @@
       "colCategory": "Category",
       "colDates": "Dates",
       "noItems": "No roadmap items found",
-      "description": "Description",
-      "title": "Title",
+      "description": "Manage roadmap items across all projects.",
+      "title": "Roadmap",
       "cancel": "Cancel"
     },
     "docs": {
@@ -1368,11 +1370,11 @@
       "published": "Published",
       "noDocs": "No documents found",
       "draft": "Draft",
-      "description": "Description",
+      "description": "Manage documentation and wikis for each client project.",
       "manageDocs": "Manage docs",
       "noProjects": "No projects",
       "selectProject": "Select project",
-      "title": "Title",
+      "title": "Documentation",
       "cancel": "Cancel",
       "totalProjects": "Projects",
       "docSingular": "doc",
@@ -1689,6 +1691,10 @@
       "settings": "Settings",
       "signOut": "Sign out",
       "users": "Users"
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Manage client projects and their configurations."
     }
   },
   "profile": {

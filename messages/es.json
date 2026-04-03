@@ -1172,7 +1172,9 @@
         "7d": "Ultimos 7 Dias",
         "30d": "Ultimos 30 Dias",
         "90d": "Ultimos 90 Dias"
-      }
+      },
+      "title": "Estadisticas",
+      "description": "Metricas generales de uso y actividad de la plataforma."
     },
     "users": {
       "columns": {
@@ -1189,7 +1191,7 @@
       "makeAdmin": "Hacer Admin",
       "noName": "Sin Nombre",
       "never": "Nunca",
-      "description": "Descripcion",
+      "description": "Gestiona los usuarios y sus permisos en la plataforma.",
       "noUsers": "No users",
       "pagination": {
         "next": "Siguiente",
@@ -1198,7 +1200,7 @@
         "showing": "Mostrando"
       },
       "searchPlaceholder": "Search placeholder",
-      "title": "Titulo",
+      "title": "Usuarios",
       "totalUsers": "Total users"
     },
     "tickets": {
@@ -1220,8 +1222,8 @@
       "colAssignee": "Asignado",
       "colDate": "Fecha",
       "noTickets": "No se encontraron tickets",
-      "description": "Descripcion",
-      "title": "Titulo",
+      "description": "Gestiona y responde a todas las solicitudes de soporte de los clientes.",
+      "title": "Tickets de Soporte",
       "total": "Total",
       "sheetTitle": "Detalle del Ticket",
       "properties": "Propiedades",
@@ -1297,7 +1299,7 @@
       "createDescription": "Create description",
       "createInvoice": "Create invoice",
       "createTitle": "Create title",
-      "description": "Descripcion",
+      "description": "Gestiona y rastrea todas las facturas de los proyectos.",
       "dueDate": "Due date",
       "formCurrency": "Form currency",
       "formDueDate": "Form due date",
@@ -1320,7 +1322,7 @@
       "saving": "Guardando...",
       "subtotal": "Subtotal",
       "taxRate": "Tax rate",
-      "title": "Titulo",
+      "title": "Facturas",
       "total": "Total"
     },
     "roadmap": {
@@ -1349,8 +1351,8 @@
       "colCategory": "Categoria",
       "colDates": "Fechas",
       "noItems": "No se encontraron items del roadmap",
-      "description": "Descripcion",
-      "title": "Titulo",
+      "description": "Gestiona los items del roadmap de todos los proyectos.",
+      "title": "Roadmap",
       "cancel": "Cancelar"
     },
     "docs": {
@@ -1368,11 +1370,11 @@
       "published": "Publicado",
       "noDocs": "No se encontraron documentos",
       "draft": "Borrador",
-      "description": "Descripcion",
+      "description": "Gestiona la documentacion y wikis de cada proyecto de cliente.",
       "manageDocs": "Manage docs",
       "noProjects": "No projects",
       "selectProject": "Select project",
-      "title": "Titulo",
+      "title": "Documentacion",
       "cancel": "Cancelar",
       "totalProjects": "Proyectos",
       "docSingular": "doc",
@@ -1689,6 +1691,10 @@
       "settings": "Ajustes",
       "signOut": "Cerrar sesion",
       "users": "Usuarios"
+    },
+    "projects": {
+      "title": "Proyectos",
+      "description": "Gestiona los proyectos de cliente y sus configuraciones."
     }
   },
   "profile": {
