@@ -27,6 +27,7 @@ const projectSchema = z.object({
   internal_notes: z.string().optional(),
   priority: z.string().default('medium'),
   progress: z.number().min(0).max(100).default(0),
+  clarity_api_token: z.string().optional(),
 })
 
 const changelogSchema = z.object({

@@ -81,6 +81,7 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
   const [startDate, setStartDate] = useState(initialData?.start_date ?? '')
   const [endDate, setEndDate] = useState(initialData?.end_date ?? '')
   const [internalNotes, setInternalNotes] = useState(initialData?.internal_notes ?? '')
+  const [clarityApiToken, setClarityApiToken] = useState((initialData as { clarity_api_token?: string | null } | undefined)?.clarity_api_token ?? '')
 
   const handleTechKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if ((e.key === 'Enter' || e.key === ',') && techInput.trim()) {
@@ -119,6 +120,7 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
         internal_notes: internalNotes || '',
         priority,
         progress,
+        clarity_api_token: clarityApiToken || undefined,
       }
 
       const result = isEdit
@@ -322,6 +324,27 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
         <div className="flex items-center justify-between gap-4">
           <Label htmlFor="is_active" className="text-white/70">{t('form.isActive')}</Label>
           <Switch id="is_active" checked={isActive} onCheckedChange={setIsActive} className="accent-gradient-state" />
+        </div>
+      </div>
+
+      {/* Section 5: Analytics */}
+      <div className={cardClass}>
+        <h3 className="text-sm font-medium text-white/50 uppercase tracking-wider">
+          Analytics
+        </h3>
+
+        <div className="space-y-2">
+          <Label htmlFor="clarity_api_token" className="text-white/70">Clarity API Token</Label>
+          <Input
+            id="clarity_api_token"
+            value={clarityApiToken}
+            onChange={(e) => setClarityApiToken(e.target.value)}
+            placeholder="eyJhbGci..."
+            className={inputClass}
+          />
+          <p className="text-[11px] text-white/30">
+            Token de API de Microsoft Clarity. Generado en Configuración → Exportar datos del proyecto.
+          </p>
         </div>
       </div>
 
