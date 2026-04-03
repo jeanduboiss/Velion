@@ -38,8 +38,8 @@ export default async function AdminTicketsPage({
         </div>
         <div className="flex items-center gap-2 bg-[#141414] border border-white/[0.05] rounded-xl px-5 py-3">
           <TicketCheck className="h-4 w-4 accent-gradient-text" />
-          <span className="text-sm text-white/70">
-            {t("total")}{" "}
+          <span className="text-sm text-white/70 flex items-center gap-1.5">
+            {t("total")}
             <span className="text-white font-semibold">{ticketResult.total}</span>
           </span>
         </div>
