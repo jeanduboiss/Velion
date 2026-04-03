@@ -21,6 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { DatePickerInput } from "@/components/ui/date-picker-input"
 import { createRoadmapItem, updateRoadmapItem, deleteRoadmapItem } from "@/lib/actions/roadmap"
 
 /* ─── Types ─── */
@@ -295,20 +296,18 @@ export function RoadmapAdminClient({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className={labelClass}>{t("formStartDate")}</label>
-                <input
-                  type="date"
+                <DatePickerInput
                   value={form.start_date}
-                  onChange={(e) => setForm({ ...form, start_date: e.target.value })}
-                  className={`${selectClass} [color-scheme:dark]`}
+                  onChange={(v) => setForm({ ...form, start_date: v })}
+                  locale={locale}
                 />
               </div>
               <div>
                 <label className={labelClass}>{t("formEndDate")}</label>
-                <input
-                  type="date"
+                <DatePickerInput
                   value={form.end_date}
-                  onChange={(e) => setForm({ ...form, end_date: e.target.value })}
-                  className={`${selectClass} [color-scheme:dark]`}
+                  onChange={(v) => setForm({ ...form, end_date: v })}
+                  locale={locale}
                 />
               </div>
             </div>
