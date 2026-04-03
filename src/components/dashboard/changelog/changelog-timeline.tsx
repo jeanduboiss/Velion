@@ -2,6 +2,13 @@ import type { ChangelogEntry as ChangelogEntryType } from '@/generated/prisma/cl
 import { ChangelogEntry } from './changelog-entry'
 import { FileText } from 'lucide-react'
 
+const DOT_COLORS: Record<string, string> = {
+  feature: 'bg-emerald-500',
+  fix: 'bg-red-500',
+  improvement: 'bg-zinc-400',
+  update: 'bg-[#ff7a2e]',
+}
+
 interface ChangelogTimelineProps {
   entries: ChangelogEntryType[]
   locale: string
@@ -38,7 +45,7 @@ export function ChangelogTimeline({
           <div key={entry.id} className="relative pl-9">
             {/* Dot */}
             <div className="absolute left-0 top-7 flex h-[23px] w-[23px] items-center justify-center">
-              <div className="h-2.5 w-2.5 rounded-full accent-gradient ring-4 ring-[#0a0a0a]" />
+              <div className={`h-2.5 w-2.5 rounded-full ring-4 ring-[#171717] ${DOT_COLORS[entry.type] ?? 'bg-white/40'}`} />
             </div>
 
             <ChangelogEntry

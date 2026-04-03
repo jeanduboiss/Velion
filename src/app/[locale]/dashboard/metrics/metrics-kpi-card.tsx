@@ -69,6 +69,9 @@ export function MetricsKpiCard({
         className,
       )}
     >
+      {/* Left accent bar */}
+      <div className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none" />
+
       {/* Top: label + value */}
       <div className="px-5 pt-5 pb-3 flex-1">
         <span className="text-[10px] font-semibold text-white/30 tracking-[0.15em] uppercase block mb-3">

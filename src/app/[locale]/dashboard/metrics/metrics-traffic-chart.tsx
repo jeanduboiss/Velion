@@ -53,7 +53,8 @@ export function MetricsTrafficChart({ data, labels }: MetricsTrafficChartProps) 
   }
 
   return (
-    <div className="bg-[#141414] border border-white/[0.06] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+    <div className="relative bg-[#141414] border border-white/[0.06] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+      <div className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
       <div className="flex flex-col sm:flex-row">
         <div className="flex-1 px-6 py-5 border-b sm:border-b-0 sm:border-r border-white/[0.06]">
           <h3 className="text-[15px] font-semibold text-white">{labels.title}</h3>

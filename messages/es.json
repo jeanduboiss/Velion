@@ -998,22 +998,22 @@
       "viewDocs": "Ver Documentacion"
     },
     "changelog": {
-      "backToProjects": "Back to projects",
-      "entries": "Entries",
-      "latestUpdate": "Latest update",
-      "noEntries": "No entries",
-      "noProjects": "No projects",
-      "publishedAt": "Published at",
-      "subtitle": "Subtitle",
-      "title": "Titulo",
+      "backToProjects": "Volver a proyectos",
+      "entries": "entradas",
+      "latestUpdate": "Última actualización",
+      "noEntries": "Sin entradas aún",
+      "noProjects": "Sin proyectos asignados",
+      "publishedAt": "Publicado el {date}",
+      "subtitle": "Historial de cambios y actualizaciones de tus proyectos",
+      "title": "Changelog",
       "types": {
         "feature": "Feature",
         "fix": "Fix",
-        "improvement": "Improvement",
+        "improvement": "Mejora",
         "update": "Update"
       },
-      "viewAll": "View all",
-      "visitSite": "Visit site"
+      "viewAll": "Ver todo",
+      "visitSite": "Ver sitio"
     },
     "myDemos": {
       "browseDemos": "Browse demos",

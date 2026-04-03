@@ -39,8 +39,9 @@ export function MetricsEvents({ events, labels, delay = 0 }: MetricsEventsProps)
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay }}
-      className="bg-[#141414] border border-white/[0.05] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] h-full"
+      className="relative bg-[#141414] border border-white/[0.05] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] h-full"
     >
+      <div className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
       <div className="px-5 py-4 border-b border-white/[0.04]">
         <h3 className="text-[10px] font-semibold text-white/30 tracking-[0.15em] uppercase">
           {labels.title}

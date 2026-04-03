@@ -103,14 +103,17 @@ function InvoiceRow({ inv, locale, i }: { inv: InvoiceData; locale: string; i: n
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: i * 0.06 }}
-      className="bg-[#141414] border border-white/[0.05] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"
+      className="relative bg-[#141414] border border-white/[0.05] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"
     >
+      {/* Left accent bar */}
+      <div className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+
       {/* Header row — click to expand */}
       <button
         onClick={() => setOpen((v) => !v)}
         className="w-full text-left px-5 py-4 hover:bg-white/[0.02] transition-colors"
       >
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-6">
           {/* Number + project */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -126,7 +129,7 @@ function InvoiceRow({ inv, locale, i }: { inv: InvoiceData; locale: string; i: n
           </div>
 
           {/* Dates — desktop only */}
-          <div className="hidden lg:flex items-center gap-8 shrink-0">
+          <div className="hidden lg:flex items-center gap-12 shrink-0">
             <div className="text-right">
               <p className="text-[9px] text-white/20 uppercase tracking-widest mb-0.5">{t('colIssueDate')}</p>
               <p className="text-[12px] text-white/40 tabular-nums">{fmtDate(inv.issue_date)}</p>
@@ -164,39 +167,47 @@ function InvoiceRow({ inv, locale, i }: { inv: InvoiceData; locale: string; i: n
               {/* Line items table */}
               {inv.items && inv.items.length > 0 && (
                 <div>
-                  {/* Table header */}
-                  <div className="grid grid-cols-[1fr_60px_110px_110px] gap-3 pb-2 mb-1">
-                    <span className="text-[10px] text-white/25 uppercase tracking-widest">Descripción</span>
-                    <span className="text-[10px] text-white/25 uppercase tracking-widest text-center">Qty</span>
-                    <span className="text-[10px] text-white/25 uppercase tracking-widest text-right">Precio unit.</span>
-                    <span className="text-[10px] text-white/25 uppercase tracking-widest text-right">Total</span>
-                  </div>
+                  {(() => {
+                    const hasMultiQty = inv.items!.some((item) => toNum(item.quantity) > 1)
+                    const cols = hasMultiQty
+                      ? 'grid-cols-[1fr_60px_110px_110px]'
+                      : 'grid-cols-[1fr_110px]'
+                    return (
+                      <>
+                        {/* Table header */}
+                        <div className={`grid ${cols} gap-3 pb-2 mb-1`}>
+                          <span className="text-[10px] text-white/25 uppercase tracking-widest">Descripción</span>
+                          {hasMultiQty && <span className="text-[10px] text-white/25 uppercase tracking-widest text-center">Qty</span>}
+                          {hasMultiQty && <span className="text-[10px] text-white/25 uppercase tracking-widest text-right">Precio unit.</span>}
+                          <span className="text-[10px] text-white/25 uppercase tracking-widest text-right">Total</span>
+                        </div>
 
-                  {inv.items.map((item) => (
-                    <div
-                      key={item.id}
-                      className="grid grid-cols-[1fr_60px_110px_110px] gap-3 py-2.5 border-t border-white/[0.04] items-center"
-                    >
-                      <span className="text-[13px] text-white/70 leading-snug">{item.description}</span>
-                      <span className="text-[12px] text-white/40 tabular-nums text-center">{toNum(item.quantity)}</span>
-                      <span className="text-[12px] text-white/40 tabular-nums text-right">
-                        {fmt(item.unit_price, inv.currency)}
-                      </span>
-                      <span className="text-[13px] text-white font-medium tabular-nums text-right">
-                        {fmt(item.amount, inv.currency)}
-                      </span>
-                    </div>
-                  ))}
+                        {inv.items!.map((item) => (
+                          <div
+                            key={item.id}
+                            className={`grid ${cols} gap-3 py-2.5 border-t border-white/[0.04] items-center`}
+                          >
+                            <span className="text-[13px] text-white/70 leading-snug">{item.description}</span>
+                            {hasMultiQty && <span className="text-[12px] text-white/40 tabular-nums text-center">{toNum(item.quantity)}</span>}
+                            {hasMultiQty && <span className="text-[12px] text-white/40 tabular-nums text-right">{fmt(item.unit_price, inv.currency)}</span>}
+                            <span className="text-[13px] text-white font-medium tabular-nums text-right">
+                              {fmt(item.amount, inv.currency)}
+                            </span>
+                          </div>
+                        ))}
 
-                  {/* Total row */}
-                  <div className="grid grid-cols-[1fr_60px_110px_110px] gap-3 pt-3 mt-1 border-t border-white/[0.06]">
-                    <span className="text-[12px] text-white/40">Total</span>
-                    <span />
-                    <span />
-                    <span className="text-[16px] font-bold text-white tabular-nums text-right">
-                      {fmt(totalNum, inv.currency)}
-                    </span>
-                  </div>
+                        {/* Total row */}
+                        <div className={`grid ${cols} gap-3 pt-3 mt-1 border-t border-white/[0.06]`}>
+                          <span className="text-[12px] text-white/40">Total</span>
+                          {hasMultiQty && <span />}
+                          {hasMultiQty && <span />}
+                          <span className="text-[16px] font-bold text-white tabular-nums text-right">
+                            {fmt(totalNum, inv.currency)}
+                          </span>
+                        </div>
+                      </>
+                    )
+                  })()}
                 </div>
               )}
 
