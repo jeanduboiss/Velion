@@ -196,9 +196,9 @@ export function ProjectRoadmapSection({
         <div className="space-y-2">
           {items.map((item) => (
             <div key={item.id} className="relative overflow-hidden flex items-center justify-between rounded-xl border border-white/[0.05] bg-[#141414] p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-sm font-medium text-white">{item.title}</p>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <p className="text-sm font-medium text-white truncate">{item.title}</p>
                   <Badge variant="outline" className={`text-[10px] ${STATUS_COLORS[item.status] ?? ''}`}>
                     {STATUS_LABELS[item.status] ?? item.status}
                   </Badge>
@@ -215,7 +215,7 @@ export function ProjectRoadmapSection({
                   {item.end_date ? new Date(item.end_date).toLocaleDateString(locale, { month: 'short', day: '2-digit' }) : '—'}
                 </p>
               </div>
-              <div className="flex gap-1">
+              <div className="flex gap-1 shrink-0">
                 <Button variant="ghost" size="sm" onClick={() => openEdit(item)} className="h-7 w-7 p-0 text-white/40 hover:text-white">
                   <Pencil className="h-3.5 w-3.5" />
                 </Button>
