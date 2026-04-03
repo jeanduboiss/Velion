@@ -4,19 +4,12 @@ import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
-import { ArrowLeft, Printer, CreditCard, Copy, ExternalLink } from "lucide-react"
+import { ArrowLeft, Printer, CreditCard, Copy, ExternalLink, ChevronDown } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { updateInvoiceStatus } from "@/lib/actions/invoices"
 import { createCheckoutSession } from "@/lib/actions/stripe"
+
+/* ─── Types ─── */
 
 interface InvoiceData {
   id: string
@@ -42,13 +35,19 @@ interface InvoiceData {
   }[]
 }
 
-const STATUS_COLORS: Record<string, string> = {
-  draft: "border-zinc-500/30 text-zinc-400",
-  sent: "border-[#ff7a2e]/30 text-[#ff7a2e]",
-  paid: "border-emerald-500/30 text-emerald-400",
-  overdue: "border-yellow-500/30 text-yellow-400",
-  cancelled: "border-red-500/30 text-red-400",
+/* ─── Config ─── */
+
+const STATUS_SELECT: Record<string, string> = {
+  draft:     "text-zinc-400 bg-zinc-500/10 border-zinc-500/20",
+  sent:      "text-[#ff7a2e] bg-[#ff7a2e]/10 border-[#ff7a2e]/20",
+  paid:      "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+  overdue:   "text-yellow-400 bg-yellow-500/10 border-yellow-500/20",
+  cancelled: "text-red-400 bg-red-500/10 border-red-500/20",
 }
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
+/* ─── Component ─── */
 
 export function InvoiceDetailClient({
   invoice,
@@ -81,7 +80,7 @@ export function InvoiceDetailClient({
   }
 
   return (
-    <div className="space-y-6 max-w-3xl">
+    <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -98,42 +97,33 @@ export function InvoiceDetailClient({
             <p className="text-white/40 text-sm">{invoice.project.project_name}</p>
           </div>
         </div>
+
         <div className="flex items-center gap-2">
-          <Select
-            value={invoice.status}
-            onValueChange={handleStatusChange}
-            disabled={isPending}
-          >
-            <SelectTrigger className="w-[130px] bg-[#1a1a1a] border-white/[0.05]">
-              <Badge
-                variant="outline"
-                className={`text-[10px] ${STATUS_COLORS[invoice.status] ?? ""}`}
-              >
-                {t(
-                  `status${invoice.status.charAt(0).toUpperCase() + invoice.status.slice(1)}` as Parameters<typeof t>[0]
-                )}
-              </Badge>
-            </SelectTrigger>
-            <SelectContent>
+          {/* Status select */}
+          <div className="relative inline-flex items-center">
+            <select
+              value={invoice.status}
+              onChange={(e) => handleStatusChange(e.target.value)}
+              disabled={isPending}
+              className={`h-8 rounded-lg pl-3 pr-7 text-[11px] font-semibold border outline-none cursor-pointer appearance-none disabled:opacity-40 transition-colors ${STATUS_SELECT[invoice.status] ?? ""}`}
+            >
               {["draft", "sent", "paid", "overdue", "cancelled"].map((s) => (
-                <SelectItem key={s} value={s}>
-                  {t(
-                    `status${s.charAt(0).toUpperCase() + s.slice(1)}` as Parameters<typeof t>[0]
-                  )}
-                </SelectItem>
+                <option key={s} value={s} className="bg-[#1a1a1a] text-white">
+                  {t(`status${cap(s)}` as Parameters<typeof t>[0])}
+                </option>
               ))}
-            </SelectContent>
-          </Select>
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2 h-3 w-3 opacity-60" />
+          </div>
+
+          {/* Stripe payment link */}
           {invoice.status !== "paid" && invoice.status !== "cancelled" && (
-            <Button
-              size="sm"
+            <button
               onClick={async () => {
                 setStripeLoading(true)
                 try {
                   const result = await createCheckoutSession(invoice.id)
-                  if (result.url) {
-                    router.refresh()
-                  }
+                  if (result.url) router.refresh()
                 } catch (err) {
                   console.error(err)
                 } finally {
@@ -141,184 +131,156 @@ export function InvoiceDetailClient({
                 }
               }}
               disabled={stripeLoading}
-              className="bg-[#635bff] hover:bg-[#5046e5] text-white"
+              className="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-[11px] font-semibold text-white bg-[#635bff] hover:bg-[#5046e5] disabled:opacity-40 transition-colors"
             >
-              <CreditCard className="h-4 w-4 mr-1" />
+              <CreditCard className="h-3.5 w-3.5" />
               {stripeLoading ? "..." : t("generatePaymentLink")}
-            </Button>
+            </button>
           )}
-          <Button
-            variant="ghost"
-            size="sm"
+
+          {/* Print */}
+          <button
             onClick={() => window.print()}
-            className="text-white/40 hover:text-white"
+            className="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-[11px] font-medium text-white/40 hover:text-white border border-white/[0.06] hover:bg-white/[0.04] transition-all print:hidden"
           >
-            <Printer className="h-4 w-4 mr-1" />
+            <Printer className="h-3.5 w-3.5" />
             {t("print")}
-          </Button>
+          </button>
         </div>
       </div>
 
-      {/* Stripe payment link */}
+      {/* Stripe URL banner */}
       {invoice.stripe_checkout_url && invoice.status !== "paid" && (
         <div className="bg-[#635bff]/10 border border-[#635bff]/20 rounded-xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <CreditCard className="h-5 w-5 text-[#635bff]" />
-            <div>
-              <p className="text-sm font-medium text-white">
-                {t("paymentLinkReady")}
-              </p>
-              <p className="text-xs text-white/40 truncate max-w-md">
-                {invoice.stripe_checkout_url}
-              </p>
+            <CreditCard className="h-5 w-5 text-[#635bff] shrink-0" />
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-white">{t("paymentLinkReady")}</p>
+              <p className="text-xs text-white/40 truncate max-w-md">{invoice.stripe_checkout_url}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
+          <div className="flex items-center gap-2 shrink-0 ml-4">
+            <button
               onClick={() => {
                 navigator.clipboard.writeText(invoice.stripe_checkout_url!)
                 setCopied(true)
                 setTimeout(() => setCopied(false), 2000)
               }}
-              className="text-[#635bff] hover:text-[#635bff]/80"
+              className="inline-flex items-center gap-1.5 text-xs text-[#635bff] hover:text-[#5046e5] transition-colors"
             >
-              <Copy className="h-4 w-4 mr-1" />
+              <Copy className="h-3.5 w-3.5" />
               {copied ? t("copied") : t("copyLink")}
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="text-[#635bff] hover:text-[#635bff]/80"
+            </button>
+            <a
+              href={invoice.stripe_checkout_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-[#635bff] hover:text-[#5046e5] transition-colors"
             >
-              <a
-                href={invoice.stripe_checkout_url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <ExternalLink className="h-4 w-4 mr-1" />
-                {t("openLink")}
-              </a>
-            </Button>
+              <ExternalLink className="h-3.5 w-3.5" />
+              {t("openLink")}
+            </a>
           </div>
         </div>
       )}
 
-      {/* Invoice body (printable) */}
+      {/* Invoice body */}
       <div
-        className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-8 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-6 print:bg-white print:text-black print:border-gray-200"
         id="invoice-print"
+        className="relative overflow-hidden bg-[#141414] border border-white/[0.06] rounded-2xl shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] print:bg-white print:text-black print:border-gray-200"
       >
         <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10 print:hidden" />
-        {/* Dates */}
-        <div className="flex justify-between text-sm">
+
+        {/* Dates row */}
+        <div className="flex justify-between px-8 py-5 border-b border-white/[0.05] text-sm">
           <div>
-            <span className="text-white/40 print:text-gray-500">
-              {t("issueDate")}:{" "}
-            </span>
-            <span className="text-white print:text-black">
+            <span className="text-white/40 print:text-gray-500">{t("issueDate")}: </span>
+            <span className="text-white print:text-black font-medium">
               {new Date(invoice.issue_date).toLocaleDateString(locale)}
             </span>
           </div>
           <div>
-            <span className="text-white/40 print:text-gray-500">
-              {t("dueDate")}:{" "}
-            </span>
-            <span className="text-white print:text-black">
+            <span className="text-white/40 print:text-gray-500">{t("dueDate")}: </span>
+            <span className="text-white print:text-black font-medium">
               {new Date(invoice.due_date).toLocaleDateString(locale)}
             </span>
           </div>
         </div>
 
         {/* Items table */}
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-white/[0.05] print:border-gray-200">
-              <th className="text-left py-2 text-white/50 print:text-gray-500 font-medium">
-                {t("itemDescription")}
-              </th>
-              <th className="text-right py-2 text-white/50 print:text-gray-500 font-medium w-20">
-                {t("itemQty")}
-              </th>
-              <th className="text-right py-2 text-white/50 print:text-gray-500 font-medium w-28">
-                {t("itemUnitPrice")}
-              </th>
-              <th className="text-right py-2 text-white/50 print:text-gray-500 font-medium w-28">
-                {t("itemAmount")}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {invoice.items.map((item) => (
-              <tr
-                key={item.id}
-                className="border-b border-white/[0.04] print:border-gray-100"
-              >
-                <td className="py-3 text-white print:text-black">
-                  {item.description}
-                </td>
-                <td className="py-3 text-right text-white/60 print:text-gray-600">
-                  {parseFloat(item.quantity)}
-                </td>
-                <td className="py-3 text-right text-white/60 print:text-gray-600">
-                  {fmt(item.unit_price)}
-                </td>
-                <td className="py-3 text-right text-white print:text-black">
-                  {fmt(item.amount)}
-                </td>
+        <div className="px-8 py-6">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-white/[0.05] print:border-gray-200">
+                <th className="text-left pb-3 text-[11px] font-semibold uppercase tracking-wider text-white/35 print:text-gray-500">
+                  {t("itemDescription")}
+                </th>
+                <th className="text-right pb-3 text-[11px] font-semibold uppercase tracking-wider text-white/35 print:text-gray-500 w-20">
+                  {t("itemQty")}
+                </th>
+                <th className="text-right pb-3 text-[11px] font-semibold uppercase tracking-wider text-white/35 print:text-gray-500 w-32">
+                  {t("itemUnitPrice")}
+                </th>
+                <th className="text-right pb-3 text-[11px] font-semibold uppercase tracking-wider text-white/35 print:text-gray-500 w-32">
+                  {t("itemAmount")}
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {invoice.items.map((item) => (
+                <tr key={item.id} className="border-b border-white/[0.04] print:border-gray-100">
+                  <td className="py-3.5 text-white print:text-black">{item.description}</td>
+                  <td className="py-3.5 text-right text-white/50 print:text-gray-600">
+                    {parseFloat(item.quantity)}
+                  </td>
+                  <td className="py-3.5 text-right text-white/50 print:text-gray-600">
+                    {fmt(item.unit_price)}
+                  </td>
+                  <td className="py-3.5 text-right text-white font-medium print:text-black">
+                    {fmt(item.amount)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
         {/* Totals */}
-        <div className="border-t border-white/[0.05] print:border-gray-200 pt-4 space-y-2">
+        <div className="px-8 pb-6 border-t border-white/[0.05] print:border-gray-200 pt-5 space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="text-white/50 print:text-gray-500">
-              {t("subtotal")}
-            </span>
-            <span className="text-white print:text-black">
-              {fmt(invoice.subtotal)}
-            </span>
+            <span className="text-white/50 print:text-gray-500">{t("subtotal")}</span>
+            <span className="text-white print:text-black">{fmt(invoice.subtotal)}</span>
           </div>
           {parseFloat(invoice.tax_rate) > 0 && (
             <div className="flex justify-between text-sm">
               <span className="text-white/50 print:text-gray-500">
                 {t("taxRate")} ({parseFloat(invoice.tax_rate)}%)
               </span>
-              <span className="text-white print:text-black">
-                {fmt(invoice.tax_amount)}
-              </span>
+              <span className="text-white print:text-black">{fmt(invoice.tax_amount)}</span>
             </div>
           )}
-          <div className="flex justify-between text-lg font-bold border-t border-white/[0.05] print:border-gray-200 pt-2">
+          <div className="flex justify-between text-lg font-bold border-t border-white/[0.05] print:border-gray-200 pt-3 mt-1">
             <span className="text-white print:text-black">{t("total")}</span>
-            <span className="accent-gradient-text print:text-black">
-              {fmt(invoice.total)}
-            </span>
+            <span className="accent-gradient-text print:text-black">{fmt(invoice.total)}</span>
           </div>
         </div>
 
         {/* Notes */}
         {invoice.notes && (
-          <div className="border-t border-white/[0.05] print:border-gray-200 pt-4">
-            <p className="text-xs text-white/40 print:text-gray-500 mb-1">
+          <div className="px-8 pb-6 border-t border-white/[0.05] print:border-gray-200 pt-5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-white/35 mb-2">
               {t("formNotes")}
             </p>
-            <p className="text-sm text-white/70 print:text-gray-700">
-              {invoice.notes}
-            </p>
+            <p className="text-sm text-white/70 print:text-gray-700">{invoice.notes}</p>
           </div>
         )}
 
+        {/* Paid badge */}
         {invoice.paid_at && (
-          <div className="text-center">
-            <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 print:bg-green-100 print:text-green-800">
-              {t("paidOn")}{" "}
-              {new Date(invoice.paid_at).toLocaleDateString(locale)}
-            </Badge>
+          <div className="px-8 pb-6 flex justify-center">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border text-emerald-400 bg-emerald-500/10 border-emerald-500/20 print:bg-green-100 print:text-green-800">
+              {t("paidOn")} {new Date(invoice.paid_at).toLocaleDateString(locale)}
+            </span>
           </div>
         )}
       </div>
