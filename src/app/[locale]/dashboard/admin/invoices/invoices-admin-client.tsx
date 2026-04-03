@@ -1,20 +1,11 @@
 "use client"
 
-import { useTransition } from "react"
-import { useRouter, useParams } from "next/navigation"
+import { useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { Plus, Trash2, Eye } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import {
   Table,
   TableBody,
@@ -24,7 +15,8 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { deleteInvoice, updateInvoiceStatus } from "@/lib/actions/invoices"
-import { useState } from "react"
+
+/* ─── Types ─── */
 
 interface InvoiceData {
   id: string
@@ -42,13 +34,22 @@ interface Project {
   project_name: string
 }
 
-const STATUS_COLORS: Record<string, string> = {
-  draft: "border-zinc-500/30 text-zinc-400",
-  sent: "border-[#ff7a2e]/30 text-[#ff7a2e]",
-  paid: "border-emerald-500/30 text-emerald-400",
-  overdue: "border-yellow-500/30 text-yellow-400",
-  cancelled: "border-red-500/30 text-red-400",
+/* ─── Config ─── */
+
+const selectClass =
+  "h-9 px-3 text-sm text-white bg-[#1a1a1a] border border-white/[0.08] rounded-lg outline-none cursor-pointer hover:border-white/[0.15] focus:border-[#ff7a2e]/50 transition-colors"
+
+const STATUS_SELECT: Record<string, string> = {
+  draft:     "text-zinc-400 bg-zinc-500/10 border-zinc-500/20",
+  sent:      "text-[#ff7a2e] bg-[#ff7a2e]/10 border-[#ff7a2e]/20",
+  paid:      "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+  overdue:   "text-yellow-400 bg-yellow-500/10 border-yellow-500/20",
+  cancelled: "text-red-400 bg-red-500/10 border-red-500/20",
 }
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
+/* ─── Component ─── */
 
 export function InvoicesAdminClient({
   invoices,
@@ -61,7 +62,6 @@ export function InvoicesAdminClient({
 }) {
   const t = useTranslations("admin.invoices")
   const router = useRouter()
-  const params = useParams()
   const [isPending, startTransition] = useTransition()
   const [statusFilter, setStatusFilter] = useState("all")
 
@@ -92,40 +92,42 @@ export function InvoicesAdminClient({
 
   return (
     <div className="space-y-4">
+      {/* Toolbar */}
       <div className="flex items-center justify-between">
-        <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-[160px] bg-[#1a1a1a] border-white/[0.05]">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">{t("allStatuses")}</SelectItem>
-            <SelectItem value="draft">{t("statusDraft")}</SelectItem>
-            <SelectItem value="sent">{t("statusSent")}</SelectItem>
-            <SelectItem value="paid">{t("statusPaid")}</SelectItem>
-            <SelectItem value="overdue">{t("statusOverdue")}</SelectItem>
-            <SelectItem value="cancelled">{t("statusCancelled")}</SelectItem>
-          </SelectContent>
-        </Select>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className={`${selectClass} w-[160px]`}
+        >
+          <option value="all">{t("allStatuses")}</option>
+          <option value="draft">{t("statusDraft")}</option>
+          <option value="sent">{t("statusSent")}</option>
+          <option value="paid">{t("statusPaid")}</option>
+          <option value="overdue">{t("statusOverdue")}</option>
+          <option value="cancelled">{t("statusCancelled")}</option>
+        </select>
 
-        <Button asChild className="accent-gradient hover:brightness-110">
-          <Link href={`/${locale}/dashboard/admin/invoices/new`}>
-            <Plus className="h-4 w-4 mr-2" />
-            {t("create")}
-          </Link>
-        </Button>
+        <Link
+          href={`/${locale}/dashboard/admin/invoices/new`}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white accent-gradient hover:brightness-110 transition-all"
+        >
+          <Plus className="h-4 w-4" />
+          {t("create")}
+        </Link>
       </div>
 
-      <div className="bg-black/40 backdrop-blur-xl border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+      {/* Table */}
+      <div className="bg-[#141414] border border-white/[0.06] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
         <Table>
           <TableHeader>
-            <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
-              <TableHead className="text-white/35">{t("colNumber")}</TableHead>
-              <TableHead className="text-white/35">{t("colProject")}</TableHead>
-              <TableHead className="text-white/35">{t("colStatus")}</TableHead>
-              <TableHead className="text-white/35">{t("colIssueDate")}</TableHead>
-              <TableHead className="text-white/35">{t("colDueDate")}</TableHead>
-              <TableHead className="text-white/35 text-right">{t("colTotal")}</TableHead>
-              <TableHead className="text-white/35 w-[120px]" />
+            <TableRow className="border-white/[0.05] hover:bg-transparent">
+              <TableHead className="text-white/35 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider">{t("colNumber")}</TableHead>
+              <TableHead className="text-white/35 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider hidden md:table-cell">{t("colProject")}</TableHead>
+              <TableHead className="text-white/35 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider">{t("colStatus")}</TableHead>
+              <TableHead className="text-white/35 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider hidden sm:table-cell">{t("colIssueDate")}</TableHead>
+              <TableHead className="text-white/35 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider hidden lg:table-cell">{t("colDueDate")}</TableHead>
+              <TableHead className="text-white/35 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-right">{t("colTotal")}</TableHead>
+              <TableHead className="w-[72px]" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -137,61 +139,51 @@ export function InvoicesAdminClient({
               </TableRow>
             ) : (
               filtered.map((inv) => (
-                <TableRow key={inv.id} className="border-white/[0.05]">
-                  <TableCell className="text-white font-mono text-sm">
+                <TableRow key={inv.id} className="border-white/[0.05] hover:bg-white/[0.02] transition-colors">
+                  <TableCell className="px-4 py-3 text-white font-mono text-sm font-medium">
                     {inv.invoice_number}
                   </TableCell>
-                  <TableCell className="text-white/50 text-sm">
+                  <TableCell className="px-4 py-3 text-white/50 text-sm hidden md:table-cell">
                     {inv.project.project_name}
                   </TableCell>
-                  <TableCell>
-                    <Select
+                  <TableCell className="px-4 py-3">
+                    <select
                       value={inv.status}
-                      onValueChange={(v) => handleStatusChange(inv.id, v)}
+                      onChange={(e) => handleStatusChange(inv.id, e.target.value)}
                       disabled={isPending}
+                      className={`h-6 rounded-md px-2 text-[11px] font-medium border outline-none cursor-pointer appearance-none disabled:opacity-40 disabled:cursor-not-allowed transition-colors ${STATUS_SELECT[inv.status] ?? ""}`}
                     >
-                      <SelectTrigger className="h-7 w-[110px] bg-transparent border-0 p-0">
-                        <Badge
-                          variant="outline"
-                          className={`text-[10px] ${STATUS_COLORS[inv.status] ?? ""}`}
-                        >
-                          {t(`status${inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}` as Parameters<typeof t>[0])}
-                        </Badge>
-                      </SelectTrigger>
-                      <SelectContent>
-                        {["draft", "sent", "paid", "overdue", "cancelled"].map((s) => (
-                          <SelectItem key={s} value={s}>
-                            {t(`status${s.charAt(0).toUpperCase() + s.slice(1)}` as Parameters<typeof t>[0])}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                      {["draft", "sent", "paid", "overdue", "cancelled"].map((s) => (
+                        <option key={s} value={s} className="bg-[#1a1a1a] text-white">
+                          {t(`status${cap(s)}` as Parameters<typeof t>[0])}
+                        </option>
+                      ))}
+                    </select>
                   </TableCell>
-                  <TableCell className="text-white/40 text-xs">
+                  <TableCell className="px-4 py-3 text-white/40 text-xs hidden sm:table-cell whitespace-nowrap">
                     {new Date(inv.issue_date).toLocaleDateString(locale)}
                   </TableCell>
-                  <TableCell className="text-white/40 text-xs">
+                  <TableCell className="px-4 py-3 text-white/40 text-xs hidden lg:table-cell whitespace-nowrap">
                     {new Date(inv.due_date).toLocaleDateString(locale)}
                   </TableCell>
-                  <TableCell className="text-white font-medium text-right">
+                  <TableCell className="px-4 py-3 text-white font-medium text-sm text-right whitespace-nowrap">
                     {formatCurrency(inv.total, inv.currency)}
                   </TableCell>
-                  <TableCell>
-                    <div className="flex gap-1 justify-end">
-                      <Button variant="ghost" size="sm" asChild className="h-7 w-7 p-0 text-white/40 hover:text-white">
-                        <Link href={`/${locale}/dashboard/admin/invoices/${inv.id}`}>
-                          <Eye className="h-3.5 w-3.5" />
-                        </Link>
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
+                  <TableCell className="px-4 py-3">
+                    <div className="flex items-center gap-1 justify-end">
+                      <Link
+                        href={`/${locale}/dashboard/admin/invoices/${inv.id}`}
+                        className="h-7 w-7 flex items-center justify-center rounded-md text-white/35 hover:text-white hover:bg-white/[0.06] transition-colors"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                      </Link>
+                      <button
                         onClick={() => handleDelete(inv.id)}
                         disabled={isPending}
-                        className="h-7 w-7 p-0 text-white/40 hover:text-red-400"
+                        className="h-7 w-7 flex items-center justify-center rounded-md text-white/35 hover:text-red-400 hover:bg-red-500/[0.08] transition-colors disabled:opacity-40"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
+                      </button>
                     </div>
                   </TableCell>
                 </TableRow>
