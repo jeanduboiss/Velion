@@ -4,7 +4,7 @@ import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
-import { Plus, Trash2, Eye } from "lucide-react"
+import { Plus, Trash2, Eye, ChevronDown } from "lucide-react"
 
 import {
   Table,
@@ -147,18 +147,21 @@ export function InvoicesAdminClient({
                     {inv.project.project_name}
                   </TableCell>
                   <TableCell className="px-4 py-3">
-                    <select
-                      value={inv.status}
-                      onChange={(e) => handleStatusChange(inv.id, e.target.value)}
-                      disabled={isPending}
-                      className={`h-6 rounded-md px-2 text-[11px] font-medium border outline-none cursor-pointer appearance-none disabled:opacity-40 disabled:cursor-not-allowed transition-colors ${STATUS_SELECT[inv.status] ?? ""}`}
-                    >
-                      {["draft", "sent", "paid", "overdue", "cancelled"].map((s) => (
-                        <option key={s} value={s} className="bg-[#1a1a1a] text-white">
-                          {t(`status${cap(s)}` as Parameters<typeof t>[0])}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="relative inline-flex items-center">
+                      <select
+                        value={inv.status}
+                        onChange={(e) => handleStatusChange(inv.id, e.target.value)}
+                        disabled={isPending}
+                        className={`h-6 rounded-md pl-2 pr-6 text-[11px] font-medium border outline-none cursor-pointer appearance-none disabled:opacity-40 disabled:cursor-not-allowed transition-colors ${STATUS_SELECT[inv.status] ?? ""}`}
+                      >
+                        {["draft", "sent", "paid", "overdue", "cancelled"].map((s) => (
+                          <option key={s} value={s} className="bg-[#1a1a1a] text-white">
+                            {t(`status${cap(s)}` as Parameters<typeof t>[0])}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-60" />
+                    </div>
                   </TableCell>
                   <TableCell className="px-4 py-3 text-white/40 text-xs hidden sm:table-cell whitespace-nowrap">
                     {new Date(inv.issue_date).toLocaleDateString(locale)}
