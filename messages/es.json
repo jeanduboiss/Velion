@@ -681,7 +681,8 @@
         },
         "inactive": "Inactiva",
         "open": "Abrir"
-      }
+      },
+      "description": "Accede a la documentacion y wikis de tus proyectos."
     },
     "demos": {
       "title": "Demos",
@@ -880,7 +881,8 @@
       "toastBulkAssigned": "{count} tickets asignados",
       "confirm": "Confirmar",
       "columnName": "Nombre",
-      "columnEmail": "Email"
+      "columnEmail": "Email",
+      "description": "Crea y sigue el estado de tus solicitudes de soporte."
     },
     "invoices": {
       "noInvoices": "No se encontraron facturas",
@@ -897,8 +899,8 @@
       "statusOverdue": "Vencida",
       "statusCancelled": "Cancelada",
       "payNow": "Pagar Ahora",
-      "description": "Descripcion",
-      "title": "Titulo"
+      "description": "Revisa y gestiona tus facturas y pagos pendientes.",
+      "title": "Mis Facturas"
     },
     "roadmap": {
       "allStatuses": "Todos los Estados",
@@ -1013,17 +1015,19 @@
         "update": "Update"
       },
       "viewAll": "Ver todo",
-      "visitSite": "Ver sitio"
+      "visitSite": "Ver sitio",
+      "description": "Revisa las ultimas actualizaciones y cambios de tus proyectos."
     },
     "myDemos": {
       "browseDemos": "Browse demos",
       "empty": "Empty",
       "subtitle": "Subtitle",
-      "title": "Titulo"
+      "title": "Mis Demos",
+      "description": "Revisa las demostraciones disponibles de tus proyectos."
     },
     "settings": {
       "subtitle": "Subtitle",
-      "title": "Titulo",
+      "title": "Configuracion",
       "billing": {
         "addressSection": "Address section",
         "billingAddress": "Billing address",
@@ -1148,7 +1152,8 @@
           },
           "title": "Titulo"
         }
-      }
+      },
+      "description": "Gestiona la configuracion de tu cuenta."
     }
   },
   "admin": {

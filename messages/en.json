@@ -681,7 +681,8 @@
         },
         "inactive": "Inactive",
         "open": "Open"
-      }
+      },
+      "description": "Access documentation and wikis for your projects."
     },
     "demos": {
       "title": "Demos",
@@ -880,7 +881,8 @@
       "toastBulkAssigned": "{count} tickets assigned",
       "confirm": "Confirm",
       "columnName": "Name",
-      "columnEmail": "Email"
+      "columnEmail": "Email",
+      "description": "Create and track the status of your support requests."
     },
     "invoices": {
       "noInvoices": "No invoices found",
@@ -897,8 +899,8 @@
       "statusOverdue": "Overdue",
       "statusCancelled": "Cancelled",
       "payNow": "Pay Now",
-      "description": "Description",
-      "title": "Title"
+      "description": "Review and manage your invoices and pending payments.",
+      "title": "My Invoices"
     },
     "roadmap": {
       "allStatuses": "All Statuses",
@@ -1013,17 +1015,19 @@
         "update": "Update"
       },
       "viewAll": "View all",
-      "visitSite": "Visit site"
+      "visitSite": "Visit site",
+      "description": "Review the latest updates and changes to your projects."
     },
     "myDemos": {
       "browseDemos": "Browse demos",
       "empty": "Empty",
       "subtitle": "Subtitle",
-      "title": "Title"
+      "title": "My Demos",
+      "description": "Review available demonstrations for your projects."
     },
     "settings": {
       "subtitle": "Subtitle",
-      "title": "Title",
+      "title": "Settings",
       "billing": {
         "addressSection": "Address section",
         "billingAddress": "Billing address",
@@ -1148,7 +1152,8 @@
           },
           "title": "Title"
         }
-      }
+      },
+      "description": "Manage your account settings."
     }
   },
   "admin": {

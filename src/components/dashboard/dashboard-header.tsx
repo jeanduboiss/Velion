@@ -41,14 +41,14 @@ export function DashboardHeader({ isAdmin: isAdminUser }: DashboardHeaderProps) 
       <Separator orientation="vertical" className="mr-2 h-4 bg-white/[0.06]" />
 
       {/* Breadcrumbs */}
-      <Breadcrumb>
-        <BreadcrumbList>
+      <Breadcrumb className="overflow-hidden">
+        <BreadcrumbList className="flex-nowrap overflow-hidden">
           {breadcrumbs.map((segment, index) => (
             <React.Fragment key={segment.href}>
               {index > 0 && <BreadcrumbSeparator className="text-white/20" />}
               <BreadcrumbItem>
                 {segment.isCurrentPage ? (
-                  <BreadcrumbPage className="text-white/90">
+                  <BreadcrumbPage className="text-white/90 truncate max-w-[120px] sm:max-w-[200px]">
                     {segment.label}
                   </BreadcrumbPage>
                 ) : (
