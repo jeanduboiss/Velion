@@ -16,7 +16,7 @@ export function DashboardShell({ profile, children }: DashboardShellProps) {
   return (
     <SidebarProvider className="font-poppins">
       <DashboardSidebar profile={profile} />
-      <SidebarInset className="min-w-0">
+      <SidebarInset className="min-w-0 h-svh overflow-hidden">
         <DashboardHeader isAdmin={profile.role === "admin"} />
         <main className="flex-1 overflow-auto scrollbar-none p-4 md:p-5 lg:p-6 bg-[#171717] min-h-0">
           <PageTransition>{children}</PageTransition>

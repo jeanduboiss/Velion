@@ -128,20 +128,20 @@ export function DashboardSidebar({ profile }: DashboardSidebarProps) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild className="h-auto py-2">
               <Link href={`/${locale}`}>
-                <div className="flex aspect-square size-10 items-center justify-center">
+                <div className="flex shrink-0 items-center justify-center size-12 group-data-[state=collapsed]:size-7 transition-all">
                   <Image
                     src="/assets/logos/Velion-03.svg"
                     alt="Velion"
-                    width={40}
-                    height={40}
-                    className="size-10"
+                    width={48}
+                    height={48}
+                    className="w-full h-full"
                   />
                 </div>
                 <div className="grid flex-1 text-left leading-tight">
-                  <span className="truncate font-title text-base font-bold tracking-tight text-white">
+                  <span className="truncate font-title text-xl font-bold tracking-tight text-white">
                     Velion
                   </span>
-                  <span className="truncate text-xs text-white/30">
+                  <span className="truncate text-sm text-white/30">
                     Studio
                   </span>
                 </div>
