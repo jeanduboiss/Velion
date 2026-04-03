@@ -1372,7 +1372,8 @@
       "manageDocs": "Manage docs",
       "noProjects": "No projects",
       "selectProject": "Select project",
-      "title": "Titulo"
+      "title": "Titulo",
+      "cancel": "Cancelar"
     },
     "audit": {
       "filterEntity": "Filtrar por entidad",
