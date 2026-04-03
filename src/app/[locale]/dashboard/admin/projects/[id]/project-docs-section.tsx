@@ -112,7 +112,7 @@ export function ProjectDocsSection({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-white">{t('title')}</h3>
+        <span />
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={openCreate} className="accent-gradient hover:brightness-110">

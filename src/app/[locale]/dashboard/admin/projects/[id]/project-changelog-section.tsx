@@ -65,7 +65,7 @@ export function ProjectChangelogSection({
     <div className="space-y-6">
       {/* Changelog header */}
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-title font-bold text-white">{t('title')}</h2>
+        <span />
         <Button
           onClick={() => {
             setShowCreateForm(!showCreateForm)
