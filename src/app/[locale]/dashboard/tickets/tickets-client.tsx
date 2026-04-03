@@ -784,11 +784,11 @@ export function TicketsClient({
       )}
 
       {/* ── Table ── */}
-      <div className="relative rounded-2xl overflow-hidden border border-white/[0.07] shadow-[0_4px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)] bg-black/40 backdrop-blur-xl">
-        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none" />
+      <div className="relative rounded-2xl border border-white/[0.07] shadow-[0_4px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)] bg-[#141414]">
+        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none rounded-2xl" />
         <div className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
 
-        <div className="overflow-x-auto relative">
+        <div className="rounded-2xl">
           <Table>
             <TableHeader>
               <TableRow className="border-b border-white/[0.06] hover:bg-transparent bg-black/20">
@@ -825,14 +825,6 @@ export function TicketsClient({
                 <TableHead className="hidden md:table-cell w-[140px] px-4 py-3 text-[11px] font-semibold text-white/35 uppercase tracking-wider">
                   {t('columnName')}
                 </TableHead>
-                {/* Email */}
-                <TableHead className="hidden xl:table-cell w-[200px] px-4 py-3 text-[11px] font-semibold text-white/35 uppercase tracking-wider">
-                  {t('columnEmail')}
-                </TableHead>
-                {/* Assigned to */}
-                <TableHead className="hidden md:table-cell w-[150px] px-4 py-3 text-[11px] font-semibold text-white/35 uppercase tracking-wider">
-                  {t('columnAssignedTo')}
-                </TableHead>
                 {/* Status — sortable */}
                 <SortableHeader field="status" label={t('columnStatus')} sort={sort} dir={dir} onSort={handleSort} className="w-[120px]" />
                 {/* Created at — sortable */}
@@ -847,7 +839,7 @@ export function TicketsClient({
             <TableBody>
               {tickets.length === 0 && (
                 <TableRow className="hover:bg-transparent border-0">
-                  <TableCell colSpan={isAdmin ? 14 : 13} className="px-4 py-14 text-center text-white/25 text-sm">
+                  <TableCell colSpan={isAdmin ? 12 : 11} className="px-4 py-14 text-center text-white/25 text-sm">
                     {hasActiveFilters ? t('noResults') : t('noTickets')}
                   </TableCell>
                 </TableRow>
@@ -860,7 +852,6 @@ export function TicketsClient({
                 const currentStatus = getStatus(ticket)
                 const currentPriority = getPriority(ticket)
                 const currentCategory = getCategory(ticket)
-                const currentAssigned = getAssignedUser(ticket)
 
                 return (
                   <TableRow
@@ -971,57 +962,6 @@ export function TicketsClient({
                       </span>
                     </TableCell>
 
-                    {/* Author email */}
-                    <TableCell className="hidden xl:table-cell px-4 py-3 text-sm text-white/45">
-                      <span className="truncate block max-w-[180px]">
-                        {ticket.author.email || '\u2014'}
-                      </span>
-                    </TableCell>
-
-                    {/* Assigned to */}
-                    <TableCell className="hidden md:table-cell px-4 py-3 text-sm text-white/70" onClick={(e) => e.stopPropagation()}>
-                      {isAdmin ? (
-                        <Popover
-                          open={assigneeOpen[ticket.id] ?? false}
-                          onOpenChange={(open) => setAssigneeOpen((o) => ({ ...o, [ticket.id]: open }))}
-                        >
-                          <PopoverTrigger asChild>
-                            <button className="text-left hover:opacity-80 transition-opacity truncate block max-w-[130px]">
-                              {currentAssigned ? (
-                                <span className="truncate">{currentAssigned.full_name || currentAssigned.email}</span>
-                              ) : (
-                                <em className="text-white/25 italic not-italic text-[12px]">{t('notAssigned')}</em>
-                              )}
-                            </button>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-[220px] p-0" align="start">
-                            <Command>
-                              <CommandInput placeholder={t('searchAssignee')} />
-                              <CommandList>
-                                <CommandGroup>
-                                  <CommandItem onSelect={() => handleAssigneeChange(ticket, null)}>
-                                    {t('removeAssignment')}
-                                  </CommandItem>
-                                  {assignableUsers.map((u) => (
-                                    <CommandItem key={u.id} onSelect={() => handleAssigneeChange(ticket, u.id)}>
-                                      {u.full_name || u.email}
-                                    </CommandItem>
-                                  ))}
-                                </CommandGroup>
-                              </CommandList>
-                            </Command>
-                          </PopoverContent>
-                        </Popover>
-                      ) : (
-                        currentAssigned ? (
-                          <span className="truncate block max-w-[120px]">
-                            {currentAssigned.full_name || currentAssigned.email}
-                          </span>
-                        ) : (
-                          <em className="text-white/25 not-italic italic text-[12px]">{t('notAssigned')}</em>
-                        )
-                      )}
-                    </TableCell>
 
                     {/* Status */}
                     <TableCell className="px-4 py-3 text-sm" onClick={(e) => e.stopPropagation()}>
@@ -1102,21 +1042,15 @@ export function TicketsClient({
             })}
           </span>
           <div className="flex items-center gap-2">
-            <Select
-              value={String(serverPageSize)}
-              onValueChange={(v) => { setPageSize(Number(v)); setPage(1) }}
+            <select
+              value={serverPageSize}
+              onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1) }}
+              className="h-7 px-2 text-xs text-white/60 bg-[#1a1a1a] border border-white/[0.06] rounded-md outline-none cursor-pointer hover:border-white/[0.12] focus:border-white/[0.12]"
             >
-              <SelectTrigger className="h-7 w-[80px] text-xs bg-white/[0.03] border-white/[0.06]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {[10, 25, 50].map((n) => (
-                  <SelectItem key={n} value={String(n)}>
-                    {n} {t('perPage')}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              {[10, 25, 50].map((n) => (
+                <option key={n} value={n}>{n} {t('perPage')}</option>
+              ))}
+            </select>
             <button
               disabled={serverPage <= 1}
               onClick={() => setPage(serverPage - 1)}

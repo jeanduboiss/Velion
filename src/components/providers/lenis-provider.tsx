@@ -16,7 +16,12 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     const skipLenis = pathname?.includes('/auth') || pathname?.includes('/dashboard')
 
     useEffect(() => {
-        if (skipLenis) return
+        if (skipLenis) {
+            // Kill all ScrollTrigger instances and listeners — they're useless in dashboard
+            ScrollTrigger.getAll().forEach(t => t.kill())
+            ScrollTrigger.clearScrollMemory?.()
+            return
+        }
 
         // Desactivar Lenis en movil — scroll nativo es mas eficiente en tactil
         const isMobile = window.matchMedia("(max-width: 767px)").matches

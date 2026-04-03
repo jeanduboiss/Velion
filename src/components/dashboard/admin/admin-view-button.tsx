@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 import { ShieldCheck } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
@@ -15,17 +14,6 @@ interface AdminViewButtonProps {
   className?: string
 }
 
-/**
- * Visible only to admins. Render conditionally from the parent
- * after checking `isAdmin()` server-side.
- *
- * Usage in a server component:
- *   const admin = await isAdmin()
- *   {admin && <AdminViewButton />}
- *
- * For `variant="strip"`, place it inside the dashboard layout header
- * so it appears as a top banner across all pages.
- */
 export function AdminViewButton({
   href,
   variant = 'pill',
@@ -38,10 +26,7 @@ export function AdminViewButton({
 
   if (variant === 'strip') {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: -6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+      <div
         className={cn(
           'flex items-center justify-between px-4 py-2.5',
           'border-b border-[#ff5500]/15 bg-[#ff5500]/[0.04]',
@@ -61,18 +46,13 @@ export function AdminViewButton({
           {t('stripCta')}
           <span className="text-[10px]">→</span>
         </Link>
-      </motion.div>
+      </div>
     )
   }
 
   // Default: pill
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={cn('inline-flex', className)}
-    >
+    <div className={cn('inline-flex', className)}>
       <Link
         href={destination}
         className={cn(
@@ -87,12 +67,9 @@ export function AdminViewButton({
       >
         <ShieldCheck className="h-3.5 w-3.5 flex-shrink-0" />
         <span>{t('pillLabel')}</span>
-        {/* Animated dot — signals it's a live admin area */}
-        <span className="relative flex h-1.5 w-1.5">
-          <span className="absolute inline-flex h-full w-full rounded-full bg-[#ff5500] opacity-60 animate-ping" />
-          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#ff5500]" />
-        </span>
+        {/* Static dot — no animation to avoid GPU compositing layer */}
+        <span className="h-1.5 w-1.5 rounded-full bg-[#ff5500]" />
       </Link>
-    </motion.div>
+    </div>
   )
 }

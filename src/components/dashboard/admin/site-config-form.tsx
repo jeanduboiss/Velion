@@ -8,7 +8,6 @@ import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { toast } from 'sonner'
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
@@ -59,11 +58,16 @@ interface SiteConfigFormProps {
   initialData: SiteConfigInput
 }
 
+type ConfigTab = 'general' | 'hero' | 'sections' | 'contact' | 'toggles' | 'preview'
+
+const CONFIG_TABS: ConfigTab[] = ['general', 'hero', 'sections', 'contact', 'toggles', 'preview']
+
 export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
   const t = useTranslations('admin.config')
   const params = useParams()
   const locale = params.locale as string
   const [saving, setSaving] = useState(false)
+  const [activeTab, setActiveTab] = useState<ConfigTab>('general')
 
   const {
     register,
@@ -94,48 +98,27 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <Tabs defaultValue="general" className="w-full">
-        <TabsList className="bg-white/[0.04] border border-white/[0.05]">
-          <TabsTrigger
-            value="general"
-            className="accent-gradient-state data-[state=active]:text-white text-white/50"
-          >
-            {t('tabs.general')}
-          </TabsTrigger>
-          <TabsTrigger
-            value="hero"
-            className="accent-gradient-state data-[state=active]:text-white text-white/50"
-          >
-            {t('tabs.hero')}
-          </TabsTrigger>
-          <TabsTrigger
-            value="sections"
-            className="accent-gradient-state data-[state=active]:text-white text-white/50"
-          >
-            {t('tabs.sections')}
-          </TabsTrigger>
-          <TabsTrigger
-            value="contact"
-            className="accent-gradient-state data-[state=active]:text-white text-white/50"
-          >
-            {t('tabs.contact')}
-          </TabsTrigger>
-          <TabsTrigger
-            value="toggles"
-            className="accent-gradient-state data-[state=active]:text-white text-white/50"
-          >
-            {t('tabs.toggles')}
-          </TabsTrigger>
-          <TabsTrigger
-            value="preview"
-            className="accent-gradient-state data-[state=active]:text-white text-white/50"
-          >
-            {t('tabs.preview')}
-          </TabsTrigger>
-        </TabsList>
+      <div className="w-full">
+        {/* Tab bar */}
+        <div className="flex gap-0 border-b border-white/[0.06]">
+          {CONFIG_TABS.map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setActiveTab(tab)}
+              className={`px-5 py-3 text-[13px] font-medium whitespace-nowrap border-b-2 -mb-px ${
+                activeTab === tab
+                  ? 'border-[#ff7a2e] text-white'
+                  : 'border-transparent text-white/35 hover:text-white/60'
+              }`}
+            >
+              {t(`tabs.${tab}` as Parameters<typeof t>[0])}
+            </button>
+          ))}
+        </div>
 
         {/* Tab 1: General */}
-        <TabsContent value="general" className="mt-6 space-y-8">
+        {activeTab === 'general' && <div className="mt-6 space-y-8">
           {/* Site Name */}
           <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <div className="space-y-2">
@@ -342,10 +325,10 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
               <p className="text-[10px] text-white/30">{t('clarityHint')}</p>
             </div>
           </div>
-        </TabsContent>
+        </div>}
 
         {/* Tab 2: Hero */}
-        <TabsContent value="hero" className="mt-6 space-y-8">
+        {activeTab === 'hero' && <div className="mt-6 space-y-8">
           <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <div className="space-y-4">
               <div className="space-y-2">
@@ -449,10 +432,10 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
               />
             </div>
           </div>
-        </TabsContent>
+        </div>}
 
         {/* Tab 3: Toggles */}
-        <TabsContent value="toggles" className="mt-6 space-y-8">
+        {activeTab === 'toggles' && <div className="mt-6 space-y-8">
           <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-6"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <ToggleField
               id="maintenance_mode"
@@ -532,10 +515,10 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
               onCheckedChange={(val) => setValue('show_what_we_do', val)}
             />
           </div>
-        </TabsContent>
+        </div>}
 
         {/* Tab: Sections -- visual section order info */}
-        <TabsContent value="sections" className="mt-6 space-y-8">
+        {activeTab === 'sections' && <div className="mt-6 space-y-8">
           <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('sections.title')}
@@ -581,10 +564,10 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
               ))}
             </div>
           </div>
-        </TabsContent>
+        </div>}
 
         {/* Tab: Contact */}
-        <TabsContent value="contact" className="mt-6 space-y-8">
+        {activeTab === 'contact' && <div className="mt-6 space-y-8">
           <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <h3 className="text-sm font-semibold text-white tracking-wide uppercase">
               {t('contact.title')}
@@ -627,10 +610,10 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
               </div>
             </div>
           </div>
-        </TabsContent>
+        </div>}
 
         {/* Tab: Preview */}
-        <TabsContent value="preview" className="mt-6 space-y-4">
+        {activeTab === 'preview' && <div className="mt-6 space-y-4">
           <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
             <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
             <p className="text-xs text-white/40 mb-3">{t('preview.hint')}</p>
@@ -642,8 +625,8 @@ export function SiteConfigForm({ initialData }: SiteConfigFormProps) {
               />
             </div>
           </div>
-        </TabsContent>
-      </Tabs>
+        </div>}
+      </div>
 
       {/* Save Button */}
       <div className="flex justify-end pt-4">

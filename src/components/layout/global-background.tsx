@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import Image from "next/image"
 import { useTheme } from "next-themes"
+import { usePathname } from "next/navigation"
 
 const BG_STYLE_DARK = {
     background: "radial-gradient(circle at center, #0a0a0f 0%, #050608 50%, #020203 100%)",
@@ -29,40 +30,46 @@ const GRAIN_STYLE = {
 export function GlobalBackground() {
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
+    const pathname = usePathname()
     useEffect(() => setMounted(true), [])
 
     // Default to dark until mounted to avoid flash
     const isDark = !mounted || resolvedTheme === "dark"
+    // Skip grain + image on dashboard — feTurbulence SVG is extremely GPU-costly
+    const isDashboard = pathname?.includes('/dashboard')
 
     return (
         <div
             className={`fixed inset-0 z-[-1] pointer-events-none overflow-hidden ${isDark ? "bg-[#050608]" : "bg-[#F0F4F8]"}`}
-            style={isDark ? BG_STYLE_DARK : BG_STYLE_LIGHT}
+            style={{ ...(isDark ? BG_STYLE_DARK : BG_STYLE_LIGHT), contain: 'paint' }}
         >
-            {/* Fondo base: Imagen sutil */}
-            <div className="absolute inset-0 z-0">
-                <Image
-                    src="/assets/images/Fondo.jpg"
-                    alt=""
-                    role="presentation"
-                    fill
-                    className={`object-cover object-center scale-x-[-1] ${isDark ? "opacity-30 grayscale" : "opacity-[0.04]"}`}
-                    priority
-                    quality={75}
-                    sizes="100vw"
-                />
-                {/* Overlay radial suave para profundidad */}
-                <div
-                    className="absolute inset-0 z-0 pointer-events-none"
-                    style={isDark ? OVERLAY_STYLE_DARK : OVERLAY_STYLE_LIGHT}
-                    aria-hidden="true"
-                />
-            </div>
+            {!isDashboard && (
+                <>
+                    {/* Fondo base: Imagen sutil */}
+                    <div className="absolute inset-0 z-0">
+                        <Image
+                            src="/assets/images/Fondo.jpg"
+                            alt=""
+                            role="presentation"
+                            fill
+                            className={`object-cover object-center scale-x-[-1] ${isDark ? "opacity-30 grayscale" : "opacity-[0.04]"}`}
+                            priority
+                            quality={75}
+                            sizes="100vw"
+                        />
+                        <div
+                            className="absolute inset-0 z-0 pointer-events-none"
+                            style={isDark ? OVERLAY_STYLE_DARK : OVERLAY_STYLE_LIGHT}
+                            aria-hidden="true"
+                        />
+                    </div>
 
-            {/* Film grain */}
-            <div className={`absolute inset-0 z-[1] pointer-events-none ${isDark ? "opacity-[0.03]" : "opacity-[0.015]"}`}>
-                <div className="absolute inset-0" style={GRAIN_STYLE} />
-            </div>
+                    {/* Film grain — skipped on dashboard (feTurbulence SVG causes hover lag) */}
+                    <div className={`absolute inset-0 z-[1] pointer-events-none ${isDark ? "opacity-[0.03]" : "opacity-[0.015]"}`}>
+                        <div className="absolute inset-0" style={GRAIN_STYLE} />
+                    </div>
+                </>
+            )}
 
             {/* Overlay degrade */}
             <div className={`absolute inset-0 z-[2] bg-gradient-to-b ${isDark ? "from-transparent via-[#050608]/20 to-[#050608]/40" : "from-transparent via-[#F0F4F8]/20 to-[#F0F4F8]/40"}`} />
