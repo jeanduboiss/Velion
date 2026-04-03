@@ -891,7 +891,11 @@
       "colDueDate": "Fecha de Vencimiento",
       "colTotal": "Total",
       "colAction": "Accion",
+      "statusDraft": "Borrador",
+      "statusSent": "Enviada",
       "statusPaid": "Pagada",
+      "statusOverdue": "Vencida",
+      "statusCancelled": "Cancelada",
       "payNow": "Pagar Ahora",
       "description": "Descripcion",
       "title": "Titulo"

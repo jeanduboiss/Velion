@@ -891,7 +891,11 @@
       "colDueDate": "Due Date",
       "colTotal": "Total",
       "colAction": "Action",
+      "statusDraft": "Draft",
+      "statusSent": "Sent",
       "statusPaid": "Paid",
+      "statusOverdue": "Overdue",
+      "statusCancelled": "Cancelled",
       "payNow": "Pay Now",
       "description": "Description",
       "title": "Title"
