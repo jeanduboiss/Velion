@@ -59,69 +59,89 @@ export function HeroCredoWrapper({ children }: HeroCredoWrapperProps) {
         // Encender fondo inicialmente
         gsap.set(bg, { opacity: 1 })
 
-        const ctx = gsap.context(() => {
-            // Orquestación del flujo de fondo
-            
-            // 1. SERVICIOS -> NEGRO
-            const whatWeDoEl = document.getElementById("what-we-do-section")
-            if (whatWeDoEl) {
-                ScrollTrigger.create({
-                    trigger: whatWeDoEl,
-                    start: "top 80%", 
-                    onEnter: () => fadeTo(0, 1.2),
-                    onLeaveBack: () => fadeTo(1, 1.2),
-                })
-            }
+        const initTriggers = () => {
+            const ctx = gsap.context(() => {
+                const setBackgroundMode = (mode: "animation" | "black") => {
+                    if (mode === "black") {
+                        fadeTo(0, 0.8)
+                        document.body.setAttribute("data-background", "black")
+                    } else {
+                        fadeTo(1, 1.2)
+                        document.body.removeAttribute("data-background")
+                    }
+                }
 
-            // 2. PROYECTOS -> MANTENER NEGRO (ID: projects-section)
-            const projectsEl = document.getElementById("projects-section")
-            if (projectsEl) {
-                ScrollTrigger.create({
-                    trigger: projectsEl,
-                    start: "top 80%",
-                    onEnter: () => fadeTo(0, 0.5),
-                    onLeaveBack: () => fadeTo(0, 0.5),
-                })
-            }
+                // 1. ZONA NEGRA: SERVICIOS → PROYECTOS
+                const servicesEl = document.getElementById("what-we-do-section")
+                const projectsEl = document.getElementById("projects-section")
+                
+                if (servicesEl && projectsEl) {
+                    ScrollTrigger.create({
+                        trigger: servicesEl,
+                        endTrigger: projectsEl,
+                        start: "top 65%",
+                        end: "bottom 35%",
+                        onEnter: () => setBackgroundMode("black"),
+                        onEnterBack: () => setBackgroundMode("black"),
+                        onLeave: () => setBackgroundMode("animation"),
+                        onLeaveBack: () => setBackgroundMode("animation"),
+                    })
+                }
 
-            // 3. PROCESO -> VUELVE ANIMACIÓN
-            const processEl = document.getElementById("process-section")
-            if (processEl) {
-                ScrollTrigger.create({
-                    trigger: processEl,
-                    start: "top 80%",
-                    onEnter: () => fadeTo(1, 1.5),
-                    onLeaveBack: () => fadeTo(0, 1.2),
-                })
-            }
+                // 2. ZONA ANIMADA: PROCESO + HERRAMIENTAS (trigger independiente en cada sección)
+                const processEl = document.getElementById("process-section")
+                const techstackEl = document.getElementById("techstack-section")
 
-            // 4. HERRAMIENTAS -> MANTENER ANIMACIÓN
-            const techstackEl = document.getElementById("techstack-section")
-            if (techstackEl) {
-                ScrollTrigger.create({
-                    trigger: techstackEl,
-                    start: "top 80%",
-                    onEnter: () => fadeTo(1, 0.5),
-                    onLeaveBack: () => fadeTo(1, 0.5),
-                })
-            }
+                if (processEl) {
+                    ScrollTrigger.create({
+                        trigger: processEl,
+                        start: "top 75%",
+                        onEnter: () => setBackgroundMode("animation"),
+                        onEnterBack: () => setBackgroundMode("animation"),
+                    })
+                }
 
-            // 5. TESTIMONIOS -> CIERRE A NEGRO FINAL
-            const testimonialsEl = document.getElementById("testimonials-section")
-            if (testimonialsEl) {
-                ScrollTrigger.create({
-                    trigger: testimonialsEl,
-                    start: "top 80%",
-                    onEnter: () => fadeTo(0, 1.5),
-                    onLeaveBack: () => fadeTo(1, 1.2),
-                })
-            }
-        }, container)
+                if (techstackEl) {
+                    ScrollTrigger.create({
+                        trigger: techstackEl,
+                        start: "top 80%",
+                        onEnter: () => setBackgroundMode("animation"),
+                        onEnterBack: () => setBackgroundMode("animation"),
+                    })
+                }
 
-        const refreshId = setInterval(() => ScrollTrigger.refresh(), 2000)
+                // La sección de testimonios mantiene el fondo animado hasta el final
+            }, container)
+
+            ScrollTrigger.refresh()
+            return ctx
+        }
+
+        // Polling para esperar a que las secciones lazy-loaded aparezcan en el DOM
+        let ctx: gsap.Context | null = null
+        let attempts = 0
+        const maxAttempts = 20 // 4 segundos total (20 * 200ms)
+
+        const checkAndInit = setInterval(() => {
+            const allElements = [
+                "what-we-do-section",
+                "projects-section",
+                "process-section",
+                "techstack-section",
+                "testimonials-section"
+            ].every(id => !!document.getElementById(id))
+
+            attempts++
+
+            if (allElements || attempts >= maxAttempts) {
+                clearInterval(checkAndInit)
+                ctx = initTriggers()
+            }
+        }, 200)
+
         return () => {
-            ctx.revert()
-            clearInterval(refreshId)
+            clearInterval(checkAndInit)
+            ctx?.revert()
         }
     }, [mounted])
 

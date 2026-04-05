@@ -29,18 +29,40 @@ const GRAIN_STYLE = {
 export function GlobalBackground() {
     const { resolvedTheme } = useTheme()
     const [mounted, setMounted] = useState(false)
-    useEffect(() => setMounted(true), [])
+    const [isBlackMode, setIsBlackMode] = useState(false)
+
+    useEffect(() => {
+        setMounted(true)
+
+        // Monitor body attribute for background mode
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === "attributes" && mutation.attributeName === "data-background") {
+                    const mode = document.body.getAttribute("data-background")
+                    setIsBlackMode(mode === "black")
+                }
+            })
+        })
+
+        observer.observe(document.body, { attributes: true })
+        
+        // Initial check
+        const initialMode = document.body.getAttribute("data-background")
+        setIsBlackMode(initialMode === "black")
+
+        return () => observer.disconnect()
+    }, [])
 
     // Default to dark until mounted to avoid flash
     const isDark = !mounted || resolvedTheme === "dark"
 
     return (
         <div
-            className={`fixed inset-0 z-[-1] pointer-events-none overflow-hidden ${isDark ? "bg-[#050608]" : "bg-[#F0F4F8]"}`}
+            className={`fixed inset-0 z-[-1] pointer-events-none overflow-hidden transition-colors duration-700 ${isDark ? "bg-[#050608]" : "bg-[#F0F4F8]"} ${isBlackMode ? "!bg-black" : ""}`}
             style={isDark ? BG_STYLE_DARK : BG_STYLE_LIGHT}
         >
             {/* Fondo base: Imagen sutil */}
-            <div className="absolute inset-0 z-0">
+            <div className={`absolute inset-0 z-0 transition-opacity duration-700 ${isBlackMode ? "opacity-0" : "opacity-100"}`}>
                 <Image
                     src="/assets/images/Fondo.jpg"
                     alt=""
@@ -60,12 +82,12 @@ export function GlobalBackground() {
             </div>
 
             {/* Film grain */}
-            <div className={`absolute inset-0 z-[1] pointer-events-none ${isDark ? "opacity-[0.03]" : "opacity-[0.015]"}`}>
+            <div className={`absolute inset-0 z-[1] pointer-events-none transition-opacity duration-700 ${isBlackMode ? "opacity-0" : (isDark ? "opacity-[0.03]" : "opacity-[0.015]")}`}>
                 <div className="absolute inset-0" style={GRAIN_STYLE} />
             </div>
 
             {/* Overlay degrade */}
-            <div className={`absolute inset-0 z-[2] bg-gradient-to-b ${isDark ? "from-transparent via-[#050608]/20 to-[#050608]/40" : "from-transparent via-[#F0F4F8]/20 to-[#F0F4F8]/40"}`} />
+            <div className={`absolute inset-0 z-[2] bg-gradient-to-b transition-opacity duration-700 ${isBlackMode ? "opacity-0" : "opacity-100"} ${isDark ? "from-transparent via-[#050608]/20 to-[#050608]/40" : "from-transparent via-[#F0F4F8]/20 to-[#F0F4F8]/40"}`} />
         </div>
     )
 }

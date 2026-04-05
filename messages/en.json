@@ -422,7 +422,15 @@
       ],
       "eyebrow": "Process",
       "titleAccent": "process",
-      "titlePrefix": "Our"
+      "titlePrefix": "Our",
+      "cta": {
+        "eyebrow": "Ready_To_Initialize",
+        "title": "Ready to",
+        "titleAccent": "transform",
+        "titleSuffix": "your vision?",
+        "description": "Our process is designed to deliver exponential results. Join the elite team.",
+        "button": "Start Project"
+      }
     },
     "contact": {
       "eyebrow": "Contact",
@@ -449,36 +457,31 @@
     },
     "footer": {
       "description": "Building digital solutions that transform businesses.",
-      "ctaHeadline": "Would you like to see our catalog of web pages?",
-      "ctaMembersCount": "295+ people have already joined",
-      "ctaButton": "Access",
+      "location": "Lima, Perú",
+      "email": "hola@velion.dev",
       "sitemapTitle": "SITEMAP",
       "sitemapLinks": {
         "home": "Home",
         "pricing": "Pricing",
-        "login": "Login",
-        "signup": "Sign Up"
+        "login": "Log in",
+        "signup": "Sign up"
       },
       "companyTitle": "COMPANY",
       "companyLinks": {
         "licensing": "Licensing",
-        "terms": "Terms and Conditions",
-        "privacy": "Privacy Policy",
-        "cookies": "Cookie Policy"
+        "terms": "Terms",
+        "privacy": "Privacy",
+        "cookies": "Cookies"
       },
       "contactTitle": "CONTACT",
       "contactLinks": {
         "faq": "FAQ",
         "support": "Support"
       },
-      "newsletterTitle": "NEWSLETTER",
-      "newsletterDescription": "You've made it this far, better sign up.",
-      "newsletterFirstName": "Name",
-      "newsletterEmail": "youremail@email.com",
-      "newsletterButton": "Subscribe",
       "copyright": "Velion Agency. All rights reserved.",
-      "socials": "LINKEDIN, INSTAGRAM, X/TWITTER",
-      "madeBy": "Created by Jean Dubois"
+      "madeBy": "Made by Lucas Cruz Avila",
+      "ctaHeadline": "Let's build something that scales.",
+      "ctaButton": "Start a Project"
     },
     "navbar": {
       "menu": "Menu",
@@ -504,6 +507,98 @@
       "ctaAccent": "Your Project?",
       "ctaSubtitle": "Let's build something extraordinary together.",
       "ctaButton": "Contact Us"
+    }
+  },
+  "servicios": {
+    "meta": {
+      "title": "Services — Velion Agency",
+      "description": "From SaaS architectures to native apps. Elite engineering from the first commit to production."
+    },
+    "hero": {
+      "eyebrow": "Services",
+      "title": "Engineering without",
+      "titleAccent": "compromise",
+      "subtitle": "From the first commit to production. Every technical decision has a strategic reason.",
+      "scrollHint": "Scroll"
+    },
+    "showcase": {
+      "label": "Capabilities",
+      "counter": "of",
+      "services": [
+        {
+          "number": "01",
+          "name": "Software Development",
+          "tagline": "Architectures that scale.",
+          "description": "Custom apps, complex dashboards and marketplaces with React/Next.js. Robust backends, RESTful and GraphQL APIs, automated testing and real-time communication.",
+          "tags": ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"]
+        },
+        {
+          "number": "02",
+          "name": "SaaS Platforms",
+          "tagline": "Production-ready from day one.",
+          "description": "Multi-tenant by design. Auth with SSO and 2FA, automated billing with Stripe, usage analytics, onboarding flows and admin panel included from day one.",
+          "tags": ["Multi-tenant", "Stripe", "SSO", "Analytics", "Admin"]
+        },
+        {
+          "number": "03",
+          "name": "Native Apps",
+          "tagline": "60fps. No excuses.",
+          "description": "Swift for iOS, Kotlin for Android. Full access to native device APIs, push notifications and App Store and Google Play publishing with automated CI/CD.",
+          "tags": ["Swift", "Kotlin", "Flutter", "iOS", "Android"]
+        },
+        {
+          "number": "04",
+          "name": "Automation & Integrations",
+          "tagline": "Your stack, synchronized.",
+          "description": "Complex workflows with n8n, integrations with Slack, Notion, Discord and CRMs. Web scraping, automated reports and data pipelines that eliminate manual work.",
+          "tags": ["n8n", "APIs", "Webhooks", "Pipelines", "Bots"]
+        },
+        {
+          "number": "05",
+          "name": "Brand & Digital Strategy",
+          "tagline": "Identity that converts.",
+          "description": "Full branding: logo, palette, typography and brand guidelines. Technical SEO, landing pages with A/B testing, email sequences and content strategy that positions.",
+          "tags": ["Branding", "SEO", "Landing Pages", "Email", "A/B Testing"]
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "Next_Step",
+      "title": "Does your project deserve",
+      "titleAccent": "elite engineering",
+      "titleSuffix": "?",
+      "description": "We start with a 30-minute meeting. No sales pitch, no bullshit. Just strategy.",
+      "button": "Schedule a Call"
+    },
+    "stats": {
+      "items": [
+        { "value": "5+", "label": "Core services" },
+        { "value": "48h", "label": "Response time" },
+        { "value": "100%", "label": "Code ownership" },
+        { "value": "3×", "label": "Faster than agencies" }
+      ]
+    },
+    "process": {
+      "eyebrow": "Methodology",
+      "title": "How we",
+      "titleAccent": "work",
+      "steps": [
+        { "number": "01", "title": "Discovery", "body": "30 minutes to understand the problem before talking solutions. Free technical analysis included." },
+        { "number": "02", "title": "Architecture", "body": "We design the system before writing the first line: stack, structure and scalability documented." },
+        { "number": "03", "title": "Development", "body": "Weekly iterations with code in production from day 14. Real-time access to the repository." },
+        { "number": "04", "title": "Delivery", "body": "Deploy, full documentation and knowledge transfer. Code that is 100% yours." }
+      ]
+    },
+    "why": {
+      "eyebrow": "Why Velion",
+      "title": "Direct engineering,",
+      "titleAccent": "no middlemen",
+      "items": [
+        { "title": "Direct with engineers", "body": "You work with whoever writes the code, not account managers. Real-time technical decisions." },
+        { "title": "Code you own", "body": "No vendor lock-in. No hidden dependencies. The repository is yours from the first commit." },
+        { "title": "Production stack", "body": "Next.js, TypeScript, automated tests. The same stack used by Fortune 500 companies." },
+        { "title": "Full visibility", "body": "Daily updates, repo access, live metrics. You're never left wondering what's happening with your project." }
+      ]
     }
   },
   "dashboard": {
@@ -1546,5 +1641,44 @@
     "acceptTermsDescription": "By clicking this box, you accept the terms.",
     "enableNotifications": "Enable notifications",
     "enableNotificationsDescription": "You can enable or disable notifications at any time."
+  },
+  "ProjectsPage": {
+    "metadata": {
+      "title": "Projects",
+      "description": "Velion Agency project portfolio — high-performance digital solutions that transform businesses."
+    },
+    "hero": {
+      "eyebrow": "Portfolio",
+      "title": "Projects that",
+      "titleAccent": "define industries",
+      "subtitle": "Every line of code is an engineering decision.",
+      "subtitleHighlight": "Every design, an intention.",
+      "description": "Explore our work: real platforms, measurable results, and experiences people remember.",
+      "scrollCta": "Explore projects",
+      "stats": {
+        "projects": "Projects",
+        "satisfaction": "Satisfaction",
+        "years": "Years of experience"
+      }
+    },
+    "showcase": {
+      "visitProject": "View project",
+      "techStack": "Tech stack",
+      "results": "Results",
+      "category": "Category",
+      "year": "Year"
+    },
+    "grid": {
+      "visit": "View project",
+      "techStack": "Stack used",
+      "category": "Category"
+    },
+    "cta": {
+      "eyebrow": "Next project?",
+      "title": "Let's build something",
+      "titleAccent": "extraordinary",
+      "subtitle": "Bring your idea. We turn it into high-performance engineering.",
+      "button": "Start project"
+    }
   }
 }

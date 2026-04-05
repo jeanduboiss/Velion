@@ -45,6 +45,34 @@
     "titleAccent": "experiencia"
   },
   "home": {
+    "footer": {
+      "description": "Construyendo soluciones digitales que transforman negocios.",
+      "location": "Lima, Perú",
+      "email": "hola@velion.dev",
+      "sitemapTitle": "SITEMAP",
+      "sitemapLinks": {
+        "home": "Inicio",
+        "pricing": "Precios",
+        "login": "Iniciar sesión",
+        "signup": "Registrarse"
+      },
+      "companyTitle": "EMPRESA",
+      "companyLinks": {
+        "licensing": "Licencias",
+        "terms": "Términos",
+        "privacy": "Privacidad",
+        "cookies": "Cookies"
+      },
+      "contactTitle": "CONTACTO",
+      "contactLinks": {
+        "faq": "FAQ",
+        "support": "Soporte"
+      },
+      "copyright": "Velion Agency. Todos los derechos reservados.",
+      "madeBy": "Hecho por Lucas Cruz Avila",
+      "ctaHeadline": "Hagamos algo que escale.",
+      "ctaButton": "Iniciar Proyecto"
+    },
     "hero": {
       "headlineLine1": "Ingeniería Digital",
       "headlineLine2": "para Empresas",
@@ -422,7 +450,15 @@
       ],
       "eyebrow": "Proceso",
       "titleAccent": "proceso",
-      "titlePrefix": "Nuestro"
+      "titlePrefix": "Nuestro",
+      "cta": {
+        "eyebrow": "Ready_To_Initialize",
+        "title": "¿Listo para",
+        "titleAccent": "transformar",
+        "titleSuffix": "tu visión?",
+        "description": "Nuestro proceso está diseñado para entregar resultados exponenciales. Únete al equipo de elite.",
+        "button": "Iniciar Proyecto"
+      }
     },
     "contact": {
       "eyebrow": "Contacto",
@@ -446,39 +482,6 @@
       "quote": "Los grandes proyectos comienzan con grandes conversaciones.",
       "team": "El Equipo Velion",
       "teamRole": "Ingenieros Digitales"
-    },
-    "footer": {
-      "description": "Construyendo soluciones digitales que transforman negocios.",
-      "ctaHeadline": "¿Te gustaría ver nuestro catálogo de páginas web?",
-      "ctaMembersCount": "295+ personas ya se unieron",
-      "ctaButton": "Acceder",
-      "sitemapTitle": "SITEMAP",
-      "sitemapLinks": {
-        "home": "Inicio",
-        "pricing": "Precios",
-        "login": "Iniciar Sesion",
-        "signup": "Registrarse"
-      },
-      "companyTitle": "EMPRESA",
-      "companyLinks": {
-        "licensing": "Licencias",
-        "terms": "Terminos y Condiciones",
-        "privacy": "Politica de Privacidad",
-        "cookies": "Politica de Cookies"
-      },
-      "contactTitle": "CONTACTO",
-      "contactLinks": {
-        "faq": "FAQ",
-        "support": "Soporte"
-      },
-      "newsletterTitle": "NEWSLETTER",
-      "newsletterDescription": "Llegaste hasta aqui, mejor registrate.",
-      "newsletterFirstName": "Nombre",
-      "newsletterEmail": "tucorreo@email.com",
-      "newsletterButton": "Suscribirse",
-      "copyright": "Velion Agency. Todos los derechos reservados.",
-      "socials": "LINKEDIN, INSTAGRAM, X/TWITTER",
-      "madeBy": "Creado por Jean Dubois"
     },
     "navbar": {
       "menu": "Menu",
@@ -504,6 +507,98 @@
       "ctaAccent": "Tu Proyecto?",
       "ctaSubtitle": "Construyamos algo extraordinario juntos.",
       "ctaButton": "Contactanos"
+    }
+  },
+  "servicios": {
+    "meta": {
+      "title": "Servicios — Velion Agency",
+      "description": "Desde arquitecturas SaaS hasta apps nativas. Ingeniería de elite desde el primer commit hasta producción."
+    },
+    "hero": {
+      "eyebrow": "Servicios",
+      "title": "Ingeniería sin",
+      "titleAccent": "compromisos",
+      "subtitle": "Desde el primer commit hasta producción. Cada decisión técnica tiene un porqué estratégico.",
+      "scrollHint": "Scroll"
+    },
+    "showcase": {
+      "label": "Capacidades",
+      "counter": "de",
+      "services": [
+        {
+          "number": "01",
+          "name": "Desarrollo de Software",
+          "tagline": "Arquitecturas que escalan.",
+          "description": "Aplicaciones custom, dashboards complejos y marketplaces con React/Next.js. Backends robustos, APIs RESTful y GraphQL, testing automatizado y comunicación en tiempo real.",
+          "tags": ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"]
+        },
+        {
+          "number": "02",
+          "name": "Plataformas SaaS",
+          "tagline": "Production-ready desde el primer commit.",
+          "description": "Multi-tenant por diseño. Autenticación con SSO y 2FA, billing automatizado con Stripe, analytics de uso, onboarding flows y panel de administración desde el día uno.",
+          "tags": ["Multi-tenant", "Stripe", "SSO", "Analytics", "Admin"]
+        },
+        {
+          "number": "03",
+          "name": "Apps Nativas",
+          "tagline": "60fps. Sin excusas.",
+          "description": "Swift para iOS, Kotlin para Android. Acceso completo a APIs nativas, push notifications y publicación en App Store y Google Play con CI/CD automatizado.",
+          "tags": ["Swift", "Kotlin", "Flutter", "iOS", "Android"]
+        },
+        {
+          "number": "04",
+          "name": "Automatización e Integraciones",
+          "tagline": "Tu stack, sincronizado.",
+          "description": "Workflows complejos con n8n, integraciones con Slack, Notion, Discord y CRMs. Web scraping, reportes automáticos y pipelines de datos que eliminan el trabajo manual.",
+          "tags": ["n8n", "APIs", "Webhooks", "Pipelines", "Bots"]
+        },
+        {
+          "number": "05",
+          "name": "Marca y Estrategia Digital",
+          "tagline": "Identidad que convierte.",
+          "description": "Branding completo: logo, paleta, tipografía y brand guidelines. SEO técnico, landing pages con A/B testing, secuencias de email y estrategia de contenido que posiciona.",
+          "tags": ["Branding", "SEO", "Landing Pages", "Email", "A/B Testing"]
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "Next_Step",
+      "title": "¿Tu proyecto merece",
+      "titleAccent": "ingeniería de elite",
+      "titleSuffix": "?",
+      "description": "Empezamos con una reunión de 30 minutos. Sin ventas, sin bullshit. Solo estrategia.",
+      "button": "Agendar Llamada"
+    },
+    "stats": {
+      "items": [
+        { "value": "5+", "label": "Servicios core" },
+        { "value": "48h", "label": "Tiempo de respuesta" },
+        { "value": "100%", "label": "Ownership del código" },
+        { "value": "3×", "label": "Más rápido que una agencia" }
+      ]
+    },
+    "process": {
+      "eyebrow": "Metodología",
+      "title": "Cómo",
+      "titleAccent": "trabajamos",
+      "steps": [
+        { "number": "01", "title": "Descubrimiento", "body": "30 minutos para entender el problema antes de hablar de soluciones. Análisis técnico incluido, sin costo." },
+        { "number": "02", "title": "Arquitectura", "body": "Diseñamos el sistema antes de escribir la primera línea: stack, estructura y escalabilidad documentados." },
+        { "number": "03", "title": "Desarrollo", "body": "Iteraciones semanales con código en producción desde el día 14. Acceso en tiempo real al repositorio." },
+        { "number": "04", "title": "Entrega", "body": "Deploy, documentación completa y transferencia de conocimiento. Código que es tuyo al 100%." }
+      ]
+    },
+    "why": {
+      "eyebrow": "Por qué Velion",
+      "title": "Ingeniería directa,",
+      "titleAccent": "sin intermediarios",
+      "items": [
+        { "title": "Directo con los ingenieros", "body": "Trabajas con quien escribe el código, no con account managers. Decisiones técnicas en tiempo real." },
+        { "title": "Código que posees", "body": "Sin vendor lock-in. Sin dependencias ocultas. El repositorio es tuyo desde el primer commit." },
+        { "title": "Stack de producción", "body": "Next.js, TypeScript, tests automatizados. El mismo stack que usan las empresas Fortune 500." },
+        { "title": "Visibilidad total", "body": "Updates diarios, acceso al repo, métricas en vivo. Nunca te quedas sin saber qué pasa con tu proyecto." }
+      ]
     }
   },
   "dashboard": {
@@ -1546,5 +1641,44 @@
     "acceptTermsDescription": "Al hacer clic en esta casilla, aceptas los terminos.",
     "enableNotifications": "Habilitar notificaciones",
     "enableNotificationsDescription": "Puedes habilitar o deshabilitar las notificaciones en cualquier momento."
+  },
+  "ProjectsPage": {
+    "metadata": {
+      "title": "Proyectos",
+      "description": "Portafolio de proyectos de Velion Agency — soluciones digitales de alto rendimiento que transforman negocios."
+    },
+    "hero": {
+      "eyebrow": "Portafolio",
+      "title": "Proyectos que",
+      "titleAccent": "definen industrias",
+      "subtitle": "Cada línea de código es una decisión de ingeniería.",
+      "subtitleHighlight": "Cada diseño, una intención.",
+      "description": "Explorá nuestro trabajo: plataformas reales, resultados medibles y experiencias que las personas recuerdan.",
+      "scrollCta": "Explorar proyectos",
+      "stats": {
+        "projects": "Proyectos",
+        "satisfaction": "Satisfacción",
+        "years": "Años de experiencia"
+      }
+    },
+    "showcase": {
+      "visitProject": "Ver proyecto",
+      "techStack": "Stack tecnológico",
+      "results": "Resultados",
+      "category": "Categoría",
+      "year": "Año"
+    },
+    "grid": {
+      "visit": "Ver proyecto",
+      "techStack": "Stack utilizado",
+      "category": "Categoría"
+    },
+    "cta": {
+      "eyebrow": "¿Siguiente proyecto?",
+      "title": "Construyamos algo",
+      "titleAccent": "extraordinario",
+      "subtitle": "Trae tu idea. Nosotros la convertimos en ingeniería de alto rendimiento.",
+      "button": "Iniciar proyecto"
+    }
   }
 }

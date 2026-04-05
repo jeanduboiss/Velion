@@ -90,6 +90,7 @@ export function ProjectsFan() {
 
     return (
         <section 
+            id="projects-section"
             className="relative w-full pt-16 pb-24 md:pb-32 overflow-visible cursor-none group bg-transparent"
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
@@ -289,7 +290,7 @@ const FanCard = memo(({
                 left:             `calc(50% - ${CARD_W / 2}px)`,
                 top:              "calc(50% - 335px)",
                 willChange:       "transform, opacity",
-                transformZ:       0
+                transform:        "translateZ(0)"
             }}
         >
             <div style={{ filter: "drop-shadow(0 44px 90px rgba(0,0,0,0.9))" }}>

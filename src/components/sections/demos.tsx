@@ -44,16 +44,16 @@ interface Industry {
 /* ───────────────────────── Static data ───────────────────────── */
 
 const INDUSTRIES: Industry[] = [
-    { id: "salud", icon: UtensilsCrossed },
-    { id: "saas", icon: ShoppingBag },
-    { id: "ia", icon: Brain },
+    { id: "salud",          icon: UtensilsCrossed },
+    { id: "saas",           icon: ShoppingBag },
+    { id: "ia",             icon: Brain },
     { id: "sostenibilidad", icon: Leaf },
-    { id: "educacion", icon: GraduationCap },
-    { id: "creativas", icon: Palette },
-    { id: "consultoria", icon: Briefcase },
-    { id: "profesionales", icon: TrendingUp },
-    { id: "deporte", icon: Trophy },
-    { id: "all", icon: Layers }, 
+    { id: "educacion",      icon: GraduationCap },
+    { id: "creativas",      icon: Palette },
+    { id: "consultoria",    icon: Briefcase },
+    { id: "profesionales",  icon: TrendingUp },
+    { id: "deporte",        icon: Trophy },
+    { id: "all",            icon: Layers },
 ]
 
 /* ───────────────────────── Component ───────────────────────── */
@@ -116,7 +116,7 @@ export function Demos({ demos }: { demos: DemoData[] }) {
     }, [currentIndex, sortedDemos.length, goToIndex])
 
     return (
-        <section className="relative py-16 md:py-24 overflow-hidden">
+        <section id="demos-section" className="relative py-16 md:py-24 overflow-hidden">
             {/* Mobile View */}
             <div className="md:hidden px-5 mb-8 overflow-x-auto scrollbar-none">
                 <div className="flex gap-2.5 whitespace-nowrap pb-2">
@@ -162,9 +162,9 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                                 >
                                     {t(`industries.${ind.id}`)}
                                     {isActive && (
-                                        <motion.span 
+                                        <motion.span
                                             layoutId="active-indicator"
-                                            className="absolute -left-4 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#ff5500] shadow-[0_0_10px_#ff5500]" 
+                                            className="absolute -left-3 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full bg-gradient-to-b from-[#ff5500] to-[#ffaa33] shadow-[0_0_8px_#ff5500]"
                                         />
                                     )}
                                 </span>
@@ -222,9 +222,9 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </button>
                         </div>
-                        <div className="hidden md:block h-[1px] w-32 bg-white/10 relative overflow-hidden">
-                            <motion.div 
-                                className="absolute inset-0 bg-[#ff5500] origin-left"
+                        <div className="hidden md:block h-[1px] w-[32rem] bg-white/10 relative overflow-hidden">
+                            <motion.div
+                                className="absolute inset-0 bg-gradient-to-r from-[#ff5500] to-[#ff8a33] origin-left"
                                 animate={{ scaleX: (currentIndex + 1) / (sortedDemos.length + 1) }}
                                 transition={{ type: "spring", stiffness: 100 }}
                             />
@@ -256,7 +256,7 @@ function DemoCard({ demo, locale, index, cardRef }: any) {
         <Wrapper
             {...wrapperProps}
             ref={cardRef as any}
-            onMouseMove={handleMouseMove}
+            onMouseMove={handleMouseMove as any}
             className="flex-shrink-0 w-[calc(100vw-4rem)] sm:w-[580px] lg:w-[760px] aspect-[16/10] rounded-[3rem] overflow-hidden group relative bg-zinc-900 border border-white/[0.08] shadow-2xl transition-all duration-700 hover:border-[#ff5500]/30"
         >
             <Image
