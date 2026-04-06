@@ -222,9 +222,9 @@ export function DashboardOverview({ userName, isAdmin: isAdminUser }: DashboardO
   }
 
   return (
-    <div ref={wrapperRef} className="h-full flex flex-col">
+    <div ref={wrapperRef} className="flex flex-col gap-6 lg:h-full lg:gap-0">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-4">
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 lg:mb-4">
         <div>
           <p ref={labelRef} className="text-[11px] uppercase tracking-[0.2em] text-white/50 mb-2">Panel de control</p>
           <h1 ref={titleRef} className="font-title text-xl sm:text-3xl md:text-4xl font-black tracking-tight text-white leading-none">Overview</h1>
@@ -247,10 +247,10 @@ export function DashboardOverview({ userName, isAdmin: isAdminUser }: DashboardO
       </div>
 
       {/* Rows */}
-      <div className="flex-1 flex flex-col gap-6 min-h-0">
+      <div className="flex flex-col gap-6 lg:flex-1 lg:min-h-0">
 
       {/* Row 1 — 3 cards */}
-      <div className="flex-1 relative min-h-0">
+      <div className="relative lg:flex-1 lg:min-h-0">
         {/* Shadow layer — renderiza DEBAJO de todas las cards */}
         <div className="absolute inset-0 hidden lg:grid lg:grid-cols-12 gap-6 pointer-events-none" style={{ zIndex: 0 }}>
           <div className="col-span-5 rounded-2xl shadow-[0_0_40px_8px_rgba(0,0,0,0.85)]" />
@@ -258,7 +258,7 @@ export function DashboardOverview({ userName, isAdmin: isAdminUser }: DashboardO
           <div className="col-span-3 rounded-2xl shadow-[0_0_40px_8px_rgba(0,0,0,0.85)]" />
         </div>
         {/* Content layer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full" style={{ position: "relative", zIndex: 10 }}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:h-full" style={{ position: "relative", zIndex: 10 }}>
         {/* Greeting */}
         <div ref={setCard1Ref(0)} className="lg:col-span-5 min-h-0">
           <VelionCard className="h-full p-6 md:p-8 flex flex-col" expandable>
@@ -309,7 +309,7 @@ export function DashboardOverview({ userName, isAdmin: isAdminUser }: DashboardO
       </div>{/* end row 1 */}
 
       {/* Row 2 — Activity + 3 small cards */}
-      <div className="flex-1 relative min-h-0">
+      <div className="relative lg:flex-1 lg:min-h-0">
         {/* Shadow layer */}
         <div className="absolute inset-0 hidden lg:grid lg:grid-cols-12 gap-6 pointer-events-none" style={{ zIndex: 0 }}>
           <div className="col-span-5 rounded-2xl shadow-[0_0_40px_8px_rgba(0,0,0,0.85)]" />
@@ -320,7 +320,7 @@ export function DashboardOverview({ userName, isAdmin: isAdminUser }: DashboardO
           </div>
         </div>
         {/* Content layer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full" style={{ position: "relative", zIndex: 10 }}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:h-full" style={{ position: "relative", zIndex: 10 }}>
         {/* Activity */}
         <div ref={setCard2Ref(0)} className="lg:col-span-5 min-h-0">
           <VelionCard className="h-full p-7 flex flex-col" expandable>

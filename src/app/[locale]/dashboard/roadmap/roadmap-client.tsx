@@ -302,7 +302,7 @@ export function RoadmapClient({
                 }}
               >
                 {/* ── Day header row ── */}
-                <div className="sticky top-0 z-10 bg-[#1c1c1c] border-b border-white/[0.06] px-3 py-2 text-xs text-white/40 font-semibold uppercase tracking-wider flex items-center">
+                <div className="sticky top-0 left-0 z-30 bg-[#1c1c1c] border-b border-white/[0.06] px-3 py-2 text-xs text-white/40 font-semibold uppercase tracking-wider flex items-center">
                   {t("itemColumn")}
                 </div>
                 {dayColumns.map((d, i) => {
@@ -344,7 +344,7 @@ export function RoadmapClient({
                   return (
                     <div key={item.id} className="contents group">
                       {/* Label cell */}
-                      <div className="border-b border-white/[0.04] p-4 flex flex-col justify-center gap-1.5 bg-[#1c1c1c] group-hover:bg-white/[0.02] transition-colors sticky left-0 z-10" style={{ minHeight: ROW_HEIGHT }}>
+                      <div className="border-b border-white/[0.04] p-4 flex flex-col justify-center gap-1.5 bg-[#1c1c1c] group-hover:bg-white/[0.02] transition-colors sticky left-0 z-20" style={{ minHeight: ROW_HEIGHT }}>
                         <p className={cn(
                           "text-sm text-white font-medium truncate max-w-[200px]",
                           isCancelled && "line-through opacity-50"
