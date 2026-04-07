@@ -62,7 +62,7 @@ export function InvoiceFormClient({
     setItems(items.filter((_, i) => i !== index))
   }
 
-  function updateItem(index: number, field: keyof LineItem, value: string) {
+  function updateItem(index: number, field: "description" | "quantity" | "unit_price", value: string) {
     const updated = [...items]
     if (field === "description") {
       updated[index].description = value
