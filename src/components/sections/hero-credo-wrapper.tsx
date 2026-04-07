@@ -149,7 +149,7 @@ export function HeroCredoWrapper({ children }: HeroCredoWrapperProps) {
         <div ref={containerRef} className="relative w-full">
             <div
                 ref={bgRef}
-                className="fixed inset-0 pointer-events-none transform-gpu z-0 opacity-0"
+                className="fixed inset-0 pointer-events-none transform-gpu z-0"
                 style={isDark ? BG_STYLE_DARK : BG_STYLE_LIGHT}
             >
                 <AnimatedGradient
