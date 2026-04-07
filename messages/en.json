@@ -530,35 +530,65 @@
           "name": "Software Development",
           "tagline": "Architectures that scale.",
           "description": "Custom apps, complex dashboards and marketplaces with React/Next.js. Robust backends, RESTful and GraphQL APIs, automated testing and real-time communication.",
-          "tags": ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"]
+          "tags": [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Node.js",
+            "PostgreSQL"
+          ]
         },
         {
           "number": "02",
           "name": "SaaS Platforms",
           "tagline": "Production-ready from day one.",
           "description": "Multi-tenant by design. Auth with SSO and 2FA, automated billing with Stripe, usage analytics, onboarding flows and admin panel included from day one.",
-          "tags": ["Multi-tenant", "Stripe", "SSO", "Analytics", "Admin"]
+          "tags": [
+            "Multi-tenant",
+            "Stripe",
+            "SSO",
+            "Analytics",
+            "Admin"
+          ]
         },
         {
           "number": "03",
           "name": "Native Apps",
           "tagline": "60fps. No excuses.",
           "description": "Swift for iOS, Kotlin for Android. Full access to native device APIs, push notifications and App Store and Google Play publishing with automated CI/CD.",
-          "tags": ["Swift", "Kotlin", "Flutter", "iOS", "Android"]
+          "tags": [
+            "Swift",
+            "Kotlin",
+            "Flutter",
+            "iOS",
+            "Android"
+          ]
         },
         {
           "number": "04",
           "name": "Automation & Integrations",
           "tagline": "Your stack, synchronized.",
           "description": "Complex workflows with n8n, integrations with Slack, Notion, Discord and CRMs. Web scraping, automated reports and data pipelines that eliminate manual work.",
-          "tags": ["n8n", "APIs", "Webhooks", "Pipelines", "Bots"]
+          "tags": [
+            "n8n",
+            "APIs",
+            "Webhooks",
+            "Pipelines",
+            "Bots"
+          ]
         },
         {
           "number": "05",
           "name": "Brand & Digital Strategy",
           "tagline": "Identity that converts.",
           "description": "Full branding: logo, palette, typography and brand guidelines. Technical SEO, landing pages with A/B testing, email sequences and content strategy that positions.",
-          "tags": ["Branding", "SEO", "Landing Pages", "Email", "A/B Testing"]
+          "tags": [
+            "Branding",
+            "SEO",
+            "Landing Pages",
+            "Email",
+            "A/B Testing"
+          ]
         }
       ]
     },
@@ -572,10 +602,22 @@
     },
     "stats": {
       "items": [
-        { "value": "5+", "label": "Core services" },
-        { "value": "48h", "label": "Response time" },
-        { "value": "100%", "label": "Code ownership" },
-        { "value": "3×", "label": "Faster than agencies" }
+        {
+          "value": "5+",
+          "label": "Core services"
+        },
+        {
+          "value": "48h",
+          "label": "Response time"
+        },
+        {
+          "value": "100%",
+          "label": "Code ownership"
+        },
+        {
+          "value": "3×",
+          "label": "Faster than agencies"
+        }
       ]
     },
     "process": {
@@ -583,10 +625,26 @@
       "title": "How we",
       "titleAccent": "work",
       "steps": [
-        { "number": "01", "title": "Discovery", "body": "30 minutes to understand the problem before talking solutions. Free technical analysis included." },
-        { "number": "02", "title": "Architecture", "body": "We design the system before writing the first line: stack, structure and scalability documented." },
-        { "number": "03", "title": "Development", "body": "Weekly iterations with code in production from day 14. Real-time access to the repository." },
-        { "number": "04", "title": "Delivery", "body": "Deploy, full documentation and knowledge transfer. Code that is 100% yours." }
+        {
+          "number": "01",
+          "title": "Discovery",
+          "body": "30 minutes to understand the problem before talking solutions. Free technical analysis included."
+        },
+        {
+          "number": "02",
+          "title": "Architecture",
+          "body": "We design the system before writing the first line: stack, structure and scalability documented."
+        },
+        {
+          "number": "03",
+          "title": "Development",
+          "body": "Weekly iterations with code in production from day 14. Real-time access to the repository."
+        },
+        {
+          "number": "04",
+          "title": "Delivery",
+          "body": "Deploy, full documentation and knowledge transfer. Code that is 100% yours."
+        }
       ]
     },
     "why": {
@@ -594,10 +652,22 @@
       "title": "Direct engineering,",
       "titleAccent": "no middlemen",
       "items": [
-        { "title": "Direct with engineers", "body": "You work with whoever writes the code, not account managers. Real-time technical decisions." },
-        { "title": "Code you own", "body": "No vendor lock-in. No hidden dependencies. The repository is yours from the first commit." },
-        { "title": "Production stack", "body": "Next.js, TypeScript, automated tests. The same stack used by Fortune 500 companies." },
-        { "title": "Full visibility", "body": "Daily updates, repo access, live metrics. You're never left wondering what's happening with your project." }
+        {
+          "title": "Direct with engineers",
+          "body": "You work with whoever writes the code, not account managers. Real-time technical decisions."
+        },
+        {
+          "title": "Code you own",
+          "body": "No vendor lock-in. No hidden dependencies. The repository is yours from the first commit."
+        },
+        {
+          "title": "Production stack",
+          "body": "Next.js, TypeScript, automated tests. The same stack used by Fortune 500 companies."
+        },
+        {
+          "title": "Full visibility",
+          "body": "Daily updates, repo access, live metrics. You're never left wondering what's happening with your project."
+        }
       ]
     }
   },
@@ -1679,6 +1749,71 @@
       "titleAccent": "extraordinary",
       "subtitle": "Bring your idea. We turn it into high-performance engineering.",
       "button": "Start project"
+    }
+  },
+  "About": {
+    "hero": {
+      "title": "About Us — Velion",
+      "subtitle": "Four people. One shared obsession: build the best digital product you've ever seen."
+    },
+    "manifesto": {
+      "eyebrow": "Our DNA",
+      "content": "We believe the difference between a website and a digital experience lies in the details nobody notices, but everyone feels.",
+      "values": {
+        "vision": "Vision",
+        "visionDesc": "We understand your business before writing a single line of code.",
+        "precision": "Precision",
+        "precisionDesc": "Every component, every animation, every interaction is deliberate.",
+        "squad": "Team",
+        "squadDesc": "Four specialists with one shared obsession: your success."
+      }
+    },
+    "vision": {
+      "eyebrow": "Our compass",
+      "visionLabel": "Vision",
+      "visionText": "To be the benchmark agency in Latin America for high-performance digital products — where every pixel has intention and every line of code has purpose.",
+      "misionLabel": "Mission",
+      "misionText": "To design and build digital experiences that don't just look extraordinary, but generate real results for the businesses that trust us.",
+      "quote": "We don't make websites. We build digital assets."
+    },
+    "team": {
+      "eyebrow": "The minds behind",
+      "title": "Meet the team",
+      "subtitle": "Four specialists. One shared vision.",
+      "members": {
+        "jean": {
+          "bio": "Systems architect who thinks at scale from day one. Jean builds the technical backbone that makes the seemingly impossible, possible.",
+          "education": "Software Engineering"
+        },
+        "lucas": {
+          "bio": "The one who brings interfaces to life. Lucas turns every design into a fluid and memorable experience, with animations that make users come back.",
+          "education": "Systems Engineering"
+        },
+        "juan": {
+          "bio": "The team's visual mind. Juan translates strategy into design with an obsession for functional aesthetics that sets Velion apart from the rest.",
+          "education": "Graphic Design & UX/UI"
+        },
+        "fernando": {
+          "bio": "The strategist connecting product with market. Fernando ensures every project reaches the right people with the right message.",
+          "education": "Marketing & Digital Business"
+        }
+      }
+    },
+    "achievements": {
+      "projects": "Delivered projects",
+      "clients": "Happy clients",
+      "years": "Years of experience",
+      "uptime": "Guaranteed uptime"
+    },
+    "cta": {
+      "title": "Ready to build something they'll remember?",
+      "button": "Start your project"
+    }
+  },
+  "ProcessPage": {
+    "metadata": {
+      "title": "Process",
+      "description": "Discover the Velion methodology: four phases that transform your idea into a high-impact digital product."
     }
   }
 }

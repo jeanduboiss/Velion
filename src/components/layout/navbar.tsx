@@ -12,17 +12,13 @@ import { cn } from "@/lib/utils"
 import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
 
-const mainLinkKeys = [
-    { key: "about", href: "/nosotros" },
-    { key: "services", href: "/servicios" },
-    { key: "projects", href: "/proyectos" },
-    { key: "process", href: "/proceso" },
-] as const
-
-const exploreLinkKeys = [
-    { key: "portfolio", href: "/proyectos" },
-    { key: "blog", href: "/blog" },
-    { key: "contact", href: "/contacto" },
+const allNavLinks = [
+    { ns: "mainLinks", key: "about", href: "/nosotros" },
+    { ns: "mainLinks", key: "services", href: "/servicios" },
+    { ns: "mainLinks", key: "projects", href: "/proyectos" },
+    { ns: "mainLinks", key: "process", href: "/proceso" },
+    { ns: "exploreLinks", key: "blog", href: "/blog" },
+    { ns: "exploreLinks", key: "contact", href: "/contacto" },
 ] as const
 
 const socialLinks = [
@@ -254,88 +250,107 @@ export function Navbar() {
                                 transition={{ duration: 0.4 }}
                                 className="flex-1 px-10 pb-10 overflow-y-auto"
                             >
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 pt-12">
-                                    <div className="flex flex-col">
-                                        <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/30 mb-8">
-                                            {t("pagesLabel")}
-                                        </span>
-                                        <nav className="flex flex-col">
-                                            {mainLinkKeys.map((link) => (
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 pt-12">
+                                    <nav className="flex flex-col">
+                                        {allNavLinks.map((link) => {
+                                            const label = t(`${link.ns}.${link.key}`)
+                                            return (
                                                 <Link
                                                     key={link.href}
                                                     href={`/${locale}${link.href}`}
                                                     onClick={closeMenu}
-                                                    className="group flex items-center justify-between py-5 border-b border-white/[0.07] last:border-0 hover:pl-2 transition-all duration-300"
+                                                    className="group flex items-center justify-between py-5 border-b border-white/[0.07] last:border-0"
                                                 >
-                                                    <span className="text-[2.8rem] font-title font-medium tracking-[-0.03em] text-white/70 group-hover:text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text transition-all leading-none">
-                                                        {t(`mainLinks.${link.key}`)}
+                                                    <span className="relative inline-block overflow-hidden text-[2.8rem] font-title font-medium tracking-[-0.03em] leading-[1.25]">
+                                                        <span className="block text-white/70 group-hover:-translate-y-full transition-transform duration-500 ease-out">
+                                                            {label}
+                                                        </span>
+                                                        <span className="absolute inset-0 block translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                                                            {label}
+                                                        </span>
                                                     </span>
                                                     <ArrowUpRight size={24} className="text-white/20 group-hover:text-[#ff5500] transition-colors" />
                                                 </Link>
-                                            ))}
-                                        </nav>
-                                    </div>
-
-                                    <div className="flex flex-col">
-                                        <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/30 mb-8">
-                                            {t("exploreLabel")}
-                                        </span>
-                                        <nav className="flex flex-col">
-                                            {exploreLinkKeys.map((link) => (
-                                                <Link
-                                                    key={link.href}
-                                                    href={`/${locale}${link.href}`}
-                                                    onClick={closeMenu}
-                                                    className="group flex items-center justify-between py-5 border-b border-white/[0.07] last:border-0 hover:pl-2 transition-all duration-300"
-                                                >
-                                                    <span className="text-[2.8rem] font-title font-medium tracking-[-0.03em] text-white/70 group-hover:text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text transition-all leading-none">
-                                                        {t(`exploreLinks.${link.key}`)}
-                                                    </span>
-                                                    <ArrowUpRight size={24} className="text-white/20 group-hover:text-[#ff5500] transition-colors" />
-                                                </Link>
-                                            ))}
-                                        </nav>
-                                    </div>
+                                            )
+                                        })}
+                                    </nav>
 
                                     <div className="flex flex-col justify-between">
-                                        <div className="rounded-3xl p-10 bg-white/[0.03] border border-white/[0.08] relative overflow-hidden group">
-                                            <div className="absolute top-0 right-0 w-40 h-40 bg-[#ff5500]/10 blur-[60px] group-hover:bg-[#ff5500]/20 transition-colors" />
-                                            <h3 className="font-title text-3xl text-white mb-4 leading-tight">
-                                                {t("ctaTitle")} <span className="italic text-white/40">{t("ctaAccent")}</span>
-                                            </h3>
-                                            <p className="text-white/30 text-sm mb-8 leading-relaxed">
-                                                {t("ctaSubtitle")}
-                                            </p>
-                                            <Link href={`/${locale}/contacto`} onClick={closeMenu}>
-                                                <motion.div
-                                                    initial="rest"
-                                                    whileHover="hover"
-                                                    whileTap="tap"
-                                                    variants={{
-                                                        rest: { scale: 1, backgroundColor: "#ffffff", color: "#000000", boxShadow: "0 0 0px 0px rgba(255,85,0,0)" },
-                                                        hover: { scale: 1.03, backgroundColor: "#ff5500", color: "#ffffff", boxShadow: "0 0 20px 4px rgba(255,85,0,0.4)" },
-                                                        tap:  { scale: 0.96 },
-                                                    }}
-                                                    transition={{ type: "spring", stiffness: 380, damping: 22 }}
-                                                    className="group relative h-12 w-full rounded-xl flex items-center justify-center font-bold overflow-hidden"
-                                                >
-                                                    <span className="relative z-10">{t("ctaButton")}</span>
-                                                    <span className="absolute inset-0 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-500 ease-in-out bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 pointer-events-none" />
-                                                </motion.div>
-                                            </Link>
+                                        {/* CTA Card */}
+                                        <div className="rounded-2xl relative overflow-hidden group"
+                                            style={{
+                                                background: "linear-gradient(145deg, rgba(194,33,15,0.10) 0%, rgba(255,255,255,0.02) 60%, rgba(194,33,15,0.04) 100%)",
+                                                boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.07), 0 24px 48px rgba(0,0,0,0.3)",
+                                            }}
+                                        >
+                                            {/* Corner glow top-right */}
+                                            <div className="absolute -top-8 -right-8 w-40 h-40 bg-primary/25 rounded-full blur-[55px] pointer-events-none transition-all duration-700 group-hover:scale-125 group-hover:bg-primary/35" />
+                                            {/* Subtle bottom glow */}
+                                            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-16 bg-primary/10 blur-[30px] pointer-events-none" />
+
+                                            {/* Top accent line */}
+                                            <div className="absolute top-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+
+                                            <div className="relative z-10 p-8">
+                                                {/* Heading */}
+                                                <div className="mb-5">
+                                                    <h3 className="font-cygrotesk font-black text-white leading-none tracking-tighter"
+                                                        style={{ fontSize: "clamp(1.6rem, 2.2vw, 2rem)" }}
+                                                    >
+                                                        {t("ctaTitle")}
+                                                    </h3>
+                                                    <h3 className="font-cygrotesk font-black text-primary leading-none tracking-tighter"
+                                                        style={{ fontSize: "clamp(1.6rem, 2.2vw, 2rem)" }}
+                                                    >
+                                                        {t("ctaAccent")}
+                                                    </h3>
+                                                </div>
+
+                                                {/* Divider */}
+                                                <div className="w-10 h-px bg-white/10 mb-5" />
+
+                                                <p className="font-neue-haas text-zinc-500 text-[13px] leading-relaxed mb-8">
+                                                    {t("ctaSubtitle")}
+                                                </p>
+
+                                                {/* CTA Button */}
+                                                <Link href={`/${locale}/contacto`} onClick={closeMenu}>
+                                                    <motion.div
+                                                        initial="rest"
+                                                        whileHover="hover"
+                                                        whileTap="tap"
+                                                        variants={{
+                                                            rest:  { scale: 1,    boxShadow: "0 0 0px 0px rgba(194,33,15,0)" },
+                                                            hover: { scale: 1.03, boxShadow: "0 8px 28px 0px rgba(194,33,15,0.45)" },
+                                                            tap:   { scale: 0.97 },
+                                                        }}
+                                                        transition={{ type: "spring", stiffness: 380, damping: 22 }}
+                                                        className="group/btn relative h-12 w-full rounded-xl flex items-center justify-center gap-2.5 bg-primary overflow-hidden cursor-pointer"
+                                                    >
+                                                        {/* Shimmer */}
+                                                        <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-[200%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 pointer-events-none" />
+                                                        <span className="relative z-10 font-cygrotesk uppercase tracking-widest text-[11px] font-bold text-white">
+                                                            {t("ctaButton")}
+                                                        </span>
+                                                        <ArrowUpRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />
+                                                    </motion.div>
+                                                </Link>
+                                            </div>
                                         </div>
 
-                                        <div className="flex items-center justify-between mt-12">
+                                        {/* Theme + Language — debajo del card */}
+                                        <div className="flex items-center gap-3 mt-5">
+                                            <ThemeToggle />
+                                            <LanguageSwitcher />
+                                        </div>
+
+                                        <div className="flex items-center mt-8">
                                             <div className="flex gap-5">
                                                 {socialLinks.map((s) => (
                                                     <a key={s.label} href={s.href} className="text-white/30 hover:text-[#ff5500] transition-colors">
                                                         {s.icon}
                                                     </a>
                                                 ))}
-                                            </div>
-                                            <div className="flex items-center gap-4">
-                                                <ThemeToggle />
-                                                <LanguageSwitcher />
                                             </div>
                                         </div>
                                     </div>

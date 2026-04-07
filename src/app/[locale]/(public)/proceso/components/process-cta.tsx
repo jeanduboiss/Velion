@@ -1,54 +1,200 @@
 "use client"
 
+import { useRef, useEffect } from "react"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { ArrowUpRight } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useParams } from "next/navigation"
+import { useLocale } from "next-intl"
+import gsap from "gsap"
+import { SplitText } from "gsap/SplitText"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { MagneticButton } from "@/components/motion/magnetic-button"
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(SplitText, ScrollTrigger)
+}
+
+const METRICS = [
+  { value: "4",    label: "Fases definidas",        accent: "text-primary" },
+  { value: "100%", label: "Transparencia total",    accent: "text-amber-400" },
+  { value: "2+",   label: "Años perfeccionándolo",  accent: "text-sky-400" },
+  { value: "0",    label: "Sorpresas negativas",    accent: "text-emerald-400" },
+]
 
 export function ProcessCTA() {
-    const t = useTranslations("home.process.cta")
-    const params = useParams()
-    const locale = params?.locale as string
+  const t      = useTranslations("home.process.cta")
+  const locale = useLocale()
 
-    return (
-        <section className="py-24 md:py-48 px-6">
-            <div className="container mx-auto max-w-5xl">
-                <div
-                    className="relative rounded-[3.5rem] p-12 md:p-24 overflow-hidden border border-white/[0.08]"
-                    style={{
-                        background: "linear-gradient(165deg, rgba(28,23,30,0.8) 0%, rgba(37,32,41,0.6) 100%)",
-                        backdropFilter: "blur(20px) saturate(140%)",
-                    }}
+  const sectionRef = useRef<HTMLElement>(null)
+  const titleRef   = useRef<HTMLHeadingElement>(null)
+  const btnRef     = useRef<HTMLDivElement>(null)
+  const statsRef   = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let splitInstance: InstanceType<typeof SplitText> | null = null
+
+    const ctx = gsap.context(() => {
+      /* Rule */
+      gsap.from(".proc-cta-rule", {
+        scaleX: 0,
+        transformOrigin: "left center",
+        duration: 1.3,
+        ease: "power4.inOut",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        },
+      })
+
+      /* Eyebrow */
+      gsap.from(".proc-cta-eyebrow", {
+        opacity: 0,
+        x: -20,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 82%",
+          toggleActions: "play none none reverse",
+        },
+      })
+
+      /* Title SplitText */
+      if (titleRef.current) {
+        splitInstance = new SplitText(titleRef.current, { type: "words,chars" })
+        gsap.from(splitInstance.chars, {
+          opacity: 0,
+          yPercent: 120,
+          stagger: 0.018,
+          duration: 1.1,
+          ease: "power4.out",
+          scrollTrigger: {
+            trigger: titleRef.current,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        })
+      }
+
+      /* Stats */
+      gsap.from(".proc-cta-stat", {
+        opacity: 0,
+        y: 30,
+        stagger: 0.12,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: statsRef.current,
+          start: "top 88%",
+          toggleActions: "play none none reverse",
+        },
+      })
+
+      /* Button */
+      gsap.from(btnRef.current, {
+        opacity: 0,
+        y: 24,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: btnRef.current,
+          start: "top 90%",
+          toggleActions: "play none none reverse",
+        },
+      })
+    }, sectionRef)
+
+    return () => {
+      splitInstance?.revert()
+      ctx.revert()
+    }
+  }, [])
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative w-full px-5 sm:px-8 md:px-12 lg:px-16 pt-0 pb-32 md:pb-44 overflow-hidden bg-transparent"
+    >
+      {/* Bottom glow */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[55%] bg-gradient-to-t from-primary/10 via-primary/[0.03] to-transparent pointer-events-none" />
+
+      <div className="proc-cta-rule h-px w-full bg-white/[0.07] mb-16" />
+
+      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        {/* Left: text + CTA */}
+        <div className="space-y-8">
+          <div className="proc-cta-eyebrow flex items-center gap-3">
+            <span className="w-6 h-px bg-primary shrink-0" />
+            <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
+              {t("eyebrow")}
+            </span>
+          </div>
+
+          <div className="overflow-hidden">
+            <h2
+              ref={titleRef}
+              className="font-cygrotesk font-black text-white leading-none tracking-tighter"
+              style={{ fontSize: "clamp(2.4rem, 5.5vw, 5rem)" }}
+            >
+              {t("title")}{" "}
+              <em className="not-italic font-black text-primary">
+                {t("titleAccent")}
+              </em>{" "}
+              <em className="not-italic italic font-light text-zinc-500">
+                {t("titleSuffix")}
+              </em>
+            </h2>
+          </div>
+
+          <p className="font-neue-haas text-zinc-400 text-[15px] leading-relaxed max-w-md">
+            {t("description")}
+          </p>
+
+          <div ref={btnRef}>
+            <MagneticButton strength={0.4}>
+              <Link
+                href={`/${locale}/contacto`}
+                className="group relative inline-flex items-center gap-3 px-9 py-5 bg-primary text-white font-bold rounded-xl overflow-hidden transition-all duration-500 hover:scale-105 active:scale-95"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
+                <span className="relative z-10 font-cygrotesk uppercase tracking-widest text-sm">
+                  {t("button")}
+                </span>
+                <ArrowUpRight className="relative z-10 w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              </Link>
+            </MagneticButton>
+          </div>
+        </div>
+
+        {/* Right: process metrics */}
+        <div ref={statsRef} className="space-y-8">
+          <p className="font-poppins text-[9px] tracking-[0.4em] uppercase text-zinc-600">
+            El proceso en números
+          </p>
+
+          <div className="grid grid-cols-2 gap-6">
+            {METRICS.map(({ value, label, accent }) => (
+              <div
+                key={label}
+                className="proc-cta-stat p-5 rounded-2xl border border-white/[0.06] bg-white/[0.02] space-y-2"
+              >
+                <span
+                  className={`font-cygrotesk font-black leading-none block ${accent}`}
+                  style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
                 >
-                    {/* Decorative Atmosphere */}
-                    <div className="absolute top-0 right-0 w-96 h-96 bg-[#ff5500]/10 blur-[100px] pointer-events-none" />
-                    <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#4968a9]/10 blur-[80px] pointer-events-none" />
+                  {value}
+                </span>
+                <span className="font-poppins text-[9px] tracking-[0.2em] uppercase text-zinc-600 block">
+                  {label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
 
-                    <div className="relative z-10 flex flex-col items-center text-center">
-                        <span className="text-[#ff5500] font-mono text-[10px] tracking-[0.5em] uppercase mb-8">
-                            {t("eyebrow")}
-                        </span>
-
-                        <h2 className="font-title text-4xl md:text-7xl text-white mb-8 leading-tight tracking-tighter">
-                            {t("title")} <span className="font-serif italic font-normal text-[#ff5500]">{t("titleAccent")}</span> {t("titleSuffix")}
-                        </h2>
-
-                        <p className="text-white/40 text-lg md:text-xl max-w-2xl mb-12 leading-relaxed">
-                            {t("description")}
-                        </p>
-
-                        <Link href={`/${locale}/contacto`}>
-                            <motion.div
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="px-10 py-5 bg-[#ff5500] text-white rounded-2xl font-title font-bold text-lg hover:bg-[#e04800] transition-colors shadow-[0_20px_50px_rgba(255,85,0,0.2)]"
-                            >
-                                {t("button")}
-                            </motion.div>
-                        </Link>
-                    </div>
-                </div>
-            </div>
-        </section>
-    )
+      </div>
+    </section>
+  )
 }

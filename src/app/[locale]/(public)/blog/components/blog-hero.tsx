@@ -1,41 +1,69 @@
 "use client"
 
 import { useRef, useEffect } from "react"
-import { motion } from "framer-motion"
+import { motion, useScroll, useTransform } from "framer-motion"
 import gsap from "gsap"
+import { SplitText } from "gsap/SplitText"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { blogPosts } from "@/data/blog-posts"
 
-gsap.registerPlugin(ScrollTrigger)
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(SplitText, ScrollTrigger)
+}
 
-const HEADLINE = ["Perspectiva", "Velion"]
-const SUBLINE  = "Ideas sobre ingeniería, diseño y el futuro del software."
+const STATS = [
+  { value: blogPosts.length.toString().padStart(2, "0"), label: "Artículos" },
+  { value: "6",  label: "Categorías" },
+  { value: "∞",  label: "Perspectivas" },
+]
 
 export function BlogHero() {
-  const heroRef  = useRef<HTMLElement>(null)
-  const wordsRef = useRef<HTMLDivElement>(null)
-  const bgNumRef = useRef<HTMLDivElement>(null)
-  const lineRef  = useRef<HTMLDivElement>(null)
-  const subRef   = useRef<HTMLParagraphElement>(null)
-  const statsRef = useRef<HTMLDivElement>(null)
+  const heroRef   = useRef<HTMLElement>(null)
+  const titleRef  = useRef<HTMLHeadingElement>(null)
+  const lineRef   = useRef<HTMLDivElement>(null)
+  const bottomRef = useRef<HTMLDivElement>(null)
+  const panelRef  = useRef<HTMLDivElement>(null)
+
+  const { scrollY } = useScroll()
+  const yParallax  = useTransform(scrollY, [0, 600], [0, -90])
+  const opacityOut = useTransform(scrollY, [0, 450], [1, 0])
+  const yBg        = useTransform(scrollY, [0, 700], [0, -160])
+
+  const featured = blogPosts.find((p) => p.featured)!
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      /* ── 1. Entrance timeline on load ── */
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } })
+      if (!titleRef.current) return
 
-      tl.from(".hero-word", {
-          clipPath: "inset(0 100% 0 0)",
+      let splitInstance: InstanceType<typeof SplitText> | null = null
+      splitInstance = new SplitText(titleRef.current, { type: "chars" })
+
+      gsap.set(splitInstance.chars, { yPercent: 120, opacity: 0, rotationZ: 5 })
+      gsap.set(lineRef.current,  { scaleX: 0, transformOrigin: "left center" })
+      gsap.set(bottomRef.current, { opacity: 0, y: 30 })
+      gsap.set(panelRef.current, { clipPath: "inset(100% 0 0 0 round 16px)", opacity: 0 })
+
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" }, delay: 0.15 })
+
+      tl.to(splitInstance.chars, {
+          yPercent: 0,
+          opacity: 1,
+          rotationZ: 0,
+          stagger: 0.03,
           duration: 1.1,
-          stagger: 0.14,
         })
-        .from(lineRef.current, { scaleX: 0, duration: 0.8, ease: "power2.inOut" }, "-=0.4")
-        .from(subRef.current,  { opacity: 0, y: 18, duration: 0.7 }, "-=0.3")
-        .from(".hero-stat",    { opacity: 0, y: 14, stagger: 0.1, duration: 0.6 }, "-=0.4")
+        .to(lineRef.current, { scaleX: 1, duration: 1, ease: "power4.inOut" }, "-=0.7")
+        .to(bottomRef.current, { opacity: 1, y: 0, duration: 0.9 }, "-=0.5")
+        .to(panelRef.current, {
+          clipPath: "inset(0% 0% 0% 0% round 16px)",
+          opacity: 1,
+          duration: 1.2,
+          ease: "expo.out",
+        }, "-=0.8")
 
-      /* ── 2. Background counter parallax ── */
-      gsap.to(bgNumRef.current, {
-        y: -160,
+      /* Parallax counter background */
+      gsap.to(".hero-bg-count", {
+        y: -120,
         ease: "none",
         scrollTrigger: {
           trigger: heroRef.current,
@@ -45,26 +73,20 @@ export function BlogHero() {
         },
       })
 
-      /* ── 3. Headline scrub fade + scale ── */
-      gsap.to(wordsRef.current, {
+      /* Fade hero out on scroll */
+      gsap.to(".hero-content", {
         opacity: 0,
-        scale: 0.96,
+        scale: 0.97,
         ease: "none",
         scrollTrigger: {
           trigger: heroRef.current,
-          start: "30% top",
+          start: "35% top",
           end: "65% top",
           scrub: 0.8,
         },
       })
 
-      /* ── 4. Horizontal scroll hint line ── */
-      gsap.from(".scroll-line-inner", {
-        scaleY: 0,
-        duration: 1.2,
-        ease: "power2.out",
-        delay: 1.6,
-      })
+      return () => splitInstance?.revert()
     }, heroRef)
 
     return () => ctx.revert()
@@ -73,81 +95,102 @@ export function BlogHero() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex flex-col justify-end overflow-hidden pt-32 pb-16 px-5 sm:px-8 md:px-12 lg:px-16"
+      className="relative min-h-screen flex flex-col justify-end overflow-hidden pt-28 pb-14 px-5 sm:px-8 md:px-12 lg:px-16"
     >
-      {/* ── Background oversized number ── */}
+      {/* Ghost count background */}
       <div
-        ref={bgNumRef}
-        className="absolute right-0 top-16 select-none pointer-events-none overflow-hidden leading-none"
+        className="hero-bg-count absolute right-0 top-10 select-none pointer-events-none overflow-hidden leading-none"
         aria-hidden
       >
-        <span
-          className="font-title font-medium text-white/[0.03] block"
-          style={{ fontSize: "clamp(200px, 30vw, 380px)" }}
-        >
+        <span className="font-cygrotesk font-black text-white/[0.025] block"
+          style={{ fontSize: "clamp(220px, 32vw, 420px)" }}>
           {blogPosts.length.toString().padStart(2, "0")}
         </span>
       </div>
 
-      {/* ── Decorative top rule ── */}
+      {/* Top rule */}
       <div className="absolute top-0 left-0 right-0 h-px bg-white/[0.05]" />
 
-      {/* ── Main headline ── */}
-      <div ref={wordsRef} className="relative z-10 mb-10">
-        {HEADLINE.map((word, wi) => (
-          <div key={wi} className="overflow-hidden">
-            <span
-              className="hero-word block font-title font-medium tracking-[-0.04em] text-white leading-[0.88]"
-              style={{ fontSize: "clamp(3.5rem, 9vw, 9rem)" }}
-            >
-              {wi === 1 ? (
-                <em className="not-italic italic font-serif text-white/80">{word}</em>
-              ) : word}
+      <div className="hero-content relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
+        {/* Left: editorial text */}
+        <div className="flex flex-col gap-7">
+          {/* Eyebrow */}
+          <div className="flex items-center gap-3">
+            <span className="w-6 h-px bg-primary shrink-0" />
+            <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
+              Perspectiva Velion
             </span>
           </div>
-        ))}
-      </div>
 
-      {/* ── Divider line ── */}
-      <div
-        ref={lineRef}
-        className="relative z-10 h-px w-full bg-white/[0.1] mb-8 origin-left"
-      />
+          {/* BLOG title */}
+          <div className="overflow-hidden">
+            <h1
+              ref={titleRef}
+              className="font-cygrotesk font-black text-white leading-none tracking-tighter uppercase"
+              style={{ fontSize: "clamp(5rem, 14vw, 14rem)" }}
+            >
+              Blog
+            </h1>
+          </div>
 
-      {/* ── Bottom row: subtitle + stats ── */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-        {/* Subtitle */}
-        <p
-          ref={subRef}
-          className="font-sans text-white/50 text-[15px] leading-relaxed max-w-xs"
-        >
-          {SUBLINE}
-        </p>
+          {/* Horizontal rule */}
+          <div ref={lineRef} className="h-px w-full bg-white/[0.08]" />
 
-        {/* Stats */}
-        <div ref={statsRef} className="flex items-center gap-10">
-          {[
-            { v: blogPosts.length.toString().padStart(2, "0"), l: "Artículos" },
-            { v: "6",  l: "Categorías" },
-            { v: "∞",  l: "Perspectivas" },
-          ].map(({ v, l }) => (
-            <div key={l} className="hero-stat flex flex-col gap-0.5">
-              <span
-                className="font-title font-medium text-white tracking-[-0.04em] leading-none"
-                style={{ fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}
-              >
-                {v}
-              </span>
-              <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/30">{l}</span>
+          {/* Bottom: subtitle + stats */}
+          <div ref={bottomRef} className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+            <p className="font-neue-haas text-zinc-400 text-[15px] leading-relaxed max-w-xs">
+              Ideas sobre ingeniería, diseño y el futuro del software.
+            </p>
+
+            <div className="flex items-center gap-8">
+              {STATS.map(({ value, label }) => (
+                <div key={label} className="flex flex-col gap-0.5">
+                  <span className="font-cygrotesk font-black text-white tracking-tight leading-none"
+                    style={{ fontSize: "clamp(1.5rem, 3vw, 2.2rem)" }}>
+                    {value}
+                  </span>
+                  <span className="font-poppins text-[9px] tracking-[0.25em] uppercase text-zinc-600">
+                    {label}
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+        </div>
+
+        {/* Right: featured preview card */}
+        <div
+          ref={panelRef}
+          className={`relative h-72 md:h-80 rounded-2xl overflow-hidden border border-white/[0.06] bg-gradient-to-br ${featured.coverGradient}`}
+          style={{ clipPath: "inset(0% 0% 0% 0% round 16px)" }}
+        >
+          {/* Noise */}
+          <div className="absolute inset-0 opacity-[0.035] pointer-events-none"
+            style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
+          />
+          {/* Glow */}
+          <div className="absolute top-0 right-0 w-48 h-48 bg-primary/15 rounded-full blur-3xl" />
+          {/* Content */}
+          <div className="absolute inset-0 flex flex-col justify-end p-7">
+            <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full w-fit mb-4">
+              {featured.category}
+            </span>
+            <h3 className="font-cygrotesk font-bold text-white text-xl leading-tight tracking-tight mb-2">
+              {featured.title}
+            </h3>
+            <p className="font-neue-haas text-zinc-400 text-[13px] line-clamp-2 leading-relaxed">
+              {featured.excerpt}
+            </p>
+          </div>
+          {/* Gradient overlay bottom */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         </div>
       </div>
 
-      {/* ── Scroll hint ── */}
-      <div className="absolute right-8 md:right-12 bottom-12 flex flex-col items-center gap-2">
-        <div className="scroll-line-inner w-px h-14 bg-gradient-to-b from-transparent to-[#ff5500] origin-top" />
-        <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-white/20 [writing-mode:vertical-rl]">
+      {/* Scroll hint */}
+      <div className="absolute right-8 md:right-14 bottom-12 flex flex-col items-center gap-2">
+        <div className="w-px h-14 bg-gradient-to-b from-transparent to-primary origin-top" />
+        <span className="font-poppins text-[8px] tracking-[0.3em] uppercase text-zinc-700 [writing-mode:vertical-rl]">
           scroll
         </span>
       </div>

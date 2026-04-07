@@ -6,53 +6,19 @@ import {
   useScroll,
   useTransform,
   useSpring,
-  useMotionValue,
-  useAnimationFrame,
 } from "framer-motion"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import gsap from "gsap"
+import { SplitText } from "gsap/SplitText"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { projects } from "@/data/projects"
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger)
+  gsap.registerPlugin(SplitText, ScrollTrigger)
 }
 
-/* ─── CSS marquee ticker ─── */
-function Ticker() {
-  const ITEMS = [
-    "PORTFOLIO", "INGENIERÍA", "DISEÑO", "ESCALABILIDAD",
-    "PRODUCTO DIGITAL", "RESULTADOS REALES",
-  ]
-  return (
-    <div
-      className="overflow-hidden w-full border-t border-b border-white/[0.05] py-3"
-      style={{
-        maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-        WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          width: "max-content",
-          animation: "marqueeForward 30s linear infinite",
-          willChange: "transform",
-        }}
-      >
-        {[...ITEMS, ...ITEMS, ...ITEMS].map((t, i) => (
-          <span key={i} className="inline-flex items-center gap-4 mx-4 font-mono text-[10px] tracking-[0.28em] uppercase text-white/20 whitespace-nowrap">
-            {t}
-            <span className="text-[#ff5500] text-[7px]">✦</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/* ─── Card for 3D grid ─── */
+/* ─── Single card in the 3D grid ─── */
 function GridCard({
   project,
   tx,
@@ -64,174 +30,194 @@ function GridCard({
     <motion.div
       style={{
         x: tx,
-        width: "clamp(300px, 28vw, 440px)",
-        height: "clamp(200px, 20vw, 290px)",
+        width: "clamp(280px, 26vw, 420px)",
+        height: "clamp(190px, 18vw, 270px)",
         flexShrink: 0,
       }}
-      whileHover={{ y: -10, scale: 1.025 }}
-      transition={{ type: "spring", stiffness: 320, damping: 22 }}
+      whileHover={{ y: -10, scale: 1.03 }}
+      transition={{ type: "spring", stiffness: 340, damping: 24 }}
       className="group relative overflow-hidden rounded-2xl border border-white/[0.07]"
     >
       <Image
         src={project.image}
         alt={project.title}
         fill
-        className="object-cover transition-all duration-500 group-hover:scale-105 group-hover:brightness-75"
-        sizes="440px"
+        className="object-cover transition-all duration-600 group-hover:scale-105 group-hover:brightness-70"
+        sizes="420px"
       />
-      {/* Permanent bottom gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-      {/* Hover darkening */}
-      <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+      <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-      {/* Category badge */}
+      {/* Category */}
       <div className="absolute top-4 left-4">
-        <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-white/60 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/[0.07]">
+        <span className="font-poppins text-[8px] tracking-[0.3em] uppercase text-white/60 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/[0.07]">
           {project.category}
         </span>
       </div>
 
-      {/* Bottom info — slides up on hover */}
-      <div className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
-        <p className="font-title font-medium text-white text-base tracking-[-0.03em] leading-tight">
+      {/* Hover info */}
+      <div className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+        <p className="font-cygrotesk font-bold text-white text-base tracking-tight leading-tight">
           {project.title}
         </p>
-        <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[#ff5500] mt-1">
-          {project.category}
-        </p>
+        {project.metrics && (
+          <p className="font-poppins text-[9px] tracking-[0.2em] uppercase text-primary mt-1">
+            {project.metrics.value} {project.metrics.label}
+          </p>
+        )}
       </div>
 
-      {/* Hover ring */}
-      <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/0 group-hover:ring-white/[0.12] transition-all duration-300" />
+      <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/0 group-hover:ring-white/[0.1] transition-all duration-300" />
     </motion.div>
   )
 }
 
-/* ─── Hero export ─── */
+/* ─── Hero ─── */
 export function PortfolioHero() {
   const t = useTranslations("ProjectsPage.hero")
-  const ref = useRef<HTMLDivElement>(null)
-  const headingRef = useRef<HTMLHeadingElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
+  const titleRef   = useRef<HTMLHeadingElement>(null)
+  const metaRef    = useRef<HTMLDivElement>(null)
+  const statsRef   = useRef<HTMLDivElement>(null)
+  const scrollRef  = useRef<HTMLDivElement>(null)
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  })
 
-  const sp = { stiffness: 200, damping: 28 }
-  const txFwd  = useSpring(useTransform(scrollYProgress, [0, 1], [0, 600]), sp)
-  const txRev  = useSpring(useTransform(scrollYProgress, [0, 1], [0, -600]), sp)
-  const rX     = useSpring(useTransform(scrollYProgress, [0, 0.25], [18, 0]), sp)
-  const rZ     = useSpring(useTransform(scrollYProgress, [0, 0.25], [20, 0]), sp)
-  const tY     = useSpring(useTransform(scrollYProgress, [0, 0.25], [-520, 40]), sp)
-  const op     = useSpring(useTransform(scrollYProgress, [0, 0.2], [0.15, 1]), sp)
-
-  const heroY  = useTransform(scrollYProgress, [0, 0.45], [0, -80])
-  const heroOp = useTransform(scrollYProgress, [0, 0.38], [1, 0])
+  const sp      = { stiffness: 200, damping: 28 }
+  const txFwd   = useSpring(useTransform(scrollYProgress, [0, 1], [0,  560]), sp)
+  const txRev   = useSpring(useTransform(scrollYProgress, [0, 1], [0, -560]), sp)
+  const rX      = useSpring(useTransform(scrollYProgress, [0, 0.22], [16, 0]), sp)
+  const rZ      = useSpring(useTransform(scrollYProgress, [0, 0.22], [18, 0]), sp)
+  const tY      = useSpring(useTransform(scrollYProgress, [0, 0.22], [-480, 40]), sp)
+  const gridOp  = useSpring(useTransform(scrollYProgress, [0, 0.18], [0.12, 1]), sp)
+  const heroY   = useTransform(scrollYProgress, [0, 0.44], [0, -70])
+  const heroOp  = useTransform(scrollYProgress, [0, 0.36], [1, 0])
 
   const tripled = [...projects, ...projects, ...projects]
   const row1 = tripled.slice(0, 6)
   const row2 = tripled.slice(3, 9)
 
-  /* GSAP: staggered text reveal on load */
   useEffect(() => {
-    const el = headingRef.current
-    if (!el) return
-    const lines = el.querySelectorAll(".line-in")
-    gsap.set(lines, { y: 50, opacity: 0 })
-    gsap.to(lines, { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: "power3.out", delay: 0.1 })
+    let splitInstance: InstanceType<typeof SplitText> | null = null
+
+    const ctx = gsap.context(() => {
+      if (!titleRef.current) return
+
+      splitInstance = new SplitText(titleRef.current, { type: "chars" })
+
+      gsap.set(splitInstance.chars, { yPercent: 115, opacity: 0, rotationZ: 5 })
+      gsap.set(metaRef.current, { opacity: 0, x: -20 })
+      gsap.set(statsRef.current, { opacity: 0, y: 24 })
+      gsap.set(scrollRef.current, { opacity: 0 })
+
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" }, delay: 0.1 })
+
+      tl.to(splitInstance.chars, {
+          yPercent: 0,
+          opacity: 1,
+          rotationZ: 0,
+          stagger: 0.025,
+          duration: 1.1,
+        })
+        .to(metaRef.current,  { opacity: 1, x: 0, duration: 0.9 }, "-=0.7")
+        .to(statsRef.current, { opacity: 1, y: 0, duration: 0.9 }, "-=0.6")
+        .to(scrollRef.current, { opacity: 1, duration: 0.7 }, "-=0.4")
+    }, sectionRef)
+
+    return () => {
+      splitInstance?.revert()
+      ctx.revert()
+    }
   }, [])
 
   return (
     <section
-      ref={ref}
-      className="relative min-h-[230vh] pt-28 overflow-hidden antialiased [perspective:1100px] [transform-style:preserve-3d]"
+      ref={sectionRef}
+      className="relative min-h-[220vh] pt-28 overflow-hidden antialiased [perspective:1100px] [transform-style:preserve-3d]"
     >
-      {/* ── Header text ── */}
+      {/* ── Header ── */}
       <motion.div
         style={{ y: heroY, opacity: heroOp }}
-        className="relative z-20 px-5 sm:px-8 md:px-12 lg:px-16 mb-10"
+        className="relative z-20 px-5 sm:px-8 md:px-12 lg:px-16 mb-12"
       >
         {/* Eyebrow */}
-        <div className="flex items-center gap-3 mb-5">
-          <span className="block w-5 h-px bg-[#ff5500]" />
-          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#ff5500]">
+        <div ref={metaRef} className="flex items-center gap-3 mb-6">
+          <span className="w-6 h-px bg-primary shrink-0" />
+          <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
             {t("eyebrow")}
           </span>
         </div>
 
-        {/* H1 */}
-        <h1 ref={headingRef} className="overflow-hidden">
-          <span
-            className="line-in block font-title font-medium tracking-[-0.04em] text-white leading-[0.92]"
-            style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
+        {/* Massive title */}
+        <div className="overflow-hidden">
+          <h1
+            ref={titleRef}
+            className="font-cygrotesk font-black text-white leading-none tracking-tighter uppercase"
+            style={{ fontSize: "clamp(4rem, 10vw, 11rem)" }}
           >
-            {t("title")}
-          </span>
-          <em
-            className="line-in block font-serif not-italic italic font-normal text-white/90 leading-[0.92]"
-            style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
-          >
-            {t("titleAccent")}
-          </em>
-        </h1>
+            Proyectos
+          </h1>
+        </div>
 
-        {/* Subtitle */}
-        <p className="line-in mt-5 font-sans text-white/55 text-[15px] leading-relaxed max-w-[300px]">
-          {t("subtitle")}{" "}
-          <span className="text-white/80">{t("subtitleHighlight")}</span>
-        </p>
+        {/* Description + stats */}
+        <div ref={statsRef} className="mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+          <p className="font-neue-haas text-zinc-400 text-[15px] leading-relaxed max-w-xs">
+            {t("subtitle")}{" "}
+            <span className="text-white">{t("subtitleHighlight")}</span>
+          </p>
 
-        {/* Stats row */}
-        <div className="line-in flex flex-wrap gap-10 mt-12">
-          {[
-            { v: "3+",   k: t("stats.projects") },
-            { v: "100%", k: t("stats.satisfaction") },
-            { v: "2+",   k: t("stats.years") },
-          ].map(({ v, k }) => (
-            <div key={k} className="flex flex-col gap-1">
-              <span
-                className="font-title font-medium text-white tracking-[-0.04em] leading-none"
-                style={{ fontSize: "clamp(1.8rem, 3vw, 2.4rem)" }}
-              >
-                {v}
-              </span>
-              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/30">{k}</span>
-            </div>
-          ))}
+          <div className="flex items-center gap-10">
+            {[
+              { v: `${projects.length}+`,  k: t("stats.projects") },
+              { v: "100%", k: t("stats.satisfaction") },
+              { v: "2+",   k: t("stats.years") },
+            ].map(({ v, k }) => (
+              <div key={k} className="flex flex-col gap-0.5">
+                <span
+                  className="font-cygrotesk font-black text-white tracking-tighter leading-none"
+                  style={{ fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}
+                >
+                  {v}
+                </span>
+                <span className="font-poppins text-[9px] tracking-[0.25em] uppercase text-zinc-600">{k}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Scroll hint */}
-        <div className="line-in flex items-center gap-3 mt-10">
+        <div ref={scrollRef} className="flex items-center gap-3 mt-10">
           <div className="relative w-px h-10 bg-white/[0.07] overflow-hidden">
             <motion.div
               animate={{ y: ["-100%", "200%"] }}
               transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
-              className="absolute top-0 w-full h-1/2 bg-[#ff5500]"
+              className="absolute top-0 w-full h-1/2 bg-primary"
             />
           </div>
-          <span className="font-mono text-[10px] tracking-[0.28em] uppercase text-white/25">
+          <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-zinc-700">
             {t("scrollCta")}
           </span>
         </div>
       </motion.div>
 
-      {/* ── 3D card grid ── */}
+      {/* ── 3D project grid ── */}
       <motion.div
-        style={{ rotateX: rX, rotateZ: rZ, translateY: tY, opacity: op }}
+        style={{ rotateX: rX, rotateZ: rZ, translateY: tY, opacity: gridOp }}
         className="relative z-10"
       >
-        {/* Row 1 — drifts right on scroll, starts slightly left of center */}
         <motion.div className="flex flex-row-reverse items-stretch gap-5 mb-5 justify-center">
           {row1.map((p, i) => <GridCard key={`r1-${i}`} project={p} tx={txFwd} />)}
         </motion.div>
-        {/* Row 2 — drifts left on scroll, starts slightly right of center */}
         <motion.div className="flex flex-row items-stretch gap-5 justify-center">
           {row2.map((p, i) => <GridCard key={`r2-${i}`} project={p} tx={txRev} />)}
         </motion.div>
       </motion.div>
 
-      {/* ── Ticker ── */}
-      <div className="absolute bottom-0 left-0 right-0 z-20">
-        <Ticker />
-      </div>
+      {/* Rule at bottom */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-white/[0.05] z-20" />
     </section>
   )
 }

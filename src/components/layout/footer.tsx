@@ -110,9 +110,14 @@ export function Footer() {
                   <li key={key}>
                     <Link
                       href={localePath(href)}
-                      className="text-white/70 text-[15px] font-medium hover:text-white transition-colors duration-200"
+                      className="group relative inline-block overflow-hidden text-[15px] font-medium leading-snug"
                     >
-                      {tn(`mainLinks.${key}`)}
+                      <span className="block text-white/70 group-hover:-translate-y-full transition-transform duration-300 ease-out">
+                        {tn(`mainLinks.${key}`)}
+                      </span>
+                      <span className="absolute inset-0 block translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out text-white">
+                        {tn(`mainLinks.${key}`)}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -129,9 +134,14 @@ export function Footer() {
                   <li key={key}>
                     <Link
                       href={localePath(href)}
-                      className="text-white/70 text-[15px] font-medium hover:text-white transition-colors duration-200"
+                      className="group relative inline-block overflow-hidden text-[15px] font-medium leading-snug"
                     >
-                      {tn(`exploreLinks.${key}`)}
+                      <span className="block text-white/70 group-hover:-translate-y-full transition-transform duration-300 ease-out">
+                        {tn(`exploreLinks.${key}`)}
+                      </span>
+                      <span className="absolute inset-0 block translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out text-white">
+                        {tn(`exploreLinks.${key}`)}
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -144,9 +154,14 @@ export function Footer() {
                 <li>
                   <a
                     href="#"
-                    className="text-white/70 text-[15px] font-medium hover:text-white transition-colors duration-200"
+                    className="group relative inline-block overflow-hidden text-[15px] font-medium leading-snug"
                   >
-                    Términos y Condiciones
+                    <span className="block text-white/70 group-hover:-translate-y-full transition-transform duration-300 ease-out">
+                      Términos y Condiciones
+                    </span>
+                    <span className="absolute inset-0 block translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out text-white">
+                      Términos y Condiciones
+                    </span>
                   </a>
                 </li>
               </ul>
@@ -186,8 +201,10 @@ export function Footer() {
 
         {/* ── Tech stack marquee ────────────────────────────────── */}
         <div className="mt-3 overflow-hidden rounded-xl py-3">
+          {/* gap-3 (12px) entre items + pr-3 (12px) al final → total = 28×56 + 27×12 + 12 = 1904px
+              -50% = 952px = exactamente el inicio de la segunda copia (14×56 + 14×12) */}
           <div
-            className="flex gap-3"
+            className="flex gap-3 pr-3 will-change-transform"
             style={{ animation: 'marqueeForward 35s linear infinite', width: 'max-content' }}
           >
             {[...techIcons, ...techIcons].map((icon, i) => (

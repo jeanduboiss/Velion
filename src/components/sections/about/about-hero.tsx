@@ -1,138 +1,175 @@
 "use client"
 
-import { useTranslations } from "next-intl"
-import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef, useEffect } from "react"
 import gsap from "gsap"
+import { SplitText } from "gsap/SplitText"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { motion, useScroll, useTransform } from "framer-motion"
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(SplitText, ScrollTrigger)
+}
 
 export function AboutHero() {
-  const t = useTranslations("About.hero")
   const containerRef = useRef<HTMLDivElement>(null)
-  
-  // Referencias para cada parte del texto
-  const line1Ref = useRef<HTMLDivElement>(null)
-  const line2LRef = useRef<HTMLDivElement>(null)
-  const line2RRef = useRef<HTMLDivElement>(null)
-  const line3Ref = useRef<HTMLDivElement>(null)
-  const subtitleRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const tagRef = useRef<HTMLDivElement>(null)
+  const subtitleRef = useRef<HTMLParagraphElement>(null)
+  const lineRef = useRef<HTMLDivElement>(null)
+  const scrollIndicatorRef = useRef<HTMLDivElement>(null)
 
   const { scrollY } = useScroll()
-  
-  // Parallax y opacidad al hacer scroll
-  const y1 = useTransform(scrollY, [0, 500], [0, -100])
-  const y2 = useTransform(scrollY, [0, 500], [0, -200])
-  const opacity = useTransform(scrollY, [0, 300], [1, 0])
+  const opacity = useTransform(scrollY, [0, 500], [1, 0])
+  const yParallax = useTransform(scrollY, [0, 500], [0, -80])
+  const yBg = useTransform(scrollY, [0, 700], [0, -200])
 
   useEffect(() => {
-    const tl = gsap.timeline({ defaults: { ease: "expo.inOut", duration: 2.5 } })
+    const ctx = gsap.context(() => {
+      if (!titleRef.current) return
 
-    // Estado Inicial: Amontonados en el centro (Screenshot 2)
-    // Aplicamos offsets asimétricos para compensar la longitud de los textos y evitar el caos de la Screenshot 3
-    gsap.set(line1Ref.current, { x: "10vw", opacity: 0, filter: "blur(15px)" })
-    gsap.set(line2LRef.current, { x: "35vw", opacity: 0, filter: "blur(15px)" }) 
-    gsap.set(line2RRef.current, { x: "-12vw", opacity: 0, filter: "blur(15px)" }) 
-    gsap.set(line3Ref.current, { x: "-10vw", opacity: 0, filter: "blur(15px)" })
+      const split = new SplitText(titleRef.current, { type: "chars" })
 
-    // Animación de entrada y apertura hacia los extremos (Screenshot 1)
-    tl.to([line1Ref.current, line2LRef.current, line2RRef.current, line3Ref.current], {
-      opacity: 1,
-      filter: "blur(0px)",
-      duration: 1.5,
-      stagger: 0.05,
-      ease: "power4.out"
-    })
-    .to([line1Ref.current, line2LRef.current, line2RRef.current, line3Ref.current], {
-      x: 0, // Regresan a sus posiciones naturales en los bordes del grid
-      duration: 2,
-      ease: "expo.inOut",
-    }, "+=0.2")
-    .from(subtitleRef.current, {
-      opacity: 0,
-      y: 20,
-      duration: 1.5,
-      ease: "power3.out"
-    }, "-=1.5")
+      gsap.set(split.chars, { yPercent: 130, opacity: 0, rotationZ: 6 })
+      gsap.set(tagRef.current, { opacity: 0, x: -20 })
+      gsap.set(subtitleRef.current, { opacity: 0, y: 30 })
+      gsap.set(lineRef.current, { scaleX: 0, transformOrigin: "left center" })
+      gsap.set(scrollIndicatorRef.current, { opacity: 0, y: 10 })
 
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.2 })
+
+      tl.to(tagRef.current, {
+        opacity: 1,
+        x: 0,
+        duration: 0.8,
+        ease: "power3.out",
+      })
+        .to(
+          split.chars,
+          {
+            yPercent: 0,
+            opacity: 1,
+            rotationZ: 0,
+            stagger: 0.035,
+            duration: 1.1,
+            ease: "power4.out",
+          },
+          "-=0.4"
+        )
+        .to(
+          lineRef.current,
+          {
+            scaleX: 1,
+            duration: 1.2,
+            ease: "power4.inOut",
+          },
+          "-=0.7"
+        )
+        .to(
+          subtitleRef.current,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+          },
+          "-=0.6"
+        )
+        .to(
+          scrollIndicatorRef.current,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power2.out",
+          },
+          "-=0.4"
+        )
+
+      return () => split.revert()
+    }, containerRef)
+
+    return () => ctx.revert()
   }, [])
 
   return (
-    <section 
+    <section
       ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20 px-4 bg-transparent"
+      className="relative min-h-screen flex flex-col items-start justify-center overflow-hidden px-6 md:px-16 lg:px-24"
     >
-      {/* Background Watermark */}
-      <span className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-        <motion.span 
-          style={{ y: y2 }}
-          className="text-[34vw] font-bold text-white/[0.01] select-none leading-none uppercase"
-        >
-          velion
-        </motion.span>
-      </span>
-
-      {/* Main Hero Text Content */}
-      <motion.div 
-        style={{ y: y1, opacity }}
-        className="relative z-10 w-full flex flex-col items-center"
+      {/* Giant background watermark */}
+      <motion.div
+        style={{ y: yBg }}
+        className="absolute -right-[8vw] top-1/2 -translate-y-1/2 pointer-events-none select-none z-0"
+        aria-hidden
       >
-        <div className="grid grid-cols-2 w-full max-w-[95vw] gap-y-0 md:gap-y-[0.05em]">
-          
-          {/* Row 1: DISEÑAMOS PÁGINAS (Aligned Left) */}
-          <div className="flex justify-start">
-            <div 
-              ref={line1Ref}
-              className="text-4xl md:text-6xl lg:text-8xl font-neue-haas font-medium tracking-tighter text-white uppercase whitespace-nowrap leading-none"
-            >
-              {t("line1")}
-            </div>
-          </div>
-          <div />
+        <span className="text-[50vw] font-cygrotesk font-black text-white/[0.018] leading-none uppercase tracking-tighter">
+          V
+        </span>
+      </motion.div>
 
-          {/* Row 2: QUE (Left) | HACEN LA (Right) */}
-          <div className="flex justify-start">
-            <div 
-              ref={line2LRef}
-              className="text-4xl md:text-6xl lg:text-8xl font-neue-haas font-medium tracking-tighter text-white uppercase whitespace-nowrap leading-none pr-[0.1em]"
-            >
-              {t("line2Left")}
-            </div>
-          </div>
-          <div className="flex justify-end">
-            <div 
-              ref={line2RRef}
-              className="text-4xl md:text-6xl lg:text-8xl font-neue-haas font-medium tracking-tighter text-white uppercase whitespace-nowrap leading-none pl-[0.1em]"
-            >
-              {t("line2Right")}
-            </div>
-          </div>
+      {/* Radial glow */}
+      <div className="absolute top-1/3 right-1/3 w-[700px] h-[700px] rounded-full bg-primary/8 blur-[200px] pointer-events-none z-0" />
 
-          {/* Row 3: VISIÓN REALIDAD (Aligned Right) */}
-          <div />
-          <div className="flex justify-end">
-            <div 
-              ref={line3Ref}
-              className="text-4xl md:text-6xl lg:text-8xl font-neue-haas font-medium tracking-tighter text-white uppercase whitespace-nowrap leading-none"
-            >
-              {t("line3")}
+      <motion.div
+        style={{ y: yParallax, opacity }}
+        className="relative z-10 w-full max-w-7xl"
+      >
+        {/* Eyebrow tag */}
+        <div ref={tagRef} className="mb-8 flex items-center gap-4">
+          <span className="w-8 h-px bg-primary shrink-0" />
+          <span className="text-primary font-poppins text-[10px] tracking-[0.45em] uppercase font-semibold">
+            Lima, Perú · Est. 2023
+          </span>
+        </div>
+
+        {/* Main title — overflow-hidden clips the reveal */}
+        <div className="overflow-hidden">
+          <h1
+            ref={titleRef}
+            className="text-[20vw] md:text-[18vw] font-cygrotesk font-black text-white leading-[0.85] tracking-tighter uppercase"
+          >
+            Velion
+          </h1>
+        </div>
+
+        {/* Horizontal rule that draws in */}
+        <div ref={lineRef} className="mt-8 h-px w-full bg-white/[0.08]" />
+
+        {/* Bottom row: subtitle + scroll indicator */}
+        <div className="mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+          <p
+            ref={subtitleRef}
+            className="text-zinc-400 font-neue-haas text-lg md:text-xl max-w-xl leading-relaxed"
+          >
+            Cuatro personas. Una obsesión compartida:{" "}
+            <span className="text-white font-medium">
+              construir el mejor producto digital que hayas visto.
+            </span>
+          </p>
+
+          {/* Scroll indicator */}
+          <div
+            ref={scrollIndicatorRef}
+            className="flex items-center gap-3 self-end md:self-auto"
+          >
+            <span className="text-zinc-600 text-[9px] font-poppins tracking-[0.35em] uppercase">
+              Scroll
+            </span>
+            <div className="flex flex-col items-center gap-[3px]">
+              {[0, 150, 300].map((delay) => (
+                <div
+                  key={delay}
+                  className="w-[5px] h-[5px] rounded-full bg-primary animate-bounce"
+                  style={{
+                    animationDelay: `${delay}ms`,
+                    opacity: 1 - delay / 500,
+                  }}
+                />
+              ))}
             </div>
           </div>
-
         </div>
       </motion.div>
-
-      {/* Subtitle / Description */}
-      <motion.div 
-        style={{ y: y1, opacity }}
-        ref={subtitleRef}
-        className="relative z-10 max-w-2xl mx-auto text-center mt-12 md:mt-24 px-6"
-      >
-        <p className="text-[10px] md:text-[11px] text-zinc-500 font-neue-haas leading-relaxed tracking-[0.5em] uppercase max-w-md mx-auto opacity-60">
-          {t("subtitle")}
-        </p>
-      </motion.div>
-
-      {/* Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] pointer-events-none z-0 opacity-10" />
     </section>
   )
 }
