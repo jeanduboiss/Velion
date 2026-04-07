@@ -56,6 +56,19 @@ h1, h2, h3 {
 }
 .animate-marquee { animation: marquee var(--duration, 40s) infinite linear; }
 
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--gap))); }
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+.animate-marquee-vertical-reverse {
+  animation: marquee-vertical var(--duration) linear infinite reverse;
+}
+
 @keyframes marqueeForward  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes marqueeReverse  { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
