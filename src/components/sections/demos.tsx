@@ -60,7 +60,7 @@ const INDUSTRIES: Industry[] = [
 
 export function Demos({ demos }: { demos: DemoData[] }) {
     const trackRef = useRef<HTMLDivElement>(null)
-    const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+    const cardRefs = useRef<(HTMLDivElement | HTMLAnchorElement | null)[]>([])
     const [activeIndustry, setActiveIndustry] = useState<string>("salud")
     const [currentIndex, setCurrentIndex] = useState(0)
     const t = useTranslations("home.demos")
@@ -189,7 +189,7 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                                     demo={demo}
                                     locale={locale}
                                     index={i}
-                                    cardRef={(el: HTMLDivElement | null) => {
+                                    cardRef={(el: HTMLDivElement | HTMLAnchorElement | null) => {
                                         cardRefs.current[i] = el
                                     }}
                                 />
