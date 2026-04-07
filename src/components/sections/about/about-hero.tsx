@@ -94,7 +94,8 @@ export function AboutHero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex flex-col items-start justify-center overflow-hidden px-6 md:px-16 lg:px-24"
+      className="relative flex flex-col justify-center overflow-hidden"
+      style={{ minHeight: "100vh" }}
     >
       {/* Giant background watermark */}
       <motion.div
@@ -102,47 +103,49 @@ export function AboutHero() {
         className="absolute -right-[8vw] top-1/2 -translate-y-1/2 pointer-events-none select-none z-0"
         aria-hidden
       >
-        <span className="text-[50vw] font-cygrotesk font-black text-white/[0.018] leading-none uppercase tracking-tighter">
+        <span className="text-[50vw] font-title font-black text-white/[0.018] leading-none uppercase tracking-tighter">
           V
         </span>
       </motion.div>
 
-      {/* Radial glow */}
-      <div className="absolute top-1/3 right-1/3 w-[700px] h-[700px] rounded-full bg-primary/8 blur-[200px] pointer-events-none z-0" />
-
+      {/* Grid: headline left · subheadline right */}
       <motion.div
         style={{ y: yParallax, opacity }}
-        className="relative z-10 w-full max-w-7xl"
+        className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 px-5 sm:px-8 md:px-12 lg:px-16 pt-24 md:pt-16 lg:pt-0 pb-20 lg:pb-24"
       >
-        {/* Eyebrow tag */}
-        <div ref={tagRef} className="mb-8 flex items-center gap-4">
-          <span className="w-8 h-px bg-primary shrink-0" />
-          <span className="text-primary font-poppins text-[10px] tracking-[0.45em] uppercase font-semibold">
-            Lima, Perú · Est. 2023
-          </span>
+        {/* Left: heading */}
+        <div className="flex flex-col gap-6">
+          <div ref={tagRef} className="flex items-center gap-3">
+            <span className="w-6 h-px bg-primary shrink-0" />
+            <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
+              Sobre Nosotros
+            </span>
+          </div>
+          
+          <div className="overflow-hidden">
+            <h1
+              ref={titleRef}
+              className="font-title font-medium leading-[0.92] tracking-[-0.04em] uppercase"
+              style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
+            >
+              <span className="text-white">Sobre</span>{" "}
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                Velion
+              </span>
+            </h1>
+          </div>
+          
+          <div ref={lineRef} className="h-px w-full bg-white/[0.08]" />
         </div>
 
-        {/* Main title — overflow-hidden clips the reveal */}
-        <div className="overflow-hidden">
-          <h1
-            ref={titleRef}
-            className="text-[20vw] md:text-[18vw] font-cygrotesk font-black text-white leading-[0.85] tracking-tighter uppercase"
-          >
-            Velion
-          </h1>
-        </div>
-
-        {/* Horizontal rule that draws in */}
-        <div ref={lineRef} className="mt-8 h-px w-full bg-white/[0.08]" />
-
-        {/* Bottom row: subtitle + scroll indicator */}
-        <div className="mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        {/* Right: subheadline */}
+        <div className="flex flex-col gap-8 lg:justify-end lg:items-end lg:pb-1">
           <p
             ref={subtitleRef}
-            className="text-zinc-400 font-neue-haas text-lg md:text-xl max-w-xl leading-relaxed"
+            className="text-white/55 text-[15px] leading-relaxed max-w-[280px] sm:max-w-[340px] lg:text-right font-sans"
           >
             Cuatro personas. Una obsesión compartida:{" "}
-            <span className="text-white font-medium">
+            <span className="text-white/80">
               construir el mejor producto digital que hayas visto.
             </span>
           </p>
@@ -150,7 +153,7 @@ export function AboutHero() {
           {/* Scroll indicator */}
           <div
             ref={scrollIndicatorRef}
-            className="flex items-center gap-3 self-end md:self-auto"
+            className="flex items-center gap-3"
           >
             <span className="text-zinc-600 text-[9px] font-poppins tracking-[0.35em] uppercase">
               Scroll

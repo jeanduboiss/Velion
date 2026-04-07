@@ -136,37 +136,55 @@ export function PortfolioHero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[220vh] pt-28 overflow-hidden antialiased [perspective:1100px] [transform-style:preserve-3d]"
+      className="relative min-h-[220vh] flex flex-col pt-24 overflow-hidden antialiased [perspective:1100px] [transform-style:preserve-3d]"
     >
       {/* ── Header ── */}
       <motion.div
         style={{ y: heroY, opacity: heroOp }}
-        className="relative z-20 px-5 sm:px-8 md:px-12 lg:px-16 mb-12"
+        className="relative z-20 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 px-5 sm:px-8 md:px-12 lg:px-16 pb-20 lg:pb-24"
       >
-        {/* Eyebrow */}
-        <div ref={metaRef} className="flex items-center gap-3 mb-6">
-          <span className="w-6 h-px bg-primary shrink-0" />
-          <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
-            {t("eyebrow")}
-          </span>
+        {/* Left: heading */}
+        <div className="flex flex-col gap-6">
+          <div ref={metaRef} className="flex items-center gap-3">
+            <span className="w-6 h-px bg-primary shrink-0" />
+            <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
+              {t("eyebrow")}
+            </span>
+          </div>
+
+          <div className="overflow-hidden">
+            <h1
+              ref={titleRef}
+              className="font-title font-medium leading-[0.92] tracking-[-0.04em] uppercase"
+              style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
+            >
+              <span className="text-white">Nuestros</span>{" "}
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                Proyectos
+              </span>
+            </h1>
+          </div>
+
+          {/* Scroll hint */}
+          <div ref={scrollRef} className="flex items-center gap-3 mt-4">
+            <div className="relative w-px h-10 bg-white/[0.07] overflow-hidden">
+              <motion.div
+                animate={{ y: ["-100%", "200%"] }}
+                transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
+                className="absolute top-0 w-full h-1/2 bg-primary"
+              />
+            </div>
+            <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-zinc-700">
+              {t("scrollCta")}
+            </span>
+          </div>
         </div>
 
-        {/* Massive title */}
-        <div className="overflow-hidden">
-          <h1
-            ref={titleRef}
-            className="font-cygrotesk font-black text-white leading-none tracking-tighter uppercase"
-            style={{ fontSize: "clamp(4rem, 10vw, 11rem)" }}
-          >
-            Proyectos
-          </h1>
-        </div>
-
-        {/* Description + stats */}
-        <div ref={statsRef} className="mt-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-          <p className="font-neue-haas text-zinc-400 text-[15px] leading-relaxed max-w-xs">
+        {/* Right: Description + stats */}
+        <div ref={statsRef} className="flex flex-col gap-8 lg:justify-end lg:items-end lg:pb-1">
+          <p className="text-white/55 text-[15px] leading-relaxed max-w-[280px] sm:max-w-[340px] lg:text-right font-sans">
             {t("subtitle")}{" "}
-            <span className="text-white">{t("subtitleHighlight")}</span>
+            <span className="text-white/80">{t("subtitleHighlight")}</span>
           </p>
 
           <div className="flex items-center gap-10">
@@ -175,7 +193,7 @@ export function PortfolioHero() {
               { v: "100%", k: t("stats.satisfaction") },
               { v: "2+",   k: t("stats.years") },
             ].map(({ v, k }) => (
-              <div key={k} className="flex flex-col gap-0.5">
+              <div key={k} className="flex flex-col gap-0.5 lg:items-end">
                 <span
                   className="font-cygrotesk font-black text-white tracking-tighter leading-none"
                   style={{ fontSize: "clamp(1.6rem, 3vw, 2.4rem)" }}
@@ -186,20 +204,6 @@ export function PortfolioHero() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Scroll hint */}
-        <div ref={scrollRef} className="flex items-center gap-3 mt-10">
-          <div className="relative w-px h-10 bg-white/[0.07] overflow-hidden">
-            <motion.div
-              animate={{ y: ["-100%", "200%"] }}
-              transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
-              className="absolute top-0 w-full h-1/2 bg-primary"
-            />
-          </div>
-          <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-zinc-700">
-            {t("scrollCta")}
-          </span>
         </div>
       </motion.div>
 

@@ -108,9 +108,9 @@ export function LoadingScreen() {
               })}
             </svg>
 
-            {/* ── Fase 2: gradiente animado enmascarado a la forma del logo ── */}
+            {/* ── Fase 2: Logo relleno de blanco ── */}
             <motion.div
-              className="absolute inset-0"
+              className="absolute inset-0 bg-white"
               style={{
                 WebkitMaskImage: maskDataUrl,
                 maskImage: maskDataUrl,
@@ -120,30 +120,9 @@ export function LoadingScreen() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: FILL_DUR, delay: DRAW_DONE }}
-            >
-              <AnimatedGradient
-                color1="#ff5500"
-                color2="#8b1a1a"
-                color3="#2a5c8a"
-                color4="#0a0a0a"
-              />
-            </motion.div>
+            />
           </div>
 
-          {/* Barra de progreso */}
-          <motion.div
-            className="absolute bottom-10 left-1/2 -translate-x-1/2 h-px w-28 bg-white/10 overflow-hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            <motion.div
-              className="absolute inset-0 bg-white/60 origin-left"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: EXIT_DELAY / 1000 - 0.3, delay: 0.2, ease: "linear" }}
-            />
-          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

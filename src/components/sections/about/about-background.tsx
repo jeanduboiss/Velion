@@ -24,7 +24,7 @@ export function AboutBackground() {
             <AnimatedGradient
                 color1={isDark ? "#ff5500" : "#4968A9"}
                 color2={isDark ? "#8b1a1a" : "#ffffff"}
-                color3={isDark ? "#2a5c8a" : "#6b8cba"}
+                color3={isDark ? "#0a0a0a" : "#F0F4F8"}
                 color4={isDark ? "#0a0a0a" : "#F0F4F8"}
             />
             {/* Overlay for better text readability */}

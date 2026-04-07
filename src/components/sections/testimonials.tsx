@@ -16,19 +16,19 @@ interface TestimonialItem {
 
 function ReviewCard({ item }: { item: TestimonialItem }) {
     return (
-        <div className="relative w-[300px] md:w-[380px] p-6 md:p-8 rounded-2xl flex flex-col gap-4 shrink-0 border border-white/[0.07] bg-white/[0.03]">
+        <div className="relative w-[300px] md:w-[380px] p-6 md:p-8 rounded-2xl flex flex-col gap-4 shrink-0 border border-white/[0.12] bg-white/[0.05] backdrop-blur-sm">
             {/* Quote mark */}
-            <span className="text-[#ff5500]/30 text-3xl font-serif leading-none select-none">&ldquo;</span>
+            <span className="text-[#ff5500]/50 text-3xl font-serif leading-none select-none">&ldquo;</span>
 
-            <p className="text-sm md:text-base text-white/70 leading-relaxed font-light">
+            <p className="text-sm md:text-base text-white/90 leading-relaxed font-normal">
                 {item.text}
             </p>
 
-            <div className="mt-auto pt-4 border-t border-white/[0.06]">
-                <span className="block font-title font-semibold text-white text-sm uppercase tracking-tight">
+            <div className="mt-auto pt-4 border-t border-white/[0.1]">
+                <span className="block font-title font-semibold text-white text-[15px] uppercase tracking-tight">
                     {item.name}
                 </span>
-                <span className="block text-[10px] font-mono text-[#ff5500] uppercase tracking-[0.2em] mt-0.5">
+                <span className="block text-[11px] font-mono text-[#ff5500] uppercase tracking-[0.2em] mt-0.5">
                     {item.role}
                 </span>
             </div>

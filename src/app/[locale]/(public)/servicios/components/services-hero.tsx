@@ -49,70 +49,74 @@ export function ServicesHero() {
     }, [])
 
     return (
-        <section className="relative min-h-screen flex flex-col items-start justify-center px-6 md:px-16 lg:px-24 pt-32 pb-24 overflow-hidden">
+        <section className="relative flex flex-col justify-center overflow-hidden" style={{ minHeight: "100vh" }}>
 
-            {/* Orbs estáticos — sin animaciones JS */}
+            {/* Orbs estáticos */}
             <div className="absolute top-[15%] right-[5%] w-[700px] h-[700px] rounded-full bg-[#ff5500]/[0.05] blur-[180px] pointer-events-none" />
             <div className="absolute bottom-[5%] left-[0%] w-[500px] h-[500px] rounded-full bg-[#4968a9]/[0.04] blur-[150px] pointer-events-none" />
 
-            {/* Contenido */}
-            <div className="relative z-10 max-w-7xl w-full">
-                {/* Eyebrow */}
-                <div className="overflow-hidden mb-10">
-                    <span
-                        ref={eyebrowRef}
-                        className="block font-mono text-[10px] tracking-[0.5em] uppercase text-[#ff5500] opacity-0"
-                    >
-                        {t("eyebrow")}
-                    </span>
+            {/* Grid: headline left · subheadline right */}
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 px-5 sm:px-8 md:px-12 lg:px-16 pt-24 md:pt-16 lg:pt-0 pb-20 lg:pb-24">
+                {/* Left: heading */}
+                <div className="flex flex-col gap-6">
+                    {/* Eyebrow */}
+                    <div className="overflow-hidden">
+                        <span
+                            ref={eyebrowRef}
+                            className="block font-mono text-[10px] tracking-[0.5em] uppercase text-[#ff5500] opacity-0"
+                        >
+                            {t("eyebrow")}
+                        </span>
+                    </div>
+
+                    <h1 className="font-title font-medium leading-[0.92] tracking-[-0.04em] uppercase">
+                        <div className="overflow-hidden">
+                            <div ref={line1Ref} className="text-[clamp(2.6rem,5vw,4.6rem)] opacity-0 text-white">
+                                Ingeniería
+                            </div>
+                        </div>
+                        <div className="overflow-hidden">
+                            <div
+                                ref={line2Ref}
+                                className="text-[clamp(2.6rem,5vw,4.6rem)] opacity-0 font-serif italic font-normal text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text"
+                            >
+                                sin compromisos
+                            </div>
+                        </div>
+                    </h1>
+
+                    {/* Separator line */}
+                    <div
+                        ref={lineRef}
+                        className="h-px bg-white/10 w-full max-w-sm"
+                        style={{ transform: "scaleX(0)", transformOrigin: "left" }}
+                    />
                 </div>
 
-                {/* Heading — clip overflow para animación limpia */}
-                <h1 className="font-title leading-[0.86] tracking-[-0.03em] text-white mb-6">
-                    <div className="overflow-hidden">
-                        <div ref={line1Ref} className="text-[clamp(3.5rem,9vw,8.5rem)] opacity-0">
-                            {t("title")}
-                        </div>
+                {/* Right: Subtitle + Scroll */}
+                <div className="flex flex-col gap-8 lg:justify-end lg:items-end lg:pb-1">
+                    <p
+                        ref={subtitleRef}
+                        className="text-white/55 text-[15px] leading-relaxed max-w-[280px] sm:max-w-[340px] lg:text-right font-sans opacity-0"
+                    >
+                        {t("subtitle")}
+                    </p>
+
+                    {/* Scroll indicator */}
+                    <div
+                        ref={scrollRef}
+                        className="flex flex-col items-center gap-4 opacity-0"
+                    >
+                        <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-white/20 [writing-mode:vertical-rl]">
+                            {t("scrollHint")}
+                        </span>
+                        <motion.div
+                            className="w-px h-16 bg-gradient-to-b from-white/20 to-transparent"
+                            animate={{ scaleY: [1, 0.3, 1], opacity: [0.5, 1, 0.5] }}
+                            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                        />
                     </div>
-                    <div className="overflow-hidden">
-                        <div
-                            ref={line2Ref}
-                            className="text-[clamp(3.5rem,9vw,8.5rem)] opacity-0 text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text"
-                        >
-                            {t("titleAccent")}
-                        </div>
-                    </div>
-                </h1>
-
-                {/* Separator line */}
-                <div
-                    ref={lineRef}
-                    className="h-px bg-white/10 max-w-sm mb-10"
-                    style={{ transform: "scaleX(0)", transformOrigin: "left" }}
-                />
-
-                {/* Subtitle */}
-                <p
-                    ref={subtitleRef}
-                    className="text-white/40 text-xl md:text-2xl max-w-lg leading-relaxed font-light opacity-0"
-                >
-                    {t("subtitle")}
-                </p>
-            </div>
-
-            {/* Scroll indicator */}
-            <div
-                ref={scrollRef}
-                className="absolute bottom-10 right-8 md:right-16 lg:right-24 flex flex-col items-center gap-4 opacity-0"
-            >
-                <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-white/20 [writing-mode:vertical-rl]">
-                    {t("scrollHint")}
-                </span>
-                <motion.div
-                    className="w-px h-16 bg-gradient-to-b from-white/20 to-transparent"
-                    animate={{ scaleY: [1, 0.3, 1], opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                />
+                </div>
             </div>
         </section>
     )

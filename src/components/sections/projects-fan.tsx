@@ -11,6 +11,9 @@ import {
 } from "framer-motion"
 import { projects } from "@/data/projects"
 import { AppleDisplayMockup } from "@/components/ui/device-mockups"
+import Link from "next/link"
+import { useParams } from "next/navigation"
+import { ArrowUpRight } from "lucide-react"
 
 const CARD_W    = 820
 const PIVOT     = 1200
@@ -18,11 +21,13 @@ const SLOT_DEG  = 52
 const DRAG_PX_DEG = 0.08
 
 export function ProjectsFan() {
+    const params = useParams()
+    const locale = (params?.locale as string) || "es"
     const t = useTranslations("home.projects")
     const total = projects.length
     const rotation = useMotionValue(0)
     
-    const [isHovering, setIsHovering] = useState(false)
+    const [isHoveringInteract, setIsHoveringInteract] = useState(false)
     const [isPressed, setIsPressed] = useState(false)
     
     // Mouse Tracking RAW para sincronización total (Zero Delay)
@@ -91,9 +96,7 @@ export function ProjectsFan() {
     return (
         <section 
             id="projects-section"
-            className="relative w-full pt-16 pb-24 md:pb-32 overflow-visible cursor-none group bg-transparent"
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => setIsHovering(false)}
+            className="relative w-full pt-16 pb-24 md:pb-32 overflow-visible group bg-transparent"
             style={{
                 maskImage: "linear-gradient(to bottom, black 80%, transparent 100%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
                 WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
@@ -112,7 +115,7 @@ export function ProjectsFan() {
                         y: textY,
                         translateX: "20px", // Offset lateral elegante
                         translateY: "-50%",
-                        opacity: isHovering ? 1 : 0,
+                        opacity: isHoveringInteract ? 1 : 0,
                     }}
                 >
                     <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#ff5500] italic">
@@ -129,7 +132,7 @@ export function ProjectsFan() {
                         translateX: "-50%",
                         translateY: "-50%",
                         borderRadius: "999px",
-                        opacity: isHovering ? 1 : 0,
+                        opacity: isHoveringInteract ? 1 : 0,
                     }}
                     animate={{
                         width: isPressed ? 40 : 8,
@@ -160,7 +163,7 @@ export function ProjectsFan() {
                 <div className="flex flex-col items-center text-center">
                     <div className="flex items-center gap-3 mb-5">
                         <div className="w-5 h-[1px] bg-[#ff5500]" />
-                        <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+                        <span className="text-[11px] font-medium tracking-[0.45em] uppercase text-[#ff5500]">
                             {t("eyebrow")}
                         </span>
                         <div className="w-5 h-[1px] bg-[#ff5500]" />
@@ -178,7 +181,7 @@ export function ProjectsFan() {
             </div>
 
             <div
-                className="relative flex items-center justify-center"
+                className={`relative flex items-center justify-center ${isHoveringInteract ? 'cursor-none' : 'cursor-default'}`}
                 style={{ 
                     height: 720, 
                     touchAction: "none", 
@@ -188,6 +191,8 @@ export function ProjectsFan() {
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}
                 onPointerCancel={onPointerUp}
+                onMouseEnter={() => setIsHoveringInteract(true)}
+                onMouseLeave={() => setIsHoveringInteract(false)}
             >
                 {projects.map((project, i) => (
                     <FanCard
@@ -202,9 +207,19 @@ export function ProjectsFan() {
 
             <PaginationDots rotation={rotation} total={total} />
 
-            <p className="text-center text-[10px] font-mono tracking-[0.4em] uppercase text-white/20 mt-4 select-none pointer-events-none">
-                {t("dragHint")}
-            </p>
+            <div className="flex flex-col items-center gap-6 mt-12 mb-8">
+                <Link href={`/${locale}/proyectos`} suppressHydrationWarning>
+                    <motion.button
+                        whileHover={{ scale: 1.05, backgroundColor: "#ff5500", boxShadow: "0 0 24px 4px rgba(255,85,0,0.4)" }}
+                        whileTap={{ scale: 0.95 }}
+                        className="group relative h-12 px-8 rounded-full bg-white text-black text-[14px] font-semibold flex items-center gap-2 overflow-hidden transition-colors duration-300 hover:text-white"
+                    >
+                        <span className="absolute inset-0 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-500 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 pointer-events-none" />
+                        <span className="relative z-10">Ver todos los proyectos</span>
+                        <ArrowUpRight size={15} className="relative z-10" />
+                    </motion.button>
+                </Link>
+            </div>
         </section>
     )
 }
@@ -298,16 +313,11 @@ const FanCard = memo(({
             </div>
 
             <div className="mt-10 text-center px-4">
-                <h3 className="block font-title font-medium text-[clamp(2.5rem,5vw,4rem)] leading-[0.95] tracking-[-0.04em] drop-shadow-md mb-2">
-                    <span className="text-white">{firstWord}</span>
-                    {remainingWords && (
-                        <>
-                            {" "}
-                            <span className="inline-block bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent italic pr-4 pb-1">
-                                {remainingWords}
-                            </span>
-                        </>
-                    )}
+                <h3 className="font-title font-medium text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.04em] drop-shadow-md mb-2">
+                    <span className="text-white">{firstWord}</span>{" "}
+                    <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                        {remainingWords}
+                    </span>
                 </h3>
                 <span className="block text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
                     {project.category}

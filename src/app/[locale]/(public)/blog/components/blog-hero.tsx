@@ -95,7 +95,8 @@ export function BlogHero() {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex flex-col justify-end overflow-hidden pt-28 pb-14 px-5 sm:px-8 md:px-12 lg:px-16"
+      className="relative flex flex-col justify-center overflow-hidden"
+      style={{ minHeight: "100vh" }}
     >
       {/* Ghost count background */}
       <div
@@ -108,12 +109,9 @@ export function BlogHero() {
         </span>
       </div>
 
-      {/* Top rule */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-white/[0.05]" />
-
-      <div className="hero-content relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
+      <div className="hero-content relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 px-5 sm:px-8 md:px-12 lg:px-16 pt-24 md:pt-16 lg:pt-0 pb-20 lg:pb-24">
         {/* Left: editorial text */}
-        <div className="flex flex-col gap-7">
+        <div className="flex flex-col gap-6">
           {/* Eyebrow */}
           <div className="flex items-center gap-3">
             <span className="w-6 h-px bg-primary shrink-0" />
@@ -126,10 +124,13 @@ export function BlogHero() {
           <div className="overflow-hidden">
             <h1
               ref={titleRef}
-              className="font-cygrotesk font-black text-white leading-none tracking-tighter uppercase"
-              style={{ fontSize: "clamp(5rem, 14vw, 14rem)" }}
+              className="font-title font-medium leading-[0.92] tracking-[-0.04em] uppercase"
+              style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
             >
-              Blog
+              <span className="text-white">Velion</span>{" "}
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                Blog
+              </span>
             </h1>
           </div>
 
@@ -137,8 +138,8 @@ export function BlogHero() {
           <div ref={lineRef} className="h-px w-full bg-white/[0.08]" />
 
           {/* Bottom: subtitle + stats */}
-          <div ref={bottomRef} className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
-            <p className="font-neue-haas text-zinc-400 text-[15px] leading-relaxed max-w-xs">
+          <div ref={bottomRef} className="flex flex-col gap-6">
+            <p className="text-white/55 text-[15px] leading-relaxed max-w-[280px] sm:max-w-[340px] font-sans">
               Ideas sobre ingeniería, diseño y el futuro del software.
             </p>
 
@@ -159,31 +160,32 @@ export function BlogHero() {
         </div>
 
         {/* Right: featured preview card */}
-        <div
-          ref={panelRef}
-          className={`relative h-72 md:h-80 rounded-2xl overflow-hidden border border-white/[0.06] bg-gradient-to-br ${featured.coverGradient}`}
-          style={{ clipPath: "inset(0% 0% 0% 0% round 16px)" }}
-        >
-          {/* Noise */}
-          <div className="absolute inset-0 opacity-[0.035] pointer-events-none"
-            style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
-          />
-          {/* Glow */}
-          <div className="absolute top-0 right-0 w-48 h-48 bg-primary/15 rounded-full blur-3xl" />
-          {/* Content */}
-          <div className="absolute inset-0 flex flex-col justify-end p-7">
-            <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full w-fit mb-4">
-              {featured.category}
-            </span>
-            <h3 className="font-cygrotesk font-bold text-white text-xl leading-tight tracking-tight mb-2">
-              {featured.title}
-            </h3>
-            <p className="font-neue-haas text-zinc-400 text-[13px] line-clamp-2 leading-relaxed">
-              {featured.excerpt}
-            </p>
+        <div className="flex flex-col lg:justify-end lg:items-end lg:pb-1">
+          <div
+            ref={panelRef}
+            className={`relative w-full max-w-[420px] h-72 md:h-80 rounded-2xl overflow-hidden border border-white/[0.06] bg-gradient-to-br ${featured.coverGradient}`}
+          >
+            {/* Noise */}
+            <div className="absolute inset-0 opacity-[0.035] pointer-events-none"
+              style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
+            />
+            {/* Glow */}
+            <div className="absolute top-0 right-0 w-48 h-48 bg-primary/15 rounded-full blur-3xl" />
+            {/* Content */}
+            <div className="absolute inset-0 flex flex-col justify-end p-7">
+              <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full w-fit mb-4">
+                {featured.category}
+              </span>
+              <h3 className="font-cygrotesk font-bold text-white text-xl leading-tight tracking-tight mb-2">
+                {featured.title}
+              </h3>
+              <p className="font-neue-haas text-zinc-400 text-[13px] line-clamp-2 leading-relaxed">
+                {featured.excerpt}
+              </p>
+            </div>
+            {/* Gradient overlay bottom */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           </div>
-          {/* Gradient overlay bottom */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         </div>
       </div>
 

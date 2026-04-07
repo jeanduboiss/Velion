@@ -68,38 +68,56 @@ export function ProcessHero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[110vh] pt-28 pb-20 overflow-hidden antialiased"
+      className="relative flex flex-col justify-center overflow-hidden"
+      style={{ minHeight: "100vh" }}
     >
       {/* Subtle top glow */}
       <div className="absolute top-0 left-1/3 w-[600px] h-[300px] bg-primary/5 blur-[120px] pointer-events-none" />
 
       <motion.div
         style={{ y: heroY, opacity: heroOp }}
-        className="relative z-20 px-5 sm:px-8 md:px-12 lg:px-16"
+        className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-16 px-5 sm:px-8 md:px-12 lg:px-16 pt-24 md:pt-16 lg:pt-0 pb-20 lg:pb-24"
       >
-        {/* Eyebrow */}
-        <div ref={metaRef} className="flex items-center gap-3 mb-6">
-          <span className="w-6 h-px bg-primary shrink-0" />
-          <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
-            {t("eyebrow")}
-          </span>
+        {/* Left: heading */}
+        <div className="flex flex-col gap-6">
+          <div ref={metaRef} className="flex items-center gap-3">
+            <span className="w-6 h-px bg-primary shrink-0" />
+            <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
+              {t("eyebrow")}
+            </span>
+          </div>
+
+          <div className="overflow-hidden">
+            <h1
+              ref={titleRef}
+              className="font-title font-medium leading-[0.92] tracking-[-0.04em] uppercase"
+              style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
+            >
+              <span className="text-white">{t("titlePrefix")}</span>{" "}
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                {t("titleAccent")}
+              </span>
+            </h1>
+          </div>
+
+          {/* Scroll hint */}
+          <div ref={scrollRef} className="flex items-center gap-3 mt-4">
+            <div className="relative w-px h-10 bg-white/[0.07] overflow-hidden">
+              <motion.div
+                animate={{ y: ["-100%", "200%"] }}
+                transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
+                className="absolute top-0 w-full h-1/2 bg-primary"
+              />
+            </div>
+            <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-zinc-700">
+              Descubre las fases
+            </span>
+          </div>
         </div>
 
-        {/* Massive title */}
-        <div className="overflow-hidden mb-12">
-          <h1
-            ref={titleRef}
-            className="font-cygrotesk font-black leading-none tracking-tighter uppercase"
-            style={{ fontSize: "clamp(4.5rem, 12vw, 13rem)" }}
-          >
-            <span className="text-zinc-700">{t("titlePrefix")}</span>{" "}
-            <span className="text-white">{t("titleAccent")}</span>
-          </h1>
-        </div>
-
-        {/* Subtitle + phase preview */}
-        <div ref={phasesRef} className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
-          <p className="font-neue-haas text-zinc-400 text-[15px] leading-relaxed max-w-sm">
+        {/* Right: subtitle + phase preview */}
+        <div ref={phasesRef} className="flex flex-col gap-8 lg:justify-end lg:items-end lg:pb-1">
+          <p className="text-white/55 text-[15px] leading-relaxed max-w-[280px] sm:max-w-[340px] lg:text-right font-sans">
             {t("subtitle")}
           </p>
 
@@ -117,20 +135,6 @@ export function ProcessHero() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Scroll hint */}
-        <div ref={scrollRef} className="flex items-center gap-3 mt-14">
-          <div className="relative w-px h-10 bg-white/[0.07] overflow-hidden">
-            <motion.div
-              animate={{ y: ["-100%", "200%"] }}
-              transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
-              className="absolute top-0 w-full h-1/2 bg-primary"
-            />
-          </div>
-          <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-zinc-700">
-            Descubre las fases
-          </span>
         </div>
       </motion.div>
     </section>
