@@ -39,17 +39,19 @@ export function CulqiButton({
   const router = useRouter()
 
   useEffect(() => {
+    let mounted = true
     // Load Culqi.js if not already loaded
     if (document.getElementById('culqi-script')) {
       setReady(true)
-      return
+      return () => { mounted = false }
     }
     const script = document.createElement('script')
     script.id = 'culqi-script'
     script.src = 'https://checkout.culqi.com/js/v4'
     script.async = true
-    script.onload = () => setReady(true)
+    script.onload = () => { if (mounted) setReady(true) }
     document.head.appendChild(script)
+    return () => { mounted = false }
   }, [])
 
   const handlePay = () => {
