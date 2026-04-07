@@ -25,7 +25,14 @@ type ActionResult<T = undefined> = T extends undefined
    ═══════════════════════════════════════════════════════ */
 
 export async function getOnboardingData(projectId: string) {
-  await requireClient()
+  const profile = await requireClient()
+
+  if (profile.role !== 'admin') {
+    const project = await prisma.clientProject.findFirst({
+      where: { id: projectId, client_id: profile.id },
+    })
+    if (!project) throw new Error('Access denied')
+  }
 
   const sections = await prisma.onboardingSection.findMany({
     where: { project_id: projectId },
@@ -51,6 +58,13 @@ export async function saveOnboardingAnswer(
   content: string,
 ): Promise<ActionResult> {
   const profile = await requireClient()
+
+  if (profile.role !== 'admin') {
+    const project = await prisma.clientProject.findFirst({
+      where: { id: projectId, client_id: profile.id },
+    })
+    if (!project) return { success: false, error: 'Access denied' }
+  }
 
   try {
     await prisma.onboardingAnswer.upsert({
@@ -205,7 +219,14 @@ export async function deleteOnboardingQuestion(id: string): Promise<ActionResult
    ═══════════════════════════════════════════════════════ */
 
 export async function getResources(projectId: string) {
-  await requireClient()
+  const profile = await requireClient()
+
+  if (profile.role !== 'admin') {
+    const project = await prisma.clientProject.findFirst({
+      where: { id: projectId, client_id: profile.id },
+    })
+    if (!project) throw new Error('Access denied')
+  }
 
   return prisma.documentationResource.findMany({
     where: { project_id: projectId },
@@ -287,7 +308,14 @@ export async function deleteResource(id: string): Promise<ActionResult> {
 const LEGAL_TYPES = ['contract', 'terms', 'privacy'] as const
 
 export async function getLegalDocuments(projectId: string) {
-  await requireClient()
+  const profile = await requireClient()
+
+  if (profile.role !== 'admin') {
+    const project = await prisma.clientProject.findFirst({
+      where: { id: projectId, client_id: profile.id },
+    })
+    if (!project) throw new Error('Access denied')
+  }
 
   const existing = await prisma.legalDocument.findMany({
     where: { project_id: projectId },
@@ -364,6 +392,13 @@ export async function acceptLegalDocument(
 ): Promise<ActionResult> {
   const profile = await requireClient()
 
+  if (profile.role !== 'admin') {
+    const project = await prisma.clientProject.findFirst({
+      where: { id: projectId, client_id: profile.id },
+    })
+    if (!project) return { success: false, error: 'Access denied' }
+  }
+
   try {
     await prisma.legalDocument.update({
       where: { project_id_type: { project_id: projectId, type } },
@@ -409,7 +444,14 @@ export async function uploadClientFile(
   type: string,
   fileUrl: string,
 ): Promise<ActionResult> {
-  await requireClient()
+  const profile = await requireClient()
+
+  if (profile.role !== 'admin') {
+    const project = await prisma.clientProject.findFirst({
+      where: { id: projectId, client_id: profile.id },
+    })
+    if (!project) return { success: false, error: 'Access denied' }
+  }
 
   try {
     await prisma.legalDocument.update({
@@ -472,7 +514,14 @@ export async function rejectClientFile(
    ═══════════════════════════════════════════════════════ */
 
 export async function getSectionsData(projectId: string) {
-  await requireClient()
+  const profile = await requireClient()
+
+  if (profile.role !== 'admin') {
+    const project = await prisma.clientProject.findFirst({
+      where: { id: projectId, client_id: profile.id },
+    })
+    if (!project) throw new Error('Access denied')
+  }
 
   return prisma.documentationSection.findMany({
     where: { project_id: projectId },
@@ -635,7 +684,12 @@ export async function saveSectionFormAnswer(
   questionId: string,
   content: string,
 ): Promise<ActionResult> {
-  await requireClient()
+  const profile = await requireClient()
+
+  // Verify the caller is only submitting answers for themselves
+  if (profile.role !== 'admin' && profile.id !== clientId) {
+    return { success: false, error: 'Access denied' }
+  }
 
   try {
     await prisma.sectionFormAnswer.upsert({
