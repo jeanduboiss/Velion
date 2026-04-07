@@ -238,7 +238,14 @@ export function Demos({ demos }: { demos: DemoData[] }) {
 
 /* ───────────────────────── DemoCard ───────────────────────── */
 
-function DemoCard({ demo, locale, index, cardRef }: any) {
+interface DemoCardProps {
+    demo: DemoData
+    locale: string
+    index: number
+    cardRef: (el: HTMLDivElement | null) => void
+}
+
+function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
     const title = (demo.title as Record<string, string>)[locale] || (demo.title as Record<string, string>).es || ''
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
     const Wrapper = demo.preview_url ? "a" : "div"
@@ -255,8 +262,8 @@ function DemoCard({ demo, locale, index, cardRef }: any) {
     return (
         <Wrapper
             {...wrapperProps}
-            ref={cardRef as any}
-            onMouseMove={handleMouseMove as any}
+            ref={cardRef}
+            onMouseMove={handleMouseMove}
             className="flex-shrink-0 w-[calc(100vw-4rem)] sm:w-[580px] lg:w-[760px] aspect-[16/10] rounded-[3rem] overflow-hidden group relative bg-zinc-900 border border-white/[0.08] shadow-2xl transition-all duration-700 hover:border-[#ff5500]/30"
         >
             <Image
