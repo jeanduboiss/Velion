@@ -85,7 +85,7 @@ function BlogCard({ post, locale }: { post: (typeof blogPosts)[0]; locale: strin
             {post.category}
           </span>
           <Link
-            href={`/blog/${post.slug}`}
+            href={`/${locale}/blog/${post.slug}`}
             className="group/lnk inline-flex items-center gap-1 font-neue-haas text-[11px] text-zinc-500 hover:text-white transition-colors duration-200"
           >
             Leer

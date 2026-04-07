@@ -134,7 +134,7 @@ export function BlogFeatured() {
 
           {/* CTA */}
           <Link
-            href={`/blog/${post.slug}`}
+            href={`/${locale}/blog/${post.slug}`}
             className="feat-cta group inline-flex items-center gap-2 font-neue-haas text-[13px] text-white hover:text-primary transition-colors duration-200 w-fit"
           >
             <span className="relative">
