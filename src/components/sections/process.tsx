@@ -6,9 +6,9 @@ import { motion, AnimatePresence } from "framer-motion"
 
 /* ── Module-level constants (stable references, no re-creation per render) ── */
 
-// Ambient glow background style
+// Ambient glow background style - Suavizado para integración perfecta
 const AMBIENT_GLOW_STYLE: React.CSSProperties = {
-    background: "radial-gradient(ellipse, rgba(255,85,0,0.06) 0%, transparent 70%)",
+    background: "radial-gradient(ellipse at center top, rgba(255,85,0,0.04) 0%, transparent 80%)",
 }
 
 // Shared letter-spacing style used on step numbers, watermark, and heading
@@ -48,7 +48,7 @@ export function Process() {
     return (
         <section
             id="process-section"
-            className="relative overflow-hidden px-6 py-20 sm:px-8 sm:py-24 md:px-12 md:py-28"
+            className="relative px-6 py-24 sm:px-8 sm:py-32 md:px-12 md:py-40 bg-transparent"
             aria-labelledby="process-heading"
         >
             {/* Ambient top glow */}

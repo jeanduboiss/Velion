@@ -1,12 +1,17 @@
 import dynamic from "next/dynamic"
+import { Hero } from "@/components/sections/hero"
 import { HeroCredoWrapper } from "@/components/sections/hero-credo-wrapper"
 import { Process } from "@/components/sections/process"
-import { ProjectStack } from "@/components/sections/project-stack"
+import { ProjectsFan } from "@/components/sections/projects-fan"
 import { SectionReveal } from "@/components/motion/section-reveal"
+import { WhatWeDo } from "@/components/sections/what-we-do"
 import { getSiteConfig } from "@/lib/actions/config"
 import { getDemos } from "@/lib/actions/demos"
 
-// Lazy-load heavy below-fold sections (code-splitting without ssr:false for Server Components)
+// Lazy-load heavy below-fold sections
+const Demos = dynamic(
+    () => import("@/components/sections/demos").then((m) => ({ default: m.Demos }))
+)
 const TechStack = dynamic(
     () => import("@/components/sections/tech-stack").then((m) => ({ default: m.TechStack }))
 )
@@ -28,32 +33,44 @@ export default async function HomePage() {
     }))
 
     return (
-        <main className="flex flex-col min-h-screen bg-[#050505]">
-            <HeroCredoWrapper demos={demos} showWhatWeDo={config.show_what_we_do} />
-            {config.show_projects && (
-                <SectionReveal>
-                    <div className="content-auto">
-                        <ProjectStack />
-                    </div>
-                </SectionReveal>
-            )}
-            {config.show_process && (
-                <SectionReveal>
-                    <div className="content-auto">
-                        <Process />
-                    </div>
-                </SectionReveal>
-            )}
-            {config.show_tech_stack && (
-                <SectionReveal>
-                    <TechStack />
-                </SectionReveal>
-            )}
-            {config.show_testimonials && (
-                <SectionReveal>
-                    <Testimonials />
-                </SectionReveal>
-            )}
+        <main className="flex flex-col min-h-screen bg-transparent">
+            <HeroCredoWrapper>
+                <Hero />
+                
+                <Demos demos={demos} />
+
+                {config.show_what_we_do && (
+                    <SectionReveal>
+                        <WhatWeDo />
+                    </SectionReveal>
+                )}
+
+                {config.show_projects && (
+                    <SectionReveal>
+                        <ProjectsFan />
+                    </SectionReveal>
+                )}
+
+                {config.show_process && (
+                    <SectionReveal>
+                        <div className="content-auto">
+                            <Process />
+                        </div>
+                    </SectionReveal>
+                )}
+
+                {config.show_tech_stack && (
+                    <SectionReveal>
+                        <TechStack />
+                    </SectionReveal>
+                )}
+
+                {config.show_testimonials && (
+                    <SectionReveal>
+                        <Testimonials />
+                    </SectionReveal>
+                )}
+            </HeroCredoWrapper>
         </main>
     )
 }

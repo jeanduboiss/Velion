@@ -1,5 +1,4 @@
 import { ComponentPropsWithoutRef } from "react"
-
 import { cn } from "@/lib/utils"
 
 interface MarqueeProps extends ComponentPropsWithoutRef<"div"> {
@@ -24,18 +23,13 @@ export function Marquee({
     <div
       {...props}
       className={cn(
-        "group flex overflow-hidden",
-        {
-          "flex-row": !vertical,
-          "flex-col": vertical,
-        },
+        "group flex overflow-hidden [--duration:40s] [--gap:1rem]",
+        vertical ? "flex-col" : "flex-row",
         className
       )}
       style={{
-        gap: "var(--gap, 1rem)",
-        ["--duration" as string]: "40s",
-        ["--gap" as string]: "1rem",
-        ...(props.style || {}),
+        gap: "var(--gap)",
+        ...props.style,
       }}
     >
       {Array(repeat)
@@ -43,16 +37,16 @@ export function Marquee({
         .map((_, i) => (
           <div
             key={i}
-            className={cn("flex shrink-0 justify-around marquee-track", {
+            className={cn("flex shrink-0 justify-around", {
               "flex-row": !vertical,
               "flex-col": vertical,
+              "animate-marquee": !vertical,
+              "animate-marquee-vertical": vertical,
+              "group-hover:[animation-play-state:paused]": pauseOnHover,
+              "[animation-direction:reverse]": reverse,
             })}
             style={{
-              gap: "var(--gap, 1rem)",
-              animation: vertical
-                ? "marquee-vertical var(--duration, 40s) linear infinite"
-                : "marquee var(--duration, 40s) linear infinite",
-              animationDirection: reverse ? "reverse" : "normal",
+              gap: "var(--gap)",
             }}
           >
             {children}

@@ -45,6 +45,34 @@
     "titleAccent": "experiencia"
   },
   "home": {
+    "footer": {
+      "description": "Construyendo soluciones digitales que transforman negocios.",
+      "location": "Lima, Perú",
+      "email": "hola@velion.dev",
+      "sitemapTitle": "SITEMAP",
+      "sitemapLinks": {
+        "home": "Inicio",
+        "pricing": "Precios",
+        "login": "Iniciar sesión",
+        "signup": "Registrarse"
+      },
+      "companyTitle": "EMPRESA",
+      "companyLinks": {
+        "licensing": "Licencias",
+        "terms": "Términos",
+        "privacy": "Privacidad",
+        "cookies": "Cookies"
+      },
+      "contactTitle": "CONTACTO",
+      "contactLinks": {
+        "faq": "FAQ",
+        "support": "Soporte"
+      },
+      "copyright": "Velion Agency. Todos los derechos reservados.",
+      "madeBy": "Hecho por Lucas Cruz Avila",
+      "ctaHeadline": "Hagamos algo que escale.",
+      "ctaButton": "Iniciar Proyecto"
+    },
     "hero": {
       "headlineLine1": "Ingeniería Digital",
       "headlineLine2": "para Empresas",
@@ -52,6 +80,13 @@
       "subheadline": "Desde la estrategia hasta el desarrollo, creamos plataformas pensadas para escalar.",
       "ctaPrimary": "Explorar Portafolio",
       "ctaSecondary": "Iniciar Proyecto"
+    },
+    "projects": {
+      "eyebrow": "Portfolio",
+      "titlePrefix": "Nuestro",
+      "titleAccent": "portafolio",
+      "subtitle": "Explora nuestra selección de soluciones digitales diseñadas para escalar y transformar negocios.",
+      "dragHint": "Gira la ruleta para descubrir"
     },
     "problem": {
       "eyebrow": "EL PROBLEMA",
@@ -316,7 +351,7 @@
     },
     "demos": {
       "industries": {
-        "all": "Todas las Industrias",
+        "all": "Todas las Categorías",
         "salud": "Salud",
         "saas": "SaaS",
         "ia": "IA",
@@ -326,6 +361,9 @@
         "consultoria": "Consultoria",
         "profesionales": "Servicios Profesionales",
         "deporte": "Deporte"
+      },
+      "marketplace": {
+        "viewAllDemos": "Ver todas las DEMOS"
       }
     },
     "process": {
@@ -334,9 +372,9 @@
       "subtitle": "Conoce nuestro enfoque a la hora de iniciar un proyecto",
       "steps": [
         {
-          "mainHeading": "Inmersion Profunda",
+          "mainHeading": "Primer Contacto",
           "subHeading": "Decodificacion y Estrategia",
-          "description": "No asumimos, investigamos. Decodificamos el ADN de tu marca y analizamos el campo de batalla para trazar una ruta de ataque infalible.",
+          "description": "Comenzamos con una reunión inicial para conocer tu negocio, entender tus objetivos y evaluar el alcance del proyecto.",
           "expandedSections": [
             {
               "heading": "Analisis del Mercado",
@@ -353,9 +391,9 @@
           ]
         },
         {
-          "mainHeading": "Arquitectura y Diseno",
+          "mainHeading": "MVP y Propuesta Inicial",
           "subHeading": "Planificacion Tecnica",
-          "description": "Disenamos la estructura y la experiencia. Plan de ataque tecnico y disenos listos para ejecutar.",
+          "description": "A partir de lo conversado en la reunión inicial, desarrollamos una propuesta y un MVP que reflejen las necesidades del proyecto. Analizamos la competencia y utilizamos nuestra experiencia en el mercado para construir una propuesta de valor clara y diferenciada.",
           "expandedSections": [
             {
               "heading": "Arquitectura de Sistema",
@@ -372,9 +410,9 @@
           ]
         },
         {
-          "mainHeading": "Construccion e Iteracion",
+          "mainHeading": "Desarrollo",
           "subHeading": "Ejecucion Activa",
-          "description": "Construccion con entregas iterativas. Feedback continuo y ajustes en tiempo real hasta lograr la victoria.",
+          "description": "Con la estructura, el diseño y los objetivos definidos, nos encargamos de desarrollar el producto y llevar la propuesta a una solución funcional y lista para su implementación.",
           "expandedSections": [
             {
               "heading": "Desarrollo Agil",
@@ -391,9 +429,9 @@
           ]
         },
         {
-          "mainHeading": "Despliegue y Escala",
+          "mainHeading": "Deploy Final",
           "subHeading": "Deploy & Dominate",
-          "description": "Puesta en produccion, monitoreo y soporte. Escalamos contigo cuando el mercado ya es tuyo.",
+          "description": "En la etapa final realizamos pruebas exhaustivas para asegurar el correcto funcionamiento del producto. Una vez validado, procedemos con su lanzamiento.",
           "expandedSections": [
             {
               "heading": "Lanzamiento Controlado",
@@ -412,7 +450,15 @@
       ],
       "eyebrow": "Proceso",
       "titleAccent": "proceso",
-      "titlePrefix": "Nuestro"
+      "titlePrefix": "Nuestro",
+      "cta": {
+        "eyebrow": "Ready_To_Initialize",
+        "title": "¿Listo para",
+        "titleAccent": "transformar",
+        "titleSuffix": "tu visión?",
+        "description": "Nuestro proceso está diseñado para entregar resultados exponenciales. Únete al equipo de elite.",
+        "button": "Iniciar Proyecto"
+      }
     },
     "contact": {
       "eyebrow": "Contacto",
@@ -436,39 +482,6 @@
       "quote": "Los grandes proyectos comienzan con grandes conversaciones.",
       "team": "El Equipo Velion",
       "teamRole": "Ingenieros Digitales"
-    },
-    "footer": {
-      "description": "Construyendo soluciones digitales que transforman negocios.",
-      "ctaHeadline": "¿Te gustaría ver nuestro catálogo de páginas web?",
-      "ctaMembersCount": "295+ personas ya se unieron",
-      "ctaButton": "Acceder",
-      "sitemapTitle": "SITEMAP",
-      "sitemapLinks": {
-        "home": "Inicio",
-        "pricing": "Precios",
-        "login": "Iniciar Sesion",
-        "signup": "Registrarse"
-      },
-      "companyTitle": "EMPRESA",
-      "companyLinks": {
-        "licensing": "Licencias",
-        "terms": "Terminos y Condiciones",
-        "privacy": "Politica de Privacidad",
-        "cookies": "Politica de Cookies"
-      },
-      "contactTitle": "CONTACTO",
-      "contactLinks": {
-        "faq": "FAQ",
-        "support": "Soporte"
-      },
-      "newsletterTitle": "NEWSLETTER",
-      "newsletterDescription": "Llegaste hasta aqui, mejor registrate.",
-      "newsletterFirstName": "Nombre",
-      "newsletterEmail": "tucorreo@email.com",
-      "newsletterButton": "Suscribirse",
-      "copyright": "Velion Agency. Todos los derechos reservados.",
-      "socials": "LINKEDIN, INSTAGRAM, X/TWITTER",
-      "madeBy": "Creado por Jean Dubois"
     },
     "navbar": {
       "menu": "Menu",
@@ -494,6 +507,168 @@
       "ctaAccent": "Tu Proyecto?",
       "ctaSubtitle": "Construyamos algo extraordinario juntos.",
       "ctaButton": "Contactanos"
+    }
+  },
+  "servicios": {
+    "meta": {
+      "title": "Servicios — Velion Agency",
+      "description": "Desde arquitecturas SaaS hasta apps nativas. Ingeniería de elite desde el primer commit hasta producción."
+    },
+    "hero": {
+      "eyebrow": "Servicios",
+      "title": "Ingeniería sin",
+      "titleAccent": "compromisos",
+      "subtitle": "Desde el primer commit hasta producción. Cada decisión técnica tiene un porqué estratégico.",
+      "scrollHint": "Scroll"
+    },
+    "showcase": {
+      "label": "Capacidades",
+      "counter": "de",
+      "services": [
+        {
+          "number": "01",
+          "name": "Desarrollo de Software",
+          "tagline": "Arquitecturas que escalan.",
+          "description": "Aplicaciones custom, dashboards complejos y marketplaces con React/Next.js. Backends robustos, APIs RESTful y GraphQL, testing automatizado y comunicación en tiempo real.",
+          "tags": [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Node.js",
+            "PostgreSQL"
+          ]
+        },
+        {
+          "number": "02",
+          "name": "Plataformas SaaS",
+          "tagline": "Production-ready desde el primer commit.",
+          "description": "Multi-tenant por diseño. Autenticación con SSO y 2FA, billing automatizado con Stripe, analytics de uso, onboarding flows y panel de administración desde el día uno.",
+          "tags": [
+            "Multi-tenant",
+            "Stripe",
+            "SSO",
+            "Analytics",
+            "Admin"
+          ]
+        },
+        {
+          "number": "03",
+          "name": "Apps Nativas",
+          "tagline": "60fps. Sin excusas.",
+          "description": "Swift para iOS, Kotlin para Android. Acceso completo a APIs nativas, push notifications y publicación en App Store y Google Play con CI/CD automatizado.",
+          "tags": [
+            "Swift",
+            "Kotlin",
+            "Flutter",
+            "iOS",
+            "Android"
+          ]
+        },
+        {
+          "number": "04",
+          "name": "Automatización e Integraciones",
+          "tagline": "Tu stack, sincronizado.",
+          "description": "Workflows complejos con n8n, integraciones con Slack, Notion, Discord y CRMs. Web scraping, reportes automáticos y pipelines de datos que eliminan el trabajo manual.",
+          "tags": [
+            "n8n",
+            "APIs",
+            "Webhooks",
+            "Pipelines",
+            "Bots"
+          ]
+        },
+        {
+          "number": "05",
+          "name": "Marca y Estrategia Digital",
+          "tagline": "Identidad que convierte.",
+          "description": "Branding completo: logo, paleta, tipografía y brand guidelines. SEO técnico, landing pages con A/B testing, secuencias de email y estrategia de contenido que posiciona.",
+          "tags": [
+            "Branding",
+            "SEO",
+            "Landing Pages",
+            "Email",
+            "A/B Testing"
+          ]
+        }
+      ]
+    },
+    "cta": {
+      "eyebrow": "Next_Step",
+      "title": "¿Tu proyecto merece",
+      "titleAccent": "ingeniería de elite",
+      "titleSuffix": "?",
+      "description": "Empezamos con una reunión de 30 minutos. Sin ventas, sin bullshit. Solo estrategia.",
+      "button": "Agendar Llamada"
+    },
+    "stats": {
+      "items": [
+        {
+          "value": "5+",
+          "label": "Servicios core"
+        },
+        {
+          "value": "48h",
+          "label": "Tiempo de respuesta"
+        },
+        {
+          "value": "100%",
+          "label": "Ownership del código"
+        },
+        {
+          "value": "3×",
+          "label": "Más rápido que una agencia"
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "Metodología",
+      "title": "Cómo",
+      "titleAccent": "trabajamos",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Descubrimiento",
+          "body": "30 minutos para entender el problema antes de hablar de soluciones. Análisis técnico incluido, sin costo."
+        },
+        {
+          "number": "02",
+          "title": "Arquitectura",
+          "body": "Diseñamos el sistema antes de escribir la primera línea: stack, estructura y escalabilidad documentados."
+        },
+        {
+          "number": "03",
+          "title": "Desarrollo",
+          "body": "Iteraciones semanales con código en producción desde el día 14. Acceso en tiempo real al repositorio."
+        },
+        {
+          "number": "04",
+          "title": "Entrega",
+          "body": "Deploy, documentación completa y transferencia de conocimiento. Código que es tuyo al 100%."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "Por qué Velion",
+      "title": "Ingeniería directa,",
+      "titleAccent": "sin intermediarios",
+      "items": [
+        {
+          "title": "Directo con los ingenieros",
+          "body": "Trabajas con quien escribe el código, no con account managers. Decisiones técnicas en tiempo real."
+        },
+        {
+          "title": "Código que posees",
+          "body": "Sin vendor lock-in. Sin dependencias ocultas. El repositorio es tuyo desde el primer commit."
+        },
+        {
+          "title": "Stack de producción",
+          "body": "Next.js, TypeScript, tests automatizados. El mismo stack que usan las empresas Fortune 500."
+        },
+        {
+          "title": "Visibilidad total",
+          "body": "Updates diarios, acceso al repo, métricas en vivo. Nunca te quedas sin saber qué pasa con tu proyecto."
+        }
+      ]
     }
   },
   "dashboard": {
@@ -1536,5 +1711,122 @@
     "acceptTermsDescription": "Al hacer clic en esta casilla, aceptas los terminos.",
     "enableNotifications": "Habilitar notificaciones",
     "enableNotificationsDescription": "Puedes habilitar o deshabilitar las notificaciones en cualquier momento."
+  },
+  "ProjectsPage": {
+    "metadata": {
+      "title": "Proyectos",
+      "description": "Portafolio de proyectos de Velion Agency — soluciones digitales de alto rendimiento que transforman negocios."
+    },
+    "hero": {
+      "eyebrow": "Portafolio",
+      "title": "Proyectos que",
+      "titleAccent": "definen industrias",
+      "subtitle": "Cada línea de código es una decisión de ingeniería.",
+      "subtitleHighlight": "Cada diseño, una intención.",
+      "description": "Explorá nuestro trabajo: plataformas reales, resultados medibles y experiencias que las personas recuerdan.",
+      "scrollCta": "Explorar proyectos",
+      "stats": {
+        "projects": "Proyectos",
+        "satisfaction": "Satisfacción",
+        "years": "Años de experiencia"
+      }
+    },
+    "showcase": {
+      "visitProject": "Ver proyecto",
+      "techStack": "Stack tecnológico",
+      "results": "Resultados",
+      "category": "Categoría",
+      "year": "Año"
+    },
+    "grid": {
+      "visit": "Ver proyecto",
+      "techStack": "Stack utilizado",
+      "category": "Categoría"
+    },
+    "cta": {
+      "eyebrow": "¿Siguiente proyecto?",
+      "title": "Construyamos algo",
+      "titleAccent": "extraordinario",
+      "subtitle": "Trae tu idea. Nosotros la convertimos en ingeniería de alto rendimiento.",
+      "button": "Iniciar proyecto"
+    }
+  },
+  "About": {
+    "hero": {
+      "title": "Nosotros — Velion",
+      "tag": "Sobre Nosotros",
+      "titleStart": "Sobre",
+      "titleAccent": "Velion",
+      "subtitle": "Cuatro personas. Una obsesión compartida: construir el mejor producto digital que hayas visto.",
+      "scroll": "Scroll"
+    },
+    "manifesto": {
+      "eyebrow": "Nuestro ADN",
+      "content": "Creemos que la diferencia entre un sitio web y una experiencia digital está en los detalles que nadie nota, pero que todos sienten.",
+      "values": {
+        "vision": "Visión",
+        "visionDesc": "Entendemos tu negocio antes de escribir una línea de código.",
+        "precision": "Precisión",
+        "precisionDesc": "Cada componente, cada animación, cada interacción es deliberada.",
+        "squad": "Equipo",
+        "squadDesc": "Cuatro especialistas con una sola obsesión: tu éxito."
+      }
+    },
+    "vision": {
+      "eyebrow": "Nuestra brújula",
+      "visionLabel": "Visión",
+      "visionText": "Ser la agencia de referencia en Latinoamérica para productos digitales de alta performance — donde cada píxel tiene intención y cada línea de código tiene propósito.",
+      "misionLabel": "Misión",
+      "misionText": "Diseñar y construir experiencias digitales que no solo lucen extraordinarias, sino que generan resultados reales para los negocios que confían en nosotros.",
+      "quote": "No hacemos sitios. Construimos activos digitales."
+    },
+    "team": {
+      "eyebrow": "Las mentes detrás",
+      "title": "Conoce al equipo",
+      "subtitle": "Cuatro especialistas. Una visión compartida.",
+      "members": {
+        "jean": {
+          "bio": "Arquitecto de sistemas que piensa en escala desde el día uno. Jean construye la columna vertebral técnica que hace posible lo que parecía imposible.",
+          "education": "Ingeniería de Software"
+        },
+        "lucas": {
+          "bio": "El que da vida a las interfaces. Lucas convierte cada diseño en una experiencia fluida y memorable, con animaciones que hacen que los usuarios vuelvan.",
+          "education": "Ingeniería de Sistemas"
+        },
+        "juan": {
+          "bio": "La mente visual del equipo. Juan traduce estrategia en diseño con una obsesión por la estética funcional que distingue a Velion del resto.",
+          "education": "Diseño Gráfico & UX/UI"
+        },
+        "fernando": {
+          "bio": "El estratega que conecta el producto con el mercado. Fernando asegura que cada proyecto llegue a las personas correctas con el mensaje correcto.",
+          "education": "Marketing & Negocios Digitales"
+        }
+      }
+    },
+    "achievements": {
+      "projects": "Proyectos entregados",
+      "clients": "Clientes satisfechos",
+      "years": "Años de experiencia",
+      "uptime": "Uptime garantizado"
+    },
+    "cta": {
+      "title": "¿Listo para construir algo que recordarán?",
+      "button": "Iniciar tu proyecto"
+    }
+  },
+  "ProcessPage": {
+    "metadata": {
+      "title": "Proceso",
+      "description": "Descubre la metodología Velion: cuatro fases que convierten tu idea en un producto digital de alto impacto."
+    }
+  },
+  "BlogPage": {
+    "cta": {
+      "eyebrow": "Próximamente",
+      "title": "Más perspectivas en camino.",
+      "subtitle": "Seguimos construyendo. Seguimos aprendiendo. Seguimos escribiendo sobre lo que importa.",
+      "button": "Trabajemos juntos",
+      "topicsLabel": "Temas que vienen"
+    }
   }
 }
