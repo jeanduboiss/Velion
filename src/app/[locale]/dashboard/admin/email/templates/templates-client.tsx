@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useTransition } from "react"
+import DOMPurify from "dompurify"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
@@ -198,7 +199,7 @@ export function TemplatesClient({
           </DialogHeader>
           <div
             className="mt-4"
-            dangerouslySetInnerHTML={{ __html: preview ?? "" }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(preview ?? "") }}
           />
         </DialogContent>
       </Dialog>
