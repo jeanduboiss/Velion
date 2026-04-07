@@ -198,21 +198,21 @@ export function InvoiceFormClient({
             <span />
           </div>
 
-          {items.map((item) => (
+          {items.map((item, idx) => (
             <div
               key={item.id}
               className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 items-center min-w-[480px]"
             >
               <Input
                 value={item.description}
-                onChange={(e) => updateItem(i, "description", e.target.value)}
+                onChange={(e) => updateItem(idx, "description", e.target.value)}
                 placeholder={t("itemDescPlaceholder")}
                 className="bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-9"
               />
               <Input
                 type="number"
                 value={item.quantity}
-                onChange={(e) => updateItem(i, "quantity", e.target.value)}
+                onChange={(e) => updateItem(idx, "quantity", e.target.value)}
                 min={1}
                 step={1}
                 className="bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-9"
@@ -220,7 +220,7 @@ export function InvoiceFormClient({
               <Input
                 type="number"
                 value={item.unit_price}
-                onChange={(e) => updateItem(i, "unit_price", e.target.value)}
+                onChange={(e) => updateItem(idx, "unit_price", e.target.value)}
                 min={0}
                 step={0.01}
                 className="bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-9"
@@ -232,7 +232,7 @@ export function InvoiceFormClient({
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => removeItem(i)}
+                  onClick={() => removeItem(idx)}
                   className="h-7 w-7 p-0 text-white/30 hover:text-red-400"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
