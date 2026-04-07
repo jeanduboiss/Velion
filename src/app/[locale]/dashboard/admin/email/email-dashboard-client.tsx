@@ -33,6 +33,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { sendCampaign } from "@/lib/actions/email"
+import { toast } from "sonner"
 
 interface TemplateData {
   id: string
@@ -93,7 +94,11 @@ export function EmailDashboardClient({
 
   function handleSend(campaignId: string) {
     startTransition(async () => {
-      await sendCampaign(campaignId)
+      const result = await sendCampaign(campaignId)
+      if (!result?.success) {
+        toast.error(result?.error ?? t('sendFailed'))
+        return
+      }
       router.refresh()
     })
   }
