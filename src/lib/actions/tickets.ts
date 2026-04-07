@@ -268,7 +268,7 @@ export async function createTicket(data: {
       action:     'create',
       entityType: 'ticket',
       entityId:   ticket.id,
-      metadata:   { title: data.title, number: ticketCount + 1 },
+      metadata:   { title: data.title, number: ticket.number },
     })
 
     revalidatePath('/dashboard/tickets')
