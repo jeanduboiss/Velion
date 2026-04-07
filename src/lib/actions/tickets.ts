@@ -286,6 +286,9 @@ export async function updateTicketStatus(
   ticketId: string,
   status: string,
 ): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_STATUSES.includes(status as typeof TICKET_STATUSES[number])) {
+    return { success: false, error: 'Invalid status value' }
+  }
   try {
     const admin = await requireAdmin()
 
@@ -313,6 +316,9 @@ export async function updateTicketPriority(
   ticketId: string,
   priority: string,
 ): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_PRIORITIES.includes(priority as typeof TICKET_PRIORITIES[number])) {
+    return { success: false, error: 'Invalid priority value' }
+  }
   try {
     const admin = await requireAdmin()
     await prisma.ticket.update({ where: { id: ticketId }, data: { priority } })
@@ -331,6 +337,9 @@ export async function updateTicketCategory(
   ticketId: string,
   category: string,
 ): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_CATEGORIES.includes(category as typeof TICKET_CATEGORIES[number])) {
+    return { success: false, error: 'Invalid category value' }
+  }
   try {
     const admin = await requireAdmin()
     await prisma.ticket.update({ where: { id: ticketId }, data: { category } })
@@ -350,6 +359,9 @@ export async function updateTicketType(
   ticketId: string,
   type: string,
 ): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_TYPES.includes(type as typeof TICKET_TYPES[number])) {
+    return { success: false, error: 'Invalid type value' }
+  }
   try {
     const admin = await requireAdmin()
     await prisma.ticket.update({ where: { id: ticketId }, data: { type } })
