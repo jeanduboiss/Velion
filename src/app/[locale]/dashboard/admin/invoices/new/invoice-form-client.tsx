@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { createInvoice } from "@/lib/actions/invoices"
+import { toast } from "sonner"
 
 interface Project {
   id: string
@@ -86,7 +87,7 @@ export function InvoiceFormClient({
 
   function handleSubmit() {
     startTransition(async () => {
-      await createInvoice({
+      const result = await createInvoice({
         project_id: projectId,
         issue_date: issueDate,
         due_date: dueDate,
@@ -95,6 +96,10 @@ export function InvoiceFormClient({
         notes,
         items: items.filter((i) => i.description.trim()),
       })
+      if (!result?.success) {
+        toast.error(result?.error ?? t('createFailed'))
+        return
+      }
       router.push(`/${locale}/dashboard/admin/invoices`)
       router.refresh()
     })
