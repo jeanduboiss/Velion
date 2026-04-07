@@ -242,24 +242,26 @@ export async function createTicket(data: {
       if (!project) return { success: false, error: 'Access denied' }
     }
 
-    const ticketCount = await prisma.ticket.count({
-      where: { project_id: data.project_id },
-    })
+    const ticket = await prisma.$transaction(async (tx) => {
+      const ticketCount = await tx.ticket.count({
+        where: { project_id: data.project_id },
+      })
 
-    const ticket = await prisma.ticket.create({
-      data: {
-        project_id:     data.project_id,
-        author_id:      profile.id,
-        assigned_to_id: profile.role === 'admin' ? (data.assigned_to_id ?? null) : null,
-        number:         ticketCount + 1,
-        title:          data.title,
-        description:    data.description,
-        priority:       data.priority,
-        category:       data.category ?? 'product',
-        type:           data.type     ?? 'bug',
-        status:         'open',
-      },
-    })
+      return tx.ticket.create({
+        data: {
+          project_id:     data.project_id,
+          author_id:      profile.id,
+          assigned_to_id: profile.role === 'admin' ? (data.assigned_to_id ?? null) : null,
+          number:         ticketCount + 1,
+          title:          data.title,
+          description:    data.description,
+          priority:       data.priority,
+          category:       data.category ?? 'product',
+          type:           data.type     ?? 'bug',
+          status:         'open',
+        },
+      })
+    }, { isolationLevel: 'Serializable' })
 
     await logAudit({
       userId:     profile.id,
