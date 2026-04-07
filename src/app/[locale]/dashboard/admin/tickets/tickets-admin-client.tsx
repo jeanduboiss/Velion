@@ -93,7 +93,6 @@ export function TicketsAdminClient({
   locale,
 }: {
   tickets: AdminTicket[]
-  adminUsers: AdminUser[]
   locale: string
 }) {
   const t = useTranslations("admin.tickets")

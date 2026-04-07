@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server"
 import { TicketCheck } from "lucide-react"
 
 import { requireAdmin } from "@/lib/auth/permissions"
-import { getAllTickets, getAdminUsers } from "@/lib/actions/tickets"
+import { getAllTickets } from "@/lib/actions/tickets"
 import { TicketsAdminClient } from "./tickets-admin-client"
 
 export default async function AdminTicketsPage({
@@ -19,10 +19,7 @@ export default async function AdminTicketsPage({
     redirect(`/${locale}/dashboard`)
   }
 
-  const [ticketResult, adminUsers] = await Promise.all([
-    getAllTickets(),
-    getAdminUsers(),
-  ])
+  const ticketResult = await getAllTickets()
   const t = await getTranslations({ locale, namespace: "admin.tickets" })
 
   return (
@@ -47,7 +44,6 @@ export default async function AdminTicketsPage({
 
       <TicketsAdminClient
         tickets={JSON.parse(JSON.stringify(ticketResult.items))}
-        adminUsers={JSON.parse(JSON.stringify(adminUsers))}
         locale={locale}
       />
     </div>

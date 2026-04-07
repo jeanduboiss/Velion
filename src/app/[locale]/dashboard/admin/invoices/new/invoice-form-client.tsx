@@ -25,6 +25,7 @@ interface Project {
 }
 
 interface LineItem {
+  id: string
   description: string
   quantity: number
   unit_price: number
@@ -50,11 +51,11 @@ export function InvoiceFormClient({
   const [taxRate, setTaxRate] = useState(0)
   const [notes, setNotes] = useState("")
   const [items, setItems] = useState<LineItem[]>([
-    { description: "", quantity: 1, unit_price: 0 },
+    { id: crypto.randomUUID(), description: "", quantity: 1, unit_price: 0 },
   ])
 
   function addItem() {
-    setItems([...items, { description: "", quantity: 1, unit_price: 0 }])
+    setItems([...items, { id: crypto.randomUUID(), description: "", quantity: 1, unit_price: 0 }])
   }
 
   function removeItem(index: number) {
@@ -197,9 +198,9 @@ export function InvoiceFormClient({
             <span />
           </div>
 
-          {items.map((item, i) => (
+          {items.map((item) => (
             <div
-              key={i}
+              key={item.id}
               className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 items-center min-w-[480px]"
             >
               <Input

@@ -37,6 +37,7 @@ export function CulqiButton({
   const [loading, setLoading] = useState(false)
   const [ready, setReady] = useState(false)
   const router = useRouter()
+  const publicKey = process.env.NEXT_PUBLIC_CULQI_PUBLIC_KEY ?? ''
 
   useEffect(() => {
     let mounted = true
@@ -57,12 +58,6 @@ export function CulqiButton({
   const handlePay = () => {
     if (!ready || !window.Culqi) {
       toast.error('El módulo de pago no está listo, intenta de nuevo')
-      return
-    }
-
-    const publicKey = process.env.NEXT_PUBLIC_CULQI_PUBLIC_KEY
-    if (!publicKey) {
-      toast.error('Culqi no configurado. Contacta a Velion.')
       return
     }
 
@@ -111,7 +106,7 @@ export function CulqiButton({
   return (
     <button
       onClick={handlePay}
-      disabled={loading || !ready}
+      disabled={loading || !ready || !publicKey}
       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ff7a2e] hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed text-white text-[12px] font-semibold transition-all shadow-[0_0_16px_2px_rgba(255,122,46,0.2)]"
     >
       {loading ? (

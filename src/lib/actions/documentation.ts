@@ -505,7 +505,6 @@ export async function confirmContractSigned(
 
 export async function rejectClientFile(
   projectId: string,
-  _reason: string,
 ): Promise<ActionResult> {
   await requireAdmin()
 
