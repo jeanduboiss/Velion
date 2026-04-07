@@ -87,7 +87,8 @@ export async function saveOnboardingAnswer(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[saveOnboardingAnswer]', err)
     return { success: false, error: 'Failed to save answer' }
   }
 }
@@ -116,7 +117,8 @@ export async function createOnboardingSection(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[createOnboardingSection]', err)
     return { success: false, error: 'Failed to create section' }
   }
 }
@@ -136,7 +138,8 @@ export async function updateOnboardingSection(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[updateOnboardingSection]', err)
     return { success: false, error: 'Failed to update section' }
   }
 }
@@ -148,7 +151,8 @@ export async function deleteOnboardingSection(id: string): Promise<ActionResult>
     await prisma.onboardingSection.delete({ where: { id } })
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[deleteOnboardingSection]', err)
     return { success: false, error: 'Failed to delete section' }
   }
 }
@@ -177,7 +181,8 @@ export async function createOnboardingQuestion(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[createOnboardingQuestion]', err)
     return { success: false, error: 'Failed to create question' }
   }
 }
@@ -197,7 +202,8 @@ export async function updateOnboardingQuestion(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[updateOnboardingQuestion]', err)
     return { success: false, error: 'Failed to update question' }
   }
 }
@@ -209,7 +215,8 @@ export async function deleteOnboardingQuestion(id: string): Promise<ActionResult
     await prisma.onboardingQuestion.delete({ where: { id } })
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[deleteOnboardingQuestion]', err)
     return { success: false, error: 'Failed to delete question' }
   }
 }
@@ -260,7 +267,8 @@ export async function createResource(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[createResource]', err)
     return { success: false, error: 'Failed to create resource' }
   }
 }
@@ -284,7 +292,8 @@ export async function updateResource(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[updateResource]', err)
     return { success: false, error: 'Failed to update resource' }
   }
 }
@@ -296,7 +305,8 @@ export async function deleteResource(id: string): Promise<ActionResult> {
     await prisma.documentationResource.delete({ where: { id } })
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[deleteResource]', err)
     return { success: false, error: 'Failed to delete resource' }
   }
 }
@@ -362,7 +372,8 @@ export async function updateLegalContent(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[updateLegalContent]', err)
     return { success: false, error: 'Failed to update legal content' }
   }
 }
@@ -381,7 +392,8 @@ export async function publishLegalDocument(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[publishLegalDocument]', err)
     return { success: false, error: 'Failed to publish document' }
   }
 }
@@ -411,7 +423,8 @@ export async function acceptLegalDocument(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[acceptLegalDocument]', err)
     return { success: false, error: 'Failed to accept document' }
   }
 }
@@ -434,7 +447,8 @@ export async function uploadAdminFile(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[uploadAdminFile]', err)
     return { success: false, error: 'Failed to upload file' }
   }
 }
@@ -464,7 +478,8 @@ export async function uploadClientFile(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[uploadClientFile]', err)
     return { success: false, error: 'Failed to upload file' }
   }
 }
@@ -482,7 +497,8 @@ export async function confirmContractSigned(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[confirmContractSigned]', err)
     return { success: false, error: 'Failed to confirm signature' }
   }
 }
@@ -504,7 +520,8 @@ export async function rejectClientFile(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[rejectClientFile]', err)
     return { success: false, error: 'Failed to reject file' }
   }
 }
@@ -559,7 +576,8 @@ export async function createDocSection(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[createDocSection]', err)
     return { success: false, error: 'Failed to create section' }
   }
 }
@@ -578,7 +596,8 @@ export async function updateDocSection(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[updateDocSection]', err)
     return { success: false, error: 'Failed to update section' }
   }
 }
@@ -597,7 +616,8 @@ export async function toggleDocSection(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[toggleDocSection]', err)
     return { success: false, error: 'Failed to toggle section' }
   }
 }
@@ -609,7 +629,8 @@ export async function deleteDocSection(id: string): Promise<ActionResult> {
     await prisma.documentationSection.delete({ where: { id } })
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[deleteDocSection]', err)
     return { success: false, error: 'Failed to delete section' }
   }
 }
@@ -640,7 +661,8 @@ export async function createSectionBlock(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[createSectionBlock]', err)
     return { success: false, error: 'Failed to create block' }
   }
 }
@@ -661,7 +683,8 @@ export async function updateSectionBlock(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[updateSectionBlock]', err)
     return { success: false, error: 'Failed to update block' }
   }
 }
@@ -673,7 +696,8 @@ export async function deleteSectionBlock(id: string): Promise<ActionResult> {
     await prisma.sectionBlock.delete({ where: { id } })
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[deleteSectionBlock]', err)
     return { success: false, error: 'Failed to delete block' }
   }
 }
@@ -713,7 +737,8 @@ export async function saveSectionFormAnswer(
 
     revalidateDocumentation()
     return { success: true }
-  } catch {
+  } catch (err) {
+    console.error('[saveSectionFormAnswer]', err)
     return { success: false, error: 'Failed to save answer' }
   }
 }
