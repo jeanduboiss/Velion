@@ -94,11 +94,16 @@ export function Navbar() {
     const t = useTranslations("home.navbar")
 
     useEffect(() => {
-        if (typeof window === "undefined") return
         if (isOpen) {
+            const scrollY = window.scrollY
+            document.body.style.position = "fixed"
+            document.body.style.top = `-${scrollY}px`
             document.body.style.overflow = "hidden"
             return () => {
+                document.body.style.position = ""
+                document.body.style.top = ""
                 document.body.style.overflow = ""
+                window.scrollTo(0, scrollY)
             }
         }
     }, [isOpen])
