@@ -1754,7 +1754,11 @@
   "About": {
     "hero": {
       "title": "About Us — Velion",
-      "subtitle": "Four people. One shared obsession: build the best digital product you've ever seen."
+      "tag": "About Us",
+      "titleStart": "About",
+      "titleAccent": "Velion",
+      "subtitle": "Four people. One shared obsession: build the best digital product you've ever seen.",
+      "scroll": "Scroll"
     },
     "manifesto": {
       "eyebrow": "Our DNA",
@@ -1814,6 +1818,15 @@
     "metadata": {
       "title": "Process",
       "description": "Discover the Velion methodology: four phases that transform your idea into a high-impact digital product."
+    }
+  },
+  "BlogPage": {
+    "cta": {
+      "eyebrow": "Coming soon",
+      "title": "More perspectives on the way.",
+      "subtitle": "We keep building. We keep learning. We keep writing about what matters.",
+      "button": "Let's work together",
+      "topicsLabel": "Topics coming up"
     }
   }
 }

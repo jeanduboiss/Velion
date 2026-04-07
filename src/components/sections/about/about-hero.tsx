@@ -5,12 +5,14 @@ import gsap from "gsap"
 import { SplitText } from "gsap/SplitText"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { motion, useScroll, useTransform } from "framer-motion"
+import { useTranslations } from "next-intl"
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(SplitText, ScrollTrigger)
 }
 
 export function AboutHero() {
+  const t = useTranslations("About.hero")
   const containerRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const tagRef = useRef<HTMLDivElement>(null)
@@ -118,7 +120,7 @@ export function AboutHero() {
           <div ref={tagRef} className="flex items-center gap-3">
             <span className="w-6 h-px bg-primary shrink-0" />
             <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
-              Sobre Nosotros
+              {t("tag")}
             </span>
           </div>
           
@@ -128,9 +130,9 @@ export function AboutHero() {
               className="font-title font-medium leading-[0.92] tracking-[-0.04em] uppercase"
               style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)" }}
             >
-              <span className="text-white">Sobre</span>{" "}
+              <span className="text-white">{t("titleStart")}</span>{" "}
               <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
-                Velion
+                {t("titleAccent")}
               </span>
             </h1>
           </div>
@@ -144,10 +146,7 @@ export function AboutHero() {
             ref={subtitleRef}
             className="text-white/55 text-[15px] leading-relaxed max-w-[280px] sm:max-w-[340px] lg:text-right font-sans"
           >
-            Cuatro personas. Una obsesión compartida:{" "}
-            <span className="text-white/80">
-              construir el mejor producto digital que hayas visto.
-            </span>
+            {t("subtitle")}
           </p>
 
           {/* Scroll indicator */}
@@ -156,7 +155,7 @@ export function AboutHero() {
             className="flex items-center gap-3"
           >
             <span className="text-zinc-600 text-[9px] font-poppins tracking-[0.35em] uppercase">
-              Scroll
+              {t("scroll")}
             </span>
             <div className="flex flex-col items-center gap-[3px]">
               {[0, 150, 300].map((delay) => (

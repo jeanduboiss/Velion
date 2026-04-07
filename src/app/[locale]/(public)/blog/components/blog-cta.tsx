@@ -7,6 +7,7 @@ import gsap from "gsap"
 import { SplitText } from "gsap/SplitText"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { MagneticButton } from "@/components/motion/magnetic-button"
+import { useTranslations } from "next-intl"
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(SplitText, ScrollTrigger)
@@ -18,6 +19,7 @@ const NEXT_TOPICS = [
 ]
 
 export function BlogCTA() {
+  const t = useTranslations("BlogPage.cta")
   const sectionRef = useRef<HTMLElement>(null)
   const titleRef   = useRef<HTMLHeadingElement>(null)
   const btnRef     = useRef<HTMLDivElement>(null)
@@ -90,7 +92,7 @@ export function BlogCTA() {
           <div className="cta-eyebrow flex items-center gap-3">
             <span className="w-6 h-px bg-primary shrink-0" />
             <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
-              Próximamente
+              {t("eyebrow")}
             </span>
           </div>
 
@@ -100,12 +102,12 @@ export function BlogCTA() {
               className="font-cygrotesk font-black text-white leading-none tracking-tighter"
               style={{ fontSize: "clamp(2.2rem, 5vw, 4.5rem)" }}
             >
-              Más perspectivas en camino.
+              {t("title")}
             </h2>
           </div>
 
           <p className="font-neue-haas text-zinc-400 text-[15px] leading-relaxed max-w-md">
-            Seguimos construyendo. Seguimos aprendiendo. Seguimos escribiendo sobre lo que importa.
+            {t("subtitle")}
           </p>
 
           <div ref={btnRef}>
@@ -116,7 +118,7 @@ export function BlogCTA() {
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
                 <span className="relative z-10 font-cygrotesk uppercase tracking-widest text-sm">
-                  Trabajemos juntos
+                  {t("button")}
                 </span>
                 <ArrowUpRight className="relative z-10 w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
@@ -127,7 +129,7 @@ export function BlogCTA() {
         {/* Right: upcoming topics */}
         <div className="space-y-6">
           <p className="font-poppins text-[9px] tracking-[0.4em] uppercase text-zinc-600">
-            Temas que vienen
+            {t("topicsLabel")}
           </p>
           <div ref={tagsRef} className="flex flex-wrap gap-3">
             {NEXT_TOPICS.map((topic) => (
