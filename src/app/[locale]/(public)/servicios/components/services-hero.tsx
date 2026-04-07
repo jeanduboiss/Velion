@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useLayoutEffect } from "react"
+import { useRef, useEffect } from "react"
 import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import gsap from "gsap"
@@ -16,7 +16,7 @@ export function ServicesHero() {
     const scrollRef = useRef<HTMLDivElement>(null)
     const lineRef = useRef<HTMLDivElement>(null)
 
-    useLayoutEffect(() => {
+    useEffect(() => {
         const ctx = gsap.context(() => {
             gsap.timeline({ defaults: { ease: "power4.out" } })
                 .fromTo(eyebrowRef.current,
