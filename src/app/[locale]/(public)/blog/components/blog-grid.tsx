@@ -146,11 +146,13 @@ export function BlogGrid() {
 
   /* Re-animate on filter change */
   useEffect(() => {
-    gsap.set(".blog-card", { opacity: 0, y: 36 })
-    gsap.to(".blog-card", {
-      opacity: 1, y: 0,
-      stagger: 0.08, duration: 0.7, ease: "power3.out", delay: 0.05,
+    const ctx = gsap.context(() => {
+      gsap.set(".blog-card", { opacity: 0, y: 36 })
+      gsap.to(".blog-card", {
+        opacity: 1, y: 0, stagger: 0.1, duration: 0.9, ease: "power3.out", overwrite: true
+      })
     })
+    return () => ctx.revert()
   }, [active])
 
   return (
