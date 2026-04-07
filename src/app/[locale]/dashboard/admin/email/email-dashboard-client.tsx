@@ -95,8 +95,8 @@ export function EmailDashboardClient({
   function handleSend(campaignId: string) {
     startTransition(async () => {
       const result = await sendCampaign(campaignId)
-      if (!result?.success) {
-        toast.error(result?.error ?? t('sendFailed'))
+      if (result.totalFailed > 0 && result.totalSent === 0) {
+        toast.error(t('sendFailed'))
         return
       }
       router.refresh()
