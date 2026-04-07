@@ -242,7 +242,7 @@ interface DemoCardProps {
     demo: DemoData
     locale: string
     index: number
-    cardRef: (el: HTMLDivElement | null) => void
+    cardRef: (el: HTMLDivElement | HTMLAnchorElement | null) => void
 }
 
 function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
@@ -252,7 +252,7 @@ function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
     const wrapperProps = demo.preview_url ? { href: demo.preview_url, target: "_blank", rel: "noopener noreferrer" } : {}
     const imgSrc = demo.thumbnail_url || `https://picsum.photos/seed/${demo.slug}/800/500`
 
-    function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
         const rect = e.currentTarget.getBoundingClientRect()
         setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top })
     }
