@@ -87,21 +87,22 @@ export function InvoiceFormClient({
 
   function handleSubmit() {
     startTransition(async () => {
-      const result = await createInvoice({
-        project_id: projectId,
-        issue_date: issueDate,
-        due_date: dueDate,
-        currency,
-        tax_rate: taxRate,
-        notes,
-        items: items.filter((i) => i.description.trim()),
-      })
-      if (!result?.success) {
-        toast.error(result?.error ?? t('createFailed'))
-        return
+      try {
+        await createInvoice({
+          project_id: projectId,
+          issue_date: issueDate,
+          due_date: dueDate,
+          currency,
+          tax_rate: taxRate,
+          notes,
+          items: items.filter((i) => i.description.trim()),
+        })
+        router.push(`/${locale}/dashboard/admin/invoices`)
+        router.refresh()
+      } catch (err) {
+        console.error('[createInvoice]', err)
+        toast.error(t('createFailed'))
       }
-      router.push(`/${locale}/dashboard/admin/invoices`)
-      router.refresh()
     })
   }
 
