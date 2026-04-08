@@ -88,7 +88,7 @@ export function AboutHero() {
       id="about-hero"
       ref={sectionRef}
       className="relative flex items-center justify-center overflow-hidden"
-      style={{ minHeight: "100vh" }}
+      style={{ minHeight: "70vh" }}
     >
       {/* ── Subtle radial background ── */}
       <div

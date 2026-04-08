@@ -70,14 +70,14 @@ function StatCard({
   icon: React.ReactNode
 }) {
   return (
-    <div className="bento-card flex flex-col items-center justify-center gap-3 p-5 xl:p-2 xl:gap-1.5 2xl:p-3 2xl:gap-2">
-      <span className="font-title text-[4rem] xl:text-[3.2rem] 2xl:text-[4rem] leading-none tracking-premium text-white font-normal">
+    <div className="bento-card flex flex-col items-center justify-center gap-4 p-5 xl:gap-2 xl:p-3">
+      <span className="font-title text-[4rem] xl:text-[2.6rem] leading-none tracking-premium text-white font-normal">
         {value}
-        <span className="text-white/50 text-[2.5rem] xl:text-[2rem] 2xl:text-[2.5rem]">{suffix}</span>
+        <span className="text-white/50 text-[2.5rem] xl:text-[1.6rem]">{suffix}</span>
       </span>
-      <div className="flex items-center gap-2 xl:gap-1.5 px-4 xl:px-2.5 2xl:px-4 py-1.5 xl:py-1 2xl:py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06]">
-        <span className="text-primary/70 shrink-0">{icon}</span>
-        <span className="text-[14px] xl:text-[10px] 2xl:text-[14px] text-white/60 font-poppins truncate">
+      <div className="flex items-center gap-2 px-4 py-1.5 xl:px-3 xl:py-1 rounded-full bg-white/[0.04] border border-white/[0.06]">
+        <span className="text-primary/70">{icon}</span>
+        <span className="text-[14px] xl:text-[11px] text-white/60 font-poppins">
           {label}
         </span>
       </div>
@@ -98,39 +98,38 @@ function ServiceCard({
   return (
     <div className="bento-card flex flex-col h-full p-0 overflow-hidden">
       {/* Zona superior */}
-      <div className="flex flex-col p-5 xl:p-5 flex-1 gap-4">
-        {/* Ícono + título en fila */}
+      <div className="flex flex-col flex-1 p-6 xl:p-7 gap-5 xl:gap-6">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#0e0e0e] border border-white/[0.08] flex items-center justify-center text-primary shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/15 flex items-center justify-center text-primary shrink-0">
             {icon}
           </div>
-          <h3 className="font-title text-[18px] xl:text-[22px] 2xl:text-[24px] tracking-premium text-foreground font-normal">
+          <h3 className="font-title text-[22px] xl:text-[26px] tracking-premium text-foreground font-normal">
             {title}
           </h3>
         </div>
-
-        <p className="text-[14px] xl:text-[14px] 2xl:text-[15px] leading-relaxed text-white/50 font-sans">
+        <p className="text-[15px] xl:text-[17px] leading-[1.7] text-white/40 font-sans">
           {description}
         </p>
-
-        <Link
-          href={`/${locale}/contacto`}
-          className="mt-auto flex items-center justify-center gap-2.5 w-full py-3 rounded-2xl bg-white/[0.04] border border-white/[0.06] text-[14px] xl:text-[14px] text-white/50 hover:bg-white/[0.06] hover:text-white/70 transition-colors"
-        >
-          <CalendarDots size={15} weight="light" className="text-primary/60" />
-          {ctaLabel}
-        </Link>
+        <div className="flex-1 flex items-center">
+          <Link
+            href={`/${locale}/contacto`}
+            className="flex items-center justify-center gap-2.5 w-full py-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.06] text-[14px] text-white/50 hover:bg-white/[0.06] hover:text-white/70 transition-colors"
+          >
+            <CalendarDots size={15} weight="light" className="text-primary/60" />
+            {ctaLabel}
+          </Link>
+        </div>
       </div>
 
       {/* Zona inferior — proyectos con marquee */}
-      <div className="border-t border-white/[0.06] px-5 py-4 xl:px-3 xl:py-1.5 2xl:py-4">
-        <div className="flex items-center justify-between mb-3 xl:mb-1.5 2xl:mb-3">
-          <span className="text-[14px] xl:text-[12px] 2xl:text-[14px] text-white/50 font-sans">
+      <div className="border-t border-white/[0.06] px-5 xl:px-4 py-4 xl:py-3">
+        <div className="flex items-center justify-between mb-3 xl:mb-2">
+          <span className="text-[14px] xl:text-[12px] text-white/50 font-sans">
             {projectsLabel}
           </span>
           <Link
             href={`/${locale}/proyectos`}
-            className="text-[13px] xl:text-[11px] 2xl:text-[13px] text-white/30 hover:text-primary transition-colors flex items-center gap-1"
+            className="text-[13px] text-white/30 hover:text-primary transition-colors flex items-center gap-1"
           >
             {viewProjectsLabel}
             <ArrowUpRight size={12} weight="light" />
@@ -142,9 +141,9 @@ function ServiceCard({
             {[...tags, ...tags, ...tags, ...tags].map((tag, i) => (
               <div
                 key={i}
-                className="flex items-center gap-2.5 xl:gap-1.5 pr-4 xl:pr-3 pl-2 xl:pl-1.5 py-2 xl:py-1 2xl:py-2 rounded-full bg-white/[0.03] border border-white/[0.06] whitespace-nowrap"
+                className="flex items-center gap-2.5 pr-4 pl-2 py-2 rounded-full bg-white/[0.03] border border-white/[0.06] whitespace-nowrap"
               >
-                <div className="w-8 h-8 xl:w-6 xl:h-6 2xl:w-8 2xl:h-8 rounded-xl bg-white/[0.06] flex items-center justify-center text-white/40 shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-white/[0.06] flex items-center justify-center text-white/40 shrink-0">
                   {tag.icon}
                 </div>
                 <span className="text-[13px] text-white/55">{tag.label}</span>
@@ -170,26 +169,26 @@ function ExpertiseCard({
   const locale = (useParams()?.locale as string) || "es"
   return (
     <div className="bento-card flex flex-col p-5 xl:p-4 h-full">
-      <div className="flex items-center gap-3 mb-1">
-        <div className="w-12 h-12 rounded-2xl bg-[#0e0e0e] border border-white/[0.08] flex items-center justify-center text-primary shrink-0">
+      <div className="flex items-center gap-2 mb-0.5">
+        <div className="w-7 h-7 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
           {icon}
         </div>
-        <h3 className="font-title text-[18px] xl:text-[22px] tracking-premium text-foreground font-normal">
+        <h3 className="font-title text-[14px] tracking-premium text-foreground font-normal">
           {title}
         </h3>
       </div>
-      <p className="text-[11px] xl:text-[12px] text-white/35 mb-2">{subtitle}</p>
+      <p className="text-[11px] text-white/35 mb-3 xl:mb-2">{subtitle}</p>
 
       <div className="flex flex-col flex-1 justify-around">
         {stats.map((stat, i) => (
           <div
             key={i}
-            className={`flex items-center justify-between py-2 ${
+            className={`flex items-center justify-between py-2 xl:py-1.5 ${
               i < stats.length - 1 ? "border-b border-white/[0.06]" : ""
             }`}
           >
-            <span className="text-[12px] xl:text-[13px] text-white/40">{stat.label}</span>
-            <span className="text-[13px] xl:text-[14px] text-foreground font-normal">
+            <span className="text-[12px] text-white/40">{stat.label}</span>
+            <span className="text-[13px] text-foreground font-normal">
               {stat.value}
             </span>
           </div>
@@ -198,9 +197,9 @@ function ExpertiseCard({
 
       <Link
         href={`/${locale}/contacto`}
-        className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-white/[0.08] text-[12px] xl:text-[13px] text-white/60 hover:bg-white/[0.04] hover:text-white/80 transition-colors"
+        className="mt-3 xl:mt-2 flex items-center justify-center gap-2 w-full py-2 xl:py-1.5 rounded-xl border border-white/[0.08] text-[12px] text-white/60 hover:bg-white/[0.04] hover:text-white/80 transition-colors"
       >
-        <CalendarDots size={13} weight="light" />
+        <CalendarDots size={12} weight="light" />
         {ctaLabel}
       </Link>
     </div>
@@ -220,15 +219,15 @@ function ProfileCard({
 }) {
   const locale = (useParams()?.locale as string) || "es"
   return (
-    <div className="bento-card flex flex-col items-center justify-center p-5 xl:p-2 2xl:p-5 text-center h-full">
-      <div className="w-16 h-16 xl:w-12 xl:h-12 2xl:w-16 2xl:h-16 rounded-full border-2 border-white/[0.08] bg-white/[0.04] flex items-center justify-center mb-3 xl:mb-2 2xl:mb-3 overflow-hidden">
+    <div className="bento-card flex flex-col items-center justify-center p-5 xl:p-3 text-center h-full">
+      <div className="w-16 h-16 xl:w-12 xl:h-12 rounded-full border-2 border-white/[0.08] bg-white/[0.04] flex items-center justify-center mb-3 xl:mb-2 overflow-hidden">
         <Terminal size={24} weight="light" className="text-primary/60" />
       </div>
       <h3 className="font-title text-[15px] tracking-premium text-foreground font-normal">
         {name}
       </h3>
-      <p className="text-[11px] text-white/35 mt-0.5 mb-3">{role}</p>
-      <div className="flex items-center gap-2 mb-3">
+      <p className="text-[11px] text-white/35 mt-0.5 mb-3 xl:mb-2">{role}</p>
+      <div className="flex items-center gap-2 mb-3 xl:mb-2">
         {socials.map((s, i) => (
           <a
             key={i}
@@ -263,17 +262,17 @@ function WorksGalleryCard({
 }) {
   const locale = (useParams()?.locale as string) || "es"
   return (
-    <div className="bento-card flex flex-col items-center p-5 xl:p-2 2xl:p-5 text-center h-full">
+    <div className="bento-card flex flex-col items-center p-5 xl:p-3 text-center h-full">
       <div className="flex items-center gap-1.5 mb-1">
         <FolderOpen size={12} weight="light" className="text-white/30" />
         <span className="text-[10px] text-white/35 font-poppins tracking-wide">
           {eyebrow}
         </span>
       </div>
-      <h3 className="font-title text-lg xl:text-base 2xl:text-lg tracking-premium text-foreground font-normal mb-3 xl:mb-2 2xl:mb-3">
+      <h3 className="font-title text-lg xl:text-base tracking-premium text-foreground font-normal mb-3 xl:mb-2">
         {title}
       </h3>
-      <div className="flex gap-1.5 mb-4 xl:mb-2 2xl:mb-4 w-full justify-center">
+      <div className="flex gap-1.5 mb-4 xl:mb-2 w-full justify-center">
         {[0, 1, 2].map((i) => (
           <div
             key={i}
@@ -305,19 +304,21 @@ function StatusCard({
 }) {
   const locale = (useParams()?.locale as string) || "es"
   return (
-    <div className="bento-card flex flex-col justify-center gap-2 p-3 h-full">
-      {/* Row 1 — Available */}
-      <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/[0.04] border border-white/[0.06]">
-        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" style={{ boxShadow: "0 0 6px 2px rgba(52,211,153,0.4)" }} />
-        <span className="text-[13px] xl:text-[15px] font-title tracking-premium text-white/70">{statusLabel}</span>
+    <div className="bento-card flex flex-col p-5 h-full">
+      <div className="flex items-center gap-2 mb-1">
+        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="text-[12px] text-white/60">{statusLabel}</span>
       </div>
-      {/* Row 2 — CTA */}
+      <div className="flex items-center gap-1.5 mb-3">
+        <Rocket size={12} weight="light" className="text-white/25" />
+        <span className="text-[12px] text-white/35">{typeLabel}</span>
+      </div>
       <Link
         href={`/${locale}/contacto`}
-        className="flex items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-primary/10 border border-primary/20 hover:bg-primary/15 hover:border-primary/30 transition-colors"
+        className="mt-auto flex items-center justify-center gap-2 w-full py-2 rounded-xl border border-white/[0.08] text-[11px] text-white/60 hover:bg-white/[0.04] hover:text-white/80 transition-colors"
       >
-        <CalendarDots size={15} className="text-primary/80 shrink-0" weight="light" />
-        <span className="text-[13px] xl:text-[15px] font-title tracking-premium text-white/70">{ctaLabel}</span>
+        <CalendarDots size={12} weight="light" />
+        {ctaLabel}
       </Link>
     </div>
   )
@@ -333,24 +334,17 @@ function CounterCard({
   suffix: string
 }) {
   return (
-    <div className="bento-card flex flex-col justify-between p-5 xl:p-4 h-full overflow-hidden relative">
-      {/* Eyebrow */}
-      <div className="flex items-center gap-2">
-        <span className="text-[13px] xl:text-[12px] leading-none">🏁</span>
-        <span className="text-[11px] xl:text-[11px] text-white/50 font-sans tracking-wide uppercase">{label}</span>
+    <div className="bento-card flex flex-col items-center justify-center p-5 xl:p-3 text-center h-full">
+      <div className="flex items-center gap-1.5 mb-2">
+        <FolderOpen size={12} weight="light" className="text-white/30" />
+        <span className="text-[10px] text-white/35 font-poppins tracking-wide">
+          {label}
+        </span>
       </div>
-      {/* Número */}
-      <span className="font-title leading-none tracking-premium font-normal text-[4rem] xl:text-[5rem] 2xl:text-[6rem]"
-        style={{ color: "rgba(255,255,255,0.25)" }}>
+      <span className="font-title text-[3.5rem] xl:text-[2.8rem] leading-none tracking-premium text-foreground font-normal">
         {value}
-        <span className="text-[2.5rem] xl:text-[3rem] 2xl:text-[3.5rem]" style={{ color: "rgba(255,255,255,0.18)" }}>{suffix}</span>
+        <span className="text-primary text-[2rem] xl:text-[1.6rem]">{suffix}</span>
       </span>
-      {/* Decoración — curva sutil abajo derecha */}
-      <div className="absolute bottom-0 right-0 w-24 h-16 opacity-10 pointer-events-none"
-        style={{
-          background: "radial-gradient(ellipse at bottom right, rgba(194,33,15,0.6) 0%, transparent 70%)",
-        }}
-      />
     </div>
   )
 }
@@ -365,20 +359,20 @@ function BenefitsCard({
   items: { icon: React.ReactNode; label: string }[]
 }) {
   return (
-    <div className="bento-card flex flex-col p-5 xl:p-3 h-full">
+    <div className="bento-card flex flex-col p-5 h-full">
       <div className="flex items-center gap-1.5 mb-0.5">
         <Star size={12} weight="light" className="text-primary/60" />
         <span className="text-[10px] text-white/35 font-poppins tracking-wide">
           {eyebrow}
         </span>
       </div>
-      <h3 className="font-title text-[15px] xl:text-[13px] 2xl:text-[15px] tracking-premium text-foreground font-normal mb-3 xl:mb-1.5 2xl:mb-3">
+      <h3 className="font-title text-[15px] tracking-premium text-foreground font-normal mb-3">
         {title}
       </h3>
-      <div className="flex flex-col gap-2 xl:gap-1.5 2xl:gap-2">
+      <div className="flex flex-col gap-2">
         {items.map((item, i) => (
-          <div key={i} className="flex items-center gap-2.5 xl:gap-2 2xl:gap-2.5">
-            <div className="w-7 h-7 xl:w-6 xl:h-6 2xl:w-7 2xl:h-7 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-white/30 shrink-0">
+          <div key={i} className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-white/30 shrink-0">
               {item.icon}
             </div>
             <span className="text-[12px] text-white/50">{item.label}</span>
@@ -421,37 +415,37 @@ export function AboutBento() {
   }, [])
 
   return (
-    <section ref={containerRef} className="bento-outer relative z-10 px-4 sm:px-6 xl:px-4 2xl:px-8 py-8 md:py-12 xl:py-2 2xl:py-12">
-      <div className="max-w-[1720px] mx-auto rounded-3xl border border-white/[0.06] bg-[#0c0c0c] p-4 md:p-6 xl:p-3 2xl:p-6 overflow-hidden xl:h-[calc(100svh-70px)] 2xl:h-auto">
+    <section ref={containerRef} className="relative z-10 px-5 sm:px-8 py-8 md:py-12 xl:pt-8 xl:pb-20">
+      <div className="max-w-[1720px] mx-auto rounded-3xl border border-white/[0.06] bg-[#0c0c0c] p-4 md:p-6 xl:p-4 overflow-hidden xl:h-[calc(100svh-200px)]">
         {/* ─── CSS Grid 4 columnas ─── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[340px_1fr_1fr_310px] 2xl:grid-cols-[320px_1fr_1fr_200px] xl:grid-rows-[repeat(6,minmax(0,1fr))] xl:h-full gap-2 xl:gap-1.5 2xl:gap-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[400px_1fr_1fr_320px] xl:grid-rows-[repeat(6,minmax(0,1fr))] xl:h-full gap-2.5 xl:gap-2">
           {/* ═══ COLUMNA 1 — Stats + Profile + Gallery ═══ */}
 
           {/* Stats 2×2 */}
-          <div className="grid grid-cols-2 gap-3 xl:gap-1.5 2xl:gap-3 xl:col-start-1 xl:row-start-1 xl:row-span-2 overflow-hidden min-h-0">
+          <div className="grid grid-cols-2 gap-3 xl:gap-2 xl:col-start-1 xl:row-start-1 xl:row-span-2 overflow-hidden min-h-0">
             <StatCard
               value="99"
               suffix="%"
               label={t("stats.satisfaction")}
-              icon={<Star size={13} weight="light" />}
+              icon={<Star size={11} weight="light" />}
             />
             <StatCard
               value="08"
               suffix="+"
               label={t("stats.partnerships")}
-              icon={<Users size={13} weight="light" />}
+              icon={<Users size={11} weight="light" />}
             />
             <StatCard
               value="12"
               suffix="+"
               label={t("stats.services")}
-              icon={<SquaresFour size={13} weight="light" />}
+              icon={<SquaresFour size={11} weight="light" />}
             />
             <StatCard
               value="14"
               suffix="+"
               label={t("stats.accolades")}
-              icon={<Trophy size={13} weight="light" />}
+              icon={<Trophy size={11} weight="light" />}
             />
           </div>
 
@@ -489,9 +483,9 @@ export function AboutBento() {
               projectsLabel={t("completedProjects")}
               viewProjectsLabel={t("viewProjects")}
               tags={[
-                { icon: <Globe size={12} weight="light" />, label: "SaaS", count: "06" },
-                { icon: <ChartBar size={12} weight="light" />, label: "Dashboard", count: "04" },
-                { icon: <Rocket size={12} weight="light" />, label: "Landing", count: "08" },
+                { icon: <Globe size={10} weight="light" />, label: "SaaS", count: "06" },
+                { icon: <ChartBar size={10} weight="light" />, label: "Dashboard", count: "04" },
+                { icon: <Rocket size={10} weight="light" />, label: "Landing", count: "08" },
               ]}
             />
           </div>
@@ -521,9 +515,9 @@ export function AboutBento() {
               projectsLabel={t("completedProjects")}
               viewProjectsLabel={t("viewProjects")}
               tags={[
-                { icon: <PaintBrush size={12} weight="light" />, label: "UI/UX", count: "05" },
-                { icon: <SquaresFour size={12} weight="light" />, label: "Brand", count: "03" },
-                { icon: <Star size={12} weight="light" />, label: "Motion", count: "04" },
+                { icon: <PaintBrush size={10} weight="light" />, label: "UI/UX", count: "05" },
+                { icon: <SquaresFour size={10} weight="light" />, label: "Brand", count: "03" },
+                { icon: <Star size={10} weight="light" />, label: "Motion", count: "04" },
               ]}
             />
           </div>
@@ -599,13 +593,6 @@ export function AboutBento() {
         .bento-card:hover {
           border-color: rgba(255, 255, 255, 0.1);
           transition: border-color 0.3s ease;
-        }
-        .scrollbar-none::-webkit-scrollbar {
-          display: none;
-        }
-        .scrollbar-none {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
         }
         @keyframes bento-marquee {
           0% { transform: translateX(0); }
