@@ -2088,8 +2088,8 @@
         }
       },
       "status": {
-        "available": "Disponibles",
-        "type": "Estudio de Ingeniería"
+        "available": "Disponible",
+        "type": "Velion"
       },
       "counter": {
         "label": "Proyectos Entregados"
