@@ -2,6 +2,32 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Design Context
+
+### Users
+Fundadores, CTOs y product managers de startups y empresas medianas que buscan un partner técnico de confianza. Llegan evaluando si Velion está al nivel de lo que necesitan. El diseño hace el trabajo de presentación antes que el copy.
+
+### Brand Personality
+**Bold, Técnico, Premium** — estudio de ingeniería con criterio estético. Voz directa y segura, sin hipérboles. Autoridad técnica + elegancia visual. Primera impresión objetivo: **"Impresionado e intrigado"**.
+
+### Aesthetic Direction
+Referencia: **Apple / estudio premium moderno** — minimalismo con sustancia, dark-first, tipografía como elemento de diseño, acentos de color contenidos, motion refinado con propósito.
+
+**Evitar siempre:** templates genéricos SaaS, estética corporativa fría, clichés de agencia old-school.
+
+### Design Principles
+1. **Restraint over decoration** — cada elemento justifica su presencia
+2. **Typography carries weight** — titulares que impresionan sin apoyo visual
+3. **Motion with intent** — las animaciones revelan, no distraen
+4. **Dark canvas, precise light** — el negro es espacio, los acentos se usan quirúrgicamente
+5. **Premium through consistency** — espaciado, radios, sombras coherentes en todo
+
+### Token Reference
+- Background: `#000000` · Foreground: `#ffffff`
+- Brand Primary: `#c2210f` · Accent: `#e87121` / `#ff5500`
+- Headings: CyGrotesk Key, `letter-spacing: -0.04em` · Body: Neue Haas Grotesk
+- Motion: Framer Motion (UI) + GSAP (scroll) + Lenis (smooth scroll)
+
 ## Commands
 
 ```bash
@@ -77,3 +103,39 @@ Custom colors: `primary` (#c2210f), `accent` (#e87121). Background is black, for
 - **Revalidation**: Actions call `revalidatePath()` after mutations.
 - **Dynamic imports**: Heavy landing sections use `next/dynamic` for code-splitting.
 - **i18n**: Use `useTranslations()` in client components, `getTranslations()` in server components. Translation keys are namespaced (e.g., `Hero.title`, `Dashboard.welcome`).
+
+## Página /nosotros — Rediseño en curso
+
+La página `/nosotros` está siendo rediseñada con un layout tipo **Bento Grid** inspirado en [zento.framer.website/services](https://zento.framer.website/services), adaptado a la identidad de Velion.
+
+### Estructura actual
+
+1. **AboutHero** — Hero con animación GSAP SplitText, clip-path reveal cinematográfico
+2. **AboutBackground** — Fondo animado con `AnimatedGradient` (tonos naranja/rojo/negro)
+3. **AboutBento** — Bento grid principal con las siguientes cards:
+
+### Bento Grid (`about-bento.tsx`)
+
+Grid CSS de 4 columnas (`320px 1fr 1fr 320px`) con tarjeta contenedora `bg-[#0c0c0c]` redondeada (`rounded-3xl`).
+
+**Columna 1 (izquierda, angosta):**
+- Stats 2×2 (satisfacción, alianzas, servicios, reconocimientos) — números grandes + badge pill con ícono
+- Profile Card (Jean Dubois) — avatar, redes sociales, CTA
+- Works Gallery — thumbnails + CTA ver proyectos
+
+**Columnas 2-3 (centrales, anchas):**
+- Service Cards (Desarrollo Web, Product Design) — ícono + título en fila, descripción, botón "Agendar Llamada", sección inferior con marquee infinito de categorías de proyectos
+- Expertise Cards (Frontend Engineering, Architecture & Cloud) — stats key-value + CTA
+
+**Columna 4 (derecha, angosta):**
+- Status Card (indicador "Disponibles")
+- Counter Card (24+ proyectos entregados)
+- Growth Strategy Card
+- Benefits Card (4 beneficios)
+
+### Detalles técnicos
+- Cards: `bg rgb(14,14,14)`, `border-radius: 20px`, `border: 1px solid rgba(255,255,255,0.06)`
+- Marquee de categorías: keyframe `bento-marquee` con `translateX(-50%)`, fade en bordes con CSS mask
+- Animación de entrada: GSAP `ScrollTrigger.batch` con stagger
+- i18n: namespace `About.bento` en `messages/es.json` y `messages/en.json`
+- **NO usar colores azules** (#67a0c1, #4968a9) — solo primary (#c2210f) y accent (#e87121/#ff5500)

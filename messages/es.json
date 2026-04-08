@@ -1976,11 +1976,15 @@
       "titleStart": "Sobre",
       "titleAccent": "Velion",
       "subtitle": "Cuatro personas. Una obsesión compartida: construir el mejor producto digital que hayas visto.",
-      "scroll": "Scroll"
+      "scroll": "Scroll",
+      "teamCount": "04",
+      "teamLabel": "Ingenieros & Estrategas",
+      "statement": "No somos una agencia. Somos un estudio de ingeniería con criterio estético."
     },
     "manifesto": {
       "eyebrow": "Nuestro ADN",
       "content": "Creemos que la diferencia entre un sitio web y una experiencia digital está en los detalles que nadie nota, pero que todos sienten.",
+      "accent": "Eso es ingeniería con criterio.",
       "values": {
         "vision": "Visión",
         "visionDesc": "Entendemos tu negocio antes de escribir una línea de código.",
@@ -2030,6 +2034,76 @@
     "cta": {
       "title": "¿Listo para construir algo que recordarán?",
       "button": "Iniciar tu proyecto"
+    },
+    "bento": {
+      "stats": {
+        "satisfaction": "Satisfacción",
+        "partnerships": "Alianzas",
+        "services": "Servicios",
+        "accolades": "Reconocimientos"
+      },
+      "profileCta": "Sobre Mí",
+      "gallery": {
+        "eyebrow": "Proyectos",
+        "title": "Galería de Trabajo",
+        "cta": "Ver Proyectos"
+      },
+      "services": {
+        "dev": {
+          "title": "Desarrollo Web",
+          "description": "Arquitecturas escalables con código limpio y diseño responsive que cumplen objetivos de negocio y elevan la experiencia de usuario."
+        },
+        "design": {
+          "title": "Product Design",
+          "description": "Interfaces visualmente impactantes y centradas en el usuario que reflejan la identidad de marca y cautivan a la audiencia."
+        }
+      },
+      "scheduleCta": "Agendar Llamada",
+      "completedProjects": "Proyectos Completados",
+      "viewProjects": "Ver Proyectos",
+      "expertise": {
+        "experience": "Experiencia",
+        "completedWorks": "Trabajos Realizados",
+        "stack": "Stack Principal",
+        "frontend": {
+          "title": "Frontend Engineering",
+          "subtitle": "Performance y animaciones de alto impacto",
+          "experience": "4+ Años",
+          "works": "30+",
+          "stackValue": "Next.js, GSAP"
+        },
+        "cloud": {
+          "title": "Architecture & Cloud",
+          "subtitle": "Infraestructura escalable y resiliente",
+          "experience": "5+ Años",
+          "works": "20+",
+          "stackValue": "AWS, PostgreSQL"
+        },
+        "growth": {
+          "title": "Growth Strategy",
+          "subtitle": "Posicionamiento y conversión",
+          "experience": "3+ Años",
+          "works": "15+",
+          "stackValue": "SEO, Analytics"
+        }
+      },
+      "status": {
+        "available": "Disponibles",
+        "type": "Estudio de Ingeniería"
+      },
+      "counter": {
+        "label": "Proyectos Entregados"
+      },
+      "benefits": {
+        "eyebrow": "Beneficios",
+        "title": "¿Por qué Velion?",
+        "items": {
+          "speed": "Entrega Rápida",
+          "turnaround": "Iteraciones Ágiles",
+          "tracking": "Métricas de Éxito",
+          "quality": "Calidad Garantizada"
+        }
+      }
     }
   },
   "ProcessPage": {

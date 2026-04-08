@@ -1758,11 +1758,15 @@
       "titleStart": "About",
       "titleAccent": "Velion",
       "subtitle": "Four people. One shared obsession: build the best digital product you've ever seen.",
-      "scroll": "Scroll"
+      "scroll": "Scroll",
+      "teamCount": "04",
+      "teamLabel": "Engineers & Strategists",
+      "statement": "We're not an agency. We're an engineering studio with aesthetic conviction."
     },
     "manifesto": {
       "eyebrow": "Our DNA",
       "content": "We believe the difference between a website and a digital experience lies in the details nobody notices, but everyone feels.",
+      "accent": "That is engineering with conviction.",
       "values": {
         "vision": "Vision",
         "visionDesc": "We understand your business before writing a single line of code.",
@@ -1812,6 +1816,76 @@
     "cta": {
       "title": "Ready to build something they'll remember?",
       "button": "Start your project"
+    },
+    "bento": {
+      "stats": {
+        "satisfaction": "Satisfaction",
+        "partnerships": "Partnerships",
+        "services": "Services",
+        "accolades": "Accolades"
+      },
+      "profileCta": "About Me",
+      "gallery": {
+        "eyebrow": "Projects",
+        "title": "Works Gallery",
+        "cta": "View Projects"
+      },
+      "services": {
+        "dev": {
+          "title": "Web Development",
+          "description": "Scalable architectures with clean code and responsive design that meet business objectives and elevate user experience."
+        },
+        "design": {
+          "title": "Product Design",
+          "description": "Visually stunning and user-centric interfaces that reflect brand identity and captivate the target audience."
+        }
+      },
+      "scheduleCta": "Schedule Call",
+      "completedProjects": "Completed Projects",
+      "viewProjects": "View Projects",
+      "expertise": {
+        "experience": "Experience",
+        "completedWorks": "Completed Works",
+        "stack": "Main Stack",
+        "frontend": {
+          "title": "Frontend Engineering",
+          "subtitle": "High-impact performance and animations",
+          "experience": "4+ Years",
+          "works": "30+",
+          "stackValue": "Next.js, GSAP"
+        },
+        "cloud": {
+          "title": "Architecture & Cloud",
+          "subtitle": "Scalable and resilient infrastructure",
+          "experience": "5+ Years",
+          "works": "20+",
+          "stackValue": "AWS, PostgreSQL"
+        },
+        "growth": {
+          "title": "Growth Strategy",
+          "subtitle": "Positioning and conversion",
+          "experience": "3+ Years",
+          "works": "15+",
+          "stackValue": "SEO, Analytics"
+        }
+      },
+      "status": {
+        "available": "Available To Work",
+        "type": "Engineering Studio"
+      },
+      "counter": {
+        "label": "Delivered Projects"
+      },
+      "benefits": {
+        "eyebrow": "Benefits",
+        "title": "Why Velion?",
+        "items": {
+          "speed": "Fast Delivery",
+          "turnaround": "Agile Iterations",
+          "tracking": "Success Tracking",
+          "quality": "Guaranteed Quality"
+        }
+      }
     }
   },
   "ProcessPage": {
