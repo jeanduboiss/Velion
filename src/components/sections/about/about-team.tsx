@@ -1,24 +1,27 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { use3DTilt } from "@/hooks/use-3d-tilt"
-import { useRef, useEffect } from "react"
+import { useRef, useEffect, useState } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { SplitText } from "gsap/SplitText"
 import {
   Github,
   Linkedin,
   Instagram,
+  Terminal,
   Code2,
   Palette,
   Megaphone,
-  Terminal,
 } from "lucide-react"
+import { CardBackPattern } from "./card-back-pattern"
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText)
+  gsap.registerPlugin(ScrollTrigger)
 }
+
+/* ══════════════════════════════════════════════════════════
+   Datos de los miembros
+   ══════════════════════════════════════════════════════════ */
 
 interface MemberConfig {
   id: "jean" | "lucas" | "juan" | "fernando"
@@ -41,14 +44,14 @@ const MEMBERS: MemberConfig[] = [
     role: "Lead Engineer",
     archetype: "Programador",
     index: "01",
-    icon: <Terminal size={28} />,
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Cloud Architecture"],
+    icon: <Terminal size={24} />,
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Cloud"],
     socials: [
       { icon: <Github size={14} />, href: "#" },
       { icon: <Linkedin size={14} />, href: "#" },
     ],
     accentColor: "text-primary",
-    borderAccent: "border-primary/30 group-hover:border-primary/60",
+    borderAccent: "border-primary/30",
     bgAccent: "bg-primary/10",
   },
   {
@@ -57,14 +60,14 @@ const MEMBERS: MemberConfig[] = [
     role: "Frontend Engineer",
     archetype: "Programador",
     index: "02",
-    icon: <Code2 size={28} />,
+    icon: <Code2 size={24} />,
     stack: ["GSAP", "Framer Motion", "Three.js", "React Native"],
     socials: [
       { icon: <Github size={14} />, href: "#" },
       { icon: <Instagram size={14} />, href: "#" },
     ],
     accentColor: "text-primary",
-    borderAccent: "border-primary/30 group-hover:border-primary/60",
+    borderAccent: "border-primary/30",
     bgAccent: "bg-primary/10",
   },
   {
@@ -73,14 +76,14 @@ const MEMBERS: MemberConfig[] = [
     role: "Visual Director",
     archetype: "Diseñador",
     index: "03",
-    icon: <Palette size={28} />,
-    stack: ["Figma", "UI/UX", "Brand Systems", "Motion Design"],
+    icon: <Palette size={24} />,
+    stack: ["Figma", "UI/UX", "Brand Systems", "Motion"],
     socials: [
       { icon: <Instagram size={14} />, href: "#" },
       { icon: <Linkedin size={14} />, href: "#" },
     ],
     accentColor: "text-zinc-200",
-    borderAccent: "border-zinc-500/30 group-hover:border-zinc-400/60",
+    borderAccent: "border-zinc-500/30",
     bgAccent: "bg-zinc-400/10",
   },
   {
@@ -89,215 +92,414 @@ const MEMBERS: MemberConfig[] = [
     role: "Growth Strategist",
     archetype: "Marketing",
     index: "04",
-    icon: <Megaphone size={28} />,
-    stack: ["Technical SEO", "Analytics", "Performance Ads", "Strategy"],
+    icon: <Megaphone size={24} />,
+    stack: ["SEO", "Analytics", "Ads", "Strategy"],
     socials: [
       { icon: <Linkedin size={14} />, href: "#" },
       { icon: <Instagram size={14} />, href: "#" },
     ],
     accentColor: "text-[#e87121]",
-    borderAccent: "border-[#e87121]/30 group-hover:border-[#e87121]/60",
+    borderAccent: "border-[#e87121]/30",
     bgAccent: "bg-[#e87121]/10",
   },
 ]
 
-function TeamCard({ member }: { member: MemberConfig }) {
+/* ══════════════════════════════════════════════════════════
+   Configuración de animación
+   ══════════════════════════════════════════════════════════ */
+
+const CARD_W = 400
+const CARD_H = 580
+
+// Fan angles — fórmula Lusion: (i - 1.5) * 9
+const FAN_ANGLES = [-13.5, -4.5, 4.5, 13.5]
+
+// Posiciones finales alineadas horizontalmente
+const ALIGNED_GAP = 24
+const TOTAL_W = CARD_W * 4 + ALIGNED_GAP * 3
+const ALIGNED_X = [-TOTAL_W / 2 + CARD_W / 2, -TOTAL_W / 2 + CARD_W / 2 + CARD_W + ALIGNED_GAP, -TOTAL_W / 2 + CARD_W / 2 + (CARD_W + ALIGNED_GAP) * 2, -TOTAL_W / 2 + CARD_W / 2 + (CARD_W + ALIGNED_GAP) * 3]
+
+/* ══════════════════════════════════════════════════════════
+   Cara frontal de la carta
+   ══════════════════════════════════════════════════════════ */
+
+function CardFront({ member }: { member: MemberConfig }) {
   const t = useTranslations(`About.team.members.${member.id}`)
-  const { ref, style, onMouseMove, onMouseLeave } = use3DTilt({
-    max: 10,
-    perspective: 1200,
-    scale: 1.03,
-  })
+  const [firstName, ...lastParts] = member.name.split(" ")
+  const lastName = lastParts.join(" ")
 
   return (
     <div
-      ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      style={style}
-      className="team-card group relative"
+      className="absolute inset-0 rounded-2xl bg-white/[0.04] backdrop-blur-2xl border border-white/[0.08] p-7 flex flex-col overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+      style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
     >
-      <div
-        className={`relative h-full overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-xl p-8 flex flex-col transition-all duration-500 ${member.borderAccent}`}
-      >
-        {/* Hover gradient fill */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+      {/* Highlight sutil superior — consistente con el glass del resto de la web */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none" />
 
-        {/* Index watermark */}
-        <div
-          className="absolute top-4 right-6 text-7xl font-cygrotesk font-black text-white/[0.04] leading-none select-none pointer-events-none"
-          aria-hidden
-        >
-          {member.index}
+      {/* Cabecera: icono + socials */}
+      <div className="flex items-center justify-between">
+        <div className={`${member.accentColor}`}>
+          {member.icon}
         </div>
-
-        <div className="relative z-10 flex flex-col flex-1 gap-6">
-          {/* Icon + socials */}
-          <div className="flex items-start justify-between">
-            <div
-              className={`w-14 h-14 rounded-xl ${member.bgAccent} border border-white/[0.08] flex items-center justify-center ${member.accentColor}`}
+        <div className="flex gap-3">
+          {member.socials.map((social, i) => (
+            <a
+              key={i}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-600 hover:text-white transition-colors duration-200"
             >
-              {member.icon}
-            </div>
-            <div className="flex gap-2">
-              {member.socials.map((social, i) => (
-                <a
-                  key={i}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full border border-white/[0.08] flex items-center justify-center text-zinc-500 hover:text-white hover:border-white/25 transition-all duration-200"
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
-          </div>
+              {social.icon}
+            </a>
+          ))}
+        </div>
+      </div>
 
-          {/* Identity */}
-          <div className="space-y-1">
-            <h3 className="text-2xl font-cygrotesk font-bold text-white leading-tight">
-              {member.name}
-            </h3>
-            <span
-              className={`font-poppins text-[10px] tracking-[0.35em] uppercase font-semibold ${member.accentColor}`}
-            >
-              {member.role}
-            </span>
-          </div>
+      {/* Espacio — deja respirar */}
+      <div className="mt-auto" />
 
-          {/* Bio */}
-          <p className="text-zinc-400 text-sm font-neue-haas leading-relaxed flex-1">
-            {t("bio")}
-          </p>
+      {/* Nombre — tipografía como protagonista */}
+      <div>
+        <h3 className="font-title font-black text-white tracking-tighter leading-[0.9]">
+          <span className="block text-[2rem]">{firstName}</span>
+          <span className="block text-[2rem]">{lastName}</span>
+        </h3>
+        <div className={`w-10 h-[2px] mt-3 mb-2 ${member.bgAccent}`} />
+        <span
+          className={`font-poppins text-[10px] tracking-[0.3em] uppercase font-semibold ${member.accentColor}`}
+        >
+          {member.role}
+        </span>
+      </div>
 
-          {/* Stack + education */}
-          <div className="pt-5 border-t border-white/[0.05] space-y-4">
-            <div className="flex flex-wrap gap-1.5">
-              {member.stack.map((item) => (
-                <span
-                  key={item}
-                  className="px-2 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[9px] text-zinc-400 font-mono uppercase tracking-wider"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] text-zinc-600 font-neue-haas italic tracking-tight">
-                {t("education")}
-              </span>
-              <span
-                className={`text-[9px] font-poppins font-bold tracking-[0.25em] uppercase px-2 py-0.5 rounded-full border ${member.borderAccent} ${member.accentColor}`}
-              >
-                {member.archetype}
-              </span>
-            </div>
-          </div>
+      {/* Bio */}
+      <p className="text-zinc-500 text-[13px] font-sans leading-relaxed mt-5 flex-1">
+        {t("bio")}
+      </p>
+
+      {/* Footer: stack + archetype */}
+      <div className="pt-4 border-t border-white/[0.06] mt-4">
+        <p className="text-[10px] text-zinc-600 font-mono tracking-wider leading-relaxed">
+          {member.stack.join(" · ")}
+        </p>
+        <div className="flex items-center justify-between mt-3">
+          <span className="text-[10px] text-zinc-700 font-sans">
+            {t("education")}
+          </span>
+          <span
+            className={`text-[9px] font-poppins font-bold tracking-[0.2em] uppercase ${member.accentColor}`}
+          >
+            {member.archetype}
+          </span>
         </div>
       </div>
     </div>
   )
 }
 
+/* ══════════════════════════════════════════════════════════
+   Componente principal — AboutTeam
+   ══════════════════════════════════════════════════════════ */
+
 export function AboutTeam() {
   const t = useTranslations("About.team")
   const sectionRef = useRef<HTMLElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
-  const subtitleRef = useRef<HTMLParagraphElement>(null)
+  const cardsContainerRef = useRef<HTMLDivElement>(null)
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+  const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
-    let splitInstance: InstanceType<typeof SplitText> | null = null
+    const checkMobile = () => setIsMobile(window.innerWidth < 768)
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+    return () => window.removeEventListener("resize", checkMobile)
+  }, [])
 
-    const ctx = gsap.context(() => {
-      // Title SplitText reveal
-      if (titleRef.current) {
-        splitInstance = new SplitText(titleRef.current, { type: "words,chars" })
-        gsap.from(splitInstance.chars, {
+  useEffect(() => {
+    if (!sectionRef.current || !cardsContainerRef.current) return
+    if (isMobile) {
+      const ctx = gsap.context(() => {
+        gsap.from(".team-card-wrapper", {
           opacity: 0,
-          yPercent: 110,
-          stagger: 0.025,
-          duration: 1.1,
-          ease: "power4.out",
+          y: 60,
+          stagger: 0.15,
+          duration: 1,
+          ease: "power3.out",
           scrollTrigger: {
-            trigger: titleRef.current,
+            trigger: cardsContainerRef.current,
             start: "top 85%",
-            toggleActions: "play none none reverse",
           },
         })
+      }, sectionRef)
+      return () => ctx.revert()
+    }
+
+    const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[]
+    if (cards.length !== 4) return
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    const ctx = gsap.context(() => {
+      /* ── Estado inicial: stack centrado, boca abajo, visible ── */
+      cards.forEach((card, i) => {
+        gsap.set(card, {
+          x: 0,
+          y: 0,
+          scale: 1,
+          rotateZ: 0,
+          rotateY: 0,
+          opacity: 1,
+          zIndex: i,
+        })
+      })
+
+      if (prefersReduced) {
+        cards.forEach((card, i) => {
+          gsap.set(card, { rotateZ: 0, rotateY: 180, x: ALIGNED_X[i], opacity: 1, zIndex: i })
+        })
+        return
       }
 
-      // Subtitle
-      gsap.from(subtitleRef.current, {
-        opacity: 0,
-        y: 20,
-        duration: 0.9,
-        ease: "power3.out",
+      /* ── Sin pin: sección alta (350vh) + sticky interno ──
+         El contenedor sticky mantiene las cartas en el viewport
+         mientras la sección scrollea. GSAP solo anima las cartas.
+
+         Timeline normalizado 0→1, mapeado al recorrido de la sección.
+         Spread: 0.00 → 0.45
+         Fan:    pico a 0.20, desaparece a 0.45
+         Flip:   0.35 → 0.70 (izq completa primero)
+         Hold:   0.70 → 1.00 (cartas abiertas, legibles)
+      */
+
+      const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: subtitleRef.current,
-          start: "top 88%",
-          toggleActions: "play none none reverse",
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.2,
         },
       })
 
-      // Cards batch reveal
-      ScrollTrigger.batch(".team-card", {
-        onEnter: (batch) =>
-          gsap.from(batch, {
-            opacity: 0,
-            y: 80,
-            stagger: 0.15,
-            duration: 1.2,
-            ease: "power4.out",
-          }),
-        start: "top 85%",
-        once: false,
+      /* Título se desvanece al inicio */
+      tl.to(titleRef.current, {
+        opacity: 0,
+        y: -40,
+        duration: 0.12,
+        ease: "none",
+      }, 0.02)
+
+      /* ── FASE 1: Spread + Fan aparece (0.00 → 0.20) ──
+         Cartas se mueven de stack central a posiciones finales X.
+         Fan rotateZ crece de 0 a máximo. */
+      cards.forEach((card, i) => {
+        tl.to(card, {
+          x: ALIGNED_X[i],
+          duration: 0.45,
+          ease: "expo.out",
+        }, 0.00)
+
+        tl.to(card, {
+          rotateZ: FAN_ANGLES[i],
+          duration: 0.18,
+          ease: "expo.inOut",
+        }, 0.00)
+      })
+
+      /* ── FASE 1b: Fan desaparece (0.20 → 0.45) ──
+         rotateZ vuelve a 0 mientras cartas terminan de spread. */
+      cards.forEach((card, i) => {
+        tl.to(card, {
+          rotateZ: 0,
+          duration: 0.20,
+          ease: "expo.inOut",
+        }, 0.22)
+      })
+
+      /* ── FASE 2: Flip secuencial izquierda → derecha (0.35 → 0.70) ──
+         Todas empiezan a la vez pero izquierda completa primero. */
+      const FLIP_START = 0.35
+      const FLIP_DURATIONS = [0.20, 0.24, 0.28, 0.32]
+
+      cards.forEach((card, i) => {
+        tl.set(card, { zIndex: 10 + i }, FLIP_START)
+        tl.to(card, {
+          rotateY: 180,
+          duration: FLIP_DURATIONS[i],
+          ease: "back.inOut(1.4)",
+        }, FLIP_START)
+      })
+
+      /* 0.70 → 1.0 = cartas abiertas, legibles */
+
+      /* Flotación continua — Lusion: Math.cos(time*3+i)*10px
+         Cada carta oscila en Y con distinto delay, simula que flotan en el aire */
+      cards.forEach((card, i) => {
+        gsap.to(card, {
+          y: 18,
+          rotateZ: (i % 2 === 0 ? 1.5 : -1.5),
+          duration: 2.8 + i * 0.4,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: i * 0.5,
+        })
       })
     }, sectionRef)
 
-    return () => {
-      splitInstance?.revert()
-      ctx.revert()
-    }
-  }, [])
+    return () => ctx.revert()
+  }, [isMobile])
 
   return (
     <section
       ref={sectionRef}
-      className="relative py-32 md:py-40 px-6 md:px-16 lg:px-24 bg-transparent overflow-hidden"
+      className="relative bg-transparent md:h-[350vh]"
     >
-      {/* Background ambient */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 blur-[150px] pointer-events-none" />
+      {/* Fondo parallax */}
+      <div className="team-bg-drift absolute inset-0 pointer-events-none">
+        <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-primary/[0.03] rounded-full blur-[120px]" />
+        <div className="absolute top-[60%] right-[15%] w-[400px] h-[250px] bg-[#e87121]/[0.03] rounded-full blur-[100px]" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 blur-[150px]" />
+        <div className="absolute top-[30%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.03] to-transparent" />
+        <div className="absolute top-[70%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.02] to-transparent" />
+      </div>
 
-      <div className="max-w-7xl mx-auto space-y-16 relative z-10">
-        {/* Header */}
-        <div className="space-y-5">
-          <div className="flex items-center gap-4">
-            <span className="w-12 h-px bg-primary shrink-0" />
-            <span className="text-primary font-poppins text-[10px] tracking-[0.45em] uppercase font-semibold">
-              {t("eyebrow")}
-            </span>
-          </div>
-          <div className="overflow-hidden">
+      {/* Contenedor sticky — se queda fijo en el viewport mientras la sección scrollea */}
+      <div className="relative z-10 md:sticky md:top-0 md:h-screen flex flex-col items-center justify-end pb-[10vh]">
+        {/* Título flotante */}
+        <div ref={titleRef} className="absolute top-[12vh] left-0 right-0 z-20 px-6 md:px-16 lg:px-24">
+          <div className="max-w-7xl mx-auto space-y-4">
+            <div className="flex items-center gap-4">
+              <span className="w-12 h-px bg-primary shrink-0" />
+              <span className="text-primary font-poppins text-[10px] tracking-[0.45em] uppercase font-semibold">
+                {t("eyebrow")}
+              </span>
+            </div>
             <h2
-              ref={titleRef}
-              className="text-4xl md:text-6xl lg:text-7xl font-cygrotesk font-black text-white tracking-tighter leading-none"
+              className="text-4xl md:text-6xl lg:text-7xl font-title font-black text-white tracking-tighter leading-none"
             >
               {t("title")}
             </h2>
+            <p className="text-zinc-500 font-sans text-lg max-w-md">
+              {t("subtitle")}
+            </p>
           </div>
-          <p ref={subtitleRef} className="text-zinc-500 font-neue-haas text-lg">
-            {t("subtitle")}
-          </p>
         </div>
 
-        {/* Cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {MEMBERS.map((member) => (
-            <TeamCard key={member.id} member={member} />
-          ))}
+        {/* Área de cartas */}
+        <div
+          ref={cardsContainerRef}
+          className="relative w-full max-w-6xl mx-auto"
+          style={{ perspective: "2000px", transformStyle: "preserve-3d" }}
+        >
+          {/* Desktop: cartas posicionadas absolutamente para animación */}
+          <div className="hidden md:flex items-center justify-center h-[600px]">
+            {MEMBERS.map((member, i) => (
+              <div
+                key={member.id}
+                ref={(el) => {
+                  cardRefs.current[i] = el
+                }}
+                className="team-card-wrapper absolute"
+                style={{
+                  width: `${CARD_W}px`,
+                  height: `${CARD_H}px`,
+                  transformStyle: "preserve-3d",
+                  willChange: "transform",
+                }}
+              >
+                {/* Dorso (visible a rotateY 0°) */}
+                <CardBackPattern />
+                {/* Frente (visible a rotateY 180°) */}
+                <CardFront member={member} />
+              </div>
+            ))}
+          </div>
+
+          {/* Mobile */}
+          <div className="md:hidden grid grid-cols-1 sm:grid-cols-2 gap-4 px-6 py-32">
+            {MEMBERS.map((member) => (
+              <div
+                key={member.id}
+                className="team-card-wrapper relative"
+                style={{ height: "460px" }}
+              >
+                <div className="absolute inset-0 rounded-2xl bg-white/[0.04] backdrop-blur-2xl border border-white/[0.08] p-6 flex flex-col overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+                  <div className="flex items-center justify-between">
+                    <div className={`${member.accentColor}`}>{member.icon}</div>
+                    <div className="flex gap-3">
+                      {member.socials.map((social, si) => (
+                        <a
+                          key={si}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-zinc-600 hover:text-white transition-colors duration-200"
+                        >
+                          {social.icon}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="mt-auto" />
+                  <div>
+                    <h3 className="text-2xl font-title font-black text-white tracking-tighter leading-[0.9]">
+                      {member.name}
+                    </h3>
+                    <div className={`w-8 h-[2px] mt-3 mb-2 ${member.bgAccent}`} />
+                    <MobileRole member={member} />
+                  </div>
+                  <MobileBio memberId={member.id} />
+                  <MobileFooter member={member} />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
+  )
+}
+
+/* ── Subcomponentes mobile para usar hooks de traducción ── */
+
+function MobileRole({ member }: { member: MemberConfig }) {
+  return (
+    <span
+      className={`font-poppins text-[9px] tracking-[0.35em] uppercase font-semibold ${member.accentColor}`}
+    >
+      {member.role}
+    </span>
+  )
+}
+
+function MobileBio({ memberId }: { memberId: MemberConfig["id"] }) {
+  const t = useTranslations(`About.team.members.${memberId}`)
+  return (
+    <p className="text-zinc-400 text-[13px] font-sans leading-relaxed flex-1">
+      {t("bio")}
+    </p>
+  )
+}
+
+function MobileFooter({ member }: { member: MemberConfig }) {
+  const t = useTranslations(`About.team.members.${member.id}`)
+  return (
+    <div className="pt-4 border-t border-white/[0.06] mt-4 space-y-3">
+      <p className="text-[10px] text-zinc-600 font-mono tracking-wider leading-relaxed">
+        {member.stack.join(" · ")}
+      </p>
+      <div className="flex items-center justify-between">
+        <span className="text-[10px] text-zinc-700 font-sans">
+          {t("education")}
+        </span>
+        <span
+          className={`text-[9px] font-poppins font-bold tracking-[0.2em] uppercase ${member.accentColor}`}
+        >
+          {member.archetype}
+        </span>
+      </div>
+    </div>
   )
 }
