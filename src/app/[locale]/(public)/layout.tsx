@@ -7,7 +7,7 @@ export default function PublicLayout({
     children: React.ReactNode
 }) {
     return (
-        <div className="relative min-h-screen bg-background text-foreground flex flex-col">
+        <div className="relative min-h-screen bg-transparent text-foreground flex flex-col">
             <NavbarClient />
             <main className="flex-1 w-full flex flex-col">
                 {children}

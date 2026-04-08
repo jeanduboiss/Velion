@@ -1300,7 +1300,7 @@ export function WhatWeDo() {
     }, [])
 
     return (
-        <section id="what-we-do-section" className="relative py-24 md:py-40">
+        <section id="what-we-do-section" className="relative pt-24 pb-40 md:pt-40 md:pb-64">
             <div className="max-w-[1600px] mx-auto px-8 lg:px-20">
                 <div className="flex flex-col md:flex-row gap-16 lg:gap-32">
                     {/* ── Left: Sticky area ── */}
@@ -1386,19 +1386,19 @@ export function WhatWeDo() {
                                     >
                                         <div className="flex items-center gap-4 md:gap-5">
                                             <span
-                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 ${
+                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text ${
                                                     isOpen
-                                                        ? "text-black dark:text-white"
-                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-black dark:group-hover:text-white/80"
+                                                        ? "text-transparent"
+                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-transparent"
                                                 }`}
                                             >
                                                 {num}
                                             </span>
                                             <h3
-                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 ${
+                                                className={`text-xl md:text-2xl font-title font-medium transition-colors duration-300 bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text ${
                                                     isOpen
-                                                        ? "text-black dark:text-white"
-                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-black dark:group-hover:text-white/80"
+                                                        ? "text-transparent"
+                                                        : "text-zinc-500 dark:text-white/60 group-hover:text-transparent"
                                                 }`}
                                             >
                                                 {service.title}

@@ -4,9 +4,6 @@ import React, { useLayoutEffect, useRef, useMemo, useState, useEffect } from "re
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTranslations } from "next-intl"
-import { useTheme } from "next-themes"
-import { motion, AnimatePresence } from "framer-motion"
-import { AnimatedGradient } from "@/components/ui/stripe-animated-gradient"
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger)
@@ -64,30 +61,22 @@ const row3Icons: TechIcon[] = [
   { name: "Premiere", src: `${DEVICONS}/premierepro/premierepro-original.svg`, useImg: true },
 ]
 
-// Pre-computed arrays: enough repetitions so half track > max viewport for seamless loop
-const row1x4 = [...row1Icons, ...row1Icons, ...row1Icons, ...row1Icons] 
-const row1x2 = [...row1Icons, ...row1Icons] 
-const row2x8 = Array(8).fill(row2Icons).flat() 
-const row3x8 = Array(8).fill(row3Icons).flat() 
+// Mínimo de copias necesarias para loops sin blancos — sin exceso
+const row1x2 = [...row1Icons, ...row1Icons]
+const row2x4 = Array(4).fill(row2Icons).flat() as TechIcon[]
+const row3x4 = Array(4).fill(row3Icons).flat() as TechIcon[]
 
-// Estilo Liquid Glass tipo Navbar
-const GLASS_BAND_STYLE: React.CSSProperties = {
-  background: "rgba(255, 255, 255, 0.03)",
-  border: "1px solid rgba(255, 255, 255, 0.08)",
-  backdropFilter: "blur(24px) saturate(160%)",
-  WebkitBackdropFilter: "blur(24px) saturate(160%)",
-  boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)",
+// Estilos de banda — sin backdropFilter para máximo rendimiento
+const BAND_STYLE: React.CSSProperties = {
+  background: "rgba(255, 255, 255, 0.04)",
+  border: "1px solid rgba(255, 255, 255, 0.07)",
 }
 
-const GLASS_BAND_ACCENT_STYLE: React.CSSProperties = {
-  background: "rgba(255, 85, 0, 0.05)",
-  border: "1px solid rgba(255, 85, 0, 0.15)",
-  backdropFilter: "blur(28px) saturate(180%)",
-  WebkitBackdropFilter: "blur(28px) saturate(180%)",
-  boxShadow: "0 8px 32px rgba(255, 85, 0, 0.1)",
+const BAND_ACCENT_STYLE: React.CSSProperties = {
+  background: "rgba(255, 85, 0, 0.06)",
+  border: "1px solid rgba(255, 85, 0, 0.14)",
 }
 
-// Edge fade via CSS mask
 const BAND_FADE_MASK: React.CSSProperties = {
   maskImage: "linear-gradient(to right, transparent, black max(6rem, 10vw), black calc(100% - max(6rem, 10vw)), transparent)",
   WebkitMaskImage: "linear-gradient(to right, transparent, black max(6rem, 10vw), black calc(100% - max(6rem, 10vw)), transparent)",
@@ -158,51 +147,35 @@ export function TechStack() {
   const track2 = useRef<HTMLDivElement>(null)
   const track3 = useRef<HTMLDivElement>(null)
   const t = useTranslations("home.techStack")
-  const { resolvedTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-  const [isInView, setIsInView] = useState(false)
-
-  useEffect(() => setMounted(true), [])
-
-  // Fewer DOM nodes on mobile
-  const [isMobile, setIsMobile] = useState(false)
-  useEffect(() => {
-    setIsMobile(window.matchMedia("(max-width: 767px)").matches)
-  }, [])
-
-  const row1 = isMobile ? row1x2 : row1x4
-  const row2 = row2x8
-  const row3 = row3x8
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      // Animaciones infinitas robustas
-      const tl1 = animateTrack(track1.current, "left", 110, row1Icons.length)
-      const tl2 = animateTrack(track2.current, "right", 125, row2Icons.length)
-      const tl3 = animateTrack(track3.current, "left", 115, row3Icons.length)
-
-      // Solo detectamos visibilidad para el fondo, no pausamos los carruseles para evitar el "stuck"
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top 80%",
-        end: "bottom 20%",
-        onEnter: () => setIsInView(true),
-        onLeave: () => setIsInView(false),
-        onEnterBack: () => setIsInView(true),
-        onLeaveBack: () => setIsInView(false),
-      })
+      animateTrack(track1.current, "left",  110, row1Icons.length)
+      animateTrack(track2.current, "right", 125, row2Icons.length)
+      animateTrack(track3.current, "left",  115, row3Icons.length)
     }, containerRef)
     return () => ctx.revert()
-  }, [isMobile])
+  }, [])
 
   return (
     <section
       id="techstack-section"
       ref={containerRef}
-      className="relative w-full py-24 lg:py-32 overflow-x-clip flex flex-col z-10 bg-transparent"
+      className="relative w-full pt-24 pb-24 lg:pt-48 lg:pb-40 overflow-x-clip flex flex-col z-10 bg-transparent"
       aria-labelledby="techstack-heading"
     >
-      <div className="z-40 w-full relative mb-12 md:mb-16 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      {/* Decoración estática — sin animaciones JS */}
+      <div
+        aria-hidden
+        className="absolute top-[5%] left-[-15%] w-[700px] h-[700px] bg-[#ff5500]/[0.04] blur-[140px] rounded-full pointer-events-none z-0"
+      />
+      <div
+        aria-hidden
+        className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#4968a9]/[0.03] blur-[120px] rounded-full pointer-events-none z-0"
+      />
+
+      {/* Header */}
+      <div className="z-40 w-full relative mb-16 md:mb-24 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         <div className="flex items-center gap-3 mb-5">
           <div className="w-5 h-[1px] bg-[#ff5500]" />
           <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
@@ -223,56 +196,41 @@ export function TechStack() {
         </p>
       </div>
 
-      {/* Banda 1: Liquid Glass */}
-      <div className="relative z-20 flex justify-center -rotate-3 -translate-y-2 md:-translate-y-4 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
-        <div
-          className="w-full py-5 md:py-8 overflow-hidden"
-          style={GLASS_BAND_STYLE}
-        >
-          <div className="overflow-hidden">
-            <div ref={track1} className="flex w-max items-center gap-8 sm:gap-12 md:gap-20 will-change-transform">
-              {row1.map((icon, i) => (
-                <div key={`row1-${icon.name}-${i}`} className="flex-shrink-0">
-                  <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
-                </div>
-              ))}
-            </div>
+      {/* Banda 1 */}
+      <div className="relative z-20 -rotate-3 -translate-y-2 md:-translate-y-4 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
+        <div className="w-full py-5 md:py-8 overflow-hidden" style={BAND_STYLE}>
+          <div ref={track1} className="flex w-max items-center gap-8 sm:gap-12 md:gap-20 will-change-transform">
+            {row1x2.map((icon, i) => (
+              <div key={`r1-${i}`} className="flex-shrink-0">
+                <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Banda 2: Accent Liquid Glass */}
-      <div className="relative z-30 flex justify-center rotate-3 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
-        <div
-          className="w-full py-5 md:py-8 overflow-hidden"
-          style={GLASS_BAND_ACCENT_STYLE}
-        >
-          <div className="overflow-hidden">
-            <div ref={track2} className="flex w-max items-center gap-14 md:gap-28 will-change-transform">
-              {row2.map((icon, i) => (
-                <div key={`row2-${icon.name}-${i}`} className="flex-shrink-0">
-                  <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
-                </div>
-              ))}
-            </div>
+      {/* Banda 2 */}
+      <div className="relative z-30 rotate-3 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
+        <div className="w-full py-5 md:py-8 overflow-hidden" style={BAND_ACCENT_STYLE}>
+          <div ref={track2} className="flex w-max items-center gap-14 md:gap-28 will-change-transform">
+            {row2x4.map((icon, i) => (
+              <div key={`r2-${i}`} className="flex-shrink-0">
+                <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Banda 3: Liquid Glass */}
-      <div className="relative z-20 flex justify-center -rotate-3 translate-y-2 md:translate-y-4 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
-        <div
-          className="w-full py-5 md:py-8 overflow-hidden"
-          style={GLASS_BAND_STYLE}
-        >
-          <div className="overflow-hidden">
-            <div ref={track3} className="flex w-max items-center gap-8 sm:gap-12 md:gap-20 will-change-transform">
-              {row3.map((icon, i) => (
-                <div key={`row3-${icon.name}-${i}`} className="flex-shrink-0">
-                  <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
-                </div>
-              ))}
-            </div>
+      {/* Banda 3 */}
+      <div className="relative z-20 -rotate-3 translate-y-2 md:translate-y-4 w-[calc(100%+2rem)] sm:w-[calc(100%+4rem)] -ml-4 sm:-ml-8" style={BAND_FADE_MASK}>
+        <div className="w-full py-5 md:py-8 overflow-hidden" style={BAND_STYLE}>
+          <div ref={track3} className="flex w-max items-center gap-8 sm:gap-12 md:gap-20 will-change-transform">
+            {row3x4.map((icon, i) => (
+              <div key={`r3-${i}`} className="flex-shrink-0">
+                <ColoredIcon src={icon.src} color={icon.color} name={icon.name} size="h-10 md:h-16" useImg={icon.useImg} />
+              </div>
+            ))}
           </div>
         </div>
       </div>

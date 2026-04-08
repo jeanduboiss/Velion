@@ -10,24 +10,14 @@
   --font-cygrotesk: "CyGrotesk Key", "Outfit", "Inter", system-ui, sans-serif;
   --font-neue-haas: "Neue Haas Grotesk Display Pro", "Inter", system-ui, sans-serif;
 
-  /* Global Scale Factor */
-  font-size: 14px;
+  /* Global Scale Factor - Simula el 80% de zoom del navegador */
+  font-size: 13px; 
 
   /* Paleta Velion Original */
   --background: #000000;
   --foreground: #ffffff;
   --brand-primary: #c2210f;
   --brand-accent: #ff5500;
-
-  /* Sidebar tokens (HSL values without hsl() wrapper) */
-  --sidebar-background: 0 0% 9%;
-  --sidebar-foreground: 0 0% 100%;
-  --sidebar-primary: 7 87% 41%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 0 0% 100% / 0.04;
-  --sidebar-accent-foreground: 0 0% 100%;
-  --sidebar-border: 0 0% 100% / 0.06;
-  --sidebar-ring: 7 87% 41%;
 }
 
 body {
@@ -66,66 +56,21 @@ h1, h2, h3 {
 }
 .animate-marquee { animation: marquee var(--duration, 40s) infinite linear; }
 
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--gap))); }
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+.animate-marquee-vertical-reverse {
+  animation: marquee-vertical var(--duration) linear infinite reverse;
+}
+
+@keyframes marqueeForward  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marqueeReverse  { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
 .content-auto { content-visibility: auto; }
 ::selection { background: #ff5500; color: #ffffff; }
-
-/* Scrollbar hidden utility */
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
-/* Scrollbar visible — overrides inherited scrollbar-none */
-.scrollbar-visible {
-  scrollbar-width: thin;
-  -ms-overflow-style: auto;
-}
-.scrollbar-visible::-webkit-scrollbar {
-  display: block;
-  height: 6px;
-}
-.scrollbar-visible::-webkit-scrollbar-track {
-  background: transparent;
-}
-.scrollbar-visible::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-}
-.scrollbar-visible::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
-}
-
-/* Dashboard ambient */
-.dashboard-ambient {
-  background: #171717;
-}
-
-/* Sidebar active item — orange left accent */
-[data-sidebar="menu-button"][data-active="true"] {
-  position: relative;
-  background: rgba(255, 90, 0, 0.06) !important;
-  border: none;
-}
-[data-sidebar="menu-button"][data-active="true"]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 15%;
-  bottom: 15%;
-  width: 2px;
-  border-radius: 1px;
-  background: linear-gradient(to bottom, #ff5500, #ff7a2e);
-}
-
-/* Sidebar hover gradient — scoped al sidebar para no recalcular en todo el DOM */
-[data-sidebar="sidebar"] [data-sidebar="menu-button"]:not([data-active="true"]):hover {
-  background: linear-gradient(90deg, rgba(255,255,255,0.05) 0%, transparent 100%) !important;
-}
-
-/* Sidebar active glow */
-[data-sidebar="menu-button"][data-active="true"] {
-  box-shadow: inset 0 0 24px rgba(255, 85, 0, 0.04);
-}
