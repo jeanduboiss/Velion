@@ -13,10 +13,15 @@ gsap.registerPlugin(ScrollTrigger)
 export function LenisProvider({ children }: { children: React.ReactNode }) {
     const lenisRef = useRef<Lenis | null>(null)
     const pathname = usePathname()
-    const isAuth = pathname?.includes('/auth')
+    const skipLenis = pathname?.includes('/auth') || pathname?.includes('/dashboard')
 
     useEffect(() => {
-        if (isAuth) return
+        if (skipLenis) {
+            // Kill all ScrollTrigger instances and listeners — they're useless in dashboard
+            ScrollTrigger.getAll().forEach(t => t.kill())
+            ScrollTrigger.clearScrollMemory?.()
+            return
+        }
 
         // Desactivar Lenis en movil — scroll nativo es mas eficiente en tactil
         const isMobile = window.matchMedia("(max-width: 767px)").matches
@@ -82,7 +87,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
             lenis.destroy()
             lenisRef.current = null
         }
-    }, [isAuth])
+    }, [skipLenis])
 
     return <>{children}</>
 }

@@ -11,13 +11,7 @@ import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Badge } from '@/components/ui/badge'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Slider } from '@/components/ui/slider'
 import {
   createProject,
   updateProject,
@@ -49,8 +43,9 @@ interface ProjectFormProps {
   clients: { id: string; full_name: string | null; email: string | null }[]
 }
 
-const inputClass = 'bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]'
-const cardClass = 'bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4'
+const inputClass = 'bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50'
+const selectClass = 'w-full h-9 px-3 text-sm text-white bg-[#1a1a1a] border border-white/[0.08] rounded-lg outline-none cursor-pointer hover:border-white/[0.15] focus:border-[#ff7a2e]/50 transition-colors'
+const cardClass = 'relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4'
 
 export function ProjectForm({ initialData, clients }: ProjectFormProps) {
   const t = useTranslations('admin.manageProjects')
@@ -81,6 +76,7 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
   const [startDate, setStartDate] = useState(initialData?.start_date ?? '')
   const [endDate, setEndDate] = useState(initialData?.end_date ?? '')
   const [internalNotes, setInternalNotes] = useState(initialData?.internal_notes ?? '')
+  const [clarityApiToken, setClarityApiToken] = useState((initialData as { clarity_api_token?: string | null } | undefined)?.clarity_api_token ?? '')
 
   const handleTechKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if ((e.key === 'Enter' || e.key === ',') && techInput.trim()) {
@@ -119,6 +115,7 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
         internal_notes: internalNotes || '',
         priority,
         progress,
+        clarity_api_token: clarityApiToken || undefined,
       }
 
       const result = isEdit
@@ -142,7 +139,7 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {/* Section 1: Basic */}
-      <div className={cardClass}>
+      <div className={cardClass}><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <h3 className="text-sm font-medium text-white/50 uppercase tracking-wider">
           {t('form.sectionBasic')}
         </h3>
@@ -161,18 +158,14 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
             <Label className="text-white/70">{t('form.clientId')}</Label>
-            <Select value={clientId} onValueChange={setClientId}>
-              <SelectTrigger className="bg-white/[0.04] border-white/[0.08] text-white focus:ring-[#ff7a2e]">
-                <SelectValue placeholder={t('form.selectClient')} />
-              </SelectTrigger>
-              <SelectContent className="bg-[#1e2028] border-white/[0.08]">
-                {clients.map((client) => (
-                  <SelectItem key={client.id} value={client.id} className="text-white/80 focus:bg-white/[0.06] focus:text-white">
-                    {client.full_name || client.email || client.id}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <select value={clientId} onChange={(e) => setClientId(e.target.value)} className={selectClass}>
+              <option value="">{t('form.selectClient')}</option>
+              {clients.map((client) => (
+                <option key={client.id} value={client.id}>
+                  {client.full_name || client.email || client.id}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="space-y-2">
             <Label htmlFor="project_url" className="text-white/70">{t('form.projectUrl')}</Label>
@@ -183,50 +176,40 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-2">
             <Label className="text-white/70">{t('form.status')}</Label>
-            <Select value={status} onValueChange={setStatus}>
-              <SelectTrigger className="bg-white/[0.04] border-white/[0.08] text-white focus:ring-[#ff7a2e]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="bg-[#1e2028] border-white/[0.08]">
-                {['planning','development','review','live','maintenance','archived'].map((s) => (
-                  <SelectItem key={s} value={s} className="text-white/80 focus:bg-white/[0.06] focus:text-white">
-                    {t(`form.status${s.charAt(0).toUpperCase() + s.slice(1)}` as 'form.statusPlanning')}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <select value={status} onChange={(e) => setStatus(e.target.value)} className={selectClass}>
+              {['planning','development','review','live','maintenance','archived'].map((s) => (
+                <option key={s} value={s}>
+                  {t(`form.status${s.charAt(0).toUpperCase() + s.slice(1)}` as 'form.statusPlanning')}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="space-y-2">
             <Label className="text-white/70">{t('form.priority')}</Label>
-            <Select value={priority} onValueChange={setPriority}>
-              <SelectTrigger className="bg-white/[0.04] border-white/[0.08] text-white focus:ring-[#ff7a2e]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="bg-[#1e2028] border-white/[0.08]">
-                {['low','medium','high','urgent'].map((p) => (
-                  <SelectItem key={p} value={p} className="text-white/80 focus:bg-white/[0.06] focus:text-white">
-                    {t(`form.priority${p.charAt(0).toUpperCase() + p.slice(1)}` as 'form.priorityLow')}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <select value={priority} onChange={(e) => setPriority(e.target.value)} className={selectClass}>
+              {['low','medium','high','urgent'].map((p) => (
+                <option key={p} value={p}>
+                  {t(`form.priority${p.charAt(0).toUpperCase() + p.slice(1)}` as 'form.priorityLow')}
+                </option>
+              ))}
+            </select>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             <Label className="text-white/70">{t('form.progress')} — {progress}%</Label>
-            <input
-              type="range"
+            <Slider
               min={0}
               max={100}
-              value={progress}
-              onChange={(e) => setProgress(Number(e.target.value))}
-              className="w-full accent-[#ff7a2e] h-2 bg-white/[0.06] rounded-lg cursor-pointer"
+              step={1}
+              value={[progress]}
+              onValueChange={([v]) => setProgress(v)}
+              className="[&_[role=slider]]:bg-[#ff7a2e] [&_[role=slider]]:border-[#ff7a2e] [&_[role=slider]]:shadow-none [&>.relative>span:first-child]:bg-white/[0.08] [&_[data-orientation=horizontal]>span]:bg-[#ff7a2e]"
             />
           </div>
         </div>
       </div>
 
       {/* Section 2: Details */}
-      <div className={cardClass}>
+      <div className={cardClass}><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <h3 className="text-sm font-medium text-white/50 uppercase tracking-wider">
           {t('form.sectionDetails')}
         </h3>
@@ -271,7 +254,7 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
       </div>
 
       {/* Section 3: Schedule & Budget */}
-      <div className={cardClass}>
+      <div className={cardClass}><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <h3 className="text-sm font-medium text-white/50 uppercase tracking-wider">
           {t('form.sectionSchedule')}
         </h3>
@@ -294,22 +277,17 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
           </div>
           <div className="space-y-2">
             <Label className="text-white/70">{t('form.budgetCurrency')}</Label>
-            <Select value={budgetCurrency} onValueChange={setBudgetCurrency}>
-              <SelectTrigger className="bg-white/[0.04] border-white/[0.08] text-white focus:ring-[#ff7a2e]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="bg-[#1e2028] border-white/[0.08]">
-                {['USD','EUR','MXN'].map((c) => (
-                  <SelectItem key={c} value={c} className="text-white/80 focus:bg-white/[0.06] focus:text-white">{c}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <select value={budgetCurrency} onChange={(e) => setBudgetCurrency(e.target.value)} className={selectClass}>
+              {['USD','EUR','MXN','PEN'].map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
           </div>
         </div>
       </div>
 
       {/* Section 4: Internal */}
-      <div className={cardClass}>
+      <div className={cardClass}><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <h3 className="text-sm font-medium text-white/50 uppercase tracking-wider">
           {t('form.sectionInternal')}
         </h3>
@@ -322,6 +300,27 @@ export function ProjectForm({ initialData, clients }: ProjectFormProps) {
         <div className="flex items-center justify-between gap-4">
           <Label htmlFor="is_active" className="text-white/70">{t('form.isActive')}</Label>
           <Switch id="is_active" checked={isActive} onCheckedChange={setIsActive} className="accent-gradient-state" />
+        </div>
+      </div>
+
+      {/* Section 5: Analytics */}
+      <div className={cardClass}><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+        <h3 className="text-sm font-medium text-white/50 uppercase tracking-wider">
+          Analytics
+        </h3>
+
+        <div className="space-y-2">
+          <Label htmlFor="clarity_api_token" className="text-white/70">Clarity API Token</Label>
+          <Input
+            id="clarity_api_token"
+            value={clarityApiToken}
+            onChange={(e) => setClarityApiToken(e.target.value)}
+            placeholder="eyJhbGci..."
+            className={inputClass}
+          />
+          <p className="text-[11px] text-white/30">
+            Token de API de Microsoft Clarity. Generado en Configuración → Exportar datos del proyecto.
+          </p>
         </div>
       </div>
 

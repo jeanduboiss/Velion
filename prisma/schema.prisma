@@ -38,6 +38,7 @@ model Profile {
   ticketsAuthored         Ticket[]                  @relation("TicketAuthor")
   ticketsAssigned         Ticket[]                  @relation("TicketAssignee")
   ticketComments          TicketComment[]            @relation("CommentAuthor")
+  adminNotes              TicketAdminNote[]          @relation("AdminNoteAuthor")
   billing                 ClientBilling?
   notificationPreferences NotificationPreferences?
 
@@ -114,6 +115,7 @@ model ClientProject {
   internal_notes   String?
   priority         String    @default("medium")
   progress         Int       @default(0)
+  clarity_api_token String?
 
   // Relations
   client       Profile          @relation(fields: [client_id], references: [id], onDelete: Cascade)
@@ -122,6 +124,10 @@ model ClientProject {
   roadmapItems RoadmapItem[]
   documents    ProjectDocument[]
   invoices     Invoice[]
+  onboardingSections     OnboardingSection[]
+  documentationResources DocumentationResource[]
+  legalDocuments         LegalDocument[]
+  documentationSections  DocumentationSection[]
 
   @@map("client_projects")
 }
@@ -246,6 +252,8 @@ model Ticket {
   description     String
   status          String    @default("open")
   priority        String    @default("medium")
+  category        String    @default("product")
+  type            String    @default("bug")
   created_at      DateTime  @default(now()) @db.Timestamptz
   updated_at      DateTime  @default(now()) @updatedAt @db.Timestamptz
   closed_at       DateTime? @db.Timestamptz
@@ -253,8 +261,9 @@ model Ticket {
   project    ClientProject          @relation(fields: [project_id], references: [id], onDelete: Cascade)
   author     Profile                @relation("TicketAuthor", fields: [author_id], references: [id])
   assignedTo Profile?               @relation("TicketAssignee", fields: [assigned_to_id], references: [id], onDelete: SetNull)
-  comments   TicketComment[]
-  labels     TicketLabelAssignment[]
+  comments    TicketComment[]
+  labels      TicketLabelAssignment[]
+  adminNotes  TicketAdminNote[]
 
   @@unique([project_id, number])
   @@index([project_id, status])
@@ -285,6 +294,20 @@ model TicketLabelAssignment {
 
   @@id([ticket_id, label_id])
   @@map("ticket_label_assignments")
+}
+
+model TicketAdminNote {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  ticket_id  String   @db.Uuid
+  author_id  String   @db.Uuid
+  content    String
+  created_at DateTime @default(now()) @db.Timestamptz
+
+  ticket Ticket  @relation(fields: [ticket_id], references: [id], onDelete: Cascade)
+  author Profile @relation("AdminNoteAuthor", fields: [author_id], references: [id])
+
+  @@index([ticket_id])
+  @@map("ticket_admin_notes")
 }
 
 // ─── Roadmap ───
@@ -463,4 +486,139 @@ model NotificationPreferences {
   profile Profile @relation(fields: [profile_id], references: [id], onDelete: Cascade)
 
   @@map("notification_preferences")
+}
+
+// ─── Documentation ───
+
+model OnboardingSection {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id  String   @db.Uuid
+  title       String
+  description String?
+  sort_order  Int      @default(0)
+  created_at  DateTime @default(now()) @db.Timestamptz
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  project   ClientProject       @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  questions OnboardingQuestion[]
+
+  @@index([project_id])
+  @@map("onboarding_sections")
+}
+
+model OnboardingQuestion {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  section_id  String   @db.Uuid
+  text        String
+  is_required Boolean  @default(false)
+  sort_order  Int      @default(0)
+  created_at  DateTime @default(now()) @db.Timestamptz
+
+  section  OnboardingSection  @relation(fields: [section_id], references: [id], onDelete: Cascade)
+  answers  OnboardingAnswer[]
+
+  @@index([section_id])
+  @@map("onboarding_questions")
+}
+
+model OnboardingAnswer {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  question_id String   @db.Uuid
+  project_id  String   @db.Uuid
+  client_id   String   @db.Uuid
+  content     String   @default("")
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  question OnboardingQuestion @relation(fields: [question_id], references: [id], onDelete: Cascade)
+
+  @@unique([question_id, project_id])
+  @@index([project_id])
+  @@map("onboarding_answers")
+}
+
+model DocumentationResource {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id  String   @db.Uuid
+  title       String
+  description String?
+  url         String
+  platform    String   @default("link")
+  sort_order  Int      @default(0)
+  created_by  String   @db.Uuid
+  created_at  DateTime @default(now()) @db.Timestamptz
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  project ClientProject @relation(fields: [project_id], references: [id], onDelete: Cascade)
+
+  @@index([project_id])
+  @@map("documentation_resources")
+}
+
+model LegalDocument {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id       String    @db.Uuid
+  type             String
+  title            String    @default("")
+  version          String    @default("1.0")
+  content_markdown String    @default("")
+  admin_file_url   String?
+  client_file_url  String?
+  status           String    @default("draft")
+  accepted_at      DateTime? @db.Timestamptz
+  accepted_by_id   String?   @db.Uuid
+  created_at       DateTime  @default(now()) @db.Timestamptz
+  updated_at       DateTime  @default(now()) @updatedAt @db.Timestamptz
+
+  project ClientProject @relation(fields: [project_id], references: [id], onDelete: Cascade)
+
+  @@unique([project_id, type])
+  @@index([project_id])
+  @@map("legal_documents")
+}
+
+model DocumentationSection {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id String   @db.Uuid
+  title      String
+  is_active  Boolean  @default(true)
+  sort_order Int      @default(0)
+  created_at DateTime @default(now()) @db.Timestamptz
+  updated_at DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  project ClientProject  @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  blocks  SectionBlock[]
+
+  @@index([project_id])
+  @@map("documentation_sections")
+}
+
+model SectionBlock {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  section_id String   @db.Uuid
+  type       String
+  content    Json     @default("{}")
+  sort_order Int      @default(0)
+  created_at DateTime @default(now()) @db.Timestamptz
+  updated_at DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  section      DocumentationSection @relation(fields: [section_id], references: [id], onDelete: Cascade)
+  formAnswers  SectionFormAnswer[]
+
+  @@index([section_id])
+  @@map("section_blocks")
+}
+
+model SectionFormAnswer {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  block_id    String   @db.Uuid
+  client_id   String   @db.Uuid
+  question_id String
+  content     String   @default("")
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamptz
+
+  block SectionBlock @relation(fields: [block_id], references: [id], onDelete: Cascade)
+
+  @@unique([block_id, client_id, question_id])
+  @@index([block_id])
+  @@map("section_form_answers")
 }

@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { createInvoice } from "@/lib/actions/invoices"
+import { toast } from "sonner"
 
 interface Project {
   id: string
@@ -24,6 +25,7 @@ interface Project {
 }
 
 interface LineItem {
+  id: string
   description: string
   quantity: number
   unit_price: number
@@ -49,18 +51,18 @@ export function InvoiceFormClient({
   const [taxRate, setTaxRate] = useState(0)
   const [notes, setNotes] = useState("")
   const [items, setItems] = useState<LineItem[]>([
-    { description: "", quantity: 1, unit_price: 0 },
+    { id: crypto.randomUUID(), description: "", quantity: 1, unit_price: 0 },
   ])
 
   function addItem() {
-    setItems([...items, { description: "", quantity: 1, unit_price: 0 }])
+    setItems([...items, { id: crypto.randomUUID(), description: "", quantity: 1, unit_price: 0 }])
   }
 
   function removeItem(index: number) {
     setItems(items.filter((_, i) => i !== index))
   }
 
-  function updateItem(index: number, field: keyof LineItem, value: string) {
+  function updateItem(index: number, field: "description" | "quantity" | "unit_price", value: string) {
     const updated = [...items]
     if (field === "description") {
       updated[index].description = value
@@ -86,17 +88,22 @@ export function InvoiceFormClient({
 
   function handleSubmit() {
     startTransition(async () => {
-      await createInvoice({
-        project_id: projectId,
-        issue_date: issueDate,
-        due_date: dueDate,
-        currency,
-        tax_rate: taxRate,
-        notes,
-        items: items.filter((i) => i.description.trim()),
-      })
-      router.push(`/${locale}/dashboard/admin/invoices`)
-      router.refresh()
+      try {
+        await createInvoice({
+          project_id: projectId,
+          issue_date: issueDate,
+          due_date: dueDate,
+          currency,
+          tax_rate: taxRate,
+          notes,
+          items: items.filter((i) => i.description.trim()),
+        })
+        router.push(`/${locale}/dashboard/admin/invoices`)
+        router.refresh()
+      } catch (err) {
+        console.error('[createInvoice]', err)
+        toast.error(t('createFailed'))
+      }
     })
   }
 
@@ -109,11 +116,12 @@ export function InvoiceFormClient({
   return (
     <div className="max-w-3xl space-y-6">
       {/* Project & dates */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 space-y-4">
+      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl px-3 py-3 md:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4">
+        <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <div className="space-y-2">
           <Label className="text-white/60">{t("formProject")}</Label>
           <Select value={projectId} onValueChange={setProjectId}>
-            <SelectTrigger className="bg-[#10121a] border-white/[0.06]">
+            <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -126,14 +134,14 @@ export function InvoiceFormClient({
           </Select>
         </div>
 
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="space-y-2">
             <Label className="text-white/60">{t("formIssueDate")}</Label>
             <Input
               type="date"
               value={issueDate}
               onChange={(e) => setIssueDate(e.target.value)}
-              className="bg-[#10121a] border-white/[0.06] text-white"
+              className="bg-[#1a1a1a] border-white/[0.05] text-white"
             />
           </div>
           <div className="space-y-2">
@@ -142,13 +150,13 @@ export function InvoiceFormClient({
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="bg-[#10121a] border-white/[0.06] text-white"
+              className="bg-[#1a1a1a] border-white/[0.05] text-white"
             />
           </div>
           <div className="space-y-2">
             <Label className="text-white/60">{t("formCurrency")}</Label>
             <Select value={currency} onValueChange={setCurrency}>
-              <SelectTrigger className="bg-[#10121a] border-white/[0.06]">
+              <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -162,7 +170,8 @@ export function InvoiceFormClient({
       </div>
 
       {/* Line items */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 space-y-4">
+      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl px-3 py-3 md:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4">
+        <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-white/70 uppercase tracking-wider">
             {t("lineItems")}
@@ -179,8 +188,9 @@ export function InvoiceFormClient({
         </div>
 
         <div className="space-y-2">
+          <div className="overflow-x-auto -mx-1 px-1">
           {/* Header */}
-          <div className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 text-[10px] text-white/40 uppercase tracking-wider px-1">
+          <div className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 text-[10px] text-white/40 uppercase tracking-wider px-1 min-w-[480px]">
             <span>{t("itemDescription")}</span>
             <span>{t("itemQty")}</span>
             <span>{t("itemUnitPrice")}</span>
@@ -188,32 +198,32 @@ export function InvoiceFormClient({
             <span />
           </div>
 
-          {items.map((item, i) => (
+          {items.map((item, idx) => (
             <div
-              key={i}
-              className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 items-center"
+              key={item.id}
+              className="grid grid-cols-[1fr_80px_100px_100px_32px] gap-2 items-center min-w-[480px]"
             >
               <Input
                 value={item.description}
-                onChange={(e) => updateItem(i, "description", e.target.value)}
+                onChange={(e) => updateItem(idx, "description", e.target.value)}
                 placeholder={t("itemDescPlaceholder")}
-                className="bg-[#10121a] border-white/[0.06] text-white text-sm h-9"
+                className="bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-9"
               />
               <Input
                 type="number"
                 value={item.quantity}
-                onChange={(e) => updateItem(i, "quantity", e.target.value)}
+                onChange={(e) => updateItem(idx, "quantity", e.target.value)}
                 min={1}
                 step={1}
-                className="bg-[#10121a] border-white/[0.06] text-white text-sm h-9"
+                className="bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-9"
               />
               <Input
                 type="number"
                 value={item.unit_price}
-                onChange={(e) => updateItem(i, "unit_price", e.target.value)}
+                onChange={(e) => updateItem(idx, "unit_price", e.target.value)}
                 min={0}
                 step={0.01}
-                className="bg-[#10121a] border-white/[0.06] text-white text-sm h-9"
+                className="bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-9"
               />
               <div className="text-sm text-white/60 text-right pr-1">
                 {formatCurrency(item.quantity * item.unit_price)}
@@ -222,7 +232,7 @@ export function InvoiceFormClient({
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => removeItem(i)}
+                  onClick={() => removeItem(idx)}
                   className="h-7 w-7 p-0 text-white/30 hover:text-red-400"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -230,17 +240,18 @@ export function InvoiceFormClient({
               )}
             </div>
           ))}
+          </div>
         </div>
 
         {/* Totals */}
-        <div className="border-t border-white/[0.06] pt-4 space-y-2">
+        <div className="border-t border-white/[0.05] pt-4 space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="text-white/50">{t("subtotal")}</span>
+            <span className="text-white/35">{t("subtotal")}</span>
             <span className="text-white">{formatCurrency(subtotal)}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
-              <span className="text-white/50">{t("taxRate")}</span>
+              <span className="text-white/35">{t("taxRate")}</span>
               <Input
                 type="number"
                 value={taxRate}
@@ -248,13 +259,13 @@ export function InvoiceFormClient({
                 min={0}
                 max={100}
                 step={0.5}
-                className="w-20 bg-[#10121a] border-white/[0.06] text-white text-sm h-7"
+                className="w-20 bg-[#1a1a1a] border-white/[0.05] text-white text-sm h-7"
               />
               <span className="text-white/30">%</span>
             </div>
             <span className="text-white">{formatCurrency(taxAmount)}</span>
           </div>
-          <div className="flex justify-between text-base font-bold border-t border-white/[0.06] pt-2">
+          <div className="flex justify-between text-base font-bold border-t border-white/[0.05] pt-2">
             <span className="text-white">{t("total")}</span>
             <span className="accent-gradient-text">{formatCurrency(total)}</span>
           </div>
@@ -262,13 +273,13 @@ export function InvoiceFormClient({
       </div>
 
       {/* Notes */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 space-y-2">
+      <div className="bg-[#141414] border border-white/[0.05] rounded-xl px-3 py-3 md:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-2">
         <Label className="text-white/60">{t("formNotes")}</Label>
         <Textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder={t("notesPlaceholder")}
-          className="bg-[#10121a] border-white/[0.06] text-white"
+          className="bg-[#1a1a1a] border-white/[0.05] text-white"
         />
       </div>
 

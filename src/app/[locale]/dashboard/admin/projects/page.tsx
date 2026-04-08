@@ -12,7 +12,7 @@ import { ProjectCreateDialog } from './project-create-dialog'
 
 const STATUS_COLORS: Record<string, string> = {
   planning: 'border-zinc-500/30 text-zinc-400',
-  development: 'border-blue-500/30 text-blue-400',
+  development: 'border-[#ff7a2e]/30 text-[#ff7a2e]',
   review: 'border-yellow-500/30 text-yellow-400',
   live: 'border-emerald-500/30 text-emerald-400',
   maintenance: 'border-orange-500/30 text-orange-400',
@@ -46,9 +46,9 @@ export default async function AdminProjectsPage({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-2xl md:text-3xl font-title font-black tracking-tight text-white">
+          <h1 className="text-xl md:text-2xl lg:text-3xl font-title font-black tracking-tight text-white">
             {t('title')}
           </h1>
           <p className="text-white/40 mt-2 leading-relaxed text-sm">
@@ -60,7 +60,7 @@ export default async function AdminProjectsPage({
 
       {/* Projects list */}
       {projects.length === 0 ? (
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-12 text-center">
+        <div className="bg-[#141414] border border-white/[0.05] rounded-2xl p-12 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
           <p className="text-white/40">{t('noProjects')}</p>
         </div>
       ) : (
@@ -68,9 +68,10 @@ export default async function AdminProjectsPage({
           {projects.map((project) => (
             <div
               key={project.id}
-              className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-5 space-y-3"
+              className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-4 sm:p-5 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-3"
             >
-              <div className="flex items-center justify-between gap-4">
+              <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <Link

@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge'
 const TYPE_STYLES: Record<string, string> = {
   feature: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
   fix: 'bg-red-500/10 text-red-400 border-red-500/20',
-  improvement: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+  improvement: 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20',
   update: 'bg-[#ff7a2e]/10 accent-gradient-text border-[#ff7a2e]/20',
 }
 
@@ -34,7 +34,7 @@ export function ChangelogEntry({
   const typeStyle = TYPE_STYLES[entry.type] ?? TYPE_STYLES.update
 
   return (
-    <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6">
+    <div className="bg-[#1c1c1c] border border-white/[0.06] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
       {/* Header */}
       <div className="flex flex-wrap items-center gap-3 mb-4">
         <Badge className={typeStyle}>
@@ -52,7 +52,7 @@ export function ChangelogEntry({
 
       {/* Date */}
       <p className="text-xs text-white/30 mb-4">
-        {publishedAtLabel.replace('{date}', formatDate(entry.published_at, locale))}
+        {publishedAtLabel} {formatDate(entry.published_at, locale)}
       </p>
 
       {/* Markdown content */}
@@ -109,19 +109,19 @@ export function ChangelogEntry({
               const isBlock = className?.includes('language-')
               if (isBlock) {
                 return (
-                  <code className="block bg-[#1e2028] rounded-lg p-4 text-sm text-white/80 font-mono overflow-x-auto mb-3">
+                  <code className="block bg-[#242424] rounded-lg p-4 text-sm text-white/80 font-mono overflow-x-auto mb-3">
                     {children}
                   </code>
                 )
               }
               return (
-                <code className="bg-[#1e2028] rounded px-1.5 py-0.5 text-sm text-white/80 font-mono">
+                <code className="bg-[#242424] rounded px-1.5 py-0.5 text-sm text-white/80 font-mono">
                   {children}
                 </code>
               )
             },
             pre: ({ children }) => (
-              <pre className="bg-[#1e2028] rounded-lg p-4 overflow-x-auto mb-3">
+              <pre className="bg-[#242424] rounded-lg p-4 overflow-x-auto mb-3">
                 {children}
               </pre>
             ),

@@ -72,15 +72,15 @@ export function ProjectHubClient({
   return (
     <div className="space-y-6">
       {/* Tab Bar */}
-      <div className="flex gap-1 p-1 bg-[#16181f] border border-white/[0.06] rounded-xl overflow-x-auto">
+      <div className="flex gap-0 border-b border-white/[0.06] overflow-x-auto scrollbar-none -mx-1 px-1">
         {tabs.map((tab) => (
           <button
             key={tab}
             onClick={() => handleTabChange(tab)}
-            className={`px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-colors ${
+            className={`px-3 sm:px-5 py-3 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-all border-b-2 -mb-px ${
               activeTab === tab
-                ? 'bg-white/[0.08] text-white'
-                : 'text-white/40 hover:text-white/60 hover:bg-white/[0.04]'
+                ? 'border-[#ff7a2e] text-white'
+                : 'border-transparent text-white/35 hover:text-white/60'
             }`}
           >
             {t(`tabs.${tab}` as 'tabs.overview')}

@@ -1,76 +1,46 @@
-import { redirect } from "next/navigation"
-import { getTranslations } from "next-intl/server"
-import { ExternalLink } from "lucide-react"
-
-import { getCurrentUserProfile } from "@/lib/auth/permissions"
-import { getSiteConfig } from "@/lib/actions/config"
+import { redirect } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
+import { getCurrentUserProfile } from '@/lib/auth/permissions'
+import { getClientProjectsForMetrics, getProjectMetrics } from '@/lib/actions/metrics'
+import { MetricsDashboard } from './metrics-dashboard'
+import type { MetricsPeriod } from '@/types/metrics'
 
 export default async function MetricsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>
+  searchParams: Promise<{ project?: string; period?: string }>
 }) {
   const { locale } = await params
+  const { project: projectSlug, period = '30d' } = await searchParams
 
   const profile = await getCurrentUserProfile()
-  if (!profile || (!profile.is_client && profile.role !== "admin")) {
+  if (!profile || (!profile.is_client && profile.role !== 'admin')) {
     redirect(`/${locale}/dashboard`)
   }
 
-  const config = await getSiteConfig()
-  const t = await getTranslations({ locale, namespace: "dashboard.metrics" })
+  const t = await getTranslations({ locale, namespace: 'dashboard.metrics' })
+  const projects = await getClientProjectsForMetrics()
 
-  if (!config.clarity_project_id) {
-    return (
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-title font-black tracking-tight text-white">
-            {t("title")}
-          </h1>
-          <p className="text-white/40 mt-2 leading-relaxed text-sm">
-            {t("description")}
-          </p>
-        </div>
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-12 text-center">
-          <p className="text-white/40">{t("notConfigured")}</p>
-        </div>
-      </div>
-    )
+  const selectedSlug = projectSlug ?? (projects.length === 1 ? projects[0].project_slug : null)
+
+  let data = null
+  if (selectedSlug) {
+    try {
+      data = await getProjectMetrics(selectedSlug, period as MetricsPeriod)
+    } catch {
+      // BigQuery not configured yet — show empty state
+    }
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-title font-black tracking-tight text-white">
-            {t("title")}
-          </h1>
-          <p className="text-white/40 mt-2 leading-relaxed text-sm">
-            {t("description")}
-          </p>
-        </div>
-        <a
-          href={`https://clarity.microsoft.com/projects/view/${config.clarity_project_id}/dashboard`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 text-sm accent-gradient-text hover:text-[#ffaa33]/80 transition-colors"
-        >
-          {t("openClarity")}
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-      </div>
-
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl overflow-hidden">
-        <iframe
-          src={`https://clarity.microsoft.com/projects/view/${config.clarity_project_id}/dashboard`}
-          className="w-full h-[700px] border-0"
-          title="Microsoft Clarity Dashboard"
-        />
-      </div>
-
-      <p className="text-xs text-white/30 text-center">
-        {t("poweredBy")}
-      </p>
-    </div>
+    <MetricsDashboard
+      title={t('title')}
+      projects={projects}
+      selectedProjectSlug={selectedSlug}
+      period={period as MetricsPeriod}
+      data={data}
+    />
   )
 }

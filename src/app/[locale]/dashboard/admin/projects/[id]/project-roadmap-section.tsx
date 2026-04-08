@@ -38,7 +38,7 @@ interface RoadmapItemData {
 
 const STATUS_COLORS: Record<string, string> = {
   planned: 'border-zinc-500/30 text-zinc-400',
-  in_progress: 'border-blue-500/30 text-blue-400',
+  in_progress: 'border-[#ff7a2e]/30 text-[#ff7a2e]',
   completed: 'border-emerald-500/30 text-emerald-400',
   cancelled: 'border-red-500/30 text-red-400',
 }
@@ -131,7 +131,7 @@ export function ProjectRoadmapSection({
               {t('create')}
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-[#16181f] border-white/[0.06] max-w-lg">
+          <DialogContent className="bg-[#141414] border-white/[0.05] max-w-lg">
             <DialogHeader>
               <DialogTitle className="text-white">
                 {editItem ? t('edit') : t('create')}
@@ -140,17 +140,17 @@ export function ProjectRoadmapSection({
             <div className="space-y-4 pt-2">
               <div className="space-y-2">
                 <Label className="text-white/60">{t('titleField')}</Label>
-                <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="bg-[#10121a] border-white/[0.06] text-white" />
+                <Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
               </div>
               <div className="space-y-2">
                 <Label className="text-white/60">{t('descriptionField')}</Label>
-                <Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="bg-[#10121a] border-white/[0.06] text-white" />
+                <Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label className="text-white/60">{t('statusField')}</Label>
                   <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
-                    <SelectTrigger className="bg-[#10121a] border-white/[0.06]"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {Object.entries(STATUS_LABELS).map(([k, v]) => (
                         <SelectItem key={k} value={k}>{v}</SelectItem>
@@ -161,7 +161,7 @@ export function ProjectRoadmapSection({
                 <div className="space-y-2">
                   <Label className="text-white/60">{t('categoryField')}</Label>
                   <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
-                    <SelectTrigger className="bg-[#10121a] border-white/[0.06]"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
                         <SelectItem key={k} value={k}>{v}</SelectItem>
@@ -173,11 +173,11 @@ export function ProjectRoadmapSection({
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label className="text-white/60">{t('startDate')}</Label>
-                  <Input type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} className="bg-[#10121a] border-white/[0.06] text-white" />
+                  <Input type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
                 </div>
                 <div className="space-y-2">
                   <Label className="text-white/60">{t('endDate')}</Label>
-                  <Input type="date" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} className="bg-[#10121a] border-white/[0.06] text-white" />
+                  <Input type="date" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
                 </div>
               </div>
               <Button onClick={handleSubmit} disabled={isPending || !form.title.trim()} className="w-full accent-gradient hover:brightness-110">
@@ -189,16 +189,16 @@ export function ProjectRoadmapSection({
       </div>
 
       {items.length === 0 ? (
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-12 text-center">
+        <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-12 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
           <p className="text-white/40">{t('noItems')}</p>
         </div>
       ) : (
         <div className="space-y-2">
           {items.map((item) => (
-            <div key={item.id} className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#16181f] p-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-sm font-medium text-white">{item.title}</p>
+            <div key={item.id} className="relative overflow-hidden flex items-center justify-between rounded-xl border border-white/[0.05] bg-[#141414] p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <p className="text-sm font-medium text-white truncate">{item.title}</p>
                   <Badge variant="outline" className={`text-[10px] ${STATUS_COLORS[item.status] ?? ''}`}>
                     {STATUS_LABELS[item.status] ?? item.status}
                   </Badge>
@@ -215,7 +215,7 @@ export function ProjectRoadmapSection({
                   {item.end_date ? new Date(item.end_date).toLocaleDateString(locale, { month: 'short', day: '2-digit' }) : '—'}
                 </p>
               </div>
-              <div className="flex gap-1">
+              <div className="flex gap-1 shrink-0">
                 <Button variant="ghost" size="sm" onClick={() => openEdit(item)} className="h-7 w-7 p-0 text-white/40 hover:text-white">
                   <Pencil className="h-3.5 w-3.5" />
                 </Button>

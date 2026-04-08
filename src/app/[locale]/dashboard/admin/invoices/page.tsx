@@ -38,8 +38,17 @@ export default async function AdminInvoicesPage({
       </div>
 
       <InvoicesAdminClient
-        invoices={JSON.parse(JSON.stringify(invoices))}
-        projects={JSON.parse(JSON.stringify(projects.map((p) => ({ id: p.id, project_name: p.project_name }))))}
+        invoices={invoices.map((inv) => ({
+          id: inv.id,
+          invoice_number: inv.invoice_number,
+          status: inv.status,
+          issue_date: inv.issue_date.toISOString(),
+          due_date: inv.due_date.toISOString(),
+          total: inv.total.toString(),
+          currency: inv.currency,
+          project: inv.project,
+        }))}
+        projects={projects.map((p) => ({ id: p.id, project_name: p.project_name }))}
         locale={locale}
       />
     </div>

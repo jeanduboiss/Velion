@@ -1,13 +1,11 @@
 'use server'
 
+import { revalidatePath } from 'next/cache'
 import { prisma } from '@/lib/prisma/client'
 import { requireAdmin } from '@/lib/auth/permissions'
 import { logAudit } from '@/lib/audit'
 import type { UserRole } from '@/lib/auth/types'
 
-/**
- * Cambia el rol de un usuario (solo para admins)
- */
 export async function updateUserRole(
   userId: string,
   newRole: UserRole
@@ -20,7 +18,8 @@ export async function updateUserRole(
       data: { role: newRole },
     })
 
-    await logAudit({
+    // fire-and-forget — no bloquea la respuesta
+    void logAudit({
       userId: admin.id,
       action: 'update',
       entityType: 'profile',
@@ -28,6 +27,7 @@ export async function updateUserRole(
       metadata: { field: 'role', newRole },
     })
 
+    revalidatePath('/[locale]/dashboard/admin/users', 'page')
     return { success: true }
   } catch (error) {
     return {
@@ -37,9 +37,6 @@ export async function updateUserRole(
   }
 }
 
-/**
- * Cambia el estado de cliente de un usuario (solo para admins)
- */
 export async function toggleClientStatus(
   userId: string,
   isClient: boolean
@@ -52,7 +49,8 @@ export async function toggleClientStatus(
       data: { is_client: isClient },
     })
 
-    await logAudit({
+    // fire-and-forget — no bloquea la respuesta
+    void logAudit({
       userId: admin.id,
       action: 'update',
       entityType: 'profile',
@@ -60,6 +58,7 @@ export async function toggleClientStatus(
       metadata: { field: 'is_client', isClient },
     })
 
+    revalidatePath('/[locale]/dashboard/admin/users', 'page')
     return { success: true }
   } catch (error) {
     return {

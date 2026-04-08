@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { LogOut } from "lucide-react"
+import { AdminViewButton } from "./admin/admin-view-button"
 import { signOut } from "@/lib/actions/auth"
 import { useBreadcrumbs } from "@/hooks/use-breadcrumbs"
 import { SidebarTrigger } from "@/components/ui/sidebar"
@@ -24,26 +25,30 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export function DashboardHeader() {
+interface DashboardHeaderProps {
+  isAdmin?: boolean
+}
+
+export function DashboardHeader({ isAdmin: isAdminUser }: DashboardHeaderProps) {
   const t = useTranslations("dashboard.header")
   const params = useParams()
   const locale = params.locale as string
   const breadcrumbs = useBreadcrumbs()
 
   return (
-    <header className="flex h-16 shrink-0 items-center gap-2 border-b border-white/[0.06] px-4">
+    <header className="flex h-16 shrink-0 items-center gap-2 border-b border-white/[0.06] px-4 bg-[#171717]">
       <SidebarTrigger className="-ml-1 text-white/60 hover:text-white hover:bg-white/[0.06]" />
       <Separator orientation="vertical" className="mr-2 h-4 bg-white/[0.06]" />
 
       {/* Breadcrumbs */}
-      <Breadcrumb>
-        <BreadcrumbList>
+      <Breadcrumb className="overflow-hidden">
+        <BreadcrumbList className="flex-nowrap overflow-hidden">
           {breadcrumbs.map((segment, index) => (
             <React.Fragment key={segment.href}>
               {index > 0 && <BreadcrumbSeparator className="text-white/20" />}
               <BreadcrumbItem>
                 {segment.isCurrentPage ? (
-                  <BreadcrumbPage className="text-white/90">
+                  <BreadcrumbPage className="text-white/90 truncate max-w-[120px] sm:max-w-[200px]">
                     {segment.label}
                   </BreadcrumbPage>
                 ) : (
@@ -62,8 +67,9 @@ export function DashboardHeader() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      {/* Right side: sign out */}
+      {/* Right side: admin + sign out */}
       <div className="ml-auto flex items-center gap-2">
+        {isAdminUser && <AdminViewButton />}
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>

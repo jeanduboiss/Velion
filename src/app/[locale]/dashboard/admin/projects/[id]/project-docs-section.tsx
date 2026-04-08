@@ -112,7 +112,7 @@ export function ProjectDocsSection({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-white">{t('title')}</h3>
+        <span />
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={openCreate} className="accent-gradient hover:brightness-110">
@@ -120,7 +120,7 @@ export function ProjectDocsSection({
               {t('create')}
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-[#16181f] border-white/[0.06] max-w-3xl max-h-[85vh] overflow-y-auto">
+          <DialogContent className="bg-[#141414] border-white/[0.05] max-w-3xl max-h-[85vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className="text-white">
                 {editDoc ? t('edit') : t('create')}
@@ -133,7 +133,7 @@ export function ProjectDocsSection({
                   <Input
                     value={form.title}
                     onChange={(e) => handleTitleChange(e.target.value)}
-                    className="bg-[#10121a] border-white/[0.06] text-white"
+                    className="bg-[#1a1a1a] border-white/[0.05] text-white"
                   />
                 </div>
                 <div className="space-y-2">
@@ -141,7 +141,7 @@ export function ProjectDocsSection({
                   <Input
                     value={form.slug}
                     onChange={(e) => setForm({ ...form, slug: slugify(e.target.value) })}
-                    className="bg-[#10121a] border-white/[0.06] text-white"
+                    className="bg-[#1a1a1a] border-white/[0.05] text-white"
                   />
                 </div>
               </div>
@@ -164,7 +164,7 @@ export function ProjectDocsSection({
                   </Button>
                 </div>
                 {previewMode ? (
-                  <div className="bg-[#10121a] border border-white/[0.06] rounded-md p-4 min-h-[300px] prose prose-invert prose-sm max-w-none prose-headings:font-title prose-a:text-[#ff7a2e]">
+                  <div className="bg-[#1a1a1a] border border-white/[0.05] rounded-md p-4 min-h-[300px] prose prose-invert prose-sm max-w-none prose-headings:font-title prose-a:text-[#ff7a2e]">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {form.content || '*No content*'}
                     </ReactMarkdown>
@@ -173,7 +173,7 @@ export function ProjectDocsSection({
                   <Textarea
                     value={form.content}
                     onChange={(e) => setForm({ ...form, content: e.target.value })}
-                    className="bg-[#10121a] border-white/[0.06] text-white min-h-[300px] font-mono text-sm"
+                    className="bg-[#1a1a1a] border-white/[0.05] text-white min-h-[300px] font-mono text-sm"
                   />
                 )}
               </div>
@@ -199,7 +199,7 @@ export function ProjectDocsSection({
       </div>
 
       {docs.length === 0 ? (
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-12 text-center">
+        <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-12 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
           <p className="text-white/40">{t('noDocs')}</p>
         </div>
       ) : (
@@ -207,7 +207,7 @@ export function ProjectDocsSection({
           {docs.map((doc) => (
             <div
               key={doc.id}
-              className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#16181f] p-4"
+              className="relative overflow-hidden flex items-center justify-between rounded-xl border border-white/[0.05] bg-[#141414] p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"
             >
               <div className="flex items-center gap-3">
                 <FileText className="h-4 w-4 text-white/30" />

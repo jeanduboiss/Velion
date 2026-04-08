@@ -54,7 +54,7 @@ export default async function ProjectChangelogPage({
       </Link>
 
       {/* Project header */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6">
+      <div className="bg-[#1c1c1c] border border-white/[0.06] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h1 className="text-2xl font-title font-bold text-white">
