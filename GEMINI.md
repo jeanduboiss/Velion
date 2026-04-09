@@ -95,6 +95,16 @@ src/app/[locale]/
 
 - `@/*` apunta a `src/*` (configurado en tsconfig.json)
 
+## Equipo y branching
+
+Dos developers trabajan en paralelo (Jean + Lucas), cada uno con su propia IA (Claude/Gemini). Para evitar conflictos:
+
+- **Branching**: `main` (produccion) ← `develop` (integracion) ← `feature/*` (trabajo individual)
+- **Nunca pushear directo a main o develop** — siempre crear feature branch y luego PR
+- **Archivos de alto riesgo** (middleware.ts, layout.tsx, schema.prisma, configs): verificar `git log -3 -- <archivo>` antes de modificar
+- Commits atomicos: un commit por cambio logico, no commits gigantes
+- Si hay merge conflict, NO resolverlo automaticamente — avisar y explicar opciones
+
 ## Internacionalizacion (next-intl)
 
 - Traducciones en `messages/es.json` y `messages/en.json`
@@ -156,3 +166,5 @@ Las siguientes reglas se importan de archivos detallados con patrones correctos/
 @./.claude/rules/gsap-animations.md
 @./.claude/rules/supabase-postgres.md
 @./.claude/rules/i18n.md
+@./.claude/rules/team-coordination.md
+@./.claude/rules/quality-checks.md

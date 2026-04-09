@@ -52,6 +52,15 @@ pnpm dlx playwright test e2e/home.spec.ts  # Ejecutar un archivo de test individ
 ### Alias
 - `@/*` → `src/*`
 
+## Equipo y branching
+
+Dos developers trabajan en paralelo (Jean + Lucas), cada uno con su IA. Para evitar conflictos:
+
+- **Branching**: `main` (produccion) ← `develop` (integracion) ← `feature/*` (trabajo individual)
+- **Nunca pushear directo a main o develop** — siempre feature branch + PR
+- **Archivos de alto riesgo** (middleware, layout, schema, configs): verificar `git log` antes de modificar
+- Ver `.claude/rules/team-coordination.md` para la lista completa
+
 ## Idioma
 
 Espanol para comentarios, variables en algunos lugares, y contenido visible. Identificadores de codigo (funciones, componentes) en ingles.
