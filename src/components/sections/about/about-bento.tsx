@@ -886,64 +886,65 @@ function BentoGridContent({ member }: { member: MemberData }) {
 /* ─── Componente principal ─────────────────────────────── */
 
 const TOP_OFFSET = 88
-const SCROLL_PER_PANEL = 500
+const CARD_OFFSET = 8
 
 export function AboutBento() {
-  const wrapperRefs = useRef<(HTMLDivElement | null)[]>([])
+  const sectionRef = useRef<HTMLDivElement>(null)
   const panelRefs = useRef<(HTMLDivElement | null)[]>([])
 
   useEffect(() => {
-    const isDesktop = window.matchMedia("(min-width: 1280px)").matches
+    if (!sectionRef.current) return
+
     const isTablet = window.matchMedia("(min-width: 768px)").matches
+    const panels = panelRefs.current.filter(Boolean) as HTMLDivElement[]
 
-    const scrollSpace = isDesktop ? SCROLL_PER_PANEL : isTablet ? 300 : 250
+    const ctx = gsap.context(() => {
+      panels.forEach((panel, i) => {
+        // Fijar cada tarjeta con ScrollTrigger pin (funciona con Lenis via scrollerProxy)
+        ScrollTrigger.create({
+          trigger: panel,
+          start: () => `top ${TOP_OFFSET + i * CARD_OFFSET}px`,
+          endTrigger: sectionRef.current!,
+          end: "bottom bottom",
+          pin: true,
+          pinSpacing: false,
+        })
 
-    wrapperRefs.current.forEach((wrapper, i) => {
-      if (!wrapper || !panelRefs.current[i] || i === MEMBERS.length - 1) return
-
-      gsap.to(panelRefs.current[i], {
-        scale: 0.95,
-        // Mobile: sin opacity — solo escala para no interrumpir la lectura
-        opacity: isTablet ? 0.5 : 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: wrapper,
-          start: "top top",
-          end: `+=${scrollSpace}`,
-          scrub: 0.5,
-        },
+        // Escalar y desvanecer mientras la siguiente tarjeta sube encima
+        if (i < panels.length - 1) {
+          gsap.to(panel, {
+            scale: 0.95,
+            opacity: isTablet ? 0.5 : 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: panels[i + 1],
+              start: "top bottom",
+              end: () => `top ${TOP_OFFSET + (i + 1) * CARD_OFFSET}px`,
+              scrub: 0.5,
+            },
+          })
+        }
       })
-    })
+    }, sectionRef)
 
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill())
-    }
+    return () => ctx.revert()
   }, [])
 
   return (
-    <section className="relative z-10 px-5 sm:px-8">
-      {MEMBERS.map((member, i) => {
-        const isLast = i === MEMBERS.length - 1
-        return (
-          <div
-            key={i}
-            ref={(el) => { wrapperRefs.current[i] = el }}
-            className={!isLast ? "pb-[250px] md:pb-[300px] xl:pb-[500px]" : ""}
-          >
-            <div
-              ref={(el) => { panelRefs.current[i] = el }}
-              className="sticky"
-              style={{
-                top: `${TOP_OFFSET + i * 8}px`,
-                zIndex: i + 1,
-                willChange: "transform, opacity",
-              }}
-            >
-              <BentoGridContent member={member} />
-            </div>
-          </div>
-        )
-      })}
+    <section ref={sectionRef} className="relative z-10 px-5 sm:px-8 pb-[30vh]">
+      {MEMBERS.map((member, i) => (
+        <div
+          key={i}
+          ref={(el) => { panelRefs.current[i] = el }}
+          className="mb-[40vh] last:mb-0"
+          style={{
+            zIndex: i + 1,
+            willChange: "transform, opacity",
+          }}
+        >
+          <BentoGridContent member={member} />
+        </div>
+      ))}
 
       <style jsx global>{`
         .bento-card {
