@@ -1979,7 +1979,9 @@
       "scroll": "Scroll",
       "teamCount": "04",
       "teamLabel": "Ingenieros & Estrategas",
-      "statement": "No somos una agencia. Somos un estudio de ingeniería con criterio estético."
+      "statement": "No somos una agencia. Somos un estudio de ingeniería con criterio estético.",
+      "statementLine1": "No somos una agencia.",
+      "statementLine2": "Somos un estudio de ingeniería con criterio estético."
     },
     "manifesto": {
       "eyebrow": "Nuestro ADN",

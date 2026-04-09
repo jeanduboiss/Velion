@@ -1761,7 +1761,9 @@
       "scroll": "Scroll",
       "teamCount": "04",
       "teamLabel": "Engineers & Strategists",
-      "statement": "We're not an agency. We're an engineering studio with aesthetic conviction."
+      "statement": "We're not an agency. We're an engineering studio with aesthetic conviction.",
+      "statementLine1": "We're not an agency.",
+      "statementLine2": "We're an engineering studio with aesthetic conviction."
     },
     "manifesto": {
       "eyebrow": "Our DNA",

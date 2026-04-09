@@ -130,7 +130,8 @@ export function AboutHero() {
             className="font-cygrotesk font-medium leading-[1.05] tracking-[-0.04em] text-white"
             style={{ fontSize: "clamp(2rem, 5vw, 4.2rem)" }}
           >
-            {t("statement")}
+            <span className="block">{t("statementLine1")}</span>
+            <span className="block">{t("statementLine2")}</span>
           </h1>
         </div>
 

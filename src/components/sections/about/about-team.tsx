@@ -108,14 +108,14 @@ const MEMBERS: MemberConfig[] = [
    Configuración de animación
    ══════════════════════════════════════════════════════════ */
 
-const CARD_W = 400
+const CARD_W = 320
 const CARD_H = 580
 
 // Fan angles — fórmula Lusion: (i - 1.5) * 9
 const FAN_ANGLES = [-13.5, -4.5, 4.5, 13.5]
 
 // Posiciones finales alineadas horizontalmente
-const ALIGNED_GAP = 24
+const ALIGNED_GAP = 40
 const TOTAL_W = CARD_W * 4 + ALIGNED_GAP * 3
 const ALIGNED_X = [-TOTAL_W / 2 + CARD_W / 2, -TOTAL_W / 2 + CARD_W / 2 + CARD_W + ALIGNED_GAP, -TOTAL_W / 2 + CARD_W / 2 + (CARD_W + ALIGNED_GAP) * 2, -TOTAL_W / 2 + CARD_W / 2 + (CARD_W + ALIGNED_GAP) * 3]
 
@@ -307,16 +307,6 @@ export function AboutTeam() {
         }, 0.00)
       })
 
-      /* ── FASE 1b: Fan desaparece (0.20 → 0.45) ──
-         rotateZ vuelve a 0 mientras cartas terminan de spread. */
-      cards.forEach((card, i) => {
-        tl.to(card, {
-          rotateZ: 0,
-          duration: 0.20,
-          ease: "expo.inOut",
-        }, 0.22)
-      })
-
       /* ── FASE 2: Flip secuencial izquierda → derecha (0.35 → 0.70) ──
          Todas empiezan a la vez pero izquierda completa primero. */
       const FLIP_START = 0.35
@@ -338,7 +328,7 @@ export function AboutTeam() {
       cards.forEach((card, i) => {
         gsap.to(card, {
           y: 18,
-          rotateZ: (i % 2 === 0 ? 1.5 : -1.5),
+          rotateZ: FAN_ANGLES[i] + (i % 2 === 0 ? 1.5 : -1.5),
           duration: 2.8 + i * 0.4,
           repeat: -1,
           yoyo: true,
@@ -353,6 +343,7 @@ export function AboutTeam() {
 
   return (
     <section
+      id="about-team"
       ref={sectionRef}
       className="relative bg-transparent md:h-[350vh]"
     >
