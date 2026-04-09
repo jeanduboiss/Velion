@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, useCallback, useEffect } from "react"
+import { useRef, useState, useCallback, useEffect, memo } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -107,7 +107,7 @@ function getOpacity(i: number, total: number): number {
 
 /* ─── Icon renderer ─── */
 
-function StackIcon({ item, size }: { item: StackItem; size: number }) {
+const StackIcon = memo(function StackIcon({ item, size }: { item: StackItem; size: number }) {
   const iconSize = Math.round(size * 0.55)
   if (item.useImg) {
     return (
@@ -123,7 +123,7 @@ function StackIcon({ item, size }: { item: StackItem; size: number }) {
       backgroundColor: item.color || "#fff",
     }} />
   )
-}
+})
 
 /* ─── Component ─── */
 
@@ -396,11 +396,11 @@ export function AboutStack() {
           {/* Center pill box */}
           <div
             className="stack-logo absolute z-5 border border-white/[0.06] bg-white/[0.02] pointer-events-none"
-            style={{ left: "calc(66% - 66px)", top: "calc(50% - 66px)", width: "calc(91% - 66% + 66px + 66px)", height: 132, borderRadius: 66 }}
+            style={{ left: "calc(66% - 66px)", top: "calc(50% - 66px)", width: "calc(91% - 66% + 66px + 66px)", height: 132, borderRadius: 66, opacity: 0 }}
           />
 
           {/* Velion logo with glow ring */}
-          <div className="stack-logo-inner absolute flex items-center justify-center z-20" style={{ left: "66%", top: "50%", transform: "translate(-50%, -50%)", width: 115, height: 115 }}>
+          <div className="stack-logo-inner absolute flex items-center justify-center z-20" style={{ left: "66%", top: "50%", transform: "translate(-50%, -50%)", width: 115, height: 115, opacity: 0 }}>
             <div className="absolute inset-[-3px] rounded-full animate-spin pointer-events-none" style={{
               background: "conic-gradient(from 0deg, transparent 0%, #ff5500 25%, transparent 50%, #ff7a2e 75%, transparent 100%)",
               mask: "radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 2px))",
@@ -421,7 +421,7 @@ export function AboutStack() {
                 key={i}
                 className="stack-circle absolute"
                 data-opacity={opacity}
-                style={{ left: `${pos.leftPct}%`, top: `calc(50% + ${pos.topPx}px)`, width: pos.size, height: pos.size, transform: "translate(-50%, -50%)" }}
+                style={{ left: `${pos.leftPct}%`, top: `calc(50% + ${pos.topPx}px)`, width: pos.size, height: pos.size, transform: "translate(-50%, -50%)", opacity: 0 }}
               >
                 <div className="w-full h-full rounded-full border border-white/[0.1] bg-white/[0.04] flex items-center justify-center relative overflow-hidden">
                   {MEMBER_STACKS.map((member, mIdx) => {

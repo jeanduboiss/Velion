@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server"
+import { preconnect } from "react-dom"
 import { AboutHero } from "@/components/sections/about/about-hero"
 import { AboutBackground } from "@/components/sections/about/about-background"
 import { AboutBento } from "@/components/sections/about/about-bento"
@@ -29,6 +30,8 @@ export default async function AboutPage({
   params: Promise<{ locale: string }>
 }) {
   await params
+
+  preconnect("https://cdn.jsdelivr.net", { crossOrigin: "anonymous" })
 
   return (
     <main className="relative flex flex-col min-h-screen bg-transparent">

@@ -498,7 +498,7 @@ function ServiceCard({
         </div>
         {/* Marquee infinito con fade en bordes */}
         <div className="relative overflow-hidden" style={{ maskImage: "linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%)", WebkitMaskImage: "linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%)" }}>
-          <div className="flex gap-3" style={{ width: "max-content", animation: "bento-marquee 20s linear infinite" }}>
+          <div className="flex gap-3" style={{ width: "max-content", animation: "bento-marquee 20s linear infinite", willChange: "transform" }}>
             {[...tags, ...tags, ...tags, ...tags].map((tag, i) => (
               <div
                 key={i}
@@ -896,8 +896,23 @@ export function AboutBento() {
     const panels = panelRefs.current.filter(Boolean) as HTMLDivElement[]
 
     const ctx = gsap.context(() => {
+      // Force GPU layers only on panels that will animate
+      panels.forEach(panel => {
+        gsap.set(panel, { force3D: true, backfaceVisibility: "hidden" })
+      })
+
+      // Pause all marquees initially except first panel
+      const allMarquees = sectionRef.current!.querySelectorAll('[style*="bento-marquee"]')
+
       panels.forEach((panel, i) => {
-        // Fijar cada tarjeta con ScrollTrigger pin (funciona con Lenis via scrollerProxy)
+        const panelMarquees = panel.querySelectorAll('[style*="bento-marquee"]')
+
+        // Only first panel's marquees run initially
+        if (i > 0) {
+          panelMarquees.forEach(m => { (m as HTMLElement).style.animationPlayState = "paused" })
+        }
+
+        // Pin each card
         ScrollTrigger.create({
           trigger: panel,
           start: () => `top ${TOP_OFFSET + i * CARD_OFFSET}px`,
@@ -905,19 +920,33 @@ export function AboutBento() {
           end: "bottom bottom",
           pin: true,
           pinSpacing: false,
+          fastScrollEnd: true,
         })
 
-        // Escalar y desvanecer mientras la siguiente tarjeta sube encima
+        // Scale and fade while next card comes over
         if (i < panels.length - 1) {
           gsap.to(panel, {
-            scale: 0.95,
-            opacity: isTablet ? 0.5 : 1,
+            scale: 0.93,
+            opacity: isTablet ? 0.4 : 1,
             ease: "none",
             scrollTrigger: {
               trigger: panels[i + 1],
-              start: "top bottom",
+              start: "top 70%",
               end: () => `top ${TOP_OFFSET + (i + 1) * CARD_OFFSET}px`,
-              scrub: 0.5,
+              scrub: 0.3,
+              invalidateOnRefresh: true,
+              onEnter: () => {
+                // Pause current panel's marquees, start next panel's
+                panelMarquees.forEach(m => { (m as HTMLElement).style.animationPlayState = "paused" })
+                const nextMarquees = panels[i + 1]?.querySelectorAll('[style*="bento-marquee"]')
+                nextMarquees?.forEach(m => { (m as HTMLElement).style.animationPlayState = "running" })
+              },
+              onLeaveBack: () => {
+                // Resume current panel's marquees, pause next panel's
+                panelMarquees.forEach(m => { (m as HTMLElement).style.animationPlayState = "running" })
+                const nextMarquees = panels[i + 1]?.querySelectorAll('[style*="bento-marquee"]')
+                nextMarquees?.forEach(m => { (m as HTMLElement).style.animationPlayState = "paused" })
+              },
             },
           })
         }
@@ -936,7 +965,6 @@ export function AboutBento() {
           className="mb-[15vh] last:mb-0"
           style={{
             zIndex: i + 1,
-            willChange: "transform, opacity",
           }}
         >
           <BentoGridContent member={member} />
@@ -949,14 +977,17 @@ export function AboutBento() {
           border: 1px solid rgba(255, 255, 255, 0.06);
           border-radius: 20px;
           min-height: 0;
+          contain: layout style paint;
+          content-visibility: auto;
+          contain-intrinsic-size: 0 200px;
         }
         .bento-card:hover {
           border-color: rgba(255, 255, 255, 0.1);
           transition: border-color 0.3s ease;
         }
         @keyframes bento-marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
         }
       `}</style>
     </section>

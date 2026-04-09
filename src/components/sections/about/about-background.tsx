@@ -40,44 +40,38 @@ export function AboutBackground() {
 
         gsap.set(bg, { opacity: 1 })
 
-        // Poll for sections to appear in the DOM
+        // Wait for sections to appear then init ScrollTrigger
         let ctx: gsap.Context | null = null
-        let attempts = 0
 
-        const checkAndInit = setInterval(() => {
+        const initTriggers = () => {
             const bentoEl = document.getElementById("about-bento")
-            const stackEl = document.getElementById("about-stack")
-            attempts++
+            if (!bentoEl) return
 
-            if ((bentoEl && stackEl) || attempts >= 20) {
-                clearInterval(checkAndInit)
-
-                ctx = gsap.context(() => {
-                    const setMode = (mode: "animation" | "black") => {
-                        if (mode === "black") {
-                            fadeTo(0, 0.8)
-                        } else {
-                            fadeTo(1, 1.2)
-                        }
+            ctx = gsap.context(() => {
+                const setMode = (mode: "animation" | "black") => {
+                    if (mode === "black") {
+                        fadeTo(0, 0.8)
+                    } else {
+                        fadeTo(1, 1.2)
                     }
+                }
 
-                    // Black zone: from midpoint of bento onward (doesn't come back)
-                    if (bentoEl) {
-                        ScrollTrigger.create({
-                            trigger: bentoEl,
-                            start: "center 60%",
-                            onEnter: () => setMode("black"),
-                            onLeaveBack: () => setMode("animation"),
-                        })
-                    }
+                ScrollTrigger.create({
+                    trigger: bentoEl,
+                    start: "center 60%",
+                    onEnter: () => setMode("black"),
+                    onLeaveBack: () => setMode("animation"),
                 })
+            })
 
-                ScrollTrigger.refresh()
-            }
-        }, 200)
+            ScrollTrigger.refresh()
+        }
+
+        // Single delayed check instead of polling interval
+        const timeout = setTimeout(initTriggers, 500)
 
         return () => {
-            clearInterval(checkAndInit)
+            clearTimeout(timeout)
             ctx?.revert()
         }
     }, [mounted])
