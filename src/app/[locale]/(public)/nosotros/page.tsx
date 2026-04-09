@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server"
 import { AboutHero } from "@/components/sections/about/about-hero"
 import { AboutBackground } from "@/components/sections/about/about-background"
 import { AboutBento } from "@/components/sections/about/about-bento"
+import { AboutStack } from "@/components/sections/about/about-stack"
 
 export async function generateMetadata({
   params,
@@ -34,6 +35,7 @@ export default async function AboutPage({
       <AboutBackground />
       <AboutHero />
       <AboutBento />
+      <AboutStack />
     </main>
   )
 }
