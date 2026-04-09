@@ -136,7 +136,7 @@ const MEMBERS: MemberData[] = [
     expertises: [
       {
         icon: <Lightning size={16} weight="light" />,
-        title: "Backend Engineering",
+        title: "Backend",
         subtitle: "APIs robustas y sistemas distribuidos",
         stats: [
           { label: "Experiencia", value: "5+ Años" },
@@ -156,12 +156,12 @@ const MEMBERS: MemberData[] = [
       },
       {
         icon: <Code size={16} weight="light" />,
-        title: "Full-Stack Development",
+        title: "Full-Stack",
         subtitle: "De la idea al producto en producción",
         stats: [
           { label: "Experiencia", value: "5+ Años" },
           { label: "Trabajos Realizados", value: "30+" },
-          { label: "Stack Principal", value: "Next.js, TypeScript" },
+          { label: "Stack Principal", value: "Next.js, TS" },
         ],
       },
     ],
@@ -457,7 +457,7 @@ function ServiceCard({
   const locale = (useParams()?.locale as string) || "es"
   return (
     <div className="bento-card flex flex-col h-full p-0 overflow-hidden">
-      {/* Zona superior */}
+      {/* Zona superior — titulo, descripcion */}
       <div className="flex flex-col flex-1 p-6 xl:p-7 gap-5 xl:gap-6">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-[#0e0e0e] border border-white/[0.08] flex items-center justify-center text-primary shrink-0">
@@ -470,7 +470,8 @@ function ServiceCard({
         <p className="text-[13px] xl:text-[15px] leading-[1.7] text-white/40 font-sans">
           {description}
         </p>
-        <div className="flex-1 flex items-center">
+        {/* Agendar llamada — oculto en laptop, visible en desktop grande */}
+        <div className="hidden 2xl:flex flex-1 items-center">
           <Link
             href={`/${locale}/contacto`}
             className="flex items-center justify-center gap-2.5 w-full py-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.06] text-[12px] text-white/50 hover:bg-white/[0.06] hover:text-white/70 transition-colors"
@@ -481,9 +482,9 @@ function ServiceCard({
         </div>
       </div>
 
-      {/* Zona inferior — proyectos con marquee */}
+      {/* Zona inferior — proyectos + marquee: header oculto en laptop */}
       <div className="border-t border-white/[0.06] px-5 xl:px-4 py-4 xl:py-3">
-        <div className="flex items-center justify-between mb-3 xl:mb-2">
+        <div className="hidden 2xl:flex items-center justify-between mb-3 xl:mb-2">
           <span className="text-[14px] xl:text-[12px] text-white/50 font-sans">
             {projectsLabel}
           </span>
@@ -528,8 +529,8 @@ function ExpertiseCard({
 }: ExpertiseCardProps) {
   const locale = (useParams()?.locale as string) || "es"
   return (
-    <div className="bento-card flex flex-col p-5 xl:p-4 h-full">
-      <div className="flex items-center gap-3 mb-0.5">
+    <div className="bento-card flex flex-col p-5 xl:p-4 h-full expertise-card">
+      <div className="flex items-center gap-3 mb-2">
         <div className="w-12 h-12 rounded-2xl bg-[#0e0e0e] border border-white/[0.08] flex items-center justify-center text-primary shrink-0">
           {icon}
         </div>
@@ -557,7 +558,7 @@ function ExpertiseCard({
 
       <Link
         href={`/${locale}/contacto`}
-        className="mt-3 xl:mt-2 flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.06] text-[12px] text-white/50 hover:bg-white/[0.06] hover:text-white/70 transition-colors"
+        className="mt-3 xl:mt-2 hidden 2xl:flex items-center justify-center gap-2 w-full py-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.06] text-[12px] text-white/50 hover:bg-white/[0.06] hover:text-white/70 transition-colors"
       >
         <CalendarDots size={15} weight="light" className="text-primary/60" />
         {ctaLabel}
@@ -686,7 +687,7 @@ function StatusCard({
 }) {
   const locale = (useParams()?.locale as string) || "es"
   return (
-    <div className="bento-card flex flex-col justify-between p-5 h-full">
+    <div className="bento-card flex flex-col justify-center 2xl:justify-between p-5 h-full">
       <div>
         <div className="flex items-center gap-2.5 mb-2">
           <span className="relative flex h-2.5 w-2.5 shrink-0">
@@ -700,7 +701,7 @@ function StatusCard({
       </div>
       <Link
         href={`/${locale}/contacto`}
-        className="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-white/[0.04] border border-white/[0.06] text-[12px] text-white/50 hover:bg-white/[0.06] hover:text-white/70 transition-colors"
+        className="hidden 2xl:flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-white/[0.04] border border-white/[0.06] text-[12px] text-white/50 hover:bg-white/[0.06] hover:text-white/70 transition-colors"
       >
         <CalendarDots size={13} weight="light" className="text-primary/60" />
         {ctaLabel}
@@ -785,11 +786,11 @@ function BenefitsCard({
 function BentoGridContent({ member }: { member: MemberData }) {
   const t = useTranslations("About.bento")
   return (
-    <div className="max-w-[1720px] mx-auto rounded-3xl border border-white/[0.06] bg-[#0c0c0c] p-4 md:p-5 xl:p-4 overflow-hidden xl:h-[calc(100svh-200px)]">
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[400px_1fr_1fr_320px] xl:grid-rows-[repeat(6,minmax(0,1fr))] xl:h-full gap-2.5 xl:gap-2">
+    <div className="max-w-[1720px] mx-auto rounded-3xl border border-white/[0.06] bg-[#0c0c0c] p-4 md:p-5 lg:p-3 overflow-hidden lg:h-[calc(100dvh-110px)]">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(180px,1fr)_minmax(200px,1.3fr)_minmax(200px,1.3fr)_minmax(140px,0.7fr)] lg:grid-rows-[repeat(6,minmax(0,1fr))] lg:h-full gap-2.5 lg:gap-1.5">
 
-        {/* ── Profile — primero en mobile, último en tablet, xl:col1 rows3-4 ── */}
-        <div className="order-first md:order-8 xl:order-none xl:col-start-1 xl:row-start-3 xl:row-span-2 overflow-hidden min-h-0">
+        {/* ── Profile — primero en mobile, lg:col1 rows3-6 ── */}
+        <div className="order-first md:order-8 lg:order-none lg:col-start-1 lg:row-start-3 lg:row-span-4 overflow-hidden min-h-0">
           <ProfileCard
             name={member.name}
             role={member.role}
@@ -798,15 +799,15 @@ function BentoGridContent({ member }: { member: MemberData }) {
           />
         </div>
 
-        {/* ── Stats — md:full-width (4 inner cols), xl:col1 rows1-2 ── */}
-        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-2 gap-3 xl:gap-2 md:col-span-2 xl:col-span-1 xl:col-start-1 xl:row-start-1 xl:row-span-2 overflow-hidden min-h-0">
+        {/* ── Stats ── */}
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-3 lg:gap-1.5 md:col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:row-span-2 overflow-hidden min-h-0">
           {member.stats.map((s, i) => (
             <StatCard key={i} value={s.value} suffix={s.suffix} label={s.label} icon={s.icon} />
           ))}
         </div>
 
-        {/* ── Service 1 — oculto en mobile, xl:col2 rows1-3 ── */}
-        <div className="hidden md:block xl:col-start-2 xl:row-start-1 xl:row-span-3 min-w-0 overflow-hidden min-h-0">
+        {/* ── Service 1 — lg:col2 rows1-3 ── */}
+        <div className="hidden md:block lg:col-start-2 lg:row-start-1 lg:row-span-3 min-w-0 overflow-hidden min-h-0">
           <ServiceCard
             icon={member.service1.icon}
             title={member.service1.title}
@@ -818,8 +819,8 @@ function BentoGridContent({ member }: { member: MemberData }) {
           />
         </div>
 
-        {/* ── Service 2 — oculto en mobile, xl:col3 rows1-3 ── */}
-        <div className="hidden md:block xl:col-start-3 xl:row-start-1 xl:row-span-3 min-w-0 overflow-hidden min-h-0">
+        {/* ── Service 2 — lg:col3 rows1-3 ── */}
+        <div className="hidden md:block lg:col-start-3 lg:row-start-1 lg:row-span-3 min-w-0 overflow-hidden min-h-0">
           <ServiceCard
             icon={member.service2.icon}
             title={member.service2.title}
@@ -837,8 +838,8 @@ function BentoGridContent({ member }: { member: MemberData }) {
           <ServiceRowMobile icon={member.service2.icon} title={member.service2.title} />
         </div>
 
-        {/* ── Expertises — oculto en mobile, md:full-width 3-col, xl:col2-3 rows4-6 ── */}
-        <div className="hidden md:block md:col-span-2 xl:col-span-2 xl:col-start-2 xl:row-start-4 xl:row-span-3 overflow-hidden min-h-0 grid grid-cols-1 md:grid-cols-3 gap-2">
+        {/* ── Expertises — lg:col2-3 rows4-6 ── */}
+        <div className="hidden md:grid md:col-span-2 lg:col-span-2 lg:col-start-2 lg:row-start-4 lg:row-span-3 grid-cols-1 md:grid-cols-3 gap-2 lg:gap-1.5 overflow-hidden min-h-0">
           {member.expertises.map((exp, i) => (
             <ExpertiseCard
               key={i}
@@ -851,13 +852,13 @@ function BentoGridContent({ member }: { member: MemberData }) {
           ))}
         </div>
 
-        {/* ── Status — oculto en mobile, xl:col4 row1 ── */}
-        <div className="hidden md:block xl:col-start-4 xl:row-start-1 overflow-hidden min-h-0">
+        {/* ── Status — lg:col4 row1 ── */}
+        <div className="hidden md:block lg:col-start-4 lg:row-start-1 overflow-hidden min-h-0">
           <StatusCard statusLabel={t("status.available")} ctaLabel={t("scheduleCta")} />
         </div>
 
-        {/* ── Counter — xl:col4 rows2-3 ── */}
-        <div className="xl:col-start-4 xl:row-start-2 xl:row-span-2 overflow-hidden min-h-0">
+        {/* ── Counter — lg:col4 rows2-3 ── */}
+        <div className="lg:col-start-4 lg:row-start-2 lg:row-span-2 overflow-hidden min-h-0">
           <CounterCard
             label={member.counter.label}
             value={member.counter.value}
@@ -865,8 +866,8 @@ function BentoGridContent({ member }: { member: MemberData }) {
           />
         </div>
 
-        {/* ── Benefits — md:full-width, xl:col4 rows4-6 ── */}
-        <div className="md:col-span-2 xl:col-span-1 xl:col-start-4 xl:row-start-4 xl:row-span-3 overflow-hidden min-h-0">
+        {/* ── Benefits — lg:col4 rows4-6 ── */}
+        <div className="md:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-4 lg:row-span-3 overflow-hidden min-h-0">
           <BenefitsCard
             eyebrow={member.benefits.eyebrow}
             title={member.benefits.title}
@@ -874,10 +875,6 @@ function BentoGridContent({ member }: { member: MemberData }) {
           />
         </div>
 
-        {/* ── Gallery — oculto en mobile, xl:col1 rows5-6 ── */}
-        <div className="hidden md:block xl:col-start-1 xl:row-start-5 xl:row-span-2 overflow-hidden min-h-0">
-          <WorksGalleryCard eyebrow={t("gallery.eyebrow")} title={t("gallery.title")} ctaLabel={t("gallery.cta")} />
-        </div>
       </div>
     </div>
   )
