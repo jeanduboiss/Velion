@@ -928,12 +928,12 @@ export function AboutBento() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="relative z-10 px-5 sm:px-8 pb-[30vh]">
+    <section id="about-bento" ref={sectionRef} className="relative z-10 px-5 sm:px-8 pb-[5vh]">
       {MEMBERS.map((member, i) => (
         <div
           key={i}
           ref={(el) => { panelRefs.current[i] = el }}
-          className="mb-[40vh] last:mb-0"
+          className="mb-[15vh] last:mb-0"
           style={{
             zIndex: i + 1,
             willChange: "transform, opacity",
