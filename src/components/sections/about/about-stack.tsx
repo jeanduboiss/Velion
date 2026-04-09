@@ -34,19 +34,18 @@ const STACK_ITEMS: StackItem[] = [
 /* leftVw = % of viewport width, topPx = px relative to H2 top */
 /* Sizes grow toward center-right (120px), shrink at edges (80px) */
 
-/* Arc: right side unchanged from what was working,
-   left side open with fade toward text */
+/* Arc positions as % of the max-w-7xl container (1280px) */
 
 const ARC_LAYOUT = [
-  { leftVw: 30.0, topPx: -200, size: 90 },    // top-left — fading
-  { leftVw: 42.0, topPx: -240, size: 95 },    // top — fading
-  { leftVw: 55.0, topPx: -220, size: 110 },
-  { leftVw: 65.0, topPx: -140, size: 120 },
-  { leftVw: 69.0, topPx: 0,    size: 136 },   // center = largest
-  { leftVw: 65.0, topPx: 140,  size: 120 },
-  { leftVw: 55.0, topPx: 250,  size: 110 },
-  { leftVw: 42.0, topPx: 300,  size: 95 },    // bottom — fading
-  { leftVw: 30.0, topPx: 280,  size: 90 },    // bottom-left — fading
+  { leftPct: 48, topPx: -200, size: 90 },    // top-left — fading
+  { leftPct: 59, topPx: -240, size: 95 },    // top — fading
+  { leftPct: 71, topPx: -220, size: 110 },
+  { leftPct: 83, topPx: -140, size: 120 },
+  { leftPct: 91, topPx: 0,    size: 136 },   // center = largest
+  { leftPct: 83, topPx: 140,  size: 120 },
+  { leftPct: 71, topPx: 250,  size: 110 },
+  { leftPct: 59, topPx: 300,  size: 95 },    // bottom — fading
+  { leftPct: 48, topPx: 280,  size: 90 },    // bottom-left — fading
 ]
 
 // Opacity: first 2 and last 2 fade out
@@ -125,6 +124,20 @@ export function AboutStack() {
         })
       }
 
+      // Particles pulse
+      const particles = sectionRef.current!.querySelectorAll(".stack-particle")
+      particles.forEach((p, i) => {
+        gsap.to(p, {
+          opacity: 0.05 + Math.random() * 0.2,
+          scale: 1 + Math.random() * 0.5,
+          duration: 2 + Math.random() * 2,
+          repeat: -1,
+          yoyo: true,
+          delay: i * 0.3,
+          ease: "sine.inOut",
+        })
+      })
+
       // Text entrance
       gsap.fromTo(".stack-text", { opacity: 0, x: -40 }, {
         opacity: 1, x: 0, duration: 1, ease: "power3.out",
@@ -154,7 +167,7 @@ export function AboutStack() {
               opacity: 0, scale: 0.5, duration: 0.4, ease: "power2.in",
               onComplete: () => {
                 gsap.set(circle, {
-                  left: `${pos.leftVw}vw`,
+                  left: `${pos.leftPct}%`,
                   top: `calc(50% + ${pos.topPx}px)`,
                   width: pos.size,
                   height: pos.size,
@@ -166,7 +179,7 @@ export function AboutStack() {
             })
           } else {
             gsap.to(circle, {
-              left: `${pos.leftVw}vw`,
+              left: `${pos.leftPct}%`,
               top: `calc(50% + ${pos.topPx}px)`,
               width: pos.size,
               height: pos.size,
@@ -253,17 +266,62 @@ export function AboutStack() {
           </div>
         </div>
 
-        {/* Arc circles — positioned with vw units relative to viewport (desktop only) */}
+        {/* Arc circles — desktop only */}
         <div className="hidden lg:block">
-          {/* Velion logo at center of arc */}
+          {/* Scattered particles */}
+          {[
+            { x: "42%", y: "calc(50% - 180px)", s: 3 },
+            { x: "70%", y: "calc(50% - 280px)", s: 2 },
+            { x: "85%", y: "calc(50% - 150px)", s: 4 },
+            { x: "52%", y: "calc(50% + 200px)", s: 2 },
+            { x: "83%", y: "calc(50% + 260px)", s: 3 },
+            { x: "45%", y: "calc(50% + 100px)", s: 2 },
+            { x: "72%", y: "calc(50% + 180px)", s: 3 },
+            { x: "63%", y: "calc(50% - 100px)", s: 2 },
+          ].map((p, i) => (
+            <div
+              key={`particle-${i}`}
+              className="absolute rounded-full bg-white/[0.15] pointer-events-none stack-particle"
+              style={{ left: p.x, top: p.y, width: p.s, height: p.s }}
+            />
+          ))}
+
+
+
+          {/* Center pill box — encloses logo Velion (left) + the arc icon that lands at position 4 (right) */}
           <div
-            className="stack-logo absolute rounded-full border border-[#ff5500]/25 bg-[#ff5500]/[0.08] flex items-center justify-center z-10"
-            style={{ left: "50vw", top: "50%", transform: "translate(-50%, -50%)", width: 136, height: 136 }}
+            className="stack-logo absolute z-5 border border-white/[0.06] bg-white/[0.02] pointer-events-none"
+            style={{
+              left: "calc(66% - 76px)",
+              top: "calc(50% - 76px)",
+              width: "calc(91% - 66% + 76px + 44px)",
+              height: 152,
+              borderRadius: 76,
+            }}
+          />
+
+          {/* Velion logo circle with glow ring — inside the box */}
+          <div
+            className="stack-logo-inner absolute flex items-center justify-center z-20"
+            style={{ left: "66%", top: "50%", transform: "translate(-50%, -50%)", width: 136, height: 136 }}
           >
+            {/* Animated glow ring */}
+            <div
+              className="absolute inset-[-3px] rounded-full animate-spin pointer-events-none"
+              style={{
+                background: "conic-gradient(from 0deg, transparent 0%, #ff5500 25%, transparent 50%, #ff7a2e 75%, transparent 100%)",
+                mask: "radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 2px))",
+                WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 2px))",
+                animationDuration: "4s",
+              }}
+            />
+            <div className="absolute inset-0 rounded-full border border-[#ff5500]/20" />
+            <div className="absolute inset-0 rounded-full bg-[#ff5500]/[0.06]" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/logos/Velion-03.svg" alt="Velion" className="w-20 h-20 brightness-0 invert" />
+            <img src="/assets/logos/Velion-03.svg" alt="Velion" className="relative z-10 w-20 h-20 brightness-0 invert" />
           </div>
 
+          {/* Arc circles */}
           {ARC_LAYOUT.map((pos, i) => {
             const item = STACK_ITEMS[i]
             const opacity = getOpacity(i, ARC_LAYOUT.length)
@@ -273,11 +331,11 @@ export function AboutStack() {
                 className="stack-circle absolute"
                 data-opacity={opacity}
                 style={{
-                  left: `${pos.leftVw}vw`,
+                  left: `${pos.leftPct}%`,
                   top: `calc(50% + ${pos.topPx}px)`,
                   width: pos.size,
                   height: pos.size,
-                  transform: `translate(-50%, -50%)`,
+                  transform: "translate(-50%, -50%)",
                 }}
               >
                 <div className="w-full h-full rounded-full border border-white/[0.1] bg-white/[0.04] flex items-center justify-center transition-all duration-300 hover:border-[#ff5500]/30 hover:bg-white/[0.07]">
