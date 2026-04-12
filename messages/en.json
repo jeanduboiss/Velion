@@ -1758,11 +1758,38 @@
       "titleStart": "About",
       "titleAccent": "Velion",
       "subtitle": "Four people. One shared obsession: build the best digital product you've ever seen.",
-      "scroll": "Scroll"
+      "scroll": "Scroll",
+      "teamCount": "04",
+      "teamLabel": "Engineers & Strategists",
+      "statement": "We're not an agency. We're an engineering studio with aesthetic conviction.",
+      "statementLine1": "We're not an agency.",
+      "statementLine2": "We're an engineering studio with aesthetic conviction."
+    },
+    "pillars": {
+      "eyebrow": "Our pillars",
+      "titleLine1": "How we build",
+      "titleLine2Prefix": "every",
+      "titleAccent": "project",
+      "subtitle": "Three convictions that guide every decision, every line of code and every visual detail.",
+      "items": {
+        "craft": {
+          "title": "Craft",
+          "description": "Every pixel, every line of code, every interaction is a conscious decision. No templates, no shortcuts: we build bespoke experiences tailored to each client."
+        },
+        "engineering": {
+          "title": "Engineering",
+          "description": "Beautiful design is worthless if the page takes three seconds to load. We write clean, optimized code built to scale with your business."
+        },
+        "impact": {
+          "title": "Impact",
+          "description": "We don't settle for shipping — we measure results. Every design and product decision is tied to a clear, verifiable business objective."
+        }
+      }
     },
     "manifesto": {
       "eyebrow": "Our DNA",
       "content": "We believe the difference between a website and a digital experience lies in the details nobody notices, but everyone feels.",
+      "accent": "That is engineering with conviction.",
       "values": {
         "vision": "Vision",
         "visionDesc": "We understand your business before writing a single line of code.",
@@ -1783,6 +1810,9 @@
     "team": {
       "eyebrow": "The minds behind",
       "title": "Meet the team",
+      "titleLine1": "Meet our",
+      "titleLine2Prefix": "",
+      "titleAccent": "team",
       "subtitle": "Four specialists. One shared vision.",
       "members": {
         "jean": {
@@ -1812,6 +1842,91 @@
     "cta": {
       "title": "Ready to build something they'll remember?",
       "button": "Start your project"
+    },
+    "bento": {
+      "viewMore": "View more",
+      "stats": {
+        "satisfaction": "Satisfaction",
+        "partnerships": "Partnerships",
+        "services": "Services",
+        "accolades": "Accolades"
+      },
+      "profileCta": "About Me",
+      "gallery": {
+        "eyebrow": "Projects",
+        "title": "Works Gallery",
+        "cta": "View Projects"
+      },
+      "services": {
+        "dev": {
+          "title": "Web Development",
+          "description": "Scalable architectures with clean code and responsive design that meet business objectives and elevate user experience."
+        },
+        "design": {
+          "title": "Product Design",
+          "description": "Visually stunning and user-centric interfaces that reflect brand identity and captivate the target audience."
+        }
+      },
+      "scheduleCta": "Schedule Call",
+      "completedProjects": "Completed Projects",
+      "viewProjects": "View Projects",
+      "expertise": {
+        "experience": "Experience",
+        "completedWorks": "Completed Works",
+        "stack": "Main Stack",
+        "frontend": {
+          "title": "Frontend Engineering",
+          "subtitle": "High-impact performance and animations",
+          "experience": "4+ Years",
+          "works": "30+",
+          "stackValue": "Next.js, GSAP"
+        },
+        "cloud": {
+          "title": "Architecture & Cloud",
+          "subtitle": "Scalable and resilient infrastructure",
+          "experience": "5+ Years",
+          "works": "20+",
+          "stackValue": "AWS, PostgreSQL"
+        },
+        "growth": {
+          "title": "Growth Strategy",
+          "subtitle": "Positioning and conversion",
+          "experience": "3+ Years",
+          "works": "15+",
+          "stackValue": "SEO, Analytics"
+        }
+      },
+      "status": {
+        "available": "Available To Work",
+        "type": "Velion"
+      },
+      "counter": {
+        "label": "Delivered Projects"
+      },
+      "benefits": {
+        "eyebrow": "Benefits",
+        "title": "Why Velion?",
+        "items": {
+          "speed": "Fast Delivery",
+          "turnaround": "Agile Iterations",
+          "tracking": "Success Tracking",
+          "quality": "Guaranteed Quality"
+        }
+      }
+    },
+    "stack": {
+      "eyebrow": "Tech Stack",
+      "titlePrefix": "The stack of",
+      "description": "Modern frameworks, cloud databases, design tools and integrated payments. We build with the best of the ecosystem.",
+      "cta": "See services",
+      "prevMember": "Previous member",
+      "nextMember": "Next member",
+      "roles": {
+        "jean": "Lead Engineer",
+        "lucas": "Frontend Engineer",
+        "fernando": "Growth Strategist",
+        "juan": "Visual Director"
+      }
     }
   },
   "ProcessPage": {

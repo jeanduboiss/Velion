@@ -49,8 +49,11 @@ function MarqueeRow({
     reverse?: boolean
     duration?: number
 }) {
-    // Duplicate for seamless loop
-    const doubled = useMemo(() => [...items, ...items], [items])
+    // Use 6 copies so total content width >> any viewport (seamless at -50%)
+    const repeated = useMemo(
+        () => Array.from({ length: 6 }, () => items).flat(),
+        [items]
+    )
 
     return (
         <div
@@ -72,7 +75,7 @@ function MarqueeRow({
                     paddingBlock: "10px",
                 }}
             >
-                {doubled.map((item, i) => (
+                {repeated.map((item, i) => (
                     <ReviewCard key={`${item.name}-${i}`} item={item} />
                 ))}
             </div>

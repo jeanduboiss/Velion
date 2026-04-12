@@ -82,19 +82,19 @@ export function CampaignDetailClient({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3 min-w-0">
           <Link
             href={`/${locale}/dashboard/admin/email`}
-            className="text-white/40 hover:text-white transition-colors"
+            className="text-white/40 hover:text-white transition-colors shrink-0"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <div>
-            <h1 className="text-2xl font-title font-black tracking-tight text-white">
+          <div className="min-w-0">
+            <h1 className="text-xl md:text-2xl font-title font-black tracking-tight text-white truncate">
               {campaign.name}
             </h1>
-            <p className="text-white/40 text-sm">{campaign.subject}</p>
+            <p className="text-white/40 text-sm truncate">{campaign.subject}</p>
           </div>
         </div>
         {campaign.status === "draft" && (
@@ -110,8 +110,8 @@ export function CampaignDetailClient({
       </div>
 
       {/* Info cards */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+      <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
+        <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <p className="text-xs text-white/40">{t("colStatus")}</p>
           <p className="text-white font-medium mt-1 capitalize">
             {t(
@@ -119,7 +119,7 @@ export function CampaignDetailClient({
             )}
           </p>
         </div>
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+        <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <p className="text-xs text-white/40">{t("colRecipients")}</p>
           <p className="text-white font-medium mt-1 capitalize">
             {t(
@@ -127,13 +127,13 @@ export function CampaignDetailClient({
             )}
           </p>
         </div>
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+        <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <p className="text-xs text-white/40">{t("statSent")}</p>
           <p className="text-emerald-400 font-bold text-xl mt-1">
             {campaign.total_sent}
           </p>
         </div>
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+        <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <p className="text-xs text-white/40">{t("statFailed")}</p>
           <p className="text-red-400 font-bold text-xl mt-1">
             {campaign.total_failed}
@@ -142,7 +142,7 @@ export function CampaignDetailClient({
       </div>
 
       {/* Template */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <p className="text-xs text-white/40 mb-2">{t("colTemplate")}</p>
         <p className="text-white font-medium">{campaign.template.name}</p>
       </div>
@@ -153,19 +153,19 @@ export function CampaignDetailClient({
           {t("deliveryLogs")}
         </h2>
         {campaign.logs.length === 0 ? (
-          <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-8 text-center">
+          <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-8 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
             <Clock className="h-8 w-8 text-white/20 mx-auto mb-2" />
             <p className="text-white/40 text-sm">{t("noLogs")}</p>
           </div>
         ) : (
-          <div className="rounded-xl border border-white/[0.06] bg-[#16181f] overflow-hidden">
+          <div className="bg-black/40 backdrop-blur-xl border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
             <Table>
               <TableHeader>
-                <TableRow className="border-white/[0.06] hover:bg-transparent">
-                  <TableHead className="text-white/50">{t("logEmail")}</TableHead>
-                  <TableHead className="text-white/50">{t("logStatus")}</TableHead>
-                  <TableHead className="text-white/50">{t("logResendId")}</TableHead>
-                  <TableHead className="text-white/50">{t("logDate")}</TableHead>
+                <TableRow className="border-white/[0.05] hover:bg-transparent bg-black/20">
+                  <TableHead className="text-white/35">{t("logEmail")}</TableHead>
+                  <TableHead className="text-white/35">{t("logStatus")}</TableHead>
+                  <TableHead className="hidden md:table-cell text-white/35">{t("logResendId")}</TableHead>
+                  <TableHead className="hidden sm:table-cell text-white/35">{t("logDate")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -173,7 +173,7 @@ export function CampaignDetailClient({
                   const Icon = LOG_STATUS_ICON[log.status] ?? Clock
                   const color = LOG_STATUS_COLOR[log.status] ?? "text-white/40"
                   return (
-                    <TableRow key={log.id} className="border-white/[0.06]">
+                    <TableRow key={log.id} className="border-white/[0.05]">
                       <TableCell className="text-white text-sm">
                         {log.to_email}
                       </TableCell>
@@ -188,10 +188,10 @@ export function CampaignDetailClient({
                           </p>
                         )}
                       </TableCell>
-                      <TableCell className="text-white/30 text-xs font-mono">
+                      <TableCell className="hidden md:table-cell text-white/30 text-xs font-mono">
                         {log.resend_id ?? "-"}
                       </TableCell>
-                      <TableCell className="text-white/40 text-xs">
+                      <TableCell className="hidden sm:table-cell text-white/40 text-xs">
                         {new Date(log.created_at).toLocaleString(locale)}
                       </TableCell>
                     </TableRow>

@@ -10,215 +10,248 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText)
 }
 
-function VisionPanel({
-  label,
-  text,
-  index,
-  accentClass,
-  dotClass,
-  panelRef,
-}: {
-  label: string
-  text: string
-  index: string
-  accentClass: string
-  dotClass: string
-  panelRef: React.RefObject<HTMLDivElement | null>
-}) {
-  return (
-    <div ref={panelRef} className="relative">
-      {/* Ghost index */}
-      <div className="absolute -top-4 right-0 pointer-events-none select-none" aria-hidden>
-        <span className="text-[12vw] md:text-[10vw] font-cygrotesk font-black text-white/[0.025] leading-none">
-          {index}
-        </span>
-      </div>
+/*
+  Patrón Foudre 3 columnas:
+  - Left: título sticky
+  - Center: panel fijo con cartas que transicionan (Vision → Misión)
+  - Right: descripción que cambia synced al scroll
+*/
 
-      <div className="relative z-10 space-y-7">
-        {/* Label row */}
-        <div className="flex items-center gap-3">
-          <div
-            className={`w-5 h-5 rounded-full border flex items-center justify-center ${accentClass}`}
-          >
-            <div className={`w-2 h-2 rounded-full ${dotClass}`} />
-          </div>
-          <span
-            className={`font-poppins text-[10px] tracking-[0.45em] uppercase font-bold ${accentClass.split(" ")[0]}`}
-          >
-            {label}
-          </span>
-        </div>
-
-        {/* Big heading */}
-        <h2 className="text-6xl md:text-8xl font-cygrotesk font-black text-white leading-none tracking-tighter uppercase">
-          {label}
-        </h2>
-
-        {/* Description */}
-        <p className="text-zinc-300 font-neue-haas text-lg md:text-xl leading-relaxed max-w-lg">
-          {text}
-        </p>
-      </div>
-    </div>
-  )
-}
+const PANELS = [
+  {
+    index: "01",
+    labelKey: "visionLabel" as const,
+    textKey: "visionText" as const,
+    accent: "#c2210f",
+  },
+  {
+    index: "02",
+    labelKey: "misionLabel" as const,
+    textKey: "misionText" as const,
+    accent: "#e87121",
+  },
+]
 
 export function AboutVision() {
   const t = useTranslations("About.vision")
   const sectionRef = useRef<HTMLElement>(null)
-  const visionRef = useRef<HTMLDivElement>(null)
-  const misionRef = useRef<HTMLDivElement>(null)
-  const dividerRef = useRef<HTMLDivElement>(null)
   const eyebrowRef = useRef<HTMLDivElement>(null)
-  const quoteRef = useRef<HTMLParagraphElement>(null)
-  const quoteWrapRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const centerRef = useRef<HTMLDivElement>(null)
+  const card0Ref = useRef<HTMLDivElement>(null)
+  const card1Ref = useRef<HTMLDivElement>(null)
+  const desc0Ref = useRef<HTMLDivElement>(null)
+  const desc1Ref = useRef<HTMLDivElement>(null)
+  const quoteRef = useRef<HTMLDivElement>(null)
+  const dividerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Eyebrow
-      gsap.from(eyebrowRef.current, {
-        opacity: 0,
-        x: -30,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: eyebrowRef.current,
-          start: "top 88%",
-          toggleActions: "play none none reverse",
-        },
-      })
+    const mm = gsap.matchMedia()
 
-      // Vertical divider draws downward
-      gsap.from(dividerRef.current, {
-        scaleY: 0,
-        transformOrigin: "top center",
-        duration: 1.6,
-        ease: "power4.inOut",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 65%",
-          toggleActions: "play none none reverse",
-        },
-      })
-
-      // Vision panel: from left
-      gsap.from(visionRef.current, {
-        opacity: 0,
-        x: -70,
-        duration: 1.3,
-        ease: "power4.out",
-        scrollTrigger: {
-          trigger: visionRef.current,
-          start: "top 82%",
-          toggleActions: "play none none reverse",
-        },
-      })
-
-      // Mission panel: from right
-      gsap.from(misionRef.current, {
-        opacity: 0,
-        x: 70,
-        duration: 1.3,
-        ease: "power4.out",
-        scrollTrigger: {
-          trigger: misionRef.current,
-          start: "top 82%",
-          toggleActions: "play none none reverse",
-        },
-      })
-
-      // Quote: word-by-word reveal
-      if (quoteRef.current) {
-        const split = new SplitText(quoteRef.current, { type: "words" })
-        gsap.from(split.words, {
+    mm.add("(min-width: 1024px)", () => {
+      const ctx = gsap.context(() => {
+        // Eyebrow entrance
+        gsap.from(eyebrowRef.current, {
           opacity: 0,
-          y: 24,
-          stagger: 0.07,
-          duration: 0.9,
-          ease: "power3.out",
+          x: -40,
+          duration: 1,
+          ease: "power4.out",
           scrollTrigger: {
-            trigger: quoteWrapRef.current,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
+            trigger: sectionRef.current,
+            start: "top 80%",
           },
         })
 
-        // Line under quote
-        gsap.from(".quote-line", {
-          scaleX: 0,
-          transformOrigin: "center",
-          duration: 1.2,
-          ease: "power4.inOut",
+        // Main scroll-driven timeline
+        const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: quoteWrapRef.current,
-            start: "top 82%",
-            toggleActions: "play none none reverse",
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1.5,
           },
         })
 
-        return () => split.revert()
-      }
-    }, sectionRef)
+        // Divider draws in
+        gsap.set(dividerRef.current, { scaleY: 0, transformOrigin: "top center" })
+        tl.to(dividerRef.current, {
+          scaleY: 1,
+          duration: 0.3,
+          ease: "none",
+        }, 0)
 
-    return () => ctx.revert()
+        // Card 1 (Vision) — visible initially, fades out at midpoint
+        gsap.set(card0Ref.current, { opacity: 1, y: 0, scale: 1 })
+        gsap.set(card1Ref.current, { opacity: 0, y: 40, scale: 0.96 })
+        gsap.set(desc0Ref.current, { opacity: 1, y: 0 })
+        gsap.set(desc1Ref.current, { opacity: 0, y: 30 })
+
+        // Phase 1: Vision card holds (0 → 0.4)
+        // Phase 2: Crossfade Vision → Misión (0.4 → 0.6)
+        tl.to(card0Ref.current, {
+          opacity: 0, y: -30, scale: 0.96,
+          duration: 0.2, ease: "none",
+        }, 0.4)
+        .to(card1Ref.current, {
+          opacity: 1, y: 0, scale: 1,
+          duration: 0.2, ease: "none",
+        }, 0.4)
+
+        // Right side descriptions crossfade
+        tl.to(desc0Ref.current, {
+          opacity: 0, y: -20,
+          duration: 0.2, ease: "none",
+        }, 0.4)
+        .to(desc1Ref.current, {
+          opacity: 1, y: 0,
+          duration: 0.2, ease: "none",
+        }, 0.45)
+
+        // Phase 3: Quote reveals at end (0.7 → 0.9)
+        gsap.set(quoteRef.current, { opacity: 0, y: 40 })
+        tl.to(quoteRef.current, {
+          opacity: 1, y: 0,
+          duration: 0.2, ease: "none",
+        }, 0.7)
+      }, sectionRef)
+
+      return () => ctx.revert()
+    })
+
+    // Mobile: simple stagger
+    mm.add("(max-width: 1023px)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from(eyebrowRef.current, {
+          opacity: 0, x: -30, duration: 0.9, ease: "power3.out",
+          scrollTrigger: { trigger: eyebrowRef.current, start: "top 88%" },
+        })
+        ;[card0Ref, card1Ref].forEach((ref, i) => {
+          gsap.from(ref.current, {
+            opacity: 0, y: 60, duration: 1.2, ease: "power4.out",
+            scrollTrigger: { trigger: ref.current, start: "top 82%" },
+          })
+        })
+        gsap.from(quoteRef.current, {
+          opacity: 0, y: 40, duration: 1, ease: "power3.out",
+          scrollTrigger: { trigger: quoteRef.current, start: "top 85%" },
+        })
+      }, sectionRef)
+      return () => ctx.revert()
+    })
+
+    return () => mm.revert()
   }, [])
 
   return (
     <section
+      id="about-vision"
       ref={sectionRef}
-      className="relative py-32 md:py-40 px-6 md:px-16 lg:px-24 overflow-hidden bg-transparent"
+      className="relative bg-transparent lg:h-[250vh]"
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Eyebrow */}
-        <div ref={eyebrowRef} className="mb-20 flex items-center gap-4">
-          <span className="w-12 h-px bg-primary shrink-0" />
-          <span className="text-primary font-poppins text-[10px] tracking-[0.45em] uppercase font-semibold">
-            {t("eyebrow")}
-          </span>
-        </div>
+      {/* Sticky viewport container */}
+      <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-center py-32 lg:py-0 px-6 md:px-16 lg:px-24">
+        <div className="max-w-7xl mx-auto w-full">
+          {/* Eyebrow */}
+          <div ref={eyebrowRef} className="mb-16 lg:mb-20 flex items-center gap-4">
+            <span className="w-12 h-px bg-primary shrink-0" />
+            <span className="text-primary font-poppins text-[10px] tracking-[0.45em] uppercase font-semibold">
+              {t("eyebrow")}
+            </span>
+          </div>
 
-        {/* Two-panel grid */}
-        <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-20 lg:gap-0">
-          {/* Vertical divider */}
+          {/* 3-column grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-12 lg:gap-0">
+            {/* LEFT — Title (sticky on desktop) */}
+            <div className="lg:pr-16">
+              <h2
+                ref={titleRef}
+                className="text-5xl md:text-6xl lg:text-7xl font-cygrotesk font-black text-white tracking-tighter leading-none uppercase"
+              >
+                {t("visionLabel")}
+                <br />
+                <span className="text-white/20">&</span>
+                <br />
+                {t("misionLabel")}
+              </h2>
+            </div>
+
+            {/* CENTER — Vertical divider + fixed panel with cards */}
+            <div className="hidden lg:flex flex-col items-center relative">
+              <div
+                ref={dividerRef}
+                className="w-px h-full bg-gradient-to-b from-transparent via-white/[0.08] to-transparent"
+              />
+            </div>
+
+            {/* RIGHT — Description panels + center cards */}
+            <div className="lg:pl-16 space-y-12 lg:space-y-0">
+              {/* Center cards stacked */}
+              <div ref={centerRef} className="relative lg:mb-12">
+                {PANELS.map((panel, i) => (
+                  <div
+                    key={panel.index}
+                    ref={i === 0 ? card0Ref : card1Ref}
+                    className={`${i === 1 ? "lg:absolute lg:inset-0" : ""} rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm p-8 lg:p-10`}
+                  >
+                    {/* Index + Label */}
+                    <div className="flex items-center gap-4 mb-6">
+                      <span
+                        className="text-[11px] font-mono tracking-wider font-bold"
+                        style={{ color: panel.accent }}
+                      >
+                        {panel.index}
+                      </span>
+                      <div
+                        className="w-8 h-px"
+                        style={{ backgroundColor: panel.accent }}
+                      />
+                      <span
+                        className="font-poppins text-[10px] tracking-[0.4em] uppercase font-bold"
+                        style={{ color: panel.accent }}
+                      >
+                        {t(panel.labelKey)}
+                      </span>
+                    </div>
+
+                    {/* Big heading inside card */}
+                    <h3 className="text-3xl md:text-4xl font-cygrotesk font-black text-white tracking-tighter leading-none uppercase mb-6">
+                      {t(panel.labelKey)}
+                    </h3>
+
+                    {/* Description inside card (mobile) */}
+                    <p className="lg:hidden text-zinc-400 font-neue-haas text-base leading-relaxed">
+                      {t(panel.textKey)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop: synced descriptions */}
+              <div className="hidden lg:block relative min-h-[120px]">
+                <div ref={desc0Ref}>
+                  <p className="text-zinc-300 font-neue-haas text-lg leading-relaxed max-w-md">
+                    {t("visionText")}
+                  </p>
+                </div>
+                <div ref={desc1Ref} className="absolute inset-0">
+                  <p className="text-zinc-300 font-neue-haas text-lg leading-relaxed max-w-md">
+                    {t("misionText")}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Quote — reveals at end of scroll */}
           <div
-            ref={dividerRef}
-            className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.08] to-transparent"
-          />
-
-          {/* VISION */}
-          <div className="lg:pr-20">
-            <VisionPanel
-              panelRef={visionRef}
-              label={t("visionLabel")}
-              text={t("visionText")}
-              index="01"
-              accentClass="border-primary/50 text-primary"
-              dotClass="bg-primary"
-            />
-          </div>
-
-          {/* MISSION */}
-          <div className="lg:pl-20">
-            <VisionPanel
-              panelRef={misionRef}
-              label={t("misionLabel")}
-              text={t("misionText")}
-              index="02"
-              accentClass="border-[#e87121]/50 text-[#e87121]"
-              dotClass="bg-[#e87121]"
-            />
-          </div>
-        </div>
-
-        {/* Quote */}
-        <div ref={quoteWrapRef} className="mt-28 pt-16 border-t border-white/[0.06] text-center space-y-6">
-          <div className="quote-line h-px w-16 bg-primary/40 mx-auto" />
-          <p
             ref={quoteRef}
-            className="text-2xl md:text-4xl font-cygrotesk font-light text-zinc-300 italic tracking-tight"
+            className="mt-20 lg:mt-24 pt-12 border-t border-white/[0.06] text-center"
           >
-            &ldquo;{t("quote")}&rdquo;
-          </p>
+            <div className="w-16 h-px bg-primary/40 mx-auto mb-6" />
+            <p className="text-2xl md:text-4xl font-cygrotesk font-light text-zinc-300 italic tracking-tight">
+              &ldquo;{t("quote")}&rdquo;
+            </p>
+          </div>
         </div>
       </div>
     </section>

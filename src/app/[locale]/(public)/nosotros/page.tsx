@@ -1,25 +1,10 @@
 import { getTranslations } from "next-intl/server"
+import { preconnect } from "react-dom"
 import { AboutHero } from "@/components/sections/about/about-hero"
-import { AboutManifesto } from "@/components/sections/about/about-manifesto"
-import { AboutVision } from "@/components/sections/about/about-vision"
-import { AboutTeam } from "@/components/sections/about/about-team"
 import { AboutBackground } from "@/components/sections/about/about-background"
-import dynamic from "next/dynamic"
-
-const AboutAchievements = dynamic(
-  () =>
-    import("@/components/sections/about/about-achievements").then(
-      (mod) => mod.AboutAchievements
-    ),
-  { ssr: true }
-)
-const AboutCTA = dynamic(
-  () =>
-    import("@/components/sections/about/about-cta").then(
-      (mod) => mod.AboutCTA
-    ),
-  { ssr: true }
-)
+import { AboutPillars } from "@/components/sections/about/about-pillars"
+import { AboutBento } from "@/components/sections/about/about-bento"
+import { AboutStack } from "@/components/sections/about/about-stack"
 
 export async function generateMetadata({
   params,
@@ -47,29 +32,15 @@ export default async function AboutPage({
 }) {
   await params
 
+  preconnect("https://cdn.jsdelivr.net", { crossOrigin: "anonymous" })
+
   return (
     <main className="relative flex flex-col min-h-screen bg-transparent">
       <AboutBackground />
-
-      <div className="relative z-10">
-        {/* 1. Hero — giant title reveal */}
-        <AboutHero />
-
-        {/* 2. Manifesto / DNA — word-by-word scrub */}
-        <AboutManifesto />
-
-        {/* 3. Visión & Misión — split-screen with GSAP */}
-        <AboutVision />
-
-        {/* 4. Team — premium cards with 3D tilt */}
-        <AboutTeam />
-
-        {/* 5. Stats — animated counters */}
-        <AboutAchievements />
-
-        {/* 6. CTA — SplitText animation */}
-        <AboutCTA />
-      </div>
+      <AboutHero />
+      <AboutPillars />
+      <AboutBento />
+      <AboutStack />
     </main>
   )
 }

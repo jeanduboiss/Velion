@@ -36,7 +36,7 @@ interface InvoiceData {
 
 const STATUS_COLORS: Record<string, string> = {
   draft: 'border-zinc-500/30 text-zinc-400',
-  sent: 'border-blue-500/30 text-blue-400',
+  sent: 'border-[#ff7a2e]/30 text-[#ff7a2e]',
   paid: 'border-emerald-500/30 text-emerald-400',
   overdue: 'border-orange-500/30 text-orange-400',
   cancelled: 'border-red-500/30 text-red-400',
@@ -129,7 +129,8 @@ export function ProjectInvoicesSection({
 
       {/* Create Form */}
       {showForm && (
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 space-y-4">
+        <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4">
+          <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-medium text-white">{t('create')}</h4>
             <Button variant="ghost" size="sm" onClick={() => setShowForm(false)} className="h-7 w-7 p-0 text-white/40 hover:text-white">
@@ -140,16 +141,16 @@ export function ProjectInvoicesSection({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
               <Label className="text-white/60">{t('issueDate')}</Label>
-              <Input type="date" value={issueDate} onChange={(e) => setIssueDate(e.target.value)} className="bg-[#10121a] border-white/[0.06] text-white" />
+              <Input type="date" value={issueDate} onChange={(e) => setIssueDate(e.target.value)} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
             </div>
             <div className="space-y-2">
               <Label className="text-white/60">{t('dueDate')}</Label>
-              <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className="bg-[#10121a] border-white/[0.06] text-white" />
+              <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
             </div>
             <div className="space-y-2">
               <Label className="text-white/60">{t('currency')}</Label>
               <Select value={currency} onValueChange={setCurrency}>
-                <SelectTrigger className="bg-[#10121a] border-white/[0.06]"><SelectValue /></SelectTrigger>
+                <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05]"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {['USD','EUR','MXN'].map((c) => (<SelectItem key={c} value={c}>{c}</SelectItem>))}
                 </SelectContent>
@@ -166,14 +167,14 @@ export function ProjectInvoicesSection({
                   value={item.description}
                   onChange={(e) => updateItem(idx, 'description', e.target.value)}
                   placeholder={t('itemDescription')}
-                  className="bg-[#10121a] border-white/[0.06] text-white"
+                  className="bg-[#1a1a1a] border-white/[0.05] text-white"
                 />
                 <Input
                   type="number"
                   value={item.quantity}
                   onChange={(e) => updateItem(idx, 'quantity', e.target.value)}
                   placeholder={t('itemQuantity')}
-                  className="bg-[#10121a] border-white/[0.06] text-white"
+                  className="bg-[#1a1a1a] border-white/[0.05] text-white"
                 />
                 <Input
                   type="number"
@@ -181,7 +182,7 @@ export function ProjectInvoicesSection({
                   value={item.unit_price}
                   onChange={(e) => updateItem(idx, 'unit_price', e.target.value)}
                   placeholder={t('itemPrice')}
-                  className="bg-[#10121a] border-white/[0.06] text-white"
+                  className="bg-[#1a1a1a] border-white/[0.05] text-white"
                 />
                 {items.length > 1 && (
                   <Button variant="ghost" size="sm" onClick={() => removeItem(idx)} className="h-9 w-9 p-0 text-white/40 hover:text-red-400">
@@ -199,7 +200,7 @@ export function ProjectInvoicesSection({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
               <Label className="text-white/60">{t('taxRate')}</Label>
-              <Input type="number" step="0.01" value={taxRate} onChange={(e) => setTaxRate(e.target.value)} className="bg-[#10121a] border-white/[0.06] text-white" />
+              <Input type="number" step="0.01" value={taxRate} onChange={(e) => setTaxRate(e.target.value)} className="bg-[#1a1a1a] border-white/[0.05] text-white" />
             </div>
             <div className="space-y-1">
               <p className="text-xs text-white/40">{t('subtotal')}: {currency} {subtotal.toFixed(2)}</p>
@@ -210,7 +211,7 @@ export function ProjectInvoicesSection({
 
           <div className="space-y-2">
             <Label className="text-white/60">{t('notes')}</Label>
-            <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="bg-[#10121a] border-white/[0.06] text-white resize-none" />
+            <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} className="bg-[#1a1a1a] border-white/[0.05] text-white resize-none" />
           </div>
 
           <div className="flex gap-2 justify-end">
@@ -230,13 +231,14 @@ export function ProjectInvoicesSection({
 
       {/* Invoice List */}
       {invoices.length === 0 && !showForm ? (
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-12 text-center">
+        <div className="bg-[#141414] border border-white/[0.05] rounded-xl p-12 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
           <p className="text-white/40">{t('noInvoices')}</p>
         </div>
       ) : (
         <div className="space-y-2">
           {invoices.map((inv) => (
-            <div key={inv.id} className="bg-[#16181f] border border-white/[0.06] rounded-xl p-4">
+            <div key={inv.id} className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-4 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+              <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <p className="text-sm font-medium text-white">{inv.invoice_number}</p>
@@ -247,7 +249,7 @@ export function ProjectInvoicesSection({
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-semibold text-white">{inv.currency} {Number(inv.total).toFixed(2)}</p>
                   <Select value={inv.status} onValueChange={(v) => handleStatusChange(inv.id, v)}>
-                    <SelectTrigger className="h-7 w-24 text-xs bg-white/[0.04] border-white/[0.06]"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="h-7 w-24 text-xs bg-white/[0.04] border-white/[0.05]"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {['draft','sent','paid','overdue','cancelled'].map((s) => (
                         <SelectItem key={s} value={s} className="text-xs">{s}</SelectItem>

@@ -1,9 +1,27 @@
 "use client"
 
 import Script from "next/script"
+import { usePathname } from "next/navigation"
+import { useEffect } from "react"
+
+declare global {
+  interface Window {
+    clarity?: (...args: unknown[]) => void
+  }
+}
 
 export function ClarityScript({ projectId }: { projectId: string }) {
-  if (!projectId) return null
+  const pathname = usePathname()
+  const isDashboard = pathname?.includes('/dashboard')
+
+  // If Clarity was already loaded (user navigated from public site), stop it on dashboard
+  useEffect(() => {
+    if (isDashboard && typeof window !== 'undefined' && window.clarity) {
+      window.clarity('stop')
+    }
+  }, [isDashboard])
+
+  if (!projectId || isDashboard) return null
 
   return (
     <Script

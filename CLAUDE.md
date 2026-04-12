@@ -2,78 +2,100 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Commands
+## Comandos
 
 ```bash
-pnpm dev          # Dev server
-pnpm build        # prisma generate && next build
-pnpm lint         # ESLint
-pnpm start        # Production server
+pnpm dev              # Servidor de desarrollo en localhost:3000
+pnpm build            # Build de produccion (ejecuta prisma generate primero)
+pnpm lint             # ESLint
+pnpm dlx prisma generate  # Regenerar cliente Prisma tras cambios en el schema
+pnpm dlx prisma migrate dev --name <name>  # Crear migracion
+
+# Tests E2E (Playwright)
+pnpm dlx playwright test              # Ejecutar todos los tests e2e
+pnpm dlx playwright test e2e/home.spec.ts  # Ejecutar un archivo de test individual
 ```
 
-No test runner configured beyond Playwright e2e (`e2e/` dir, config in `playwright.config.ts`).
+## Arquitectura
 
-## Architecture
+**Next.js 15 App Router** con i18n mediante `next-intl`. Todas las paginas en `src/app/[locale]/`. Locale por defecto: `es`, soportados: `es`, `en`. Traducciones en `messages/`.
 
-**Next.js 15 App Router** with `[locale]` dynamic segment for i18n (next-intl, locales: `es`/`en`, default `es`). Messages live in `messages/es.json` and `messages/en.json`.
+### Grupos de rutas
+- `(public)/` — Paginas publicas: home, servicios, proceso, proyectos, nosotros, blog
+- `auth/` — Login/registro (Supabase Auth)
+- `dashboard/` — Portal de cliente: tickets, facturas, changelog, roadmap, docs, configuracion, metricas
+- `admin/` — Panel de administracion: gestion de usuarios, configuracion del sitio, gestion de proyectos
 
-### Route Groups
+### Capa de datos
+- **Supabase** para auth y PostgreSQL
+- **Prisma** (v7) como ORM — schema en `prisma/schema.prisma`, cliente en `src/generated/prisma`
+- **Supabase client** via helpers en `src/lib/supabase/` (server.ts, client.ts, admin.ts, middleware.ts)
+- Server actions en `src/lib/actions/` — un archivo por dominio, usando `next-safe-action`
 
-- `(public)` — Landing/home. Layout includes NavbarClient + Footer.
-- `(auth)` — Login/register pages.
-- `dashboard/` — Protected client area with sidebar layout (DashboardShell). Sub-routes: tickets, roadmap, invoices, metrics, changelog, docs, my-demos, profile, settings. Has `dashboard/admin/` sub-routes for admin-only features (audit, config, demos, email, invoices, docs).
-- `admin/` — Separate admin panel (role-gated).
-- `api/` — Route handlers: `stripe/` (cancel, success, webhook), `avatar/` (upload, delete).
+### Auth y permisos
+- Middleware (`src/middleware.ts`) encadena refresco de sesion + enrutamiento i18n
+- Roles: `user`, `admin`, flag `is_client` — via `src/lib/auth/permissions.ts`
+- `getCurrentUserProfile()` memoizado con React `cache()`
+- Admin: `requireAdmin()`, cliente: `requireClient()`
 
-### Middleware (`src/middleware.ts`)
+### UI
+- **Tailwind CSS v3** tema oscuro (fondo negro, rojo `#c2210f`)
+- **shadcn/ui** (new-york) en `src/components/ui/`
+- Magic UI + Animate UI registries
+- Animaciones: Framer Motion + GSAP + Lenis
+- Fuentes: `font-title` (CyGrotesk), `font-sans` (Neue Haas), `font-poppins`
+- Iconos: Phosphor Icons + Lucide
 
-Chains Supabase SSR session refresh + next-intl. Protects `/dashboard`, `/profile`, `/admin` routes — redirects to login if unauthenticated. Redirects authenticated users away from auth pages.
+### Pagos
+- Stripe en `src/app/api/stripe/` y `src/lib/actions/stripe.ts`
 
-### Data Layer
+### Alias
+- `@/*` → `src/*`
 
-- **Prisma 7** with `@prisma/adapter-pg` (PrismaPg adapter) connecting to Supabase PostgreSQL. Client singleton in `src/lib/prisma/client.ts`.
-- **Supabase** for auth + storage. Clients: `src/lib/supabase/client.ts` (browser), `src/lib/supabase/server.ts` (server), `src/lib/supabase/admin.ts` (service role).
-- **Server Actions** in `src/lib/actions/` — each domain has its own file (auth, tickets, invoices, demos, config, email, stats, etc.). All use `'use server'` directive.
+## Equipo y branching
 
-### Key Models (Prisma)
+Dos developers trabajan en paralelo (Jean + Lucas), cada uno con su IA. Para evitar conflictos:
 
-Profile (user, linked to Supabase auth.uid), ClientProject, Demo, Ticket (with comments/labels), Invoice (Stripe integration), ChangelogEntry, Roadmap, ProjectDocument (hierarchical), SiteConfiguration (singleton), EmailTemplate, EmailCampaign.
+- **Branching**: `main` (produccion) ← `develop` (integracion) ← `feature/*` (trabajo individual)
+- **Nunca pushear directo a main o develop** — siempre feature branch + PR
+- **Archivos de alto riesgo** (middleware, layout, schema, configs): verificar `git log` antes de modificar
+- Ver `.claude/rules/team-coordination.md` para la lista completa
 
-### Auth & Permissions
+## Documentacion de tareas en Notion
 
-`src/lib/auth/permissions.ts` exports: `getCurrentUserProfile()`, `isAdmin()`, `requireAdmin()`, `isClient()`, `requireClient()`. Roles: `user` | `admin`. Profile has `is_client` boolean.
+Cada tarea significativa completada en este proyecto DEBE registrarse en la base de datos "Tareas del proyecto" de Velion Platform en Notion, usando el MCP de Notion (herramienta `notion-create-pages`).
 
-### Component Organization
+- **Data source**: `collection://85dc2623-a1ca-831a-88ec-87c6e723f72d`
+- **Pagina del proyecto Velion Platform** (para la relacion `Proyectos`): `https://www.notion.so/32ec2623a1ca814d8092db94f6fe9bf8`
 
-- `components/ui/` — shadcn/ui (new-york style) + MagicUI + custom animated components.
-- `components/sections/` — Landing page sections (hero, process, testimonials, projects, contact, etc.).
-- `components/layout/` — Navbar, Footer, GlobalBackground, LanguageSwitcher, ThemeToggle.
-- `components/motion/` — Framer Motion wrappers (FadeIn, TextReveal, SectionReveal, ParallaxSection, StaggerChildren, MagneticButton).
-- `components/dashboard/` — Dashboard-specific UI (sidebar, header, shell, stat cards, admin panels).
-- `components/providers/` — LenisProvider (GSAP smooth scroll), ThemeProvider, PageTransitionProvider.
+**Cuando documentar**: al terminar una tarea concreta (feature, fix, refactor, seccion, etc.), antes de cerrar la conversacion o al hacer commit. No documentar exploraciones, preguntas sueltas ni micro-ediciones.
 
-### Provider Stack (Root Layout)
+**Schema de la pagina** (propiedades de la DB):
+- `Nombre` (title) — descripcion corta de la tarea (ej: "Seccion Stack con arco orbital")
+- `Estado` (status) — `Sin empezar` | `En progreso` | `Listo`
+- `Etapa` (select) — etapa actual del proyecto, tipicamente `05. Etapa de desarrollo`
+- `Fecha` (date) — fecha de completado (hoy)
+- `Persona` (person) — quien la hizo (Jean o Lucas)
+- `Proyectos` (relation) — SIEMPRE enlazar a la pagina "Velion Platform" de arriba
 
-NextIntlClientProvider → ThemeProvider → LenisProvider → LoadingScreen + GlobalBackground + Toaster (Sonner) + ClarityScript.
+Si el usuario dice "no documentes esto en Notion" o similar, respetarlo para esa tarea.
 
-### Animation Stack
+## Idioma
 
-Framer Motion for component animations. GSAP + Lenis for smooth scrolling and scroll-triggered effects. Both coexist — Framer for declarative UI animations, GSAP for scroll-driven sequences.
+Espanol para comentarios, variables en algunos lugares, y contenido visible. Identificadores de codigo (funciones, componentes) en ingles.
 
-## Tailwind Theme
+## Skills disponibles (referencia)
 
-Custom colors: `primary` (#c2210f), `accent` (#e87121). Background is black, foreground is white. Fonts: Outfit (mapped to `--font-cygrotesk` for headings), Inter (`--font-neue-haas` for body), Poppins (`--font-poppins`). Custom marquee animations defined.
+Skills instaladas que se pueden invocar para profundizar en temas especificos cuando las reglas en `.claude/rules/` no sean suficientes:
 
-## Integrations
-
-- **Stripe** — `src/lib/stripe.ts`, webhook at `api/stripe/webhook`, server actions in `src/lib/actions/stripe.ts`.
-- **Resend** — `src/lib/resend.ts`, actions in `src/lib/actions/email.ts`.
-- **Supabase Storage** — Avatar upload/delete via API routes.
-
-## Patterns
-
-- **Server-first**: Pages and layouts are Server Components. `'use client'` only on leaf components needing interactivity. Many sections have a server component + `-client.tsx` companion (e.g., `hero.tsx` + `hero-client.tsx`).
-- **Server Actions with next-safe-action**: Form handling via server actions with Zod validation.
-- **Revalidation**: Actions call `revalidatePath()` after mutations.
-- **Dynamic imports**: Heavy landing sections use `next/dynamic` for code-splitting.
-- **i18n**: Use `useTranslations()` in client components, `getTranslations()` in server components. Translation keys are namespaced (e.g., `Hero.title`, `Dashboard.welcome`).
+- `/vercel-react-best-practices` — React performance (69 reglas detalladas con ejemplos)
+- `/next-best-practices` — Convenciones Next.js (file conventions, RSC, async APIs, metadata, bundling)
+- `/nextjs-app-router-patterns` — Patrones avanzados App Router (streaming, parallel routes)
+- `/gsap-core` — API core de GSAP (tweens, easing, stagger, matchMedia, ScrollTrigger)
+- `/supabase-postgres-best-practices` — Postgres (33 reglas: queries, indices, RLS, schema)
+- `/next-intl-add-language` — Guia paso a paso para agregar un idioma nuevo
+- `/brainstorming` — Explorar intencion y requisitos antes de implementar features nuevas
+- `/writing-plans` — Crear planes detallados con tareas de 2-5 min
+- `/test-driven-development` — Ciclo RED-GREEN-REFACTOR
+- `/systematic-debugging` — Proceso de 4 fases para encontrar root cause
+- `/verification-before-completion` — Verificar con evidencia antes de declarar completo

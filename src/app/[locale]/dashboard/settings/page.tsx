@@ -25,8 +25,8 @@ export default async function DashboardSettingsPage({
 
   return (
     <div>
-      <div className="shrink-0 mb-8">
-        <h1 className="text-xl font-semibold text-white tracking-tight">
+      <div className="shrink-0 mb-6 md:mb-8">
+        <h1 className="text-lg md:text-xl font-semibold text-white tracking-tight">
           {t('title')}
         </h1>
         <p className="text-sm text-white/35 mt-1">

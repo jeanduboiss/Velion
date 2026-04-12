@@ -116,7 +116,7 @@ export function ChangelogForm({ projectId, initialData, onSuccess }: ChangelogFo
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-6 space-y-4">
+      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-4"><span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         {/* Version + Type */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
@@ -127,7 +127,7 @@ export function ChangelogForm({ projectId, initialData, onSuccess }: ChangelogFo
               id="version"
               {...register('version')}
               placeholder="v1.0.0"
-              className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+              className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
             />
           </div>
           <div className="space-y-2">
@@ -140,10 +140,10 @@ export function ChangelogForm({ projectId, initialData, onSuccess }: ChangelogFo
                 })
               }
             >
-              <SelectTrigger className="bg-white/[0.04] border-white/[0.08] text-white focus:ring-[#ff7a2e]">
+              <SelectTrigger className="bg-[#1a1a1a] border-white/[0.08] text-white focus:ring-[#ff7a2e]">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-[#1e2028] border-white/[0.08]">
+              <SelectContent className="bg-[#1a1a1a] border-white/[0.08]">
                 {typeOptions.map((opt) => (
                   <SelectItem
                     key={opt.value}
@@ -166,7 +166,7 @@ export function ChangelogForm({ projectId, initialData, onSuccess }: ChangelogFo
           <Input
             id="changelog_title"
             {...register('title')}
-            className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]"
+            className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50"
           />
           {errors.title && (
             <p className="text-sm text-red-400">{errors.title.message}</p>
@@ -184,7 +184,7 @@ export function ChangelogForm({ projectId, initialData, onSuccess }: ChangelogFo
             id="content"
             {...register('content')}
             rows={8}
-            className="bg-white/[0.04] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e] resize-none font-mono text-sm"
+            className="bg-[#1a1a1a] border-white/[0.08] text-white placeholder:text-white/20 focus-visible:ring-[#ff7a2e]/50 focus-visible:border-[#ff7a2e]/50 resize-none font-mono text-sm"
           />
           {errors.content && (
             <p className="text-sm text-red-400">{errors.content.message}</p>

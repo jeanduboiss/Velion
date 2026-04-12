@@ -693,7 +693,15 @@
         "users": "Administra usuarios y roles",
         "config": "Configuracion del sitio",
         "stats": "Estadisticas y metricas del sistema"
-      }
+      },
+      "heroNarrativePlaceholder": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "activeProject": "Proyecto activo",
+      "progress": "Progreso",
+      "openTickets": "Tickets abiertos",
+      "nextDelivery": "Proxima entrega",
+      "pendingInvoices": "Facturas pendientes",
+      "recentActivity": "Actividad reciente",
+      "quickActions": "Acciones rapidas"
     },
     "sidebar": {
       "principal": "Principal",
@@ -741,6 +749,7 @@
       "tickets": "Tickets",
       "roadmap": "Roadmap",
       "docs": "Documentacion",
+      "documentation": "Documentacion",
       "metrics": "Metricas",
       "invoices": "Facturas",
       "admin": "Administracion",
@@ -771,6 +780,84 @@
       "next": "Siguiente",
       "finishing": "Finalizando...",
       "getStarted": "Comenzar"
+    },
+    "documentation": {
+      "title": "Documentacion",
+      "selectProject": "Selecciona un proyecto",
+      "noProjects": "No hay proyectos activos aun.",
+      "tabs": {
+        "onboarding": "Onboarding",
+        "resources": "Recursos",
+        "legal": "Legal",
+        "sections": "Secciones"
+      },
+      "onboarding": {
+        "title": "Formulario de Onboarding",
+        "progress": "{count}% completado",
+        "noSections": "No hay secciones aun.",
+        "noSectionsClient": "Tu equipo esta preparando el formulario de onboarding.",
+        "addSection": "Agregar seccion",
+        "addQuestion": "Agregar pregunta",
+        "saving": "Guardando...",
+        "saved": "Guardado",
+        "saveError": "No se pudo guardar.",
+        "required": "Requerido"
+      },
+      "resources": {
+        "title": "Recursos Multimedia",
+        "empty": "No hay recursos disponibles.",
+        "emptyAdmin": "Agrega el primer recurso.",
+        "addResource": "Agregar recurso",
+        "open": "Abrir",
+        "platforms": {
+          "google_drive": "Google Drive",
+          "onedrive": "OneDrive",
+          "dropbox": "Dropbox",
+          "youtube": "YouTube",
+          "notion": "Notion",
+          "figma": "Figma",
+          "loom": "Loom",
+          "miro": "Miro",
+          "link": "Enlace"
+        }
+      },
+      "legal": {
+        "title": "Legal y Contratos",
+        "contract": "Contrato",
+        "terms": "Terminos y Condiciones",
+        "privacy": "Politica de Privacidad",
+        "download": "Descargar",
+        "uploadSigned": "Subir contrato firmado",
+        "pending": "Pendiente",
+        "accepted": "Aceptado",
+        "signed": "Firmado",
+        "waitingClient": "Esperando al cliente",
+        "clientUploaded": "Documento subido por el cliente",
+        "confirmSign": "Confirmar firma",
+        "reject": "Rechazar",
+        "accept": "Acepto",
+        "acceptConfirm": "Confirmo que he leido y acepto estos terminos.",
+        "draft": "Sin configurar",
+        "setupContract": "Subir contrato PDF",
+        "setupTerms": "Redactar terminos",
+        "inReview": "En revision por Velion"
+      },
+      "sections": {
+        "title": "Secciones",
+        "empty": "No hay secciones disponibles.",
+        "emptyAdmin": "Crea la primera seccion.",
+        "addSection": "Nueva seccion",
+        "addBlock": "Agregar bloque",
+        "blockTypes": {
+          "text": "Texto",
+          "file": "Archivo",
+          "link": "Enlace",
+          "form": "Formulario de preguntas"
+        },
+        "inactive": "Inactiva",
+        "open": "Abrir"
+      },
+      "description": "Accede a la documentacion y wikis de tus proyectos."
     },
     "demos": {
       "title": "Demos",
@@ -808,7 +895,26 @@
         "techStack": "Stack Tecnologico",
         "screenshots": "Capturas de Pantalla",
         "industry": "Industria",
-        "viewDemo": "Ver Demo"
+        "viewDemo": "Ver Demo",
+        "wantOne": "Quiero uno así",
+        "quickPreview": "Vista previa rápida",
+        "ctaTitle": "¿Te interesa algo similar?",
+        "ctaBody": "Construimos tu proyecto a medida con el mismo stack y estilo.",
+        "ctaLink": "Hablemos"
+      },
+      "inquiry": {
+        "title": "Quiero algo asi",
+        "subtitle": "Cuentanos sobre tu proyecto",
+        "demoRef": "Demo de referencia",
+        "descriptionLabel": "Describe tu proyecto",
+        "descriptionPlaceholder": "Que tipo de web necesitas? A que se dedica tu negocio?",
+        "budgetLabel": "Presupuesto aproximado",
+        "deadlineLabel": "Tienes fecha limite? (opcional)",
+        "submit": "Enviar solicitud",
+        "submitting": "Enviando...",
+        "success": "Solicitud enviada. Te contactaremos pronto.",
+        "error": "Ocurrio un error. Intenta nuevamente.",
+        "generalTitle": "Cuentanos tu proyecto"
       }
     },
     "tickets": {
@@ -842,33 +948,116 @@
       "fulfillment": "Cumplimiento",
       "openCount": "{count} Abiertos",
       "inProgressCount": "{count} En Progreso",
-      "addComment": "Add comment",
+      "addComment": "Agregar comentario",
       "assignee": "Asignado",
-      "backToTickets": "Back to tickets",
+      "backToTickets": "Volver a tickets",
       "cancel": "Cancelar",
-      "changePriority": "Change priority",
-      "changeStatus": "Change status",
-      "closedAt": "Closed at",
-      "commentPlaceholder": "Comment placeholder",
+      "changePriority": "Cambiar prioridad",
+      "changeStatus": "Cambiar estado",
+      "closedAt": "Cerrado el",
+      "commentPlaceholder": "Escribe un comentario...",
       "comments": "Comentarios",
-      "createTicket": "Create ticket",
-      "creating": "Creating",
-      "formAssignee": "Form assignee",
-      "formDescription": "Form description",
-      "formDescriptionPlaceholder": "Form description placeholder",
-      "formPriority": "Form priority",
-      "formProject": "Form project",
-      "formTitle": "Form title",
-      "formTitlePlaceholder": "Form title placeholder",
+      "createTicket": "Crear ticket",
+      "creating": "Creando",
+      "formAssignee": "Asignado a",
+      "formDescription": "Descripcion",
+      "formDescriptionPlaceholder": "Describe el problema o solicitud...",
+      "formPriority": "Prioridad",
+      "formProject": "Proyecto",
+      "formTitle": "Titulo",
+      "formTitlePlaceholder": "Describe brevemente el problema...",
       "labels": "Etiquetas",
-      "markdownSupported": "Markdown supported",
-      "newTicketDescription": "New ticket description",
-      "noDescription": "No description",
-      "noLabels": "No labels",
-      "noProjects": "No projects",
-      "selectAssignee": "Select assignee",
-      "selectProject": "Select project",
-      "submitting": "Submitting"
+      "markdownSupported": "Markdown soportado",
+      "newTicketDescription": "Reporta un problema o solicita una mejora",
+      "noDescription": "Sin descripcion",
+      "noLabels": "Sin etiquetas",
+      "noProjects": "Sin proyectos",
+      "selectAssignee": "Seleccionar asignado",
+      "selectProject": "Seleccionar proyecto",
+      "submitting": "Enviando",
+      "columnNumber": "#",
+      "columnTitle": "Titulo",
+      "columnPriority": "Prioridad",
+      "columnCategory": "Categoria",
+      "columnType": "Tipo",
+      "columnAssignedTo": "Asignado a",
+      "columnStatus": "Estado",
+      "categoryProduct": "Producto",
+      "categorySystem": "Sistema",
+      "categoryEmails": "Emails",
+      "categoryPlanner": "Planificador",
+      "categoryIntegrations": "Integraciones",
+      "categoryFiles": "Archivos",
+      "typeBug": "Bug",
+      "typeFeature": "Feature",
+      "typeImprovement": "Mejora",
+      "typeTask": "Tarea",
+      "typeQuestion": "Pregunta",
+      "notAssigned": "Sin asignar",
+      "ticketsCount": "{count} tickets",
+      "allCategories": "Todas las Categorias",
+      "allTypes": "Todos los Tipos",
+      "formCategory": "Categoria",
+      "formType": "Tipo",
+      "changeCategory": "Cambiar categoria",
+      "changeType": "Cambiar tipo",
+      "columnCreatedAt": "Fecha de creacion",
+      "statusInReview": "En Revision",
+      "bulkSelected": "{count} seleccionados",
+      "bulkChangeStatus": "Cambiar estado",
+      "bulkChangePriority": "Cambiar prioridad",
+      "bulkAssign": "Asignar a",
+      "bulkDelete": "Eliminar seleccionados",
+      "bulkDeleteConfirm": "¿Eliminar {count} tickets? Esta accion no se puede deshacer.",
+      "bulkDeleteTitle": "Eliminar tickets",
+      "sortAsc": "Ascendente",
+      "sortDesc": "Descendente",
+      "sortNone": "Sin orden",
+      "showing": "Mostrando {from}–{to} de {total}",
+      "perPage": "por pagina",
+      "export": "Exportar CSV",
+      "exportFilename": "issues",
+      "deleteTicket": "Eliminar ticket",
+      "deleteTicketConfirm": "Esto eliminara permanentemente el ticket y todos sus comentarios. Esta accion no se puede deshacer.",
+      "deleteTicketTitle": "Eliminar ticket",
+      "viewDetail": "Ver detalle",
+      "markUrgent": "Marcar como urgente",
+      "noResults": "Ningun ticket coincide con los filtros actuales",
+      "clearFilters": "Limpiar filtros",
+      "activeFilters": "Filtros activos",
+      "filterDateFrom": "Desde",
+      "filterDateTo": "Hasta",
+      "filterDateRange": "Rango de fechas",
+      "adminNotes": "Notas internas",
+      "addNote": "Agregar nota",
+      "notePlaceholder": "Nota interna (solo visible para admins)...",
+      "noNotes": "Sin notas internas aun",
+      "detailTitle": "Detalle del ticket",
+      "editTitle": "Editar titulo",
+      "editDescription": "Editar descripcion",
+      "saveChanges": "Guardar cambios",
+      "closeTicket": "Cerrar ticket",
+      "closeTicketConfirm": "¿Marcar este ticket como cerrado?",
+      "searchAssignee": "Buscar miembro...",
+      "removeAssignment": "Quitar asignacion",
+      "toastStatusUpdated": "Estado actualizado",
+      "toastPriorityUpdated": "Prioridad actualizada",
+      "toastAssigneeUpdated": "Asignado actualizado",
+      "toastCategoryUpdated": "Categoria actualizada",
+      "toastTypeUpdated": "Tipo actualizado",
+      "toastDeleted": "Ticket eliminado",
+      "toastBulkDeleted": "{count} tickets eliminados",
+      "toastBulkStatusUpdated": "{count} tickets actualizados",
+      "toastError": "Algo salio mal. Intenta de nuevo.",
+      "toastUpdateFailed": "Error al actualizar: {error}",
+      "toastNoteAdded": "Nota agregada",
+      "toastDetailsSaved": "Cambios guardados",
+      "toastBulkPriorityUpdated": "{count} tickets actualizados",
+      "toastBulkAssigned": "{count} tickets asignados",
+      "confirm": "Confirmar",
+      "columnName": "Nombre",
+      "columnEmail": "Email",
+      "description": "Crea y sigue el estado de tus solicitudes de soporte."
     },
     "invoices": {
       "noInvoices": "No se encontraron facturas",
@@ -879,10 +1068,14 @@
       "colDueDate": "Fecha de Vencimiento",
       "colTotal": "Total",
       "colAction": "Accion",
+      "statusDraft": "Borrador",
+      "statusSent": "Enviada",
       "statusPaid": "Pagada",
+      "statusOverdue": "Vencida",
+      "statusCancelled": "Cancelada",
       "payNow": "Pagar Ahora",
-      "description": "Descripcion",
-      "title": "Titulo"
+      "description": "Revisa y gestiona tus facturas y pagos pendientes.",
+      "title": "Mis Facturas"
     },
     "roadmap": {
       "allStatuses": "Todos los Estados",
@@ -890,145 +1083,86 @@
       "statusInProgress": "En Progreso",
       "statusCompleted": "Completado",
       "statusCancelled": "Cancelado",
+      "categoryFeature": "Feature",
+      "categoryBugfix": "Correccion",
+      "categoryImprovement": "Mejora",
+      "categoryMaintenance": "Mantenimiento",
       "noItems": "No se encontraron items del roadmap",
       "itemColumn": "Item",
-      "description": "Descripcion",
-      "title": "Titulo"
+      "description": "Visualiza el progreso de tu proyecto",
+      "title": "Roadmap",
+      "today": "Hoy",
+      "previousMonth": "Mes anterior",
+      "nextMonth": "Mes siguiente",
+      "progress": "Progreso",
+      "startDate": "Inicio",
+      "endDate": "Fin",
+      "noDates": "Sin fechas asignadas",
+      "complete": "completado"
     },
     "metrics": {
       "title": "Metricas",
-      "description": "Visualiza tus analiticas y metricas de rendimiento",
-      "notConfigured": "Las metricas no estan configuradas",
-      "openClarity": "Abrir Clarity",
-      "poweredBy": "Impulsado por Microsoft Clarity",
-      "allUsers": "All users",
-      "colAction": "Col action",
-      "colDetail": "Col detail",
-      "colEntity": "Col entity",
-      "colTime": "Col time",
-      "colUser": "Col user",
-      "days": "Days",
-      "detected": "Detected",
-      "endToEnd": "End to end",
-      "eventFeed": "Event feed",
-      "insight": "Insight",
-      "live": "Live",
-      "noEvents": "No events",
-      "noSignals": "No signals",
-      "projects": "Proyectos",
-      "subtitle": "Subtitle",
-      "tickets": "Tickets",
-      "users": "Usuarios",
-      "viewAll": "View all",
+      "description": "Rendimiento y comportamiento de usuarios de tu proyecto",
+      "selectProject": "Selecciona un proyecto para ver sus metricas",
+      "noProjectsConfigured": "No hay proyectos con metricas configuradas",
+      "contactAdmin": "Contacta al administrador para habilitar metricas",
+      "noData": "Sin datos disponibles — el export puede tardar hasta 24h",
+      "dataDelay": "Datos actualizados con aprox. 24h de delay",
+      "period": {
+        "7d": "7 dias",
+        "30d": "30 dias",
+        "90d": "90 dias"
+      },
+      "kpi": {
+        "pageviews": "Vistas de pagina",
+        "sessions": "Sesiones",
+        "uniqueUsers": "Usuarios unicos",
+        "bounceRate": "Tasa de rebote",
+        "avgTimeOnPage": "Tiempo promedio"
+      },
+      "traffic": {
+        "title": "Trafico",
+        "subtitle": "Tendencia de visitas en el periodo seleccionado"
+      },
+      "behavior": {
+        "title": "Comportamiento",
+        "scrollDepth": "Scroll promedio",
+        "rageClicks": "Rage clicks",
+        "deadClicks": "Dead clicks",
+        "excessiveScrolls": "Scroll excesivo"
+      },
+      "topPages": {
+        "title": "Paginas principales",
+        "page": "Pagina",
+        "views": "Vistas",
+        "time": "Tiempo",
+        "bounce": "Rebote"
+      },
+      "devices": {
+        "title": "Dispositivos",
+        "desktop": "Escritorio",
+        "mobile": "Movil",
+        "tablet": "Tablet"
+      },
       "events": {
-        "allUsers": "All users",
-        "colAction": "Col action",
-        "colDetail": "Col detail",
-        "colEntity": "Col entity",
-        "colTime": "Col time",
-        "colUser": "Col user",
-        "days": "Days",
-        "detected": "Detected",
-        "endToEnd": "End to end",
-        "eventFeed": "Event feed",
-        "insight": "Insight",
-        "live": "Live",
-        "noEvents": "No events",
-        "noSignals": "No signals",
-        "projects": "Proyectos",
-        "subtitle": "Subtitle",
-        "tickets": "Tickets",
-        "title": "Titulo",
-        "users": "Usuarios",
-        "viewAll": "View all"
+        "title": "Eventos custom",
+        "name": "Evento",
+        "count": "Total",
+        "users": "Usuarios"
       },
       "funnel": {
-        "allUsers": "All users",
-        "colAction": "Col action",
-        "colDetail": "Col detail",
-        "colEntity": "Col entity",
-        "colTime": "Col time",
-        "colUser": "Col user",
-        "days": "Days",
-        "detected": "Detected",
-        "endToEnd": "End to end",
-        "eventFeed": "Event feed",
-        "insight": "Insight",
-        "live": "Live",
-        "noEvents": "No events",
-        "noSignals": "No signals",
-        "projects": "Proyectos",
-        "subtitle": "Subtitle",
-        "tickets": "Tickets",
-        "title": "Titulo",
-        "users": "Usuarios",
-        "viewAll": "View all"
+        "title": "Flujo de paginas",
+        "dropoff": "abandono"
       },
       "pulse": {
-        "allUsers": "All users",
-        "colAction": "Col action",
-        "colDetail": "Col detail",
-        "colEntity": "Col entity",
-        "colTime": "Col time",
-        "colUser": "Col user",
-        "days": "Days",
-        "detected": "Detected",
-        "endToEnd": "End to end",
-        "eventFeed": "Event feed",
-        "insight": "Insight",
-        "live": "Live",
-        "noEvents": "No events",
-        "noSignals": "No signals",
-        "projects": "Proyectos",
-        "subtitle": "Subtitle",
-        "tickets": "Tickets",
-        "title": "Titulo",
-        "users": "Usuarios",
-        "viewAll": "View all"
-      },
-      "signals": {
-        "allUsers": "All users",
-        "colAction": "Col action",
-        "colDetail": "Col detail",
-        "colEntity": "Col entity",
-        "colTime": "Col time",
-        "colUser": "Col user",
-        "days": "Days",
-        "detected": "Detected",
-        "endToEnd": "End to end",
-        "eventFeed": "Event feed",
-        "insight": "Insight",
-        "live": "Live",
-        "noEvents": "No events",
-        "noSignals": "No signals",
-        "projects": "Proyectos",
-        "subtitle": "Subtitle",
-        "tickets": "Tickets",
-        "title": "Titulo",
-        "users": "Usuarios",
-        "viewAll": "View all"
+        "live": "En vivo"
       },
       "trend": {
-        "allUsers": "All users",
-        "colAction": "Col action",
-        "colDetail": "Col detail",
-        "colEntity": "Col entity",
-        "colTime": "Col time",
-        "colUser": "Col user",
-        "days": "Days",
-        "detected": "Detected",
-        "endToEnd": "End to end",
-        "eventFeed": "Event feed",
-        "insight": "Insight",
-        "live": "Live",
-        "noEvents": "No events",
-        "noSignals": "No signals",
-        "projects": "Proyectos",
-        "subtitle": "Subtitle",
-        "tickets": "Tickets",
-        "title": "Titulo",
+        "title": "Tendencia",
+        "subtitle": "Actividad en el periodo",
         "users": "Usuarios",
-        "viewAll": "View all"
+        "projects": "Proyectos",
+        "tickets": "Tickets"
       }
     },
     "docs": {
@@ -1041,32 +1175,34 @@
       "viewDocs": "Ver Documentacion"
     },
     "changelog": {
-      "backToProjects": "Back to projects",
-      "entries": "Entries",
-      "latestUpdate": "Latest update",
-      "noEntries": "No entries",
-      "noProjects": "No projects",
-      "publishedAt": "Published at",
-      "subtitle": "Subtitle",
-      "title": "Titulo",
+      "backToProjects": "Volver a proyectos",
+      "entries": "entradas",
+      "latestUpdate": "Última actualización",
+      "noEntries": "Sin entradas aún",
+      "noProjects": "Sin proyectos asignados",
+      "publishedAt": "Publicado el",
+      "subtitle": "Historial de cambios y actualizaciones de tus proyectos",
+      "title": "Changelog",
       "types": {
         "feature": "Feature",
         "fix": "Fix",
-        "improvement": "Improvement",
+        "improvement": "Mejora",
         "update": "Update"
       },
-      "viewAll": "View all",
-      "visitSite": "Visit site"
+      "viewAll": "Ver todo",
+      "visitSite": "Ver sitio",
+      "description": "Revisa las ultimas actualizaciones y cambios de tus proyectos."
     },
     "myDemos": {
       "browseDemos": "Browse demos",
       "empty": "Empty",
       "subtitle": "Subtitle",
-      "title": "Titulo"
+      "title": "Mis Demos",
+      "description": "Revisa las demostraciones disponibles de tus proyectos."
     },
     "settings": {
       "subtitle": "Subtitle",
-      "title": "Titulo",
+      "title": "Configuracion",
       "billing": {
         "addressSection": "Address section",
         "billingAddress": "Billing address",
@@ -1191,10 +1327,16 @@
           },
           "title": "Titulo"
         }
-      }
+      },
+      "description": "Gestiona la configuracion de tu cuenta."
     }
   },
   "admin": {
+    "viewButton": {
+      "pillLabel": "Admin",
+      "stripLabel": "Vista de administrador disponible",
+      "stripCta": "Ir al admin"
+    },
     "roleToggle": {
       "error": "Ocurrio un error al cambiar el rol",
       "user": "Usuario",
@@ -1210,7 +1352,9 @@
         "7d": "Ultimos 7 Dias",
         "30d": "Ultimos 30 Dias",
         "90d": "Ultimos 90 Dias"
-      }
+      },
+      "title": "Estadisticas",
+      "description": "Metricas generales de uso y actividad de la plataforma."
     },
     "users": {
       "columns": {
@@ -1227,7 +1371,7 @@
       "makeAdmin": "Hacer Admin",
       "noName": "Sin Nombre",
       "never": "Nunca",
-      "description": "Descripcion",
+      "description": "Gestiona los usuarios y sus permisos en la plataforma.",
       "noUsers": "No users",
       "pagination": {
         "next": "Siguiente",
@@ -1236,7 +1380,7 @@
         "showing": "Mostrando"
       },
       "searchPlaceholder": "Search placeholder",
-      "title": "Titulo",
+      "title": "Usuarios",
       "totalUsers": "Total users"
     },
     "tickets": {
@@ -1249,16 +1393,70 @@
       "priorityMedium": "Media",
       "priorityHigh": "Alta",
       "priorityUrgent": "Urgente",
+      "statusInReview": "En Revisión",
       "colTitle": "Titulo",
       "colProject": "Proyecto",
       "colAuthor": "Autor",
       "colStatus": "Estado",
       "colPriority": "Prioridad",
+      "colAssignee": "Asignado",
       "colDate": "Fecha",
       "noTickets": "No se encontraron tickets",
-      "description": "Descripcion",
-      "title": "Titulo",
-      "total": "Total"
+      "description": "Gestiona y responde a todas las solicitudes de soporte de los clientes.",
+      "title": "Tickets de Soporte",
+      "total": "Total",
+      "sheetTitle": "Detalle del Ticket",
+      "properties": "Propiedades",
+      "unassigned": "Sin asignar",
+      "comments": "Comentarios",
+      "noComments": "Sin comentarios aún",
+      "noDescription": "Sin descripción",
+      "replyPlaceholder": "Escribir respuesta pública...",
+      "sendReply": "Enviar Respuesta",
+      "replySent": "Respuesta enviada",
+      "privateNotes": "Notas Internas",
+      "noNotes": "Sin notas privadas",
+      "notePlaceholder": "Nota privada (solo admins)...",
+      "addNote": "Agregar",
+      "noteAdded": "Nota agregada",
+      "close": "Cerrar panel",
+      "errorUpdate": "Error al actualizar",
+      "statusUpdated": "Estado actualizado",
+      "priorityUpdated": "Prioridad actualizada",
+      "assigneeUpdated": "Asignado actualizado",
+      "category": "Categoría",
+      "type": "Tipo",
+      "categoryProduct": "Producto",
+      "categorySystem": "Sistema",
+      "categoryEmails": "Emails",
+      "categoryPlanner": "Planner",
+      "categoryIntegrations": "Integraciones",
+      "categoryFiles": "Archivos",
+      "typeBug": "Bug",
+      "typeFeature": "Feature",
+      "typeImprovement": "Mejora",
+      "typeTask": "Tarea",
+      "typeQuestion": "Pregunta",
+      "categoryUpdated": "Categoría actualizada",
+      "typeUpdated": "Tipo actualizado",
+      "commentAdded": "Respuesta enviada",
+      "backToTickets": "Volver a tickets",
+      "reply": "Respuesta",
+      "sending": "Enviando...",
+      "statusLabel": "Estado",
+      "priorityLabel": "Prioridad",
+      "categoryLabel": "Categoría",
+      "typeLabel": "Tipo",
+      "assigneeLabel": "Asignado a",
+      "adminNotes": "Notas Internas",
+      "adding": "Agregando...",
+      "metadata": "Información",
+      "project": "Proyecto",
+      "author": "Autor",
+      "createdAt": "Creado",
+      "updatedAt": "Actualizado",
+      "commentsCount": "Comentarios",
+      "closedAt": "Cerrado el"
     },
     "invoices": {
       "allStatuses": "Todos los Estados",
@@ -1281,7 +1479,7 @@
       "createDescription": "Create description",
       "createInvoice": "Create invoice",
       "createTitle": "Create title",
-      "description": "Descripcion",
+      "description": "Gestiona y rastrea todas las facturas de los proyectos.",
       "dueDate": "Due date",
       "formCurrency": "Form currency",
       "formDueDate": "Form due date",
@@ -1304,7 +1502,7 @@
       "saving": "Guardando...",
       "subtotal": "Subtotal",
       "taxRate": "Tax rate",
-      "title": "Titulo",
+      "title": "Facturas",
       "total": "Total"
     },
     "roadmap": {
@@ -1333,8 +1531,9 @@
       "colCategory": "Categoria",
       "colDates": "Fechas",
       "noItems": "No se encontraron items del roadmap",
-      "description": "Descripcion",
-      "title": "Titulo"
+      "description": "Gestiona los items del roadmap de todos los proyectos.",
+      "title": "Roadmap",
+      "cancel": "Cancelar"
     },
     "docs": {
       "create": "Crear Documento",
@@ -1351,11 +1550,15 @@
       "published": "Publicado",
       "noDocs": "No se encontraron documentos",
       "draft": "Borrador",
-      "description": "Descripcion",
+      "description": "Gestiona la documentacion y wikis de cada proyecto de cliente.",
       "manageDocs": "Manage docs",
       "noProjects": "No projects",
       "selectProject": "Select project",
-      "title": "Titulo"
+      "title": "Documentacion",
+      "cancel": "Cancelar",
+      "totalProjects": "Proyectos",
+      "docSingular": "doc",
+      "docPlural": "docs"
     },
     "audit": {
       "filterEntity": "Filtrar por entidad",
@@ -1471,6 +1674,13 @@
     },
     "manageProjects": {
       "title": "Gestionar Proyectos",
+      "tabs": {
+        "overview": "General",
+        "changelog": "Changelog",
+        "docs": "Documentos",
+        "invoices": "Facturas",
+        "roadmap": "Roadmap"
+      },
       "description": "Crea y gestiona proyectos de clientes",
       "noProjects": "No se encontraron proyectos",
       "confirmDelete": "Estas seguro de que deseas eliminar este proyecto?",
@@ -1492,6 +1702,10 @@
         "statusMaintenance": "Mantenimiento",
         "statusArchived": "Archivado",
         "priority": "Prioridad",
+        "priorityLow": "Baja",
+        "priorityMedium": "Media",
+        "priorityHigh": "Alta",
+        "priorityUrgent": "Urgente",
         "budgetCurrency": "Budget currency",
         "budgetEstimated": "Budget estimated",
         "description": "Descripcion",
@@ -1577,6 +1791,8 @@
       }
     },
     "config": {
+      "title": "Configuración",
+      "description": "Administra el contenido, apariencia y comportamiento del sitio.",
       "saved": "Configuracion guardada exitosamente",
       "error": "Ocurrio un error",
       "tabs": {
@@ -1611,7 +1827,6 @@
         "phone": "Phone",
         "title": "Titulo"
       },
-      "description": "Descripcion",
       "hero": {
         "backgroundUrl": "Background url",
         "ctaPrimary": "Cta primary",
@@ -1631,7 +1846,6 @@
         "description": "Descripcion",
         "title": "Titulo"
       },
-      "title": "Titulo",
       "toggles": {
         "maintenanceDesc": "Maintenance desc",
         "maintenanceMode": "Maintenance mode",
@@ -1657,6 +1871,10 @@
       "settings": "Ajustes",
       "signOut": "Cerrar sesion",
       "users": "Usuarios"
+    },
+    "projects": {
+      "title": "Proyectos",
+      "description": "Gestiona los proyectos de cliente y sus configuraciones."
     }
   },
   "profile": {
@@ -1758,11 +1976,38 @@
       "titleStart": "Sobre",
       "titleAccent": "Velion",
       "subtitle": "Cuatro personas. Una obsesión compartida: construir el mejor producto digital que hayas visto.",
-      "scroll": "Scroll"
+      "scroll": "Scroll",
+      "teamCount": "04",
+      "teamLabel": "Ingenieros & Estrategas",
+      "statement": "No somos una agencia. Somos un estudio de ingeniería con criterio estético.",
+      "statementLine1": "No somos una agencia.",
+      "statementLine2": "Somos un estudio de ingeniería con criterio estético."
+    },
+    "pillars": {
+      "eyebrow": "Nuestros pilares",
+      "titleLine1": "Cómo construimos",
+      "titleLine2Prefix": "cada",
+      "titleAccent": "proyecto",
+      "subtitle": "Tres convicciones que guían cada decisión, cada línea de código y cada detalle visual.",
+      "items": {
+        "craft": {
+          "title": "Artesanía",
+          "description": "Cada píxel, cada línea de código, cada interacción responde a una decisión consciente. No usamos plantillas ni atajos: construimos experiencias hechas a medida para cada cliente."
+        },
+        "engineering": {
+          "title": "Ingeniería",
+          "description": "El diseño bonito no sirve si la página tarda tres segundos en cargar. Escribimos código limpio, optimizado y pensado para escalar con tu negocio."
+        },
+        "impact": {
+          "title": "Impacto",
+          "description": "No nos conformamos con entregar: medimos resultados. Cada decisión de diseño o producto está atada a un objetivo de negocio claro y verificable."
+        }
+      }
     },
     "manifesto": {
       "eyebrow": "Nuestro ADN",
       "content": "Creemos que la diferencia entre un sitio web y una experiencia digital está en los detalles que nadie nota, pero que todos sienten.",
+      "accent": "Eso es ingeniería con criterio.",
       "values": {
         "vision": "Visión",
         "visionDesc": "Entendemos tu negocio antes de escribir una línea de código.",
@@ -1783,6 +2028,9 @@
     "team": {
       "eyebrow": "Las mentes detrás",
       "title": "Conoce al equipo",
+      "titleLine1": "Conoce a",
+      "titleLine2Prefix": "nuestro",
+      "titleAccent": "equipo",
       "subtitle": "Cuatro especialistas. Una visión compartida.",
       "members": {
         "jean": {
@@ -1812,6 +2060,91 @@
     "cta": {
       "title": "¿Listo para construir algo que recordarán?",
       "button": "Iniciar tu proyecto"
+    },
+    "bento": {
+      "viewMore": "Ver más",
+      "stats": {
+        "satisfaction": "Satisfacción",
+        "partnerships": "Alianzas",
+        "services": "Servicios",
+        "accolades": "Reconocimientos"
+      },
+      "profileCta": "Sobre Mí",
+      "gallery": {
+        "eyebrow": "Proyectos",
+        "title": "Galería de Trabajo",
+        "cta": "Ver Proyectos"
+      },
+      "services": {
+        "dev": {
+          "title": "Desarrollo Web",
+          "description": "Arquitecturas escalables con código limpio y diseño responsive que cumplen objetivos de negocio y elevan la experiencia de usuario."
+        },
+        "design": {
+          "title": "Product Design",
+          "description": "Interfaces visualmente impactantes y centradas en el usuario que reflejan la identidad de marca y cautivan a la audiencia."
+        }
+      },
+      "scheduleCta": "Agendar Llamada",
+      "completedProjects": "Proyectos Completados",
+      "viewProjects": "Ver Proyectos",
+      "expertise": {
+        "experience": "Experiencia",
+        "completedWorks": "Trabajos Realizados",
+        "stack": "Stack Principal",
+        "frontend": {
+          "title": "Frontend Engineering",
+          "subtitle": "Performance y animaciones de alto impacto",
+          "experience": "4+ Años",
+          "works": "30+",
+          "stackValue": "Next.js, GSAP"
+        },
+        "cloud": {
+          "title": "Architecture & Cloud",
+          "subtitle": "Infraestructura escalable y resiliente",
+          "experience": "5+ Años",
+          "works": "20+",
+          "stackValue": "AWS, PostgreSQL"
+        },
+        "growth": {
+          "title": "Growth Strategy",
+          "subtitle": "Posicionamiento y conversión",
+          "experience": "3+ Años",
+          "works": "15+",
+          "stackValue": "SEO, Analytics"
+        }
+      },
+      "status": {
+        "available": "Disponible",
+        "type": "Velion"
+      },
+      "counter": {
+        "label": "Proyectos Entregados"
+      },
+      "benefits": {
+        "eyebrow": "Beneficios",
+        "title": "¿Por qué Velion?",
+        "items": {
+          "speed": "Entrega Rápida",
+          "turnaround": "Iteraciones Ágiles",
+          "tracking": "Métricas de Éxito",
+          "quality": "Calidad Garantizada"
+        }
+      }
+    },
+    "stack": {
+      "eyebrow": "Stack Tecnológico",
+      "titlePrefix": "El stack de",
+      "description": "Frameworks modernos, bases de datos en la nube, herramientas de diseño y pagos integrados. Construimos con lo mejor del ecosistema.",
+      "cta": "Ver servicios",
+      "prevMember": "Miembro anterior",
+      "nextMember": "Siguiente miembro",
+      "roles": {
+        "jean": "Lead Engineer",
+        "lucas": "Frontend Engineer",
+        "fernando": "Growth Strategist",
+        "juan": "Visual Director"
+      }
     }
   },
   "ProcessPage": {

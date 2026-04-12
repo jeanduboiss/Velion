@@ -150,23 +150,23 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                             <button
                                 key={ind.id}
                                 onClick={() => scrollToCategory(ind.id)}
-                                className="group text-left whitespace-nowrap transition-all duration-300 font-title font-medium text-[1.1rem] lg:text-[1.3rem] xl:text-[1.4rem] leading-[2.2]"
+                                className="group relative flex items-center text-left whitespace-nowrap transition-all duration-300 font-title font-medium text-[1.1rem] lg:text-[1.3rem] xl:text-[1.4rem] py-[0.55em]"
                             >
+                                {isActive && (
+                                    <motion.span
+                                        layoutId="active-indicator"
+                                        className="absolute left-0 w-0.5 h-5 rounded-full bg-gradient-to-b from-[#ff5500] to-[#ffaa33] shadow-[0_0_8px_#ff5500]"
+                                    />
+                                )}
                                 <span
                                     className={cn(
-                                        "relative inline-block transition-all duration-300 px-2 py-1 rounded-lg",
+                                        "transition-all duration-300 pl-4",
                                         isActive
                                             ? "bg-gradient-to-r from-[#ff5500] to-[#ff8a33] bg-clip-text text-transparent translate-x-2"
                                             : "text-white/60 hover:text-white hover:translate-x-1"
                                     )}
                                 >
                                     {t(`industries.${ind.id}`)}
-                                    {isActive && (
-                                        <motion.span
-                                            layoutId="active-indicator"
-                                            className="absolute -left-3 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full bg-gradient-to-b from-[#ff5500] to-[#ffaa33] shadow-[0_0_8px_#ff5500]"
-                                        />
-                                    )}
                                 </span>
                             </button>
                         )
@@ -296,32 +296,66 @@ function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
 
 function ViewAllCard({ cardRef }: { cardRef: (el: HTMLDivElement | null) => void }) {
     const t = useTranslations("home.demos")
-    
+
     return (
         <div
             ref={cardRef}
-            className="flex-shrink-0 w-[280px] sm:w-[380px] lg:w-[480px] aspect-[16/10] rounded-[3rem] overflow-hidden relative group cursor-pointer"
+            className="flex-shrink-0 w-[calc(100vw-4rem)] sm:w-[580px] lg:w-[760px] aspect-[16/10] rounded-[3rem] overflow-hidden relative group cursor-pointer"
         >
-            {/* Glass Background */}
-            <div className="absolute inset-0 bg-white/[0.03] backdrop-blur-3xl border border-white/[0.1] rounded-[3rem] transition-all duration-700 group-hover:bg-[#ff5500]/5 group-hover:border-[#ff5500]/30" />
-            
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center z-10">
-                <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#ff5500] to-[#ff8a33] flex items-center justify-center mb-8 shadow-[0_0_50px_rgba(255,85,0,0.4)] transition-transform duration-700 group-hover:scale-110">
-                    <Plus className="text-white w-12 h-12" />
+            {/* Liquid glass base */}
+            <div className="absolute inset-0 rounded-[3rem] bg-white/[0.06] backdrop-blur-2xl" />
+
+            {/* Refraction highlight — top edge */}
+            <div className="absolute inset-x-0 top-0 h-px rounded-t-[3rem] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+
+            {/* Inner light — top-left specular */}
+            <div className="absolute -top-1/2 -left-1/4 w-3/4 h-3/4 rounded-full bg-white/[0.06] blur-3xl pointer-events-none" />
+
+            {/* Bottom refraction */}
+            <div className="absolute inset-x-0 bottom-0 h-px rounded-b-[3rem] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
+            {/* Outer ring */}
+            <div className="absolute inset-0 rounded-[3rem] ring-1 ring-inset ring-white/[0.12]" />
+
+            {/* Hover fill — primary slides up from bottom */}
+            <div className="absolute inset-0 rounded-[3rem] bg-primary/80 backdrop-blur-2xl translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" />
+
+            {/* Content */}
+            <div className="absolute inset-0 z-10 flex flex-col justify-between p-8 sm:p-10">
+
+                {/* Top: empty spacer to push content down */}
+                <div />
+
+                {/* Center: headline + label */}
+                <div>
+                    <h3
+                        className="font-title font-black uppercase leading-[0.88] tracking-[-0.02em] text-white"
+                        style={{ fontSize: "clamp(2rem, 5.5vw, 3.2rem)" }}
+                    >
+                        <span className="block">{t('marketplace.viewAllDemos').split(' ').slice(0, 2).join(' ')}</span>
+                        <span className="block text-[#ff5500] group-hover:text-white transition-colors duration-500">
+                            {t('marketplace.viewAllDemos').split(' ').slice(2).join(' ')}
+                        </span>
+                    </h3>
+                    <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-white/35 group-hover:text-white/60 transition-colors duration-500 mt-3 block">
+                        Marketplace
+                    </span>
                 </div>
-                <h3 className="text-2xl md:text-4xl font-title text-white uppercase tracking-tighter mb-2">
-                    {t('marketplace.viewAllDemos')}
-                </h3>
-                <p className="text-white/40 text-xs md:text-sm font-mono uppercase tracking-[0.2em]">
-                    Accede al arsenal completo de Velion
-                </p>
-                <div className="mt-10 flex items-center gap-3 text-[#ff5500] font-title font-medium text-lg opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-700">
-                    Ir al Marketplace <ArrowRight size={20} />
+
+                {/* Bottom: rule + cta */}
+                <div>
+                    <div className="h-px w-full bg-white/[0.08] group-hover:bg-white/20 transition-colors duration-500 mb-4" />
+                    <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-medium tracking-[0.1em] uppercase text-white/30 group-hover:text-white/60 transition-colors duration-500">
+                            Arsenal completo
+                        </span>
+                        <ArrowRight
+                            size={15}
+                            className="text-[#ff5500] group-hover:text-white group-hover:translate-x-1 transition-all duration-300"
+                        />
+                    </div>
                 </div>
             </div>
-
-            {/* Shine effect */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.1] via-transparent to-transparent pointer-events-none" />
         </div>
     )
 }

@@ -70,7 +70,7 @@ export function NewCampaignClient({
           <ArrowLeft className="h-5 w-5" />
         </Link>
         <div>
-          <h1 className="text-2xl font-title font-black tracking-tight text-white">
+          <h1 className="text-xl md:text-2xl font-title font-black tracking-tight text-white">
             {t("newCampaign")}
           </h1>
           <p className="text-white/40 text-sm">{t("newCampaignDescription")}</p>
@@ -78,13 +78,14 @@ export function NewCampaignClient({
       </div>
 
       {/* Form */}
-      <div className="bg-[#16181f] border border-white/[0.06] rounded-xl p-6 space-y-5">
+      <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-xl p-4 sm:p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] space-y-5">
+        <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
         <div>
           <Label className="text-white/60 text-xs">{t("campaignName")}</Label>
           <Input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="bg-[#10121a] border-white/[0.06] text-white mt-1"
+            className="bg-[#1a1a1a] border-white/[0.05] text-white mt-1"
             placeholder="March 2026 Newsletter"
           />
         </div>
@@ -92,7 +93,7 @@ export function NewCampaignClient({
         <div>
           <Label className="text-white/60 text-xs">{t("selectTemplate")}</Label>
           <Select value={templateId} onValueChange={onTemplateChange}>
-            <SelectTrigger className="bg-[#10121a] border-white/[0.06] text-white mt-1">
+            <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05] text-white mt-1">
               <SelectValue placeholder={t("selectTemplate")} />
             </SelectTrigger>
             <SelectContent>
@@ -110,7 +111,7 @@ export function NewCampaignClient({
           <Input
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="bg-[#10121a] border-white/[0.06] text-white mt-1"
+            className="bg-[#1a1a1a] border-white/[0.05] text-white mt-1"
             placeholder="Check out what's new!"
           />
         </div>
@@ -118,7 +119,7 @@ export function NewCampaignClient({
         <div>
           <Label className="text-white/60 text-xs">{t("recipientFilter")}</Label>
           <Select value={recipientFilter} onValueChange={setRecipientFilter}>
-            <SelectTrigger className="bg-[#10121a] border-white/[0.06] text-white mt-1">
+            <SelectTrigger className="bg-[#1a1a1a] border-white/[0.05] text-white mt-1">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

@@ -9,14 +9,38 @@ import {
 import { logAudit } from '@/lib/audit'
 import { revalidatePath } from 'next/cache'
 
-/* ─── Types ─── */
+import {
+  TICKET_STATUSES,
+  TICKET_PRIORITIES,
+  TICKET_CATEGORIES,
+  TICKET_TYPES,
+} from '@/lib/tickets-constants'
+
+/* ─── Pagination types ─── */
 
 export interface TicketFilters {
-  status?: string
-  priority?: string
-  labelId?: string
+  status?:     string
+  priority?:   string
+  category?:   string
+  type?:       string
+  labelId?:    string
   assigneeId?: string
+  search?:     string
+  dateFrom?:   string
+  dateTo?:     string
 }
+
+export interface TicketSort {
+  field: 'created_at' | 'title' | 'priority' | 'status'
+  dir:   'asc' | 'desc'
+}
+
+export interface TicketPage {
+  page:     number
+  pageSize: number
+}
+
+const PRIORITY_ORDER: Record<string, number> = { urgent: 0, high: 1, medium: 2, low: 3 }
 
 /* ─── Projects for ticket creation ─── */
 
@@ -38,72 +62,136 @@ export async function getClientProjectsForTickets() {
   })
 }
 
-/* ─── Get project tickets (client view) ─── */
+/* ─── Build where clause from filters ─── */
+
+function buildWhere(base: Record<string, unknown>, filters?: TicketFilters) {
+  if (!filters) return base
+  const w = { ...base }
+  if (filters.status)     w.status   = filters.status
+  if (filters.priority)   w.priority = filters.priority
+  if (filters.category)   w.category = filters.category
+  if (filters.type)       w.type     = filters.type
+  if (filters.assigneeId) {
+    w.assigned_to_id = filters.assigneeId === 'unassigned' ? null : filters.assigneeId
+  }
+  if (filters.labelId) {
+    w.labels = { some: { label_id: filters.labelId } }
+  }
+  if (filters.search) {
+    w.title = { contains: filters.search, mode: 'insensitive' }
+  }
+  if (filters.dateFrom || filters.dateTo) {
+    const range: Record<string, Date> = {}
+    if (filters.dateFrom) range.gte = new Date(filters.dateFrom)
+    if (filters.dateTo)   range.lte = new Date(filters.dateTo)
+    w.created_at = range
+  }
+  return w
+}
+
+/* ─── Build orderBy from sort ─── */
+
+function buildOrderBy(sort?: TicketSort) {
+  if (!sort) return { created_at: 'desc' as const }
+  if (sort.field === 'priority') {
+    // Priority is a string, sort by custom order via created_at fallback
+    // Prisma doesn't support custom enum order on strings — sorted client-side for priority
+    return { created_at: sort.dir }
+  }
+  return { [sort.field]: sort.dir }
+}
+
+const TICKET_INCLUDE = {
+  author:     { select: { id: true, full_name: true, email: true, avatar_url: true } },
+  assignedTo: { select: { id: true, full_name: true, email: true, avatar_url: true } },
+  labels:     { include: { label: true } },
+  _count:     { select: { comments: true } },
+} as const
+
+/* ─── Get project tickets (client view, paginated) ─── */
 
 export async function getProjectTickets(
   projectId: string,
-  filters?: TicketFilters
+  filters?: TicketFilters,
+  sort?: TicketSort,
+  pagination?: TicketPage,
 ) {
   const profile = await requireClient()
 
-  // Verify client owns this project (admin can access all)
   if (profile.role !== 'admin') {
     const project = await prisma.clientProject.findFirst({
       where: { id: projectId, client_id: profile.id },
     })
-    if (!project) {
-      throw new Error('Access denied')
-    }
+    if (!project) throw new Error('Access denied')
   }
 
-  const where: Record<string, unknown> = { project_id: projectId }
-  if (filters?.status) where.status = filters.status
-  if (filters?.priority) where.priority = filters.priority
-  if (filters?.labelId) {
-    where.labels = { some: { label_id: filters.labelId } }
-  }
-  if (filters?.assigneeId) {
-    where.assigned_to_id = filters.assigneeId === 'unassigned' ? null : filters.assigneeId
+  const where = buildWhere({ project_id: projectId }, filters)
+  const orderBy = buildOrderBy(sort)
+  const page   = pagination?.page     ?? 1
+  const limit  = pagination?.pageSize ?? 50
+  const skip   = (page - 1) * limit
+
+  const [items, total] = await Promise.all([
+    prisma.ticket.findMany({
+      where,
+      include: TICKET_INCLUDE,
+      orderBy,
+      skip,
+      take: limit,
+    }),
+    prisma.ticket.count({ where }),
+  ])
+
+  // Client-side priority sort (string field, not enum)
+  if (sort?.field === 'priority') {
+    items.sort((a, b) => {
+      const aOrder = PRIORITY_ORDER[a.priority] ?? 99
+      const bOrder = PRIORITY_ORDER[b.priority] ?? 99
+      return sort.dir === 'asc' ? aOrder - bOrder : bOrder - aOrder
+    })
   }
 
-  return prisma.ticket.findMany({
-    where,
-    include: {
-      author: { select: { id: true, full_name: true, email: true, avatar_url: true } },
-      assignedTo: { select: { id: true, full_name: true, email: true, avatar_url: true } },
-      labels: { include: { label: true } },
-      _count: { select: { comments: true } },
-    },
-    orderBy: { created_at: 'desc' },
-  })
+  return { items, total, page, pageSize: limit, totalPages: Math.ceil(total / limit) }
 }
 
-/* ─── Get all tickets (admin only) ─── */
+/* ─── Get all tickets (admin, paginated) ─── */
 
-export async function getAllTickets(filters?: TicketFilters) {
+export async function getAllTickets(
+  filters?: TicketFilters,
+  sort?: TicketSort,
+  pagination?: TicketPage,
+) {
   await requireAdmin()
 
-  const where: Record<string, unknown> = {}
-  if (filters?.status) where.status = filters.status
-  if (filters?.priority) where.priority = filters.priority
-  if (filters?.labelId) {
-    where.labels = { some: { label_id: filters.labelId } }
-  }
-  if (filters?.assigneeId) {
-    where.assigned_to_id = filters.assigneeId === 'unassigned' ? null : filters.assigneeId
+  const where    = buildWhere({}, filters)
+  const orderBy  = buildOrderBy(sort)
+  const page     = pagination?.page     ?? 1
+  const limit    = pagination?.pageSize ?? 25
+  const skip     = (page - 1) * limit
+
+  const [items, total] = await Promise.all([
+    prisma.ticket.findMany({
+      where,
+      include: {
+        ...TICKET_INCLUDE,
+        project: { select: { id: true, project_name: true, project_slug: true } },
+      },
+      orderBy,
+      skip,
+      take: limit,
+    }),
+    prisma.ticket.count({ where }),
+  ])
+
+  if (sort?.field === 'priority') {
+    items.sort((a, b) => {
+      const aOrder = PRIORITY_ORDER[a.priority] ?? 99
+      const bOrder = PRIORITY_ORDER[b.priority] ?? 99
+      return sort.dir === 'asc' ? aOrder - bOrder : bOrder - aOrder
+    })
   }
 
-  return prisma.ticket.findMany({
-    where,
-    include: {
-      project: { select: { id: true, project_name: true, project_slug: true } },
-      author: { select: { id: true, full_name: true, email: true, avatar_url: true } },
-      assignedTo: { select: { id: true, full_name: true, email: true, avatar_url: true } },
-      labels: { include: { label: true } },
-      _count: { select: { comments: true } },
-    },
-    orderBy: { created_at: 'desc' },
-  })
+  return { items, total, page, pageSize: limit, totalPages: Math.ceil(total / limit) }
 }
 
 /* ─── Get single ticket with details ─── */
@@ -114,10 +202,10 @@ export async function getTicket(ticketId: string) {
   const ticket = await prisma.ticket.findUnique({
     where: { id: ticketId },
     include: {
-      project: { select: { id: true, project_name: true, project_slug: true, client_id: true } },
-      author: { select: { id: true, full_name: true, email: true, avatar_url: true } },
+      project:  { select: { id: true, project_name: true, project_slug: true, client_id: true } },
+      author:   { select: { id: true, full_name: true, email: true, avatar_url: true } },
       assignedTo: { select: { id: true, full_name: true, email: true, avatar_url: true } },
-      labels: { include: { label: true } },
+      labels:   { include: { label: true } },
       comments: {
         include: {
           author: { select: { id: true, full_name: true, email: true, avatar_url: true } },
@@ -128,11 +216,7 @@ export async function getTicket(ticketId: string) {
   })
 
   if (!ticket) return null
-
-  // Access check: must be admin or client of the project
-  if (profile.role !== 'admin' && ticket.project.client_id !== profile.id) {
-    return null
-  }
+  if (profile.role !== 'admin' && ticket.project.client_id !== profile.id) return null
 
   return ticket
 }
@@ -140,49 +224,51 @@ export async function getTicket(ticketId: string) {
 /* ─── Create ticket ─── */
 
 export async function createTicket(data: {
-  project_id: string
-  title: string
-  description: string
-  priority: string
+  project_id:      string
+  title:           string
+  description:     string
+  priority:        string
+  category?:       string
+  type?:           string
   assigned_to_id?: string
 }): Promise<{ success: boolean; ticketId?: string; error?: string }> {
   try {
     const profile = await requireClient()
 
-    // Verify access to the project
     if (profile.role !== 'admin') {
       const project = await prisma.clientProject.findFirst({
         where: { id: data.project_id, client_id: profile.id },
       })
-      if (!project) {
-        return { success: false, error: 'Access denied' }
-      }
+      if (!project) return { success: false, error: 'Access denied' }
     }
 
-    // Auto-increment number per project
-    const ticketCount = await prisma.ticket.count({
-      where: { project_id: data.project_id },
-    })
+    const ticket = await prisma.$transaction(async (tx) => {
+      const ticketCount = await tx.ticket.count({
+        where: { project_id: data.project_id },
+      })
 
-    const ticket = await prisma.ticket.create({
-      data: {
-        project_id: data.project_id,
-        author_id: profile.id,
-        assigned_to_id: profile.role === 'admin' ? (data.assigned_to_id ?? null) : null,
-        number: ticketCount + 1,
-        title: data.title,
-        description: data.description,
-        priority: data.priority,
-        status: 'open',
-      },
-    })
+      return tx.ticket.create({
+        data: {
+          project_id:     data.project_id,
+          author_id:      profile.id,
+          assigned_to_id: profile.role === 'admin' ? (data.assigned_to_id ?? null) : null,
+          number:         ticketCount + 1,
+          title:          data.title,
+          description:    data.description,
+          priority:       data.priority,
+          category:       data.category ?? 'product',
+          type:           data.type     ?? 'bug',
+          status:         'open',
+        },
+      })
+    }, { isolationLevel: 'Serializable' })
 
     await logAudit({
-      userId: profile.id,
-      action: 'create',
+      userId:     profile.id,
+      action:     'create',
       entityType: 'ticket',
-      entityId: ticket.id,
-      metadata: { title: data.title, number: ticketCount + 1, assigned_to_id: data.assigned_to_id },
+      entityId:   ticket.id,
+      metadata:   { title: data.title, number: ticket.number },
     })
 
     revalidatePath('/dashboard/tickets')
@@ -190,10 +276,7 @@ export async function createTicket(data: {
 
     return { success: true, ticketId: ticket.id }
   } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    }
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
   }
 }
 
@@ -201,40 +284,29 @@ export async function createTicket(data: {
 
 export async function updateTicketStatus(
   ticketId: string,
-  status: string
+  status: string,
 ): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_STATUSES.includes(status as typeof TICKET_STATUSES[number])) {
+    return { success: false, error: 'Invalid status value' }
+  }
   try {
     const admin = await requireAdmin()
 
-    const updateData: Record<string, unknown> = { status }
-    if (status === 'closed') {
-      updateData.closed_at = new Date()
-    } else {
-      updateData.closed_at = null
-    }
-
     await prisma.ticket.update({
       where: { id: ticketId },
-      data: updateData,
+      data: {
+        status,
+        closed_at: status === 'closed' ? new Date() : null,
+      },
     })
 
-    await logAudit({
-      userId: admin.id,
-      action: 'update',
-      entityType: 'ticket',
-      entityId: ticketId,
-      metadata: { status },
-    })
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket', entityId: ticketId, metadata: { status } })
 
     revalidatePath('/dashboard/tickets')
     revalidatePath('/dashboard/admin/tickets')
-
     return { success: true }
   } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    }
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
   }
 }
 
@@ -242,33 +314,176 @@ export async function updateTicketStatus(
 
 export async function updateTicketPriority(
   ticketId: string,
-  priority: string
+  priority: string,
+): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_PRIORITIES.includes(priority as typeof TICKET_PRIORITIES[number])) {
+    return { success: false, error: 'Invalid priority value' }
+  }
+  try {
+    const admin = await requireAdmin()
+    await prisma.ticket.update({ where: { id: ticketId }, data: { priority } })
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket', entityId: ticketId, metadata: { priority } })
+    revalidatePath('/dashboard/tickets')
+    revalidatePath('/dashboard/admin/tickets')
+    return { success: true }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+  }
+}
+
+/* ─── Update ticket category (admin only) ─── */
+
+export async function updateTicketCategory(
+  ticketId: string,
+  category: string,
+): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_CATEGORIES.includes(category as typeof TICKET_CATEGORIES[number])) {
+    return { success: false, error: 'Invalid category value' }
+  }
+  try {
+    const admin = await requireAdmin()
+    await prisma.ticket.update({ where: { id: ticketId }, data: { category } })
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket', entityId: ticketId, metadata: { category } })
+    revalidatePath('/dashboard/tickets')
+    revalidatePath('/dashboard/admin/tickets')
+    revalidatePath(`/dashboard/tickets/${ticketId}`)
+    return { success: true }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+  }
+}
+
+/* ─── Update ticket type (admin only) ─── */
+
+export async function updateTicketType(
+  ticketId: string,
+  type: string,
+): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_TYPES.includes(type as typeof TICKET_TYPES[number])) {
+    return { success: false, error: 'Invalid type value' }
+  }
+  try {
+    const admin = await requireAdmin()
+    await prisma.ticket.update({ where: { id: ticketId }, data: { type } })
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket', entityId: ticketId, metadata: { type } })
+    revalidatePath('/dashboard/tickets')
+    revalidatePath('/dashboard/admin/tickets')
+    revalidatePath(`/dashboard/tickets/${ticketId}`)
+    return { success: true }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+  }
+}
+
+/* ─── Update ticket title + description (admin only) ─── */
+
+export async function updateTicketDetails(
+  ticketId: string,
+  data: { title?: string; description?: string },
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const admin = await requireAdmin()
-
-    await prisma.ticket.update({
-      where: { id: ticketId },
-      data: { priority },
-    })
-
-    await logAudit({
-      userId: admin.id,
-      action: 'update',
-      entityType: 'ticket',
-      entityId: ticketId,
-      metadata: { priority },
-    })
-
+    await prisma.ticket.update({ where: { id: ticketId }, data })
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket', entityId: ticketId, metadata: data })
     revalidatePath('/dashboard/tickets')
-    revalidatePath('/dashboard/admin/tickets')
-
+    revalidatePath(`/dashboard/tickets/${ticketId}`)
     return { success: true }
   } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    }
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+  }
+}
+
+/* ─── Delete ticket (admin only) ─── */
+
+export async function deleteTicket(
+  ticketId: string,
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const admin = await requireAdmin()
+    await prisma.ticket.delete({ where: { id: ticketId } })
+    await logAudit({ userId: admin.id, action: 'delete', entityType: 'ticket', entityId: ticketId, metadata: {} })
+    revalidatePath('/dashboard/tickets')
+    revalidatePath('/dashboard/admin/tickets')
+    return { success: true }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+  }
+}
+
+/* ─── Bulk delete tickets (admin only) ─── */
+
+export async function deleteTickets(
+  ticketIds: string[],
+): Promise<{ success: boolean; count?: number; error?: string }> {
+  try {
+    const admin = await requireAdmin()
+    const result = await prisma.ticket.deleteMany({ where: { id: { in: ticketIds } } })
+    await logAudit({ userId: admin.id, action: 'delete', entityType: 'ticket', entityId: ticketIds.join(','), metadata: { count: result.count } })
+    revalidatePath('/dashboard/tickets')
+    revalidatePath('/dashboard/admin/tickets')
+    return { success: true, count: result.count }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+  }
+}
+
+/* ─── Bulk update status (admin only) ─── */
+
+export async function bulkUpdateStatus(
+  ticketIds: string[],
+  status: string,
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const admin = await requireAdmin()
+    await prisma.ticket.updateMany({
+      where: { id: { in: ticketIds } },
+      data: {
+        status,
+        closed_at: status === 'closed' ? new Date() : null,
+      },
+    })
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket', entityId: ticketIds.join(','), metadata: { status, count: ticketIds.length } })
+    revalidatePath('/dashboard/tickets')
+    revalidatePath('/dashboard/admin/tickets')
+    return { success: true }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+  }
+}
+
+/* ─── Bulk update priority (admin only) ─── */
+
+export async function bulkUpdatePriority(
+  ticketIds: string[],
+  priority: string,
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const admin = await requireAdmin()
+    await prisma.ticket.updateMany({ where: { id: { in: ticketIds } }, data: { priority } })
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket', entityId: ticketIds.join(','), metadata: { priority, count: ticketIds.length } })
+    revalidatePath('/dashboard/tickets')
+    revalidatePath('/dashboard/admin/tickets')
+    return { success: true }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+  }
+}
+
+/* ─── Bulk assign tickets (admin only) ─── */
+
+export async function bulkAssign(
+  ticketIds: string[],
+  assigneeId: string | null,
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const admin = await requireAdmin()
+    await prisma.ticket.updateMany({ where: { id: { in: ticketIds } }, data: { assigned_to_id: assigneeId } })
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket', entityId: ticketIds.join(','), metadata: { assigned_to_id: assigneeId, count: ticketIds.length } })
+    revalidatePath('/dashboard/tickets')
+    revalidatePath('/dashboard/admin/tickets')
+    return { success: true }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
   }
 }
 
@@ -276,85 +491,78 @@ export async function updateTicketPriority(
 
 export async function addComment(
   ticketId: string,
-  content: string
+  content: string,
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const profile = await requireClient()
 
-    // Verify access to the ticket's project
     const ticket = await prisma.ticket.findUnique({
       where: { id: ticketId },
       include: { project: { select: { client_id: true } } },
     })
 
-    if (!ticket) {
-      return { success: false, error: 'Ticket not found' }
-    }
-
+    if (!ticket) return { success: false, error: 'Ticket not found' }
     if (profile.role !== 'admin' && ticket.project.client_id !== profile.id) {
       return { success: false, error: 'Access denied' }
     }
 
     const comment = await prisma.ticketComment.create({
-      data: {
-        ticket_id: ticketId,
-        author_id: profile.id,
-        content,
-      },
+      data: { ticket_id: ticketId, author_id: profile.id, content },
     })
 
-    await logAudit({
-      userId: profile.id,
-      action: 'create',
-      entityType: 'ticket_comment',
-      entityId: comment.id,
-      metadata: { ticketId },
-    })
-
+    await logAudit({ userId: profile.id, action: 'create', entityType: 'ticket_comment', entityId: comment.id, metadata: { ticketId } })
     revalidatePath(`/dashboard/tickets/${ticketId}`)
-
     return { success: true }
   } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    }
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
   }
+}
+
+/* ─── Admin notes ─── */
+
+export async function addAdminNote(
+  ticketId: string,
+  content: string,
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const admin = await requireAdmin()
+    await prisma.ticketAdminNote.create({
+      data: { ticket_id: ticketId, author_id: admin.id, content },
+    })
+    await logAudit({ userId: admin.id, action: 'create', entityType: 'ticket_admin_note', entityId: ticketId, metadata: {} })
+    revalidatePath(`/dashboard/tickets/${ticketId}`)
+    return { success: true }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+  }
+}
+
+export async function getAdminNotes(ticketId: string) {
+  await requireAdmin()
+  return prisma.ticketAdminNote.findMany({
+    where: { ticket_id: ticketId },
+    include: { author: { select: { id: true, full_name: true, email: true, avatar_url: true } } },
+    orderBy: { created_at: 'desc' },
+  })
 }
 
 /* ─── Labels ─── */
 
 export async function getLabels() {
-  return prisma.ticketLabel.findMany({
-    orderBy: { name: 'asc' },
-  })
+  return prisma.ticketLabel.findMany({ orderBy: { name: 'asc' } })
 }
 
 export async function createLabel(
   name: string,
-  color: string
+  color: string,
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const admin = await requireAdmin()
-
-    const label = await prisma.ticketLabel.create({
-      data: { name, color },
-    })
-
-    await logAudit({
-      userId: admin.id,
-      action: 'create',
-      entityType: 'ticket_label',
-      entityId: label.id,
-      metadata: { name, color },
-    })
-
+    const label = await prisma.ticketLabel.create({ data: { name, color } })
+    await logAudit({ userId: admin.id, action: 'create', entityType: 'ticket_label', entityId: label.id, metadata: { name, color } })
     return { success: true }
   } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    }
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
   }
 }
 
@@ -371,12 +579,18 @@ export async function getAssignableUsers(projectId: string) {
   if (!project) return []
 
   return prisma.profile.findMany({
-    where: {
-      OR: [
-        { role: 'admin' },
-        { id: project.client_id },
-      ],
-    },
+    where: { OR: [{ role: 'admin' }, { id: project.client_id }] },
+    select: { id: true, full_name: true, email: true, avatar_url: true },
+    orderBy: { full_name: 'asc' },
+  })
+}
+
+/* ─── Get all admin users (for bulk assign) ─── */
+
+export async function getAdminUsers() {
+  await requireAdmin()
+  return prisma.profile.findMany({
+    where: { role: 'admin' },
     select: { id: true, full_name: true, email: true, avatar_url: true },
     orderBy: { full_name: 'asc' },
   })
@@ -386,75 +600,61 @@ export async function getAssignableUsers(projectId: string) {
 
 export async function assignTicket(
   ticketId: string,
-  assigneeId: string | null
+  assigneeId: string | null,
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const admin = await requireAdmin()
-
-    await prisma.ticket.update({
-      where: { id: ticketId },
-      data: { assigned_to_id: assigneeId },
-    })
-
-    await logAudit({
-      userId: admin.id,
-      action: 'update',
-      entityType: 'ticket',
-      entityId: ticketId,
-      metadata: { assigned_to_id: assigneeId },
-    })
-
+    await prisma.ticket.update({ where: { id: ticketId }, data: { assigned_to_id: assigneeId } })
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket', entityId: ticketId, metadata: { assigned_to_id: assigneeId } })
     revalidatePath('/dashboard/tickets')
     revalidatePath('/dashboard/admin/tickets')
     revalidatePath(`/dashboard/tickets/${ticketId}`)
-
     return { success: true }
   } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    }
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
   }
 }
 
 export async function assignLabels(
   ticketId: string,
-  labelIds: string[]
+  labelIds: string[],
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const admin = await requireAdmin()
 
-    // Delete existing assignments
-    await prisma.ticketLabelAssignment.deleteMany({
-      where: { ticket_id: ticketId },
-    })
+    await prisma.ticketLabelAssignment.deleteMany({ where: { ticket_id: ticketId } })
 
-    // Create new assignments
     if (labelIds.length > 0) {
       await prisma.ticketLabelAssignment.createMany({
-        data: labelIds.map((label_id) => ({
-          ticket_id: ticketId,
-          label_id,
-        })),
+        data: labelIds.map((label_id) => ({ ticket_id: ticketId, label_id })),
       })
     }
 
-    await logAudit({
-      userId: admin.id,
-      action: 'update',
-      entityType: 'ticket_labels',
-      entityId: ticketId,
-      metadata: { labelIds },
-    })
-
+    await logAudit({ userId: admin.id, action: 'update', entityType: 'ticket_labels', entityId: ticketId, metadata: { labelIds } })
     revalidatePath(`/dashboard/tickets/${ticketId}`)
     revalidatePath('/dashboard/admin/tickets')
-
     return { success: true }
   } catch (error) {
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
-    }
+    return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
   }
+}
+
+/* ─── Export tickets as CSV data (admin only) ─── */
+
+export async function getTicketsForExport(filters?: TicketFilters) {
+  await requireAdmin()
+
+  const where = buildWhere({}, filters)
+
+  const tickets = await prisma.ticket.findMany({
+    where,
+    include: {
+      project:    { select: { project_name: true } },
+      author:     { select: { full_name: true, email: true } },
+      assignedTo: { select: { full_name: true, email: true } },
+    },
+    orderBy: { created_at: 'desc' },
+  })
+
+  return tickets
 }

@@ -57,7 +57,7 @@ export function ProjectChangelogSection({
   const typeColorMap: Record<string, string> = {
     feature: 'border-emerald-500/30 text-emerald-400',
     fix: 'border-red-400/30 text-red-400',
-    improvement: 'border-blue-400/30 text-blue-400',
+    improvement: 'border-zinc-400/30 text-zinc-400',
     update: 'border-amber-400/30 text-amber-400',
   }
 
@@ -65,7 +65,7 @@ export function ProjectChangelogSection({
     <div className="space-y-6">
       {/* Changelog header */}
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-title font-bold text-white">{t('title')}</h2>
+        <span />
         <Button
           onClick={() => {
             setShowCreateForm(!showCreateForm)
@@ -93,14 +93,15 @@ export function ProjectChangelogSection({
 
       {/* Entries list */}
       {entries.length === 0 ? (
-        <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-12 text-center">
+        <div className="bg-[#141414] border border-white/[0.05] rounded-2xl p-12 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)] text-center">
           <p className="text-white/40">{t('noEntries')}</p>
         </div>
       ) : (
         <div className="space-y-3">
           {entries.map((entry) => (
             <div key={entry.id}>
-              <div className="bg-[#16181f] border border-white/[0.06] rounded-2xl p-5">
+              <div className="relative overflow-hidden bg-[#141414] border border-white/[0.05] rounded-2xl p-5 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
+                <span className="absolute left-0 inset-y-0 w-px bg-gradient-to-b from-[#ff7a2e]/0 via-[#ff7a2e]/40 to-[#ff7a2e]/0 pointer-events-none z-10" />
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-3 flex-wrap">
@@ -159,7 +160,7 @@ export function ProjectChangelogSection({
 
                 {/* Inline edit form */}
                 {editingId === entry.id && (
-                  <div className="mt-4 pt-4 border-t border-white/[0.06]">
+                  <div className="mt-4 pt-4 border-t border-white/[0.05]">
                     <ChangelogForm
                       projectId={projectId}
                       initialData={{
