@@ -1765,6 +1765,27 @@
       "statementLine1": "We're not an agency.",
       "statementLine2": "We're an engineering studio with aesthetic conviction."
     },
+    "pillars": {
+      "eyebrow": "Our pillars",
+      "titleLine1": "How we build",
+      "titleLine2Prefix": "every",
+      "titleAccent": "project",
+      "subtitle": "Three convictions that guide every decision, every line of code and every visual detail.",
+      "items": {
+        "craft": {
+          "title": "Craft",
+          "description": "Every pixel, every line of code, every interaction is a conscious decision. No templates, no shortcuts: we build bespoke experiences tailored to each client."
+        },
+        "engineering": {
+          "title": "Engineering",
+          "description": "Beautiful design is worthless if the page takes three seconds to load. We write clean, optimized code built to scale with your business."
+        },
+        "impact": {
+          "title": "Impact",
+          "description": "We don't settle for shipping — we measure results. Every design and product decision is tied to a clear, verifiable business objective."
+        }
+      }
+    },
     "manifesto": {
       "eyebrow": "Our DNA",
       "content": "We believe the difference between a website and a digital experience lies in the details nobody notices, but everyone feels.",
@@ -1789,6 +1810,9 @@
     "team": {
       "eyebrow": "The minds behind",
       "title": "Meet the team",
+      "titleLine1": "Meet our",
+      "titleLine2Prefix": "",
+      "titleAccent": "team",
       "subtitle": "Four specialists. One shared vision.",
       "members": {
         "jean": {
@@ -1820,6 +1844,7 @@
       "button": "Start your project"
     },
     "bento": {
+      "viewMore": "View more",
       "stats": {
         "satisfaction": "Satisfaction",
         "partnerships": "Partnerships",
@@ -1887,6 +1912,20 @@
           "tracking": "Success Tracking",
           "quality": "Guaranteed Quality"
         }
+      }
+    },
+    "stack": {
+      "eyebrow": "Tech Stack",
+      "titlePrefix": "The stack of",
+      "description": "Modern frameworks, cloud databases, design tools and integrated payments. We build with the best of the ecosystem.",
+      "cta": "See services",
+      "prevMember": "Previous member",
+      "nextMember": "Next member",
+      "roles": {
+        "jean": "Lead Engineer",
+        "lucas": "Frontend Engineer",
+        "fernando": "Growth Strategist",
+        "juan": "Visual Director"
       }
     }
   },

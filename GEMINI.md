@@ -95,6 +95,16 @@ src/app/[locale]/
 
 - `@/*` apunta a `src/*` (configurado en tsconfig.json)
 
+## Equipo y branching
+
+Dos developers trabajan en paralelo (Jean + Lucas), cada uno con su propia IA (Claude/Gemini). Para evitar conflictos:
+
+- **Branching**: `main` (produccion) ← `develop` (integracion) ← `feature/*` (trabajo individual)
+- **Nunca pushear directo a main o develop** — siempre crear feature branch y luego PR
+- **Archivos de alto riesgo** (middleware.ts, layout.tsx, schema.prisma, configs): verificar `git log -3 -- <archivo>` antes de modificar
+- Commits atomicos: un commit por cambio logico, no commits gigantes
+- Si hay merge conflict, NO resolverlo automaticamente — avisar y explicar opciones
+
 ## Internacionalizacion (next-intl)
 
 - Traducciones en `messages/es.json` y `messages/en.json`
@@ -104,6 +114,25 @@ src/app/[locale]/
 - Algunos modelos Prisma usan campos Json bilingues: `{"es": "...", "en": "..."}` (ej: Demo.title, Demo.description)
 - Server Components: `const t = await getTranslations('Namespace')` de `next-intl/server`
 - Client Components: `const t = useTranslations('Namespace')` de `next-intl`
+
+## Documentacion de tareas en Notion
+
+Cada tarea significativa completada en este proyecto DEBE registrarse en la base de datos "Tareas del proyecto" de Velion Platform en Notion, usando el MCP de Notion (herramienta `notion-create-pages`).
+
+- **Data source**: `collection://85dc2623-a1ca-831a-88ec-87c6e723f72d`
+- **Pagina del proyecto Velion Platform** (para la relacion `Proyectos`): `https://www.notion.so/32ec2623a1ca814d8092db94f6fe9bf8`
+
+**Cuando documentar**: al terminar una tarea concreta (feature, fix, refactor, seccion, etc.), antes de cerrar la conversacion o al hacer commit. No documentar exploraciones, preguntas sueltas ni micro-ediciones.
+
+**Schema de la pagina** (propiedades de la DB):
+- `Nombre` (title) — descripcion corta de la tarea (ej: "Seccion Stack con arco orbital")
+- `Estado` (status) — `Sin empezar` | `En progreso` | `Listo`
+- `Etapa` (select) — etapa actual del proyecto, tipicamente `05. Etapa de desarrollo`
+- `Fecha` (date) — fecha de completado (hoy)
+- `Persona` (person) — quien la hizo (Jean o Lucas)
+- `Proyectos` (relation) — SIEMPRE enlazar a la pagina "Velion Platform" de arriba
+
+Si el usuario dice "no documentes esto en Notion" o similar, respetarlo para esa tarea.
 
 ## Idioma del codebase
 
@@ -156,3 +185,5 @@ Las siguientes reglas se importan de archivos detallados con patrones correctos/
 @./.claude/rules/gsap-animations.md
 @./.claude/rules/supabase-postgres.md
 @./.claude/rules/i18n.md
+@./.claude/rules/team-coordination.md
+@./.claude/rules/quality-checks.md

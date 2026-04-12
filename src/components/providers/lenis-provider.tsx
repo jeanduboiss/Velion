@@ -5,8 +5,16 @@ import { usePathname } from "next/navigation"
 import Lenis from "lenis"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { SplitText } from "gsap/SplitText"
 
-gsap.registerPlugin(ScrollTrigger)
+// Registro centralizado de plugins GSAP — no duplicar en componentes hijos.
+gsap.registerPlugin(ScrollTrigger, SplitText)
+
+declare global {
+    interface Window {
+        __lenis?: Lenis
+    }
+}
 
 /** Proveedor de scroll suave (Lenis) sincronizado con GSAP ScrollTrigger.
  *  Se desactiva en /auth/ y en dispositivos moviles (< 768px). */
@@ -43,6 +51,8 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
         })
 
         lenisRef.current = lenis
+        // Expose globally so portals (modals, dialogs) can pause/resume smooth scroll
+        window.__lenis = lenis
 
         // Cache the rect object to avoid GC pressure on every scroll frame
         const cachedRect = { top: 0, left: 0, width: 0, height: 0 }
@@ -86,6 +96,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
             }
             lenis.destroy()
             lenisRef.current = null
+            delete window.__lenis
         }
     }, [skipLenis])
 
