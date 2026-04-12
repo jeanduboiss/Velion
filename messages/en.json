@@ -1913,6 +1913,20 @@
           "quality": "Guaranteed Quality"
         }
       }
+    },
+    "stack": {
+      "eyebrow": "Tech Stack",
+      "titlePrefix": "The stack of",
+      "description": "Modern frameworks, cloud databases, design tools and integrated payments. We build with the best of the ecosystem.",
+      "cta": "See services",
+      "prevMember": "Previous member",
+      "nextMember": "Next member",
+      "roles": {
+        "jean": "Lead Engineer",
+        "lucas": "Frontend Engineer",
+        "fernando": "Growth Strategist",
+        "juan": "Visual Director"
+      }
     }
   },
   "ProcessPage": {

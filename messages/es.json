@@ -2131,6 +2131,20 @@
           "quality": "Calidad Garantizada"
         }
       }
+    },
+    "stack": {
+      "eyebrow": "Stack Tecnológico",
+      "titlePrefix": "El stack de",
+      "description": "Frameworks modernos, bases de datos en la nube, herramientas de diseño y pagos integrados. Construimos con lo mejor del ecosistema.",
+      "cta": "Ver servicios",
+      "prevMember": "Miembro anterior",
+      "nextMember": "Siguiente miembro",
+      "roles": {
+        "jean": "Lead Engineer",
+        "lucas": "Frontend Engineer",
+        "fernando": "Growth Strategist",
+        "juan": "Visual Director"
+      }
     }
   },
   "ProcessPage": {

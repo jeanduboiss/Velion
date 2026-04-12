@@ -4,7 +4,7 @@ import { useRef, useState, useCallback, useEffect, memo } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import Link from "next/link"
-import { useLocale } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { CaretLeft, CaretRight } from "@phosphor-icons/react"
 
 // Plugins GSAP registrados centralmente en lenis-provider.tsx
@@ -16,13 +16,14 @@ const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons"
 const ICONS = "/assets/icons"
 
 type StackItem = { name: string; src: string; color?: string; useImg?: boolean }
+type MemberStack = { name: string; roleKey: "jean" | "lucas" | "fernando" | "juan"; items: StackItem[] }
 
 /* ─── Stacks por miembro ─── */
 
-const MEMBER_STACKS = [
+const MEMBER_STACKS: MemberStack[] = [
   {
     name: "Jean",
-    role: "Lead Engineer",
+    roleKey: "jean",
     items: [
       { name: "TypeScript",  src: `${DEV}/typescript/typescript-original.svg`, useImg: true },
       { name: "React",       src: `${DEV}/react/react-original.svg`, useImg: true },
@@ -37,7 +38,7 @@ const MEMBER_STACKS = [
   },
   {
     name: "Lucas",
-    role: "Frontend Engineer",
+    roleKey: "lucas",
     items: [
       { name: "React",       src: `${DEV}/react/react-original.svg`, useImg: true },
       { name: "Next.js",     src: `${CDN}/nextdotjs.svg`, color: "#FFFFFF" },
@@ -52,7 +53,7 @@ const MEMBER_STACKS = [
   },
   {
     name: "Fernando",
-    role: "Growth Strategist",
+    roleKey: "fernando",
     items: [
       { name: "Analytics",   src: `${CDN}/googleanalytics.svg`, color: "#E37400" },
       { name: "SEO",         src: `${CDN}/google.svg`, color: "#4285F4" },
@@ -67,7 +68,7 @@ const MEMBER_STACKS = [
   },
   {
     name: "Juan",
-    role: "Visual Director",
+    roleKey: "juan",
     items: [
       { name: "Figma",       src: `${DEV}/figma/figma-original.svg`, useImg: true },
       { name: "Photoshop",   src: `${DEV}/photoshop/photoshop-original.svg`, useImg: true },
@@ -130,6 +131,7 @@ export function AboutStack() {
   const nameRef = useRef<HTMLSpanElement>(null)
   const roleRef = useRef<HTMLParagraphElement>(null)
   const locale = useLocale()
+  const t = useTranslations("About.stack")
 
   const [activeMember, setActiveMember] = useState(0)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -304,7 +306,7 @@ export function AboutStack() {
           <div className="flex items-center gap-3 mb-6">
             <div className="w-5 h-[1px] bg-[#ff5500]" />
             <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
-              Stack Tecnológico
+              {t("eyebrow")}
             </span>
           </div>
 
@@ -312,13 +314,14 @@ export function AboutStack() {
           <div className="flex items-center gap-4 mb-3">
             <button
               onClick={() => goToMember(activeMember - 1)}
+              aria-label={t("prevMember")}
               className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] flex items-center justify-center text-white/40 hover:text-[#ff5500] hover:border-[#ff5500]/30 transition-colors shrink-0"
             >
               <CaretLeft size={18} weight="bold" />
             </button>
 
             <h2 className="font-title text-white leading-tight tracking-tight" style={{ fontSize: "clamp(1.8rem, 3.5vw, 3rem)" }}>
-              El stack de{" "}
+              {t("titlePrefix")}{" "}
               <span ref={nameRef} className="font-serif italic bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent inline-block">
                 {member.name}
               </span>
@@ -326,6 +329,7 @@ export function AboutStack() {
 
             <button
               onClick={() => goToMember(activeMember + 1)}
+              aria-label={t("nextMember")}
               className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] flex items-center justify-center text-white/40 hover:text-[#ff5500] hover:border-[#ff5500]/30 transition-colors shrink-0"
             >
               <CaretRight size={18} weight="bold" />
@@ -334,19 +338,19 @@ export function AboutStack() {
 
           {/* Role */}
           <p ref={roleRef} className="font-poppins text-[12px] tracking-[0.2em] uppercase text-[#ff5500]/60 mb-8">
-            {member.role}
+            {t(`roles.${member.roleKey}`)}
           </p>
 
           {/* Description */}
           <p className="font-sans text-base md:text-lg text-white/45 leading-relaxed mb-10">
-            Frameworks modernos, bases de datos en la nube, herramientas de diseño y pagos integrados. Construimos con lo mejor del ecosistema.
+            {t("description")}
           </p>
 
           <Link
             href={`/${locale}/servicios`}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-[#ff5500]/30 text-[#ff5500] text-sm font-medium hover:bg-[#ff5500]/10 transition-colors"
           >
-            Ver servicios
+            {t("cta")}
           </Link>
 
           {/* Member dots */}

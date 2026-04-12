@@ -1,6 +1,12 @@
 {
-  "extends": [
-    "next/core-web-vitals",
-    "next/typescript"
+  "extends": ["next/core-web-vitals", "next/typescript"],
+  "ignorePatterns": ["src/components/ui/stripe-shader.js"],
+  "overrides": [
+    {
+      "files": ["src/components/sections/projects-fan.tsx"],
+      "rules": {
+        "@typescript-eslint/no-explicit-any": "off"
+      }
+    }
   ]
 }

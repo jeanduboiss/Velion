@@ -1,9 +1,8 @@
 "use client"
 
-import { useTranslations } from "next-intl"
-import { useState, useEffect, useRef, useCallback } from "react"
+import { useLocale, useTranslations } from "next-intl"
+import { useMemo, useState, useEffect, useRef, useCallback } from "react"
 import Link from "next/link"
-import { useParams } from "next/navigation"
 import { X } from "lucide-react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { motion, AnimatePresence } from "framer-motion"
@@ -14,8 +13,8 @@ import {
   Terminal,
 } from "@phosphor-icons/react"
 
-import { MEMBERS } from "./bento/members.data"
-import type { MemberData, ServiceCardProps, ExpertiseCardProps } from "./bento/types"
+import { getMembers } from "./bento/members.data"
+import type { Locale, MemberData, ServiceCardProps, ExpertiseCardProps } from "./bento/types"
 
 
 /* ─── Sub-componentes ──────────────────────────────────── */
@@ -56,7 +55,7 @@ function ServiceCard({
   viewProjectsLabel,
   tags,
 }: ServiceCardProps) {
-  const locale = (useParams()?.locale as string) || "es"
+  const locale = useLocale()
   return (
     <div className="bento-card flex flex-col h-full p-0 overflow-hidden">
       {/* Zona superior — titulo, descripcion */}
@@ -129,7 +128,7 @@ function ExpertiseCard({
   stats,
   ctaLabel,
 }: ExpertiseCardProps) {
-  const locale = (useParams()?.locale as string) || "es"
+  const locale = useLocale()
   return (
     <div className="bento-card flex flex-col p-5 xl:p-4 h-full expertise-card">
       <div className="flex items-center gap-3 mb-2">
@@ -180,7 +179,7 @@ function ProfileCard({
   socials: { icon: React.ReactNode; href: string; label: string }[]
   ctaLabel: string
 }) {
-  const locale = (useParams()?.locale as string) || "es"
+  const locale = useLocale()
   return (
     <div className="bento-card flex flex-col items-center justify-center p-5 xl:p-3 text-center h-full">
       <div className="w-16 h-16 xl:w-12 xl:h-12 rounded-full border-2 border-white/[0.08] bg-white/[0.04] flex items-center justify-center mb-3 xl:mb-2 overflow-hidden">
@@ -221,7 +220,7 @@ function ServiceRowMobile({
   icon: React.ReactNode
   title: string
 }) {
-  const locale = (useParams()?.locale as string) || "es"
+  const locale = useLocale()
   return (
     <Link
       href={`/${locale}/contacto`}
@@ -245,7 +244,7 @@ function StatusCard({
   statusLabel: string
   ctaLabel: string
 }) {
-  const locale = (useParams()?.locale as string) || "es"
+  const locale = useLocale()
   return (
     <div className="bento-card flex flex-col justify-center 2xl:justify-between p-5 h-full">
       <div>
@@ -587,6 +586,8 @@ function applyBentoReveal(container: HTMLElement, direction: RevealDirection) {
 export function AboutBento() {
   const t = useTranslations("About.bento")
   const tTeam = useTranslations("About.team")
+  const locale = useLocale() as Locale
+  const members = useMemo(() => getMembers(locale), [locale])
   const [activeMember, setActiveMember] = useState<number | null>(null)
   // displayedMember sobrevive al cierre: mantiene el contenido montado durante la animacion de cierre
   const [displayedMember, setDisplayedMember] = useState<number | null>(null)
@@ -701,7 +702,7 @@ export function AboutBento() {
 
       {/* Grid 4 tarjetas landing en una fila */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-        {MEMBERS.map((member, i) => (
+        {members.map((member, i) => (
           <MemberLandingCard
             key={i}
             member={member}
@@ -768,7 +769,7 @@ export function AboutBento() {
                     className="group/dialog relative w-full max-w-[95vw] lg:max-w-[1760px] rounded-3xl border border-white/10 bg-[#04060b]/95 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.05)] p-3 sm:p-5 lg:p-6 focus:outline-none pointer-events-auto"
                   >
                     <DialogPrimitive.Title className="sr-only">
-                      {displayedMember !== null ? MEMBERS[displayedMember].name : ""}
+                      {displayedMember !== null ? members[displayedMember].name : ""}
                     </DialogPrimitive.Title>
 
                     {/* Glow radial top — naranja Velion */}
@@ -787,7 +788,7 @@ export function AboutBento() {
 
                     {/* Contenedor del reveal stagger. Usa displayedMember para sobrevivir al cierre. */}
                     <div ref={modalContentRef} className="relative">
-                      {displayedMember !== null && <BentoGridContent member={MEMBERS[displayedMember]} />}
+                      {displayedMember !== null && <BentoGridContent member={members[displayedMember]} />}
                     </div>
                   </motion.div>
                 </DialogPrimitive.Content>
