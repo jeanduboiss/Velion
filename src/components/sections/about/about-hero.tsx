@@ -3,12 +3,9 @@
 import { useRef, useEffect } from "react"
 import gsap from "gsap"
 import { SplitText } from "gsap/SplitText"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTranslations } from "next-intl"
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(SplitText, ScrollTrigger)
-}
+// Plugins GSAP registrados centralmente en lenis-provider.tsx
 
 export function AboutHero() {
   const t = useTranslations("About.hero")
@@ -19,7 +16,6 @@ export function AboutHero() {
   const titleRef = useRef<HTMLHeadingElement>(null)
   const subtitleRef = useRef<HTMLParagraphElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -87,8 +83,7 @@ export function AboutHero() {
     <section
       id="about-hero"
       ref={sectionRef}
-      className="relative flex items-center justify-center overflow-hidden"
-      style={{ minHeight: "70vh" }}
+      className="relative flex items-center justify-center overflow-hidden min-h-screen pb-[15vh]"
     >
       {/* ── Subtle radial background ── */}
       <div
@@ -110,7 +105,6 @@ export function AboutHero() {
 
       {/* ── Content ── */}
       <div
-        ref={contentRef}
         className="relative z-10 flex flex-col items-center text-center px-5 sm:px-8 max-w-4xl mx-auto"
       >
         {/* Badge */}
@@ -142,22 +136,25 @@ export function AboutHero() {
         >
           {t("subtitle")}
         </p>
+      </div>
 
-        {/* Scroll indicator */}
-        <div ref={scrollRef} className="mt-14 md:mt-20">
-          <div className="flex flex-col items-center gap-2">
-            <span className="font-poppins text-[8px] tracking-[0.4em] uppercase text-white/20 font-medium">
-              {t("scroll")}
-            </span>
-            <div className="w-px h-10 bg-white/[0.06] relative overflow-hidden">
-              <div
-                className="absolute top-0 left-0 w-full bg-primary/40"
-                style={{
-                  height: "40%",
-                  animation: "scrollPulse 1.8s ease-in-out infinite",
-                }}
-              />
-            </div>
+      {/* Scroll indicator — anclado al fondo de la seccion */}
+      <div
+        ref={scrollRef}
+        className="absolute bottom-10 md:bottom-14 left-1/2 -translate-x-1/2 z-10"
+      >
+        <div className="flex flex-col items-center gap-3">
+          <span className="font-poppins text-[9px] md:text-[10px] tracking-[0.4em] uppercase text-white/25 font-medium">
+            {t("scroll")}
+          </span>
+          <div className="w-px h-14 bg-white/[0.06] relative overflow-hidden">
+            <div
+              className="absolute top-0 left-0 w-full bg-primary/40"
+              style={{
+                height: "40%",
+                animation: "scrollPulse 1.8s ease-in-out infinite",
+              }}
+            />
           </div>
         </div>
       </div>

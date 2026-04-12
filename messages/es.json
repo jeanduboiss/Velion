@@ -1983,6 +1983,27 @@
       "statementLine1": "No somos una agencia.",
       "statementLine2": "Somos un estudio de ingeniería con criterio estético."
     },
+    "pillars": {
+      "eyebrow": "Nuestros pilares",
+      "titleLine1": "Cómo construimos",
+      "titleLine2Prefix": "cada",
+      "titleAccent": "proyecto",
+      "subtitle": "Tres convicciones que guían cada decisión, cada línea de código y cada detalle visual.",
+      "items": {
+        "craft": {
+          "title": "Artesanía",
+          "description": "Cada píxel, cada línea de código, cada interacción responde a una decisión consciente. No usamos plantillas ni atajos: construimos experiencias hechas a medida para cada cliente."
+        },
+        "engineering": {
+          "title": "Ingeniería",
+          "description": "El diseño bonito no sirve si la página tarda tres segundos en cargar. Escribimos código limpio, optimizado y pensado para escalar con tu negocio."
+        },
+        "impact": {
+          "title": "Impacto",
+          "description": "No nos conformamos con entregar: medimos resultados. Cada decisión de diseño o producto está atada a un objetivo de negocio claro y verificable."
+        }
+      }
+    },
     "manifesto": {
       "eyebrow": "Nuestro ADN",
       "content": "Creemos que la diferencia entre un sitio web y una experiencia digital está en los detalles que nadie nota, pero que todos sienten.",
@@ -2007,6 +2028,9 @@
     "team": {
       "eyebrow": "Las mentes detrás",
       "title": "Conoce al equipo",
+      "titleLine1": "Conoce a",
+      "titleLine2Prefix": "nuestro",
+      "titleAccent": "equipo",
       "subtitle": "Cuatro especialistas. Una visión compartida.",
       "members": {
         "jean": {
@@ -2038,6 +2062,7 @@
       "button": "Iniciar tu proyecto"
     },
     "bento": {
+      "viewMore": "Ver más",
       "stats": {
         "satisfaction": "Satisfacción",
         "partnerships": "Alianzas",

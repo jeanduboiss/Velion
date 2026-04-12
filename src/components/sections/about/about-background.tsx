@@ -6,9 +6,7 @@ import { AnimatedGradient } from "@/components/ui/stripe-animated-gradient"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
-if (typeof window !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger)
-}
+// Plugins GSAP registrados centralmente en lenis-provider.tsx
 
 const OVERLAY_DARK = {
     background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.2) 100%)",
@@ -40,12 +38,21 @@ export function AboutBackground() {
 
         gsap.set(bg, { opacity: 1 })
 
-        // Wait for sections to appear then init ScrollTrigger
+        // Wait for #about-bento to be in the DOM, then init ScrollTrigger.
+        // Poll via rAF (max 60 frames ≈ 1s) en vez de setTimeout hardcodeado.
         let ctx: gsap.Context | null = null
+        let rafId = 0
+        let attempts = 0
+        const MAX_ATTEMPTS = 60
 
         const initTriggers = () => {
             const bentoEl = document.getElementById("about-bento")
-            if (!bentoEl) return
+            if (!bentoEl) {
+                if (attempts++ < MAX_ATTEMPTS) {
+                    rafId = requestAnimationFrame(initTriggers)
+                }
+                return
+            }
 
             ctx = gsap.context(() => {
                 const setMode = (mode: "animation" | "black") => {
@@ -67,11 +74,10 @@ export function AboutBackground() {
             ScrollTrigger.refresh()
         }
 
-        // Single delayed check instead of polling interval
-        const timeout = setTimeout(initTriggers, 500)
+        rafId = requestAnimationFrame(initTriggers)
 
         return () => {
-            clearTimeout(timeout)
+            cancelAnimationFrame(rafId)
             ctx?.revert()
         }
     }, [mounted])

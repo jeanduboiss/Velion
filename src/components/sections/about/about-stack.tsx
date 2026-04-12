@@ -3,14 +3,11 @@
 import { useRef, useState, useCallback, useEffect, memo } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Link from "next/link"
 import { useLocale } from "next-intl"
 import { CaretLeft, CaretRight } from "@phosphor-icons/react"
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger)
-}
+// Plugins GSAP registrados centralmente en lenis-provider.tsx
 
 /* ─── Icon sources (same CDNs as tech-stack.tsx) ─── */
 
@@ -131,7 +128,7 @@ export function AboutStack() {
   const sectionRef = useRef<HTMLElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
   const nameRef = useRef<HTMLSpanElement>(null)
-  const roleRef = useRef<HTMLSpanElement>(null)
+  const roleRef = useRef<HTMLParagraphElement>(null)
   const locale = useLocale()
 
   const [activeMember, setActiveMember] = useState(0)
@@ -296,7 +293,7 @@ export function AboutStack() {
   const currentItems = member.items
 
   return (
-    <section id="about-stack" ref={sectionRef} className="relative pt-64 md:pt-80 pb-48 md:pb-64 px-5 sm:px-8 md:px-12 lg:px-16 bg-transparent overflow-visible">
+    <section id="about-stack" ref={sectionRef} className="relative pt-64 md:pt-80 pb-72 md:pb-96 lg:pb-[28rem] px-5 sm:px-8 md:px-12 lg:px-16 bg-transparent overflow-visible">
       {/* Glow */}
       <div className="pointer-events-none absolute top-1/3 right-[15%] w-[500px] h-[500px] rounded-full bg-[#ff5500] opacity-[0.03] blur-[120px]" />
 

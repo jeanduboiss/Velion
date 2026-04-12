@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server"
 import { preconnect } from "react-dom"
 import { AboutHero } from "@/components/sections/about/about-hero"
 import { AboutBackground } from "@/components/sections/about/about-background"
+import { AboutPillars } from "@/components/sections/about/about-pillars"
 import { AboutBento } from "@/components/sections/about/about-bento"
 import { AboutStack } from "@/components/sections/about/about-stack"
 
@@ -37,6 +38,7 @@ export default async function AboutPage({
     <main className="relative flex flex-col min-h-screen bg-transparent">
       <AboutBackground />
       <AboutHero />
+      <AboutPillars />
       <AboutBento />
       <AboutStack />
     </main>
