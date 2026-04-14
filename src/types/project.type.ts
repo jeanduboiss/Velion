@@ -9,6 +9,16 @@ export interface Project {
     id: string
     title: string
     description: string
+    longDescription?: {
+        es: string
+        en: string
+    }
+    launchDate?: string
+    solution?: {
+        es: string
+        en: string
+    }
+    gallery?: string[]
     type: ProjectType
     image: string
     mobileImage?: string

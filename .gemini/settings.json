@@ -1,6 +1,17 @@
 {
   "skills": {
-    "disabled": [
-    ]
+    "disabled": []
+  },
+  "mcpServers": {
+    "Notion": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@notionhq/notion-mcp-server"
+      ],
+      "env": {
+        "NOTION_TOKEN": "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"
+      }
+    }
   }
 }

@@ -14,9 +14,10 @@ import { AppleDisplayMockup } from "@/components/ui/device-mockups"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
+import { ProjectModal } from "./project-modal"
+import { Project } from "@/types/project.type"
 
 const CARD_W    = 820
-const PIVOT     = 1200
 const SLOT_DEG  = 52
 const DRAG_PX_DEG = 0.08
 
@@ -29,6 +30,8 @@ export function ProjectsFan() {
     
     const [isHoveringInteract, setIsHoveringInteract] = useState(false)
     const [isPressed, setIsPressed] = useState(false)
+    const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+    const [isModalOpen, setIsModalOpen] = useState(false)
     
     // Mouse Tracking RAW para sincronización total (Zero Delay)
     const mouseX = useMotionValue(0)
@@ -91,12 +94,17 @@ export function ProjectsFan() {
         }
     }, [rotation])
 
+    const handleProjectClick = useCallback((project: Project) => {
+        setSelectedProject(project)
+        setIsModalOpen(true)
+    }, [])
+
     if (!projects.length) return null
 
     return (
         <section 
             id="projects-section"
-            className="relative w-full pt-16 pb-24 md:pb-32 overflow-visible group bg-transparent"
+            className="relative w-full pt-16 pb-24 md:pb-32 overflow-hidden group bg-transparent"
             style={{
                 maskImage: "linear-gradient(to bottom, black 80%, transparent 100%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
                 WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
@@ -201,6 +209,7 @@ export function ProjectsFan() {
                         index={i}
                         rotation={rotation}
                         total={total}
+                        onClick={() => handleProjectClick(project)}
                     />
                 ))}
             </div>
@@ -220,6 +229,13 @@ export function ProjectsFan() {
                     </motion.button>
                 </Link>
             </div>
+
+            <ProjectModal 
+                project={selectedProject}
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                locale={locale}
+            />
         </section>
     )
 }
@@ -258,11 +274,13 @@ const FanCard = memo(({
     index,
     rotation,
     total,
+    onClick,
 }: {
     project:  any
     index:    number
     rotation: any
     total:    number
+    onClick:  () => void
 }) => {
     const SLOT_DEG = 52
     const PIVOT = 1200
@@ -295,9 +313,11 @@ const FanCard = memo(({
 
     return (
         <motion.div
+            onClick={onClick}
             style={{
                 x, y, rotate, scale, opacity, zIndex,
-                pointerEvents:    "none",
+                pointerEvents:    "auto",
+                cursor:           "pointer",
                 userSelect:       "none",
                 WebkitUserSelect: "none",
                 position:         "absolute",

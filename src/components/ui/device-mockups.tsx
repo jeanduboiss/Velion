@@ -26,9 +26,10 @@ export function AppleDisplayMockup({ src, alt, className }: DeviceMockupProps) {
                             src={src}
                             alt={alt}
                             fill
-                            className="object-cover object-top brightness-[1.05]"
+                            className="object-cover object-top brightness-[1.05] pointer-events-none select-none"
                             sizes="(max-width: 1024px) 100vw, 80vw"
                             priority
+                            draggable={false}
                         />
                         {/* Reflections */}
                         <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.03] via-transparent to-transparent pointer-events-none" />
@@ -64,8 +65,9 @@ export function IPhoneMockup({ src, alt, className }: DeviceMockupProps) {
                             src={src}
                             alt={alt}
                             fill
-                            className="object-cover object-center contrast-[1.05] brightness-[1.02]"
+                            className="object-cover object-center contrast-[1.05] brightness-[1.02] pointer-events-none select-none"
                             sizes="(max-width: 768px) 40vw, 20vw"
+                            draggable={false}
                         />
                         {/* Glass Reflection (Very subtle as in screenshot) */}
                         <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.03] via-transparent to-transparent pointer-events-none" />

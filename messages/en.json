@@ -58,7 +58,15 @@
       "titlePrefix": "Our",
       "titleAccent": "portfolio",
       "subtitle": "Explore our selection of digital solutions designed to scale and transform businesses.",
-      "dragHint": "Spin the wheel to discover"
+      "dragHint": "Spin the wheel to discover",
+      "modal": {
+        "heroTitle": "A LITTLE ABOUT",
+        "aboutTitle": "ABOUT",
+        "launchTitle": "Launch",
+        "solutionTitle": "Solution",
+        "toolsTitle": "Tools",
+        "galleryTitle": "Gallery"
+      }
     },
     "problem": {
       "eyebrow": "THE PROBLEM",
@@ -290,34 +298,29 @@
       "socialProof": "clients trust us for their digital transformation",
       "items": [
         {
-          "name": "Carlos Mendez",
-          "role": "CTO, TechVentures",
-          "text": "Velion transformed our entire digital infrastructure. Their engineering quality is unparalleled."
+          "name": "Alex Thompson",
+          "role": "Director, Highlanders",
+          "text": "The tournament management platform Velion developed for us has simplified processes that used to take us days. The engineering is flawless."
         },
         {
-          "name": "Ana Rodriguez",
-          "role": "CEO, HealthPlus",
-          "text": "Working with Velion was a total game-changer for our platform. Performance improved by 300%."
+          "name": "Francesca Rossi",
+          "role": "Founder, Sweet Franny",
+          "text": "The e-commerce exceeded all our expectations. The custom order configurator has been a complete hit with our customers."
         },
         {
-          "name": "Miguel Torres",
-          "role": "Founder, EduScale",
-          "text": "They don't just deliver code, they deliver digital legacies. Highly recommended."
+          "name": "Elena Rodriguez",
+          "role": "Product Manager, Velion Finance",
+          "text": "Velion Finance has transformed how our users manage their money. The interface is intuitive and the expense tracking is exceptionally accurate."
         },
         {
-          "name": "Laura Vasquez",
-          "role": "VP Product, FinFlow",
-          "text": "Velion's attention to detail and obsession with performance exceeded all our expectations. Our SaaS scales seamlessly."
+          "name": "Ricardo Mendez",
+          "role": "General Manager, Solugrifos S.A.C.",
+          "text": "Our entry into the digital world with Solugrifos couldn't have been better. Velion captured our need for specialized hydrocarbon services with total professionalism."
         },
         {
-          "name": "Diego Paredes",
-          "role": "Director of Technology, GreenTech",
-          "text": "Finding a team that understands both design and architecture is rare. Velion makes it look easy."
-        },
-        {
-          "name": "Sofia Herrera",
-          "role": "COO, DataPulse",
-          "text": "They delivered real value from the first sprint. Their process is transparent, efficient, and the results speak for themselves."
+          "name": "Juan A. Belgrano",
+          "role": "Creative Director, JABG",
+          "text": "My portfolio now projects the premium image I was looking for. The animations and fluidity are simply on another level."
         }
       ]
     },
