@@ -8,9 +8,10 @@ import {
     useTransform,
     animate,
     useSpring,
+    AnimatePresence,
 } from "framer-motion"
 import { projects } from "@/data/projects"
-import { AppleDisplayMockup } from "@/components/ui/device-mockups"
+import { AppleDisplayMockup, BrowserMockup } from "@/components/ui/device-mockups"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
@@ -32,6 +33,7 @@ export function ProjectsFan() {
     const [isPressed, setIsPressed] = useState(false)
     const [selectedProject, setSelectedProject] = useState<Project | null>(null)
     const [isModalOpen, setIsModalOpen] = useState(false)
+    const [activeIndex, setActiveIndex] = useState(0)
     
     // Mouse Tracking RAW para sincronización total (Zero Delay)
     const mouseX = useMotionValue(0)
@@ -47,6 +49,14 @@ export function ProjectsFan() {
     const lastX = useRef(0)
     const lastTime = useRef(0)
     const velocity = useRef(0)
+
+    useEffect(() => {
+        return rotation.on("change", (v: number) => {
+            const normalizedRotation = ((-v % (total * SLOT_DEG)) + (total * SLOT_DEG)) % (total * SLOT_DEG)
+            const index = Math.round(normalizedRotation / SLOT_DEG) % total
+            if (index !== activeIndex) setActiveIndex(index)
+        })
+    }, [rotation, total, activeIndex])
 
     const onPointerDown = useCallback((e: React.PointerEvent) => {
         if (!projects.length) return
@@ -182,9 +192,6 @@ export function ProjectsFan() {
                             {t("titleAccent")}
                         </span>
                     </h2>
-                    <p className="mt-5 font-sans text-base text-white/40 max-w-lg leading-relaxed">
-                        {t("subtitle")}
-                    </p>
                 </div>
             </div>
 
@@ -209,26 +216,40 @@ export function ProjectsFan() {
                         index={i}
                         rotation={rotation}
                         total={total}
+                        locale={locale}
                         onClick={() => handleProjectClick(project)}
                     />
                 ))}
             </div>
 
-            <PaginationDots rotation={rotation} total={total} />
-
-            <div className="flex flex-col items-center gap-6 mt-12 mb-8">
-                <Link href={`/${locale}/proyectos`} suppressHydrationWarning>
-                    <motion.button
-                        whileHover={{ scale: 1.05, backgroundColor: "#ff5500", boxShadow: "0 0 24px 4px rgba(255,85,0,0.4)" }}
-                        whileTap={{ scale: 0.95 }}
-                        className="group relative h-12 px-8 rounded-full bg-white text-black text-[14px] font-semibold flex items-center gap-2 overflow-hidden transition-colors duration-300 hover:text-white"
-                    >
-                        <span className="absolute inset-0 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-500 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 pointer-events-none" />
-                        <span className="relative z-10">Ver todos los proyectos</span>
-                        <ArrowUpRight size={15} className="relative z-10" />
-                    </motion.button>
-                </Link>
+            {/* Active Project Info - Now above PaginationDots */}
+            <div className="mt-12 mb-6">
+                <AnimatePresence mode="wait">
+                    {projects[activeIndex] && (
+                        <motion.div
+                            key={projects[activeIndex].id}
+                            initial={{ opacity: 0, y: 15 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -15 }}
+                            transition={{ duration: 0.5, ease: "easeOut" }}
+                            className="flex flex-col items-center gap-3 text-center"
+                        >
+                            <div className="flex items-center gap-3">
+                                <div className="w-5 h-px bg-[#ff5500]" />
+                                <span className="font-sans text-[11px] uppercase tracking-[0.4em] text-[#ff5500] font-bold">
+                                    {projects[activeIndex].category}
+                                </span>
+                                <div className="w-5 h-px bg-[#ff5500]" />
+                            </div>
+                            <h3 className="font-title text-4xl md:text-6xl font-medium tracking-tight text-white leading-none uppercase">
+                                {projects[activeIndex].title}
+                            </h3>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
+
+            <PaginationDots activeIndex={activeIndex} total={total} />
 
             <ProjectModal 
                 project={selectedProject}
@@ -240,19 +261,8 @@ export function ProjectsFan() {
     )
 }
 
-/* ───────────────── PaginationDots & FanCard (Sin cambios) ───────────────── */
-function PaginationDots({ rotation, total }: { rotation: any, total: number }) {
-    const [activeIndex, setActiveIndex] = useState(0)
-    const SLOT_DEG = 52
-
-    useEffect(() => {
-        return rotation.on("change", (v: number) => {
-            const normalizedRotation = ((-v % (total * SLOT_DEG)) + (total * SLOT_DEG)) % (total * SLOT_DEG)
-            const index = Math.round(normalizedRotation / SLOT_DEG) % total
-            if (index !== activeIndex) setActiveIndex(index)
-        })
-    }, [rotation, total, activeIndex])
-
+/* ───────────────── PaginationDots & FanCard ───────────────── */
+function PaginationDots({ activeIndex, total }: { activeIndex: number, total: number }) {
     return (
         <div className="flex justify-center gap-2 mt-6">
             {Array.from({ length: total }).map((_, i) => (
@@ -274,12 +284,14 @@ const FanCard = memo(({
     index,
     rotation,
     total,
+    locale,
     onClick,
 }: {
     project:  any
     index:    number
     rotation: any
     total:    number
+    locale:   string
     onClick:  () => void
 }) => {
     const SLOT_DEG = 52
@@ -307,10 +319,6 @@ const FanCard = memo(({
 
     const zIndex = useTransform(effDeg, (d: number) => Math.round(100 - Math.abs(d)))
 
-    const words = project.title.split(" ")
-    const firstWord = words[0]
-    const remainingWords = words.slice(1).join(" ")
-
     return (
         <motion.div
             onClick={onClick}
@@ -329,19 +337,15 @@ const FanCard = memo(({
             }}
         >
             <div style={{ filter: "drop-shadow(0 44px 90px rgba(0,0,0,0.9))" }}>
-                <AppleDisplayMockup src={project.image} alt={project.title} />
-            </div>
-
-            <div className="mt-10 text-center px-4">
-                <h3 className="font-title font-medium text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.04em] drop-shadow-md mb-2">
-                    <span className="text-white">{firstWord}</span>{" "}
-                    <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
-                        {remainingWords}
-                    </span>
-                </h3>
-                <span className="block text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
-                    {project.category}
-                </span>
+                <AppleDisplayMockup src={project.image} alt={project.title}>
+                    <div className="relative w-full h-full bg-[#0a0a0a]">
+                        <BrowserMockup 
+                            src={project.image} 
+                            alt={project.title} 
+                            className="w-full h-full"
+                        />
+                    </div>
+                </AppleDisplayMockup>
             </div>
         </motion.div>
     )

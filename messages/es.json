@@ -494,10 +494,12 @@
       "join": "Unirse",
       "pagesLabel": "Paginas",
       "mainLinks": {
+        "home": "Inicio",
         "about": "Nosotros",
         "services": "Servicios",
         "projects": "Proyectos",
-        "process": "Proceso"
+        "process": "Proceso",
+        "blog": "Blog"
       },
       "exploreLabel": "Explorar",
       "exploreLinks": {

@@ -2,6 +2,33 @@ import type { Project } from "@/types/project.type"
 
 export const projects: Project[] = [
     {
+        id: "nuclear",
+        title: "NUCLEAR",
+        description: "Landing page de alto rendimiento para una clínica de fisioterapia deportiva en Lima, Perú.",
+        longDescription: {
+            es: "Nuclear Fisioterapia Deportiva es una landing page de alto rendimiento para una clínica de fisioterapia deportiva en Lima, Perú. Construida con Next.js 16, GSAP y Lenis, el proyecto destaca por su sistema de animaciones scroll-driven, parallax cinematográfico y smooth scroll frame-perfect. El diseño sigue un sistema propio ('Precision Kinesis') con tipografía display de impacto y una paleta cálida papel/violeta/amarillo.",
+            en: "Nuclear Sports Physiotherapy is a high-performance landing page for a sports physiotherapy clinic in Lima, Peru. Built with Next.js 16, GSAP, and Lenis, the project stands out for its scroll-driven animation system, cinematic parallax, and frame-perfect smooth scroll. The design follows a proprietary system ('Precision Kinesis') with impactful display typography and a warm paper/violet/yellow palette."
+        },
+        launchDate: "Abril 2026",
+        solution: {
+            es: "Implementamos una narrativa de conversión estructurada que lleva al usuario desde el reconocimiento del problema hasta el contacto vía WhatsApp, utilizando animaciones GSAP para guiar el ojo del usuario a través de un sistema de 'Precision Kinesis'.",
+            en: "We implemented a structured conversion narrative that leads the user from problem recognition to WhatsApp contact, using GSAP animations to guide the user's eye through a 'Precision Kinesis' system."
+        },
+        gallery: [
+            "/projects/nuclear.jpg",
+            "/projects/realestate-mockup.png",
+            "/projects/infraneet-mockup.png"
+        ],
+        type: "featured",
+        category: "LANDING PAGE",
+        image: "/projects/nuclear.jpg",
+        bgColor: "#f5f0eb",
+        year: "2026",
+        technologies: ["Next.js", "GSAP", "Lenis", "Tailwind CSS", "TypeScript"],
+        metrics: { value: "98/100", label: "Performance Score" },
+        link: "https://nuclear.fisioterapia",
+    },
+    {
         id: "victoria-highlanders",
         title: "Victoria Highlanders",
         description: "Plataforma multi-rol para gestión de torneos con sistema de puntuación en tiempo real, gestión de equipos y estadísticas avanzadas.",
@@ -20,7 +47,7 @@ export const projects: Project[] = [
             "/projects/realestate-mockup.png"
         ],
         type: "featured",
-        category: "CLUB DEPORTIVO",
+        category: "WEB APP & DASHBOARD",
         image: "/projects/victoria-highlanders.jpg",
         logo: "/projects/victoria-logo.png",
         video: "/projects/victoria-highlanders-tour.mp4",
@@ -77,7 +104,7 @@ export const projects: Project[] = [
             "/projects/realestate-mockup.png"
         ],
         type: "featured",
-        category: "FINTECH",
+        category: "WEB APP & DASHBOARD",
         image: "/projects/fintech-screenshot.png",
         bgColor: "#0f172a",
         year: "2026",
@@ -102,7 +129,7 @@ export const projects: Project[] = [
             "/projects/infraneet-mockup.png"
         ],
         type: "featured",
-        category: "SERVICIOS",
+        category: "CORPORATE SITE",
         image: "/projects/erp-screenshot.png",
         bgColor: "#0a0a0a",
         year: "2026",

@@ -494,10 +494,12 @@
       "join": "Join",
       "pagesLabel": "Pages",
       "mainLinks": {
+        "home": "Home",
         "about": "About Us",
         "services": "Services",
         "projects": "Projects",
-        "process": "Process"
+        "process": "Process",
+        "blog": "Blog"
       },
       "exploreLabel": "Explore",
       "exploreLinks": {
