@@ -2161,5 +2161,63 @@
       "button": "Trabajemos juntos",
       "topicsLabel": "Temas que vienen"
     }
+  },
+  "Contact": {
+    "metadata": {
+      "title": "Contacto — Velion Agency",
+      "description": "Comencemos algo grande. Contáctanos para hablar sobre tu próximo proyecto digital."
+    },
+    "title": "Hablemos de tu",
+    "titleAccent": "proyecto",
+    "description": "Si tienes una idea, un desafío o simplemente quieres explorar posibilidades, estamos listos para escucharte.",
+    "info": {
+      "title": "Información Directa",
+      "email": "Email",
+      "phone": "Teléfono",
+      "socials": "Redes Sociales"
+    },
+    "form": {
+      "nameLabel": "Nombre completo",
+      "namePlaceholder": "Ej. Juan Pérez",
+      "emailLabel": "Email de contacto",
+      "emailPlaceholder": "juan@empresa.com",
+      "phoneLabel": "Teléfono",
+      "phonePlaceholder": "+51 999 999 999",
+      "companyLabel": "Empresa",
+      "companyPlaceholder": "Tu empresa S.A.",
+      "serviceLabel": "Servicio de interés",
+      "servicePlaceholder": "Selecciona un servicio",
+      "budgetLabel": "Presupuesto",
+      "budgetPlaceholder": "Selecciona un rango",
+      "messageLabel": "Mensaje",
+      "messagePlaceholder": "Cuéntanos sobre tu proyecto...",
+      "submit": "Enviar Mensaje",
+      "loading": "Enviando...",
+      "successTitle": "Mensaje enviado",
+      "successDescription": "Hemos recibido tu mensaje. Nos pondremos en contacto contigo pronto.",
+      "errorTitle": "Error",
+      "errorDescription": "Hubo un problema al enviar tu mensaje. Por favor, intenta nuevamente.",
+      "validation": {
+        "nameRequired": "El nombre es obligatorio",
+        "emailRequired": "El email es obligatorio",
+        "emailInvalid": "Email inválido",
+        "messageRequired": "El mensaje es obligatorio",
+        "messageMin": "El mensaje debe tener al menos 10 caracteres"
+      }
+    },
+    "services": {
+      "software": "Desarrollo de Software",
+      "saas": "Plataformas SaaS",
+      "mobile": "Apps Nativas",
+      "automation": "Automatización e Integraciones",
+      "branding": "Marca y Estrategia Digital",
+      "other": "Otro"
+    },
+    "budgets": {
+      "small": "Menos de $5k",
+      "medium": "$5k - $15k",
+      "large": "$15k - $50k",
+      "enterprise": "Más de $50k"
+    }
   }
 }

@@ -4,8 +4,10 @@ import { useRef, useState, useCallback, useEffect, memo } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import Link from "next/link"
+import { motion } from "framer-motion"
 import { useLocale, useTranslations } from "next-intl"
 import { CaretLeft, CaretRight } from "@phosphor-icons/react"
+import { ArrowUpRight } from "lucide-react"
 
 // Plugins GSAP registrados centralmente en lenis-provider.tsx
 
@@ -193,6 +195,35 @@ export function AboutStack() {
     return () => { if (timerRef.current) clearInterval(timerRef.current) }
   }, [goToMember])
 
+  // Status cycling — re-initializes when member changes so GSAP targets fresh DOM nodes
+  useEffect(() => {
+    if (!statusRef.current) return
+    const items = statusRef.current.querySelectorAll<HTMLElement>(".status-item")
+    if (items.length <= 1) return
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(items[0], { opacity: 1, y: 0 })
+      gsap.set(Array.from(items).slice(1), { opacity: 0 })
+      return
+    }
+
+    let cur = 0
+    gsap.set(items, { opacity: 0, y: 8 })
+    gsap.set(items[0], { opacity: 1, y: 0 })
+
+    const cycle = () => {
+      const prev = cur; cur = (cur + 1) % items.length
+      gsap.to(items[prev], { opacity: 0, y: -8, duration: 0.3 })
+      gsap.fromTo(items[cur], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, delay: 0.15 })
+    }
+
+    const id = setInterval(cycle, 3000)
+    return () => {
+      clearInterval(id)
+      gsap.killTweensOf(items)
+    }
+  }, [activeMember])
+
   useGSAP(() => {
     if (!sectionRef.current) return
 
@@ -264,23 +295,6 @@ export function AboutStack() {
 
       const orbitInterval = setInterval(rotateOrbit, 3000)
 
-      // Status cycling
-      if (statusRef.current) {
-        const items = statusRef.current.querySelectorAll(".status-item")
-        if (items.length > 1) {
-          let cur = 0
-          gsap.set(items, { opacity: 0, y: 8 })
-          gsap.set(items[0], { opacity: 1, y: 0 })
-          const cycle = () => {
-            const prev = cur; cur = (cur + 1) % items.length
-            gsap.to(items[prev], { opacity: 0, y: -8, duration: 0.3 })
-            gsap.fromTo(items[cur], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, delay: 0.15 })
-          }
-          const statusInterval = setInterval(cycle, 3000)
-          return () => { clearInterval(orbitInterval); clearInterval(statusInterval) }
-        }
-        return () => clearInterval(orbitInterval)
-      }
       return () => clearInterval(orbitInterval)
     })
 
@@ -346,11 +360,23 @@ export function AboutStack() {
             {t("description")}
           </p>
 
-          <Link
-            href={`/${locale}/servicios`}
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-[#ff5500]/30 text-[#ff5500] text-sm font-medium hover:bg-[#ff5500]/10 transition-colors"
-          >
-            {t("cta")}
+          <Link href={`/${locale}/servicios`}>
+            <motion.div
+              initial="rest"
+              whileHover="hover"
+              whileTap="tap"
+              variants={{
+                rest:  { scale: 1,    boxShadow: "0 0 0px 0px rgba(194,33,15,0)" },
+                hover: { scale: 1.03, boxShadow: "0 8px 28px 0px rgba(194,33,15,0.45)" },
+                tap:   { scale: 0.97 },
+              }}
+              transition={{ type: "spring", stiffness: 380, damping: 22 }}
+              className="group/btn relative h-12 px-7 rounded-xl flex items-center gap-2.5 bg-primary overflow-hidden cursor-pointer w-fit"
+            >
+              <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-[200%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 pointer-events-none" />
+              <span className="relative z-10 text-[14px] font-semibold text-white">{t("cta")}</span>
+              <ArrowUpRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />
+            </motion.div>
           </Link>
 
           {/* Member dots */}
