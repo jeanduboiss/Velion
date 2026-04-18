@@ -8,87 +8,81 @@ export interface BlogPost {
   body: string
   featured: boolean
   coverGradient: string
+  image?: string // Added support for images
 }
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "velion-2026-la-ingenieria-que-viene",
+    slug: "velion-vision-2026",
     category: "Visión",
-    date: "2025-03-28",
+    date: "2025-04-10",
     readTime: 6,
     featured: true,
-    title: "Velion 2026: La ingeniería que viene",
+    title: "Velion 2026: Liderando la próxima era digital",
     excerpt:
-      "No construimos software para el presente. Construimos sistemas que dominan el futuro. Así es como Velion se posiciona para liderar la próxima era del desarrollo digital.",
-    body: "El mercado de software no espera. Cada mes que pasa, una empresa que no adopta ingeniería de alto rendimiento pierde terreno ante competidores que sí lo hacen. En Velion, no respondemos a las tendencias — las creamos. Nuestra hoja de ruta para 2026 incluye expansión hacia mercados de LATAM, una suite de productos SaaS propios, y un modelo de agencia de ingeniería de elite que redefine el estándar del sector.",
+      "Nuestra visión es clara: redefinir el estándar de la ingeniería de software en Latinoamérica. Así es como estamos construyendo el futuro, hoy.",
+    body: "En Velion, no solo construimos aplicaciones; construimos motores de crecimiento. Para 2026, nuestra meta es ser la referencia absoluta en desarrollo de alto rendimiento, integrando inteligencia artificial avanzada y arquitecturas resilientes que permitan a las empresas escalar sin límites.",
     coverGradient: "from-[#1a0505] via-[#3a1005] to-[#0a0a0a]",
   },
   {
-    slug: "codigo-mediocre-destruye-negocios",
-    category: "Filosofía",
-    date: "2025-03-15",
+    slug: "victoria-highlanders-diseno-paso-a-paso",
+    category: "Diseño",
+    date: "2025-04-05",
+    readTime: 8,
+    featured: false,
+    title: "Victoria Highlanders: El paso a paso de un diseño de elite",
+    excerpt:
+      "Desglosamos el proceso creativo detrás de la plataforma de Victoria Highlanders. Desde la arquitectura de información hasta la animación fluida.",
+    body: "El proyecto de Victoria Highlanders fue un desafío de branding y funcionalidad. Comenzamos con una fase de descubrimiento profundo, seguida de wireframes de alta fidelidad y prototipado en Figma. El resultado es una experiencia de usuario que respira la identidad del club en cada interacción.",
+    coverGradient: "from-[#051a1a] via-[#053535] to-[#0a0a0a]",
+    image: "/projects/victoria-highlanders.jpg"
+  },
+  {
+    slug: "nuestra-tecnologia-nextjs-15-prisma-v7",
+    category: "Tecnología",
+    date: "2025-03-20",
+    readTime: 5,
+    featured: false,
+    title: "Por qué usamos Next.js 15 y Prisma v7",
+    excerpt:
+      "Nuestra stack tecnológica no es casualidad. Elegimos las herramientas más potentes del mercado para garantizar velocidad, seguridad y escalabilidad.",
+    body: "Next.js 15 nos permite aprovechar los Server Components para un rendimiento LCP inigualable, mientras que Prisma v7 asegura una capa de datos robusta y tipada. En este artículo explicamos por qué esta combinación es imbatible para productos premium.",
+    coverGradient: "from-[#0a1a0a] via-[#053505] to-[#0a0a0a]",
+  },
+  {
+    slug: "arsenal-velion-herramientas-diseno-programacion",
+    category: "Stack",
+    date: "2025-03-10",
     readTime: 4,
     featured: false,
-    title: "Por qué el código mediocre destruye negocios",
+    title: "El Arsenal Velion: Apps que usamos para crear",
     excerpt:
-      "Cada línea de código es una decisión de negocio. El software de baja calidad no solo ralentiza el desarrollo — erosiona la confianza, drena presupuesto y mata oportunidades.",
-    body: "Hemos visto empresas perder millones por deuda técnica acumulada. El problema no es solo el código — es la mentalidad de 'funciona, no lo toques'. En Velion adoptamos el principio inverso: si funciona pero no es excelente, hay que mejorarlo antes de que el costo de no hacerlo supere el costo de arreglarlo.",
-    coverGradient: "from-[#050a1a] via-[#0a1535] to-[#0a0a0a]",
-  },
-  {
-    slug: "el-estandar-velion",
-    category: "Proceso",
-    date: "2025-02-28",
-    readTime: 5,
-    featured: false,
-    title: "El estándar Velion: software que perdura",
-    excerpt:
-      "No entregamos proyectos — entregamos legados digitales. Cada decisión de arquitectura, cada componente, cada API está diseñada para sobrevivir años de crecimiento sin colapsar.",
-    body: "El estándar Velion se basa en tres pilares: rendimiento observable, arquitectura extensible y documentación viva. No es suficiente que el software funcione hoy. Debe funcionar cuando el negocio crezca 10x, cuando el equipo cambie, cuando los requisitos evolucionen. Eso es lo que llamamos ingeniería que perdura.",
-    coverGradient: "from-[#0a1a0a] via-[#051505] to-[#0a0a0a]",
-  },
-  {
-    slug: "diseno-mas-ingenieria-la-dualidad",
-    category: "Cultura",
-    date: "2025-02-10",
-    readTime: 5,
-    featured: false,
-    title: "Diseño + Ingeniería: la dualidad que nos define",
-    excerpt:
-      "Las mejores empresas de tecnología no separan diseño de código. En Velion, ambas disciplinas convergen desde el primer wireframe hasta el último commit.",
-    body: "La mayoría de agencias hace diseño o hace código. Pocas hacen ambas bien. Nosotros creemos que la frontera entre diseñar y desarrollar es artificial. Un componente bien diseñado es uno fácil de implementar. Una arquitectura elegante produce interfaces más limpias. La dualidad diseño-ingeniería no es una ventaja competitiva — es la única forma correcta de construir producto digital.",
+      "Desde Figma para el diseño hasta Cursor y GSAP para el código. Estas son las aplicaciones que nos permiten mantener nuestro estándar de calidad.",
+    body: "La productividad de nuestro equipo se basa en un ecosistema de herramientas cuidadosamente seleccionadas. Figma para la artesanía visual, Framer Motion y GSAP para la vida de las interfaces, y una infraestructura en Supabase que nos permite movernos rápido sin romper nada.",
     coverGradient: "from-[#1a0a1a] via-[#2a0535] to-[#0a0a0a]",
   },
   {
-    slug: "saas-sin-fronteras",
-    category: "Producto",
-    date: "2025-01-22",
+    slug: "proceso-velion-de-idea-a-producto",
+    category: "Proceso",
+    date: "2025-02-15",
     readTime: 7,
     featured: false,
-    title: "SaaS sin fronteras: nuestra apuesta por el software escalable",
+    title: "De la Idea al Producto: El Método Velion",
     excerpt:
-      "El modelo SaaS no es una moda — es la arquitectura de negocio más resistente del siglo XXI. Así construimos plataformas que escalan sin fricción desde el día uno.",
-    body: "Cuando diseñamos una plataforma SaaS, la escalabilidad no es una característica tardía — es el punto de partida. Multi-tenancy, facturación automática, métricas de retención integradas, onboarding sin fricción. Cada elemento está concebido para que el producto crezca solo mientras el equipo se enfoca en el siguiente nivel.",
+      "¿Cómo convertimos una visión de negocio en una plataforma funcional? Te mostramos nuestro flujo de trabajo de extremo a extremo.",
+    body: "Nuestro proceso se divide en 6 fases críticas: Estrategia, Diseño, Desarrollo Core, UX, Refinamiento y QA. Este enfoque modular garantiza que cada detalle sea pulido antes del lanzamiento oficial.",
     coverGradient: "from-[#1a1505] via-[#2a2005] to-[#0a0a0a]",
-  },
-  {
-    slug: "obsesion-por-el-pixel",
-    category: "Diseño",
-    date: "2025-01-08",
-    readTime: 3,
-    featured: false,
-    title: "El arte de la obsesión: cada pixel tiene un propósito",
-    excerpt:
-      "Los detalles no son decoración — son argumentos de venta. En Velion, la obsesión por el pixel no es perfeccionismo estético: es una estrategia de conversión.",
-    body: "Los usuarios no saben por qué confían en una interfaz — simplemente confían o no. Lo que determina esa confianza son decisiones visuales que ocurren a nivel subconsciente: el kerning de un título, la curva de un botón, el timing de una animación. Esos detalles son los que separán un producto que convierte de uno que solo existe.",
-    coverGradient: "from-[#1a0a05] via-[#2a1505] to-[#0a0a0a]",
   },
 ]
 
 export function formatDate(dateStr: string, locale = "es"): string {
-  return new Date(dateStr).toLocaleDateString(locale === "es" ? "es-ES" : "en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  })
+  try {
+    return new Date(dateStr).toLocaleDateString(locale === "es" ? "es-ES" : "en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    })
+  } catch (e) {
+    return dateStr
+  }
 }

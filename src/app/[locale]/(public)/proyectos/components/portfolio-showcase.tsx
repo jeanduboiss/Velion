@@ -168,23 +168,6 @@ function ProjectRow({
           {project.year}
         </span>
       </div>
-
-      {/* Bottom metric overlay */}
-      {project.metrics && (
-        <div className="absolute bottom-5 left-5">
-          <div className="bg-black/60 backdrop-blur-md border border-white/[0.08] rounded-xl px-4 py-3">
-            <span
-              className="font-cygrotesk font-black text-white leading-none block"
-              style={{ fontSize: "clamp(1.4rem, 2.5vw, 2rem)" }}
-            >
-              {project.metrics.value}
-            </span>
-            <span className={`font-poppins text-[8px] tracking-[0.25em] uppercase mt-0.5 block ${accent.split(" ")[0]}`}>
-              {project.metrics.label}
-            </span>
-          </div>
-        </div>
-      )}
     </div>
   )
 

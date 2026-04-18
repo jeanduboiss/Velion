@@ -7,6 +7,8 @@ import { Project } from "@/types/project.type"
 import Image from "next/image"
 import { useEffect, useRef } from "react"
 import Lenis from "lenis"
+import { BrowserMockup } from "@/components/ui/device-mockups"
+import { cn } from "@/lib/utils"
 
 interface ProjectModalProps {
     project: Project | null
@@ -249,38 +251,26 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
                                                 </h2>
                                             </div>
                                         </div>
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
                                             {project.gallery.map((img, i) => (
-                                                <div key={i} className={`relative aspect-video rounded-[2.5rem] overflow-hidden border border-white/10 bg-white/5 group ${i === 0 ? "md:col-span-2 aspect-[21/9]" : ""}`}>
-                                                    <Image 
+                                                <motion.div 
+                                                    key={i} 
+                                                    initial={{ opacity: 0, y: 20 }}
+                                                    whileInView={{ opacity: 1, y: 0 }}
+                                                    viewport={{ once: true, margin: "-10%" }}
+                                                    transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                                                    className={cn(
+                                                        "group will-change-transform transform-gpu", 
+                                                        i === 0 ? "md:col-span-2" : ""
+                                                    )}
+                                                >
+                                                    <BrowserMockup 
                                                         src={img} 
-                                                        alt="Gallery item" 
-                                                        fill 
-                                                        className="object-cover transition-all duration-1000 group-hover:scale-105 brightness-75 group-hover:brightness-100" 
+                                                        alt={`Snapshot ${i + 1}`}
+                                                        className="shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]"
                                                     />
-                                                </div>
+                                                </motion.div>
                                             ))}
-                                        </div>
-                                    </motion.section>
-                                )}
-
-                                {/* ── FOOTER: CTA FINAL ── */}
-                                {project.link && (
-                                    <motion.section variants={itemVariants} className="px-8 md:px-16 lg:px-24 py-32 text-center">
-                                        <div className="max-w-4xl mx-auto">
-                                            <a 
-                                                href={project.link}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="group inline-flex items-center gap-8 text-white"
-                                            >
-                                                <span className="font-title text-3xl uppercase tracking-wider border-b border-white/10 group-hover:border-[#c2210f] transition-all pb-2">
-                                                    Explorar Live
-                                                </span>
-                                                <div className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-[#c2210f] group-hover:border-[#c2210f] transition-all duration-500">
-                                                    <ArrowUpRight size={28} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                                                </div>
-                                            </a>
                                         </div>
                                     </motion.section>
                                 )}

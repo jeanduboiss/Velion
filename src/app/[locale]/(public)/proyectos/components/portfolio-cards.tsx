@@ -148,24 +148,8 @@ function TiltCard({
           ))}
         </div>
 
-        {/* Bottom row: metric + CTA */}
-        <div className="flex items-end justify-between pt-1">
-          {project.metrics ? (
-            <div className="flex flex-col gap-0.5">
-              <span
-                className="font-title font-medium text-white tracking-[-0.04em] leading-none"
-                style={{ fontSize: "clamp(1.4rem, 2vw, 1.8rem)" }}
-              >
-                {project.metrics.value}
-              </span>
-              <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#ff5500]">
-                {project.metrics.label}
-              </span>
-            </div>
-          ) : (
-            <div />
-          )}
-
+        {/* Bottom row: CTA only */}
+        <div className="flex items-end justify-end pt-1">
           {project.link && (
             <Link
               href={project.link}
@@ -285,21 +269,7 @@ function FeaturedCard({ project, index }: { project: (typeof projects)[0]; index
           </div>
 
           {/* Bottom */}
-          <div className="flex items-center justify-between border-t border-white/[0.06] pt-5">
-            {project.metrics && (
-              <div className="flex flex-col gap-0.5">
-                <span
-                  className="font-title font-medium text-white tracking-[-0.04em]"
-                  style={{ fontSize: "clamp(1.6rem, 2.5vw, 2.2rem)" }}
-                >
-                  {project.metrics.value}
-                </span>
-                <span className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#ff5500]">
-                  {project.metrics.label}
-                </span>
-              </div>
-            )}
-
+          <div className="flex items-center justify-end border-t border-white/[0.06] pt-5">
             {project.link && (
               <Link
                 href={project.link}
