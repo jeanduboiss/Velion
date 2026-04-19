@@ -19,7 +19,7 @@ import { ProjectModal } from "./project-modal"
 import { Project } from "@/types/project.type"
 
 const CARD_W    = 820
-const SLOT_DEG  = 52
+const SLOT_DEG  = 46
 const DRAG_PX_DEG = 0.08
 
 export function ProjectsFan() {
@@ -93,7 +93,7 @@ export function ProjectsFan() {
             const momentum = velocity.current * 150
             const targetSnap = Math.round((currentRotation + momentum) / SLOT_DEG) * SLOT_DEG
             animate(rotation, targetSnap, {
-                type: "spring", stiffness: 40, damping: 20, mass: 1,
+                type: "spring", stiffness: 45, damping: 25, mass: 1,
                 velocity: velocity.current * DRAG_PX_DEG * 100,
                 restDelta: 0.01
             })
@@ -116,8 +116,8 @@ export function ProjectsFan() {
             id="projects-section"
             className="relative w-full pt-16 pb-24 md:pb-32 overflow-hidden group bg-transparent"
             style={{
-                maskImage: "linear-gradient(to bottom, black 80%, transparent 100%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
-                WebkitMaskImage: "linear-gradient(to bottom, black 80%, transparent 100%), linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
+                maskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent), linear-gradient(to right, transparent, black 5%, black 95%, transparent)",
+                WebkitMaskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent), linear-gradient(to right, transparent, black 5%, black 95%, transparent)",
                 maskComposite: "intersect",
                 WebkitMaskComposite: "destination-in",
             }}
@@ -223,7 +223,7 @@ export function ProjectsFan() {
             </div>
 
             {/* Active Project Info - Now above PaginationDots */}
-            <div className="mt-12 mb-6">
+            <div className="-mt-14 mb-2">
                 <AnimatePresence mode="wait">
                     {projects[activeIndex] && (
                         <motion.div
@@ -232,7 +232,7 @@ export function ProjectsFan() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -15 }}
                             transition={{ duration: 0.5, ease: "easeOut" }}
-                            className="flex flex-col items-center gap-3 text-center"
+                            className="flex flex-col items-center gap-1 text-center"
                         >
                             <div className="flex items-center gap-3">
                                 <div className="w-5 h-px bg-[#ff5500]" />
@@ -294,7 +294,7 @@ const FanCard = memo(({
     locale:   string
     onClick:  () => void
 }) => {
-    const SLOT_DEG = 52
+    const SLOT_DEG = 46
     const PIVOT = 1200
     
     const effDeg = useTransform(rotation, (r: number) => {
@@ -312,9 +312,10 @@ const FanCard = memo(({
     
     const opacity = useTransform(effDeg, (d: number) => {
         const a = Math.abs(d)
-        if (a >= SLOT_DEG) return 0
+        // High visibility for side cards (0.7) to encourage dragging
+        if (a >= SLOT_DEG) return 0.7 
         if (a <= SLOT_DEG * 0.4) return 1
-        return 1 - (a - SLOT_DEG * 0.4) / (SLOT_DEG * 0.6)
+        return 1 - (a - SLOT_DEG * 0.4) / (SLOT_DEG * 0.6) * 0.3
     })
 
     const zIndex = useTransform(effDeg, (d: number) => Math.round(100 - Math.abs(d)))

@@ -1,5 +1,5 @@
 import { AboutBackground } from "@/components/sections/about/about-background"
-import { BlogHero }        from "./components/blog-hero"
+import { PortfolioHero }   from "../proyectos/components/portfolio-hero"
 import { BlogFeatured }    from "./components/blog-featured"
 import { BlogGrid }        from "./components/blog-grid"
 
@@ -15,8 +15,8 @@ export default function BlogPage() {
       <AboutBackground />
 
       <div className="relative z-10">
-        {/* 1. Hero — Minimalista y atmosférico */}
-        <BlogHero />
+        {/* 1. Hero — Ahora igual al de proyectos */}
+        <PortfolioHero namespace="BlogPage.hero" />
 
         {/* 2. Featured — Artículo destacado "Visión" */}
         <BlogFeatured />

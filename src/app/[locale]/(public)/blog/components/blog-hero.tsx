@@ -1,10 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { useTranslations } from "next-intl"
 
 export function BlogHero() {
-  const t = useTranslations("ProjectsPage.hero") // Using some existing translations for consistency or just hardcoding if needed
 
   return (
     <section className="relative w-full pt-32 pb-12 px-6 md:px-12 lg:px-16 overflow-hidden">

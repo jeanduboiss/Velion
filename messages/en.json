@@ -1941,6 +1941,20 @@
     }
   },
   "BlogPage": {
+    "hero": {
+      "eyebrow": "Journal",
+      "headlineLine1": "Documenting",
+      "headlineLine2": "our path to",
+      "headlineLine3": "success.",
+      "subtitle": "Exploring the boundary between elite design and",
+      "subtitleHighlight": "high-performance engineering.",
+      "scrollCta": "Explore articles",
+      "stats": {
+        "projects": "Articles",
+        "satisfaction": "Readers",
+        "years": "Frequency"
+      }
+    },
     "cta": {
       "eyebrow": "Coming soon",
       "title": "More perspectives on the way.",

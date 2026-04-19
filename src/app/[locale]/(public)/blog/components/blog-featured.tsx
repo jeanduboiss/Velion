@@ -1,111 +1,129 @@
 "use client"
 
-import { useRef, useEffect } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
-import gsap from "gsap"
-import { blogPosts, formatDate } from "@/data/blog-posts"
+import { motion, AnimatePresence } from "framer-motion"
+import { blogPosts } from "@/data/blog-posts"
 import { useLocale } from "next-intl"
+import { Zap } from "lucide-react"
 
 export function BlogFeatured() {
-  const ref    = useRef<HTMLDivElement>(null)
   const locale = useLocale()
-  const post   = blogPosts.find((p) => p.featured)!
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".feat-card-container", {
-        opacity: 0,
-        y: 40,
-        duration: 1.2,
-        ease: "power4.out",
-      })
-    }, ref)
-    return () => ctx.revert()
-  }, [])
+  const featuredPosts = blogPosts.slice(0, 5)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activePost = featuredPosts[activeIndex]
 
   return (
-    <div
-      ref={ref}
-      className="relative w-full px-6 md:px-12 lg:px-16 py-12 md:py-20 overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col gap-10">
+    <section className="relative w-full px-5 sm:px-8 md:px-12 lg:px-16 py-32 bg-transparent overflow-hidden">
+      {/* Background Decorative Element */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#ff5500]/5 blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-32 items-center">
           
-          {/* ── Section Label ── */}
-          <div className="flex items-center gap-4">
-            <div className="w-5 h-px bg-[#ff5500]" />
-            <span className="text-[10px] font-sans tracking-[0.4em] text-[#ff5500] font-bold uppercase">
-              Artículo destacado
-            </span>
-          </div>
+          {/* ── Left Column: Velion Style List ── */}
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="flex items-center gap-3 mb-10">
+              <div className="flex h-5 w-5 items-center justify-center rounded-sm bg-[#ff5500]/10 border border-[#ff5500]/20">
+                <Zap className="h-3 w-3 text-[#ff5500]" />
+              </div>
+              <span className="font-poppins text-[10px] tracking-[0.4em] uppercase text-[#ff5500] font-bold">
+                Destacados
+              </span>
+            </div>
 
-          <div className="feat-card-container">
-            <Link
-                href={`/${locale}/blog/${post.slug}`}
-                className="group relative flex flex-col gap-8 max-w-5xl mx-auto"
-            >
-                {/* Premium Image Container (Same style as Grid) */}
-                <div className="relative w-full aspect-[21/9] rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden bg-[#221d25] border border-white/5 transition-transform duration-700 ease-out group-hover:scale-[1.01] shadow-2xl">
-                    {post.image ? (
-                    <Image
-                        src={post.image}
-                        alt={post.title}
-                        fill
-                        className="object-cover transition-transform duration-1000 group-hover:scale-105 brightness-[0.85] group-hover:brightness-100"
-                        sizes="100vw"
-                        priority
-                    />
-                    ) : (
-                    <div className={`absolute inset-0 bg-gradient-to-br ${post.coverGradient} opacity-40 group-hover:opacity-60 transition-opacity duration-1000`} />
-                    )}
-                    
-                    {/* Glass Overlay on Hover */}
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" />
-                    
-                    {/* Floating Arrow */}
-                    <div className="absolute right-8 top-8 translate-x-4 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 z-20">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-black shadow-2xl">
-                            <ArrowUpRight className="h-7 w-7" />
-                        </div>
-                    </div>
+            <h2 className="font-title text-4xl md:text-5xl font-medium tracking-[-0.04em] text-white uppercase mb-16 leading-[0.9] whitespace-nowrap">
+              Artículos <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent normal-case">Destacados</span>
+            </h2>
 
-                    {/* Category Floating */}
-                    <div className="absolute bottom-8 left-8">
-                        <span className="font-mono text-[10px] tracking-[0.3em] uppercase px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[#ff5500]">
-                            {post.category}
-                        </span>
-                    </div>
+            <div className="flex flex-col relative">
+              {featuredPosts.map((post, index) => (
+                <div
+                  key={post.slug}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => setActiveIndex(index)}
+                  className="group relative py-8 cursor-pointer border-b border-white/5"
+                >
+                  <div className="relative z-10 flex items-center gap-8 pl-4">
+                    <span className={`font-title text-4xl transition-all duration-500 ${
+                      activeIndex === index ? "text-[#ff5500] scale-110" : "text-white/5 group-hover:text-white/10"
+                    }`}>
+                      0{index + 1}
+                    </span>
 
-                    {/* Subtle Inner Glow */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.02] via-transparent to-transparent pointer-events-none" />
-                </div>
-
-                {/* Content (Same structure as Grid but bigger) */}
-                <div className="flex flex-col gap-4 px-4 text-center items-center">
-                    <div className="flex items-center gap-4">
-                        <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-zinc-500 font-medium">
-                            {formatDate(post.date, locale)}
-                        </span>
-                        <div className="w-1 h-1 rounded-full bg-[#ff5500]/40" />
-                        <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-zinc-500 font-medium">
-                            {post.readTime} min read
-                        </span>
-                    </div>
-                    
-                    <h3 className="font-title text-4xl md:text-6xl font-medium tracking-tight text-white transition-colors duration-300 group-hover:text-[#ff5500] uppercase max-w-4xl">
+                    <div className="flex flex-col gap-1.5 flex-1">
+                      <h3 className={`font-sans text-lg md:text-xl font-light tracking-tight transition-all duration-500 ${
+                        activeIndex === index ? "text-white translate-x-2" : "text-zinc-500 group-hover:text-zinc-300"
+                      }`}>
                         {post.title}
-                    </h3>
-                    
-                    <p className="font-sans text-lg md:text-xl text-zinc-400 font-light leading-relaxed max-w-3xl">
-                        {post.excerpt}
-                    </p>
+                      </h3>
+                      <div className={`flex items-center gap-3 transition-opacity duration-500 ${activeIndex === index ? "opacity-100" : "opacity-0"}`}>
+                        <span className="font-poppins text-[8px] tracking-[0.2em] uppercase text-[#ff5500]">
+                          {post.category}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-            </Link>
+              ))}
+            </div>
           </div>
+
+          {/* ── Right Column: Centered Card ── */}
+          <div className="lg:col-span-5 relative hidden lg:block h-full flex items-center">
+            <motion.div 
+              className="w-full max-w-[380px] mt-24"
+            >
+              <Link href={`/${locale}/blog/${activePost.slug}`} className="block relative aspect-[4/5] group">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activePost.slug}
+                    initial={{ opacity: 0, scale: 0.95, x: 10 }}
+                    animate={{ opacity: 1, scale: 1, x: 0 }}
+                    exit={{ opacity: 0, scale: 1.05, x: -10 }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    className="relative h-full w-full rounded-[2rem] overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-2xl"
+                  >
+                    {/* Image takes most of the space */}
+                    <div className="absolute inset-0 z-0">
+                      <Image 
+                        src={activePost.image || "/projects/nuclear-new.png"} 
+                        alt={activePost.title}
+                        fill
+                        className="object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-60 group-hover:scale-110 transition-all duration-1000"
+                      />
+                      {/* Gradient overlay for text readability */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                    </div>
+
+                    {/* Content overlay */}
+                    <div className="absolute inset-0 z-10 p-8 flex flex-col justify-end">
+                       <div className="flex flex-col gap-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                          <span className="font-poppins text-[8px] tracking-[0.4em] uppercase text-[#ff5500] font-bold">
+                             {activePost.category}
+                          </span>
+                          <h4 className="font-title text-2xl md:text-3xl font-medium text-white leading-tight uppercase">
+                            {activePost.title}
+                          </h4>
+                          <div className="w-12 h-px bg-[#ff5500] group-hover:w-24 transition-all duration-700" />
+                       </div>
+                    </div>
+
+                    {/* Floating Corner Details */}
+                    <div className="absolute top-6 left-6 w-3 h-3 border-t border-l border-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute top-6 right-6 w-3 h-3 border-t border-r border-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Ambient Shadow/Glow following the card */}
+                <div className="absolute -inset-4 bg-[#ff5500]/5 blur-3xl rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+              </Link>
+            </motion.div>
+          </div>
+
         </div>
       </div>
-    </div>
+    </section>
   )
 }

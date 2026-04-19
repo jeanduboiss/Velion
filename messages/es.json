@@ -2160,6 +2160,20 @@
     }
   },
   "BlogPage": {
+    "hero": {
+      "eyebrow": "Journal",
+      "headlineLine1": "Documentando",
+      "headlineLine2": "nuestro camino al",
+      "headlineLine3": "éxito.",
+      "subtitle": "Exploramos el límite entre el diseño de elite y la",
+      "subtitleHighlight": "ingeniería de alto rendimiento.",
+      "scrollCta": "Explorar artículos",
+      "stats": {
+        "projects": "Artículos",
+        "satisfaction": "Lectores",
+        "years": "Frecuencia"
+      }
+    },
     "cta": {
       "eyebrow": "Próximamente",
       "title": "Más perspectivas en camino.",

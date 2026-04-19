@@ -74,8 +74,12 @@ function GridCard({
 }
 
 /* ─── Hero ─── */
-export function PortfolioHero() {
-  const t = useTranslations("ProjectsPage.hero")
+export function PortfolioHero({ 
+  namespace = "ProjectsPage.hero" 
+}: { 
+  namespace?: string 
+}) {
+  const t = useTranslations(namespace as "ProjectsPage.hero")
   const sectionRef = useRef<HTMLElement>(null)
   const metaRef    = useRef<HTMLDivElement>(null)
   const statsRef   = useRef<HTMLDivElement>(null)
@@ -86,10 +90,6 @@ export function PortfolioHero() {
     offset: ["start start", "end start"],
   })
 
-  const sp      = { stiffness: 200, damping: 28 }
-  const rX      = useSpring(useTransform(scrollYProgress, [0, 0.22], [16, 0]), sp)
-  const rZ      = useSpring(useTransform(scrollYProgress, [0, 0.22], [18, 0]), sp)
-  const gridOp  = useSpring(useTransform(scrollYProgress, [0, 0.18], [0.15, 1]), sp)
   const heroY   = useTransform(scrollYProgress, [0, 0.44], [0, -40])
   const heroOp  = useTransform(scrollYProgress, [0, 0.36], [1, 0])
 
@@ -140,7 +140,21 @@ export function PortfolioHero() {
         >
           {row1.map((p, i) => (
             <div key={`r1-${i}`} className="flex-shrink-0">
-              <GridCard project={p} tx={useSpring(0)} />
+              <div
+                style={{
+                  width: "clamp(280px, 26vw, 420px)",
+                  height: "clamp(190px, 18vw, 270px)",
+                }}
+                className="relative overflow-hidden rounded-2xl border border-white/[0.07]"
+              >
+                <Image
+                  src={p.image}
+                  alt={p.title}
+                  fill
+                  className="object-cover brightness-50"
+                  sizes="420px"
+                />
+              </div>
             </div>
           ))}
         </motion.div>
@@ -153,7 +167,21 @@ export function PortfolioHero() {
         >
           {row2.map((p, i) => (
             <div key={`r2-${i}`} className="flex-shrink-0">
-              <GridCard project={p} tx={useSpring(0)} />
+              <div
+                style={{
+                  width: "clamp(280px, 26vw, 420px)",
+                  height: "clamp(190px, 18vw, 270px)",
+                }}
+                className="relative overflow-hidden rounded-2xl border border-white/[0.07]"
+              >
+                <Image
+                  src={p.image}
+                  alt={p.title}
+                  fill
+                  className="object-cover brightness-50"
+                  sizes="420px"
+                />
+              </div>
             </div>
           ))}
         </motion.div>
@@ -186,7 +214,7 @@ export function PortfolioHero() {
             </TypingAnimation>
             <TypingAnimation
               as="span"
-              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] text-white"
+              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent"
               duration={60}
               delay={600 + (t("headlineLine1")?.length || 0) * 60}
               showCursor={false} startOnView={false}
@@ -213,7 +241,7 @@ export function PortfolioHero() {
                 className="absolute top-0 w-full h-1/2 bg-primary"
               />
             </div>
-            <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-zinc-700">
+            <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-white">
               {t("scrollCta")}
             </span>
           </div>

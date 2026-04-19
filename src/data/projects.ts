@@ -26,7 +26,7 @@ export const projects: Project[] = [
         year: "2026",
         technologies: ["Next.js", "GSAP", "Lenis", "Tailwind CSS", "TypeScript"],
         metrics: { value: "98/100", label: "Performance Score" },
-        link: "https://nuclear.fisioterapia",
+        link: "https://nuclear-landing.vercel.app/",
     },
     {
         id: "solugrifos",
@@ -53,6 +53,7 @@ export const projects: Project[] = [
         year: "2026",
         technologies: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
         metrics: { value: "100%", label: "Digitalizado" },
+        link: "https://solugrifos.vercel.app/",
     },
     {
         id: "sweet-franny",
@@ -81,7 +82,7 @@ export const projects: Project[] = [
         year: "2026",
         technologies: ["Next.js", "Supabase", "Tailwind CSS", "Stripe"],
         metrics: { value: "3.2x", label: "Conversión mejorada" },
-        link: "https://example.com/sweetfranny",
+        link: "https://www.sweetfranny.com/",
     },
     {
         id: "jabg",
@@ -109,6 +110,7 @@ export const projects: Project[] = [
         year: "2025",
         technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "TypeScript"],
         metrics: { value: "15K+", label: "Visitas mensuales" },
+        link: "https://jabg.vercel.app/",
     },
     {
         id: "victoria-highlanders",

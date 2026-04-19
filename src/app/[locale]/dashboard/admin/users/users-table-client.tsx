@@ -3,6 +3,7 @@
 import { startTransition, useState, useMemo, useCallback, memo } from 'react'
 import { useTranslations } from 'next-intl'
 import { Search, ChevronLeft, ChevronRight, ArrowUpDown, Copy, ShieldCheck, ShieldOff } from 'lucide-react'
+import Image from 'next/image'
 import type { ProfileWithRole } from '@/lib/auth/types'
 import type { UserRole } from '@/lib/auth/types'
 import { updateUserRole, toggleClientStatus } from '@/lib/actions/admin'
@@ -51,7 +52,14 @@ const UserRow = memo(function UserRow({
       <td className="px-4 py-3">
         <div className="flex items-center gap-3">
           {user.avatar_url ? (
-            <img src={user.avatar_url} alt="" className="h-8 w-8 rounded-full object-cover shrink-0" />
+            <div className="relative h-8 w-8 rounded-full overflow-hidden shrink-0 bg-white/5">
+              <Image 
+                src={user.avatar_url} 
+                alt={user.full_name || "Avatar"} 
+                fill 
+                className="object-cover" 
+              />
+            </div>
           ) : (
             <div className="h-8 w-8 rounded-full bg-white/[0.06] flex items-center justify-center text-xs font-semibold text-white/60 shrink-0">
               {getInitials(user.full_name)}
@@ -101,7 +109,7 @@ const UserRow = memo(function UserRow({
       {/* Last access */}
       <td className="hidden lg:table-cell px-4 py-3 text-sm text-white/50">{fmtDate(user.last_sign_in_at) ?? never}</td>
 
-      {/* Actions — inline buttons, no Radix portal */}
+      {/* Actions */}
       <td className="px-4 py-3">
         <div className="flex items-center justify-end gap-1">
           <button
@@ -130,7 +138,6 @@ const UserRow = memo(function UserRow({
   )
 })
 
-/* ─── Main component ─── */
 export function UsersTableClient({ users }: { users: ProfileWithRole[] }) {
   const t = useTranslations('admin.users')
 
@@ -199,7 +206,6 @@ export function UsersTableClient({ users }: { users: ProfileWithRole[] }) {
 
   return (
     <div className="space-y-4">
-      {/* Search */}
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/25 pointer-events-none" />
         <input
@@ -211,7 +217,6 @@ export function UsersTableClient({ users }: { users: ProfileWithRole[] }) {
         />
       </div>
 
-      {/* Table */}
       <div
         className="relative bg-[#141414] border border-white/[0.06] rounded-2xl overflow-hidden shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]"
         style={{ contain: 'layout style' }}
@@ -268,7 +273,6 @@ export function UsersTableClient({ users }: { users: ProfileWithRole[] }) {
         </div>
       </div>
 
-      {/* Pagination */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-white/40">
           {t('pagination.showing', { count: sorted.length, total: users.length })}
