@@ -1,9 +1,10 @@
 "use client"
 
-import React, { useLayoutEffect, useRef, useMemo, useState, useEffect } from "react"
+import React, { useLayoutEffect, useRef, useMemo } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTranslations } from "next-intl"
+import Image from "next/image"
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger)
@@ -105,13 +106,15 @@ const ColoredIcon = React.memo(function ColoredIcon({ src, color, name, size = "
 
   if (useImg) {
     return (
-      <img
-        src={src}
-        alt={name}
-        className={`${size} aspect-square object-contain`}
-        loading="lazy"
-        decoding="async"
-      />
+      <div className={`${size} aspect-square relative`}>
+        <Image
+          src={src}
+          alt={name}
+          fill
+          className="object-contain"
+          loading="lazy"
+        />
+      </div>
     )
   }
   return (
@@ -164,7 +167,7 @@ export function TechStack() {
       className="relative w-full pt-24 pb-24 lg:pt-48 lg:pb-40 overflow-x-clip flex flex-col z-10 bg-transparent"
       aria-labelledby="techstack-heading"
     >
-      {/* Decoración estática — sin animaciones JS */}
+      {/* Decoración estática */}
       <div
         aria-hidden
         className="absolute top-[5%] left-[-15%] w-[700px] h-[700px] bg-[#ff5500]/[0.04] blur-[140px] rounded-full pointer-events-none z-0"

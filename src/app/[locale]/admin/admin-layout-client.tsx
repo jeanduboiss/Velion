@@ -4,10 +4,10 @@ import { Sidebar, SidebarBody, SidebarLink } from "@/components/ui/sidebar-acete
 import { LayoutDashboard, Users, Settings, LogOut, Home } from "lucide-react"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { cn } from "@/lib/utils"
 import { useState } from "react"
 import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
+import Image from "next/image"
 
 type SignOutAction = (localeOrFormData?: string | FormData) => Promise<void>
 
@@ -104,10 +104,11 @@ const Logo = () => {
       className="font-normal flex space-x-2 items-center text-sm text-black py-1 relative z-20"
     >
       <div className="relative h-8 w-24 flex-shrink-0">
-        <img
+        <Image
           src="/assets/logos/Velion-03.svg"
           alt="Velion Logo"
-          className="w-full h-full object-contain brightness-0 dark:invert"
+          fill
+          className="object-contain brightness-0 dark:invert"
         />
       </div>
     </Link>
@@ -121,10 +122,11 @@ const LogoIcon = () => {
       className="font-normal flex space-x-2 items-center text-sm text-black py-1 relative z-20"
     >
       <div className="relative h-8 w-8 flex-shrink-0">
-        <img
+        <Image
           src="/assets/logos/Velion-03.svg"
           alt="Velion"
-          className="w-full h-full object-contain brightness-0 dark:invert"
+          fill
+          className="object-contain brightness-0 dark:invert"
         />
       </div>
     </Link>

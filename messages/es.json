@@ -86,7 +86,15 @@
       "titlePrefix": "Nuestro",
       "titleAccent": "portafolio",
       "subtitle": "Explora nuestra selección de soluciones digitales diseñadas para escalar y transformar negocios.",
-      "dragHint": "Gira la ruleta para descubrir"
+      "dragHint": "Gira la ruleta para descubrir",
+      "modal": {
+        "heroTitle": "UN POCO SOBRE",
+        "aboutTitle": "SOBRE",
+        "launchTitle": "Lanzamiento",
+        "solutionTitle": "Solución",
+        "toolsTitle": "Herramientas",
+        "galleryTitle": "Galería"
+      }
     },
     "problem": {
       "eyebrow": "EL PROBLEMA",
@@ -318,34 +326,29 @@
       "socialProof": "clientes confian en nosotros para su transformacion digital",
       "items": [
         {
-          "name": "Carlos Mendez",
-          "role": "CTO, TechVentures",
-          "text": "Velion transformo toda nuestra infraestructura digital. Su calidad de ingenieria no tiene comparacion."
+          "name": "Alex Thompson",
+          "role": "Director, Highlanders",
+          "text": "La plataforma de gestión de torneos que Velion desarrolló para nosotros ha simplificado procesos que antes nos tomaban días. La ingeniería es impecable."
         },
         {
-          "name": "Ana Rodriguez",
-          "role": "CEO, HealthPlus",
-          "text": "Trabajar con Velion fue un cambio total para nuestra plataforma. El rendimiento mejoro un 300%."
+          "name": "Francesca Rossi",
+          "role": "Founder, Sweet Franny",
+          "text": "El e-commerce superó todas nuestras expectativas. El configurador de pedidos personalizados ha sido un éxito total con nuestros clientes."
         },
         {
-          "name": "Miguel Torres",
-          "role": "Fundador, EduScale",
-          "text": "No solo entregan codigo, entregan legados digitales. Altamente recomendados."
+          "name": "Elena Rodriguez",
+          "role": "Product Manager, Velion Finance",
+          "text": "Velion Finance ha transformado la forma en que nuestros usuarios gestionan su dinero. La interfaz es intuitiva y el control de gastos es excepcionalmente preciso."
         },
         {
-          "name": "Laura Vasquez",
-          "role": "VP Producto, FinFlow",
-          "text": "La atencion al detalle y la obsesion por el rendimiento de Velion superaron todas nuestras expectativas. Nuestro SaaS escala sin problemas."
+          "name": "Ricardo Mendez",
+          "role": "Gerente General, Solugrifos S.A.C.",
+          "text": "Nuestra entrada al mundo digital con Solugrifos no pudo ser mejor. Velion captó nuestra necesidad de servicios especializados en hidrocarburos con total profesionalismo."
         },
         {
-          "name": "Diego Paredes",
-          "role": "Director de Tecnologia, GreenTech",
-          "text": "Encontrar un equipo que entienda tanto de diseno como de arquitectura es raro. Velion lo hace parecer facil."
-        },
-        {
-          "name": "Sofia Herrera",
-          "role": "COO, DataPulse",
-          "text": "Desde el primer sprint entregaron valor real. Su proceso es transparente, eficiente y los resultados hablan por si solos."
+          "name": "Juan A. Belgrano",
+          "role": "Creative Director, JABG",
+          "text": "Mi portfolio ahora proyecta la imagen premium que buscaba. Las animaciones y la fluidez son simplemente de otro nivel."
         }
       ]
     },
@@ -491,10 +494,12 @@
       "join": "Unirse",
       "pagesLabel": "Paginas",
       "mainLinks": {
+        "home": "Inicio",
         "about": "Nosotros",
         "services": "Servicios",
         "projects": "Proyectos",
-        "process": "Proceso"
+        "process": "Proceso",
+        "blog": "Blog"
       },
       "exploreLabel": "Explorar",
       "exploreLinks": {
@@ -1369,7 +1374,7 @@
       "viewProfile": "Ver Perfil",
       "makeUser": "Hacer Usuario",
       "makeAdmin": "Hacer Admin",
-      "noName": "Sin Nombre",
+      "noName": "Sin nombre",
       "never": "Nunca",
       "description": "Gestiona los usuarios y sus permisos en la plataforma.",
       "noUsers": "No users",
@@ -1937,8 +1942,9 @@
     },
     "hero": {
       "eyebrow": "Portafolio",
-      "title": "Proyectos que",
-      "titleAccent": "definen industrias",
+      "headlineLine1": "Proyectos que",
+      "headlineLine2": "definen",
+      "headlineLine3": "industrias.",
       "subtitle": "Cada línea de código es una decisión de ingeniería.",
       "subtitleHighlight": "Cada diseño, una intención.",
       "description": "Explorá nuestro trabajo: plataformas reales, resultados medibles y experiencias que las personas recuerdan.",
@@ -2089,9 +2095,9 @@
       "completedProjects": "Proyectos Completados",
       "viewProjects": "Ver Proyectos",
       "expertise": {
-        "experience": "Experiencia",
-        "completedWorks": "Trabajos Realizados",
-        "stack": "Stack Principal",
+        "experience": "Experience",
+        "completedWorks": "Completed Works",
+        "stack": "Main Stack",
         "frontend": {
           "title": "Frontend Engineering",
           "subtitle": "Performance y animaciones de alto impacto",
@@ -2154,6 +2160,20 @@
     }
   },
   "BlogPage": {
+    "hero": {
+      "eyebrow": "Journal",
+      "headlineLine1": "Documentando",
+      "headlineLine2": "nuestro camino al",
+      "headlineLine3": "éxito.",
+      "subtitle": "Exploramos el límite entre el diseño de elite y la",
+      "subtitleHighlight": "ingeniería de alto rendimiento.",
+      "scrollCta": "Explorar artículos",
+      "stats": {
+        "projects": "Artículos",
+        "satisfaction": "Lectores",
+        "years": "Frecuencia"
+      }
+    },
     "cta": {
       "eyebrow": "Próximamente",
       "title": "Más perspectivas en camino.",

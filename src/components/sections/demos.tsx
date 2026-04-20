@@ -6,6 +6,7 @@ import { useParams } from "next/navigation"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import gsap from "gsap"
+import { BrowserMockup } from "@/components/ui/device-mockups"
 import {
     Layers,
     UtensilsCrossed,
@@ -20,6 +21,7 @@ import {
     ArrowRight,
     ArrowLeft,
     Plus,
+    ArrowUpRight,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -140,10 +142,10 @@ export function Demos({ demos }: { demos: DemoData[] }) {
                 </div>
             </div>
 
-            {/* Desktop View - Main Container Aligned Center */}
-            <div className="flex items-center">
+            {/* Desktop View - Main Container Aligned Start for Top Alignment */}
+            <div className="flex items-start">
                 {/* ── Sidebar: desktop ── */}
-                <aside className="hidden md:flex flex-col flex-shrink-0 w-[240px] lg:w-[300px] xl:w-[340px] pl-10 lg:pl-16 xl:pl-20 gap-1 z-20">
+                <aside className="hidden md:flex flex-col flex-shrink-0 w-[240px] lg:w-[300px] xl:w-[340px] pl-10 lg:pl-16 xl:pl-20 gap-1 z-20 pt-2">
                     {activeIndustriesList.map((ind) => {
                         const isActive = activeIndustry === ind.id
                         return (
@@ -247,48 +249,60 @@ interface DemoCardProps {
 
 function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
     const title = (demo.title as Record<string, string>)[locale] || (demo.title as Record<string, string>).es || ''
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+    const description = (demo.description as Record<string, string>)[locale] || (demo.description as Record<string, string>).es || ''
     const Wrapper = demo.preview_url ? "a" : "div"
     const wrapperProps = demo.preview_url ? { href: demo.preview_url, target: "_blank", rel: "noopener noreferrer" } : {}
     const imgSrc = demo.thumbnail_url || `https://picsum.photos/seed/${demo.slug}/800/500`
-
-    function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
-        const rect = e.currentTarget.getBoundingClientRect()
-        setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top })
-    }
-
     const t = useTranslations("home.demos")
 
+    // Conditionally hide image for specific demos
+    const isNoImage = title === 'ConsultPro Suite' || title === 'InfraNet'
+
     return (
-        <Wrapper
-            {...wrapperProps}
-            ref={cardRef}
-            onMouseMove={handleMouseMove}
-            className="flex-shrink-0 w-[calc(100vw-4rem)] sm:w-[580px] lg:w-[760px] aspect-[16/10] rounded-[3rem] overflow-hidden group relative bg-zinc-900 border border-white/[0.08] shadow-2xl transition-all duration-700 hover:border-[#ff5500]/30"
-        >
-            <Image
-                src={imgSrc}
-                alt={title}
-                fill
-                className="object-cover object-top transition-transform duration-1000 group-hover:scale-105"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 580px, 760px"
-                loading={index < 2 ? "eager" : "lazy"}
-            />
-            <div 
-                className="absolute inset-0 z-10 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                style={{ background: `radial-gradient(800px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255,85,0,0.12), transparent 45%)` }}
-            />
-            <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/95 via-black/30 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-10 md:p-14">
-                <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-700">
-                    <span className="text-[10px] font-mono tracking-[0.5em] uppercase text-[#ff5500] mb-3 block">
-                        {t(`industries.${demo.industry}`)}
-                    </span>
-                    <h3 className="text-3xl md:text-5xl font-title text-white leading-none uppercase tracking-tighter max-w-[80%]">
+        <div className="flex-shrink-0">
+            <Wrapper
+                {...wrapperProps}
+                ref={cardRef}
+                className="group relative flex flex-col gap-6 cursor-pointer w-[calc(100vw-4rem)] sm:w-[580px] lg:w-[760px]"
+            >
+                {/* Image Container with Browser Mockup */}
+                <div className="relative w-full transition-transform duration-500 ease-out group-hover:scale-[1.01]">
+                    <BrowserMockup 
+                        src={!isNoImage ? imgSrc : undefined} 
+                        alt={title} 
+                    />
+                    
+                    {/* Link Arrow Style (Visual overlay on hover) */}
+                    {!isNoImage && (
+                        <div className="absolute right-4 top-12 translate-x-4 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 z-20">
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#ff5500] to-[#e87121] text-white shadow-xl shadow-[#ff5500]/20">
+                                <ArrowUpRight className="h-5 w-5" />
+                            </div>
+                        </div>
+                    )}
+                </div>
+
+                {/* Content Area */}
+                <div className="flex flex-col gap-3 px-1">
+                    <div className="flex items-center justify-between">
+                        <span className="font-sans text-[9px] uppercase tracking-[0.4em] text-[#ff5500] font-medium">
+                            {t(`industries.${demo.industry}`)}
+                        </span>
+                        <span className="font-sans text-[10px] text-zinc-600 font-medium tabular-nums">
+                            2026
+                        </span>
+                    </div>
+                    
+                    <h3 className="font-title text-2xl md:text-3xl font-medium tracking-tight text-white transition-colors duration-300 group-hover:text-[#ff5500]">
                         {title}
                     </h3>
+
+                    <p className="line-clamp-2 font-sans text-[15px] leading-relaxed text-zinc-400 font-light">
+                        {description}
+                    </p>
                 </div>
-            </div>
-        </Wrapper>
+            </Wrapper>
+        </div>
     )
 }
 

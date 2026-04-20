@@ -2,7 +2,7 @@ import dynamic from "next/dynamic"
 import { Hero } from "@/components/sections/hero"
 import { HeroCredoWrapper } from "@/components/sections/hero-credo-wrapper"
 import { Process } from "@/components/sections/process"
-import { ProjectsFan } from "@/components/sections/projects-fan"
+import { ProjectsFanClient } from "@/components/sections/projects-fan-client"
 import { SectionReveal } from "@/components/motion/section-reveal"
 import { WhatWeDo } from "@/components/sections/what-we-do"
 import { getSiteConfig } from "@/lib/actions/config"
@@ -47,7 +47,7 @@ export default async function HomePage() {
 
                 {config.show_projects && (
                     <SectionReveal>
-                        <ProjectsFan />
+                        <ProjectsFanClient />
                     </SectionReveal>
                 )}
 

@@ -1,15 +1,12 @@
 import { AboutBackground } from "@/components/sections/about/about-background"
-import { BlogHero }        from "./components/blog-hero"
-import { BlogTicker }      from "./components/blog-ticker"
-import { BlogPhilosophy }  from "./components/blog-philosophy"
+import { PortfolioHero }   from "../proyectos/components/portfolio-hero"
 import { BlogFeatured }    from "./components/blog-featured"
 import { BlogGrid }        from "./components/blog-grid"
-import { BlogCTA }         from "./components/blog-cta"
 
 export const metadata = {
-  title: "Blog | Velion Agency",
+  title: "Journal | Velion Agency",
   description:
-    "Ideas sobre ingeniería de alto rendimiento, diseño de producto y el futuro del software — perspectiva Velion.",
+    "Perspectivas sobre diseño de elite, ingeniería de alto rendimiento y la visión tecnológica de Velion.",
 }
 
 export default function BlogPage() {
@@ -18,23 +15,14 @@ export default function BlogPage() {
       <AboutBackground />
 
       <div className="relative z-10">
-        {/* 1. Hero — SplitText + featured preview card */}
-        <BlogHero />
+        {/* 1. Hero — Ahora igual al de proyectos */}
+        <PortfolioHero namespace="BlogPage.hero" />
 
-        {/* 2. Ticker — doble fila bidireccional */}
-        <BlogTicker />
-
-        {/* 3. Philosophy — scrub word-by-word manifiesto */}
-        <BlogPhilosophy />
-
-        {/* 4. Featured — artículo destacado editorial */}
+        {/* 2. Featured — Artículo destacado "Visión" */}
         <BlogFeatured />
 
-        {/* 5. Grid — todos los artículos con filtros */}
+        {/* 3. Grid — Todos los artículos rediseñados */}
         <BlogGrid />
-
-        {/* 6. CTA — cierre editorial */}
-        <BlogCTA />
       </div>
     </main>
   )

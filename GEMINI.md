@@ -115,24 +115,26 @@ Dos developers trabajan en paralelo (Jean + Lucas), cada uno con su propia IA (C
 - Server Components: `const t = await getTranslations('Namespace')` de `next-intl/server`
 - Client Components: `const t = useTranslations('Namespace')` de `next-intl`
 
-## Documentacion de tareas en Notion
+## Documentacion de tareas en ClickUp
 
-Cada tarea significativa completada en este proyecto DEBE registrarse en la base de datos "Tareas del proyecto" de Velion Platform en Notion, usando el MCP de Notion (herramienta `notion-create-pages`).
+Cada cambio **importante y grande** completado en este proyecto DEBE registrarse en el espacio de **Velion Platform** en ClickUp, usando el MCP de ClickUp. No documentar cambios pequeños o micro-ediciones.
 
-- **Data source**: `collection://85dc2623-a1ca-831a-88ec-87c6e723f72d`
-- **Pagina del proyecto Velion Platform** (para la relacion `Proyectos`): `https://www.notion.so/32ec2623a1ca814d8092db94f6fe9bf8`
+- **Ubicacion**: [Velion Platform (ClickUp)](https://app.clickup.com/90171134657/v/f/90178154138/90175211211)
+- **List ID**: `90175211211`
 
-**Cuando documentar**: al terminar una tarea concreta (feature, fix, refactor, seccion, etc.), antes de cerrar la conversacion o al hacer commit. No documentar exploraciones, preguntas sueltas ni micro-ediciones.
+**Instrucciones de documentacion**:
+1. **Identificar la Fase**: Antes de documentar, identificar a qué fase pertenece el cambio:
+   - `01. Setup e Infraestructura Inicial`
+   - `02. Estrategia y Diseño de Producto`
+   - `03. Desarrollo de Funcionalidades Core`
+   - `04. Onboarding y Experiencia de Usuario`
+   - `05. Refinamiento y Pulido de Diseño`
+   - `06. QA, DevOps y Lanzamiento`
+2. **Crear Tarea**: Registrar la tarea en la lista correspondiente con un nombre descriptivo (ej: "🚀 Implementación de Dashboard de Clientes").
+3. **Detalles**: Incluir una breve descripción del impacto del cambio.
+4. **Estado**: Marcar como completado una vez verificado.
 
-**Schema de la pagina** (propiedades de la DB):
-- `Nombre` (title) — descripcion corta de la tarea (ej: "Seccion Stack con arco orbital")
-- `Estado` (status) — `Sin empezar` | `En progreso` | `Listo`
-- `Etapa` (select) — etapa actual del proyecto, tipicamente `05. Etapa de desarrollo`
-- `Fecha` (date) — fecha de completado (hoy)
-- `Persona` (person) — quien la hizo (Jean o Lucas)
-- `Proyectos` (relation) — SIEMPRE enlazar a la pagina "Velion Platform" de arriba
-
-Si el usuario dice "no documentes esto en Notion" o similar, respetarlo para esa tarea.
+Si el usuario dice "no documentes esto" o similar, respetarlo para esa tarea.
 
 ## Idioma del codebase
 

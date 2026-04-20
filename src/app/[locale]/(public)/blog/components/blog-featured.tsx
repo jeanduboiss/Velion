@@ -1,188 +1,129 @@
 "use client"
 
-import { useRef, useEffect } from "react"
+import { useState } from "react"
 import Link from "next/link"
-import { ArrowUpRight, Clock } from "lucide-react"
-import gsap from "gsap"
-import { SplitText } from "gsap/SplitText"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { blogPosts, formatDate } from "@/data/blog-posts"
+import Image from "next/image"
+import { motion, AnimatePresence } from "framer-motion"
+import { blogPosts } from "@/data/blog-posts"
 import { useLocale } from "next-intl"
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(SplitText, ScrollTrigger)
-}
+import { Zap } from "lucide-react"
 
 export function BlogFeatured() {
-  const ref    = useRef<HTMLDivElement>(null)
   const locale = useLocale()
-  const post   = blogPosts.find((p) => p.featured)!
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      let splitInstance: InstanceType<typeof SplitText> | null = null
-
-      /* Rule draws in */
-      gsap.from(".feat-rule", {
-        scaleX: 0,
-        transformOrigin: "left center",
-        duration: 1.2,
-        ease: "power4.inOut",
-        scrollTrigger: { trigger: ref.current, start: "top 82%", toggleActions: "play none none reverse" },
-      })
-
-      /* Eyebrow */
-      gsap.from(".feat-eyebrow", {
-        opacity: 0, x: -20,
-        duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: ref.current, start: "top 78%", toggleActions: "play none none reverse" },
-      })
-
-      /* Title SplitText chars */
-      const titleEl = ref.current?.querySelector<HTMLHeadingElement>(".feat-title")
-      if (titleEl) {
-        splitInstance = new SplitText(titleEl, { type: "chars,words" })
-        gsap.from(splitInstance.chars, {
-          opacity: 0,
-          yPercent: 110,
-          stagger: 0.018,
-          duration: 1,
-          ease: "power4.out",
-          scrollTrigger: { trigger: ref.current, start: "top 74%", toggleActions: "play none none reverse" },
-        })
-      }
-
-      /* Meta + excerpt + CTA */
-      gsap.from([".feat-meta", ".feat-excerpt", ".feat-cta"], {
-        opacity: 0, y: 22,
-        stagger: 0.15, duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: ref.current, start: "top 68%", toggleActions: "play none none reverse" },
-      })
-
-      /* Panel: expand from bottom */
-      gsap.from(".feat-panel", {
-        clipPath: "inset(100% 0 0 0 round 20px)",
-        duration: 1.3, ease: "expo.out",
-        scrollTrigger: { trigger: ref.current, start: "top 80%", toggleActions: "play none none reverse" },
-      })
-
-      /* Panel inner parallax */
-      gsap.to(".feat-panel-inner", {
-        y: -50, ease: "none",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top bottom", end: "bottom top",
-          scrub: 1.2,
-        },
-      })
-
-      return () => splitInstance?.revert()
-    }, ref)
-
-    return () => ctx.revert()
-  }, [])
+  const featuredPosts = blogPosts.filter((p) => p.featured).slice(0, 5)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activePost = featuredPosts[activeIndex] ?? featuredPosts[0]
 
   return (
-    <div
-      ref={ref}
-      className="relative w-full px-5 sm:px-8 md:px-12 lg:px-16 py-16 md:py-28"
-    >
-      {/* Top rule */}
-      <div className="feat-rule h-px w-full bg-white/[0.07] mb-14" />
+    <section className="relative w-full px-5 sm:px-8 md:px-12 lg:px-16 py-32 bg-transparent overflow-hidden">
+      {/* Background Decorative Element */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#ff5500]/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-20 items-start">
-
-        {/* ── Left: editorial text ── */}
-        <div className="flex flex-col gap-7">
-          {/* Eyebrow */}
-          <div className="feat-eyebrow flex items-center gap-3">
-            <span className="w-5 h-px bg-primary shrink-0" />
-            <span className="font-poppins text-[9px] tracking-[0.4em] uppercase text-primary font-semibold">
-              Artículo destacado
-            </span>
-            <span className="font-poppins text-[9px] tracking-[0.22em] uppercase text-zinc-600">
-              {post.category}
-            </span>
-          </div>
-
-          {/* Title */}
-          <div className="overflow-hidden">
-            <h2
-              className="feat-title font-cygrotesk font-black text-white leading-none tracking-tighter"
-              style={{ fontSize: "clamp(2rem, 4.5vw, 4rem)" }}
-            >
-              {post.title}
-            </h2>
-          </div>
-
-          {/* Meta row */}
-          <div className="feat-meta flex items-center gap-4">
-            <span className="font-poppins text-[9px] tracking-[0.2em] text-zinc-600">
-              {formatDate(post.date, locale)}
-            </span>
-            <span className="w-1 h-1 rounded-full bg-zinc-700" />
-            <span className="flex items-center gap-1.5 font-poppins text-[9px] tracking-[0.15em] text-zinc-600">
-              <Clock size={9} />
-              {post.readTime} min de lectura
-            </span>
-          </div>
-
-          {/* Excerpt */}
-          <p className="feat-excerpt font-neue-haas text-zinc-400 text-[15px] leading-relaxed max-w-lg">
-            {post.excerpt}
-          </p>
-
-          {/* CTA */}
-          <Link
-            href={`/${locale}/blog/${post.slug}`}
-            className="feat-cta group inline-flex items-center gap-2 font-neue-haas text-[13px] text-white hover:text-primary transition-colors duration-200 w-fit"
-          >
-            <span className="relative">
-              Leer artículo completo
-              <span className="absolute -bottom-px left-0 right-0 h-px bg-current origin-left scale-x-100 group-hover:scale-x-0 transition-transform duration-300" />
-            </span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
-        </div>
-
-        {/* ── Right: gradient panel ── */}
-        <div
-          className="feat-panel relative h-80 md:h-[440px] rounded-2xl overflow-hidden border border-white/[0.06]"
-          style={{ clipPath: "inset(0% 0% 0% 0% round 20px)" }}
-        >
-          {/* Gradient base */}
-          <div className={`absolute inset-0 bg-gradient-to-br ${post.coverGradient}`} />
-
-          {/* Noise */}
-          <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
-            style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
-          />
-
-          {/* Glow top-right */}
-          <div className="absolute top-0 right-0 w-52 h-52 bg-primary/15 rounded-full blur-3xl" />
-
-          {/* Inner content with parallax */}
-          <div className="feat-panel-inner absolute inset-0 flex flex-col justify-end p-8">
-            <span className="font-cygrotesk text-[5rem] leading-none text-white/[0.05] select-none -mb-2" aria-hidden>
-              &ldquo;
-            </span>
-            <p className="font-cygrotesk font-bold text-white/85 text-xl tracking-tight leading-snug max-w-sm">
-              {post.excerpt.split(".")[0]}.
-            </p>
-            <div className="mt-5">
-              <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-primary bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full">
-                {post.category}
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-32 items-center">
+          
+          {/* ── Left Column: Velion Style List ── */}
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="flex items-center gap-3 mb-10">
+              <div className="flex h-5 w-5 items-center justify-center rounded-sm bg-[#ff5500]/10 border border-[#ff5500]/20">
+                <Zap className="h-3 w-3 text-[#ff5500]" />
+              </div>
+              <span className="font-poppins text-[10px] tracking-[0.4em] uppercase text-[#ff5500] font-bold">
+                Destacados
               </span>
+            </div>
+
+            <h2 className="font-title text-4xl md:text-5xl font-medium tracking-[-0.04em] text-white uppercase mb-16 leading-[0.9] whitespace-nowrap">
+              Artículos <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent normal-case">Destacados</span>
+            </h2>
+
+            <div className="flex flex-col relative">
+              {featuredPosts.map((post, index) => (
+                <div
+                  key={post.slug}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => setActiveIndex(index)}
+                  className="group relative py-8 cursor-pointer border-b border-white/5"
+                >
+                  <div className="relative z-10 flex items-center gap-8 pl-4">
+                    <span className={`font-title text-4xl transition-all duration-500 ${
+                      activeIndex === index ? "text-[#ff5500] scale-110" : "text-white/5 group-hover:text-white/10"
+                    }`}>
+                      0{index + 1}
+                    </span>
+
+                    <div className="flex flex-col gap-1.5 flex-1">
+                      <h3 className={`font-sans text-lg md:text-xl font-light tracking-tight transition-all duration-500 ${
+                        activeIndex === index ? "text-white translate-x-2" : "text-zinc-500 group-hover:text-zinc-300"
+                      }`}>
+                        {post.title}
+                      </h3>
+                      <div className={`flex items-center gap-3 transition-opacity duration-500 ${activeIndex === index ? "opacity-100" : "opacity-0"}`}>
+                        <span className="font-poppins text-[8px] tracking-[0.2em] uppercase text-[#ff5500]">
+                          {post.category}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Bottom gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+          {/* ── Right Column: Centered Card ── */}
+          <div className="lg:col-span-5 relative hidden lg:block h-full flex items-center">
+            <motion.div 
+              className="w-full max-w-[380px] mt-24"
+            >
+              <Link href={`/${locale}/blog/${activePost.slug}`} className="block relative aspect-[4/5] group">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activePost.slug}
+                    initial={{ opacity: 0, scale: 0.95, x: 10 }}
+                    animate={{ opacity: 1, scale: 1, x: 0 }}
+                    exit={{ opacity: 0, scale: 1.05, x: -10 }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
+                    className="relative h-full w-full rounded-[2rem] overflow-hidden border border-white/10 bg-[#0a0a0a] shadow-2xl"
+                  >
+                    {/* Image takes most of the space */}
+                    <div className="absolute inset-0 z-0">
+                      <Image 
+                        src={activePost.image || "/projects/nuclear-new.png"} 
+                        alt={activePost.title}
+                        fill
+                        className="object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-60 group-hover:scale-110 transition-all duration-1000"
+                      />
+                      {/* Gradient overlay for text readability */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                    </div>
+
+                    {/* Content overlay */}
+                    <div className="absolute inset-0 z-10 p-8 flex flex-col justify-end">
+                       <div className="flex flex-col gap-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                          <span className="font-poppins text-[8px] tracking-[0.4em] uppercase text-[#ff5500] font-bold">
+                             {activePost.category}
+                          </span>
+                          <h4 className="font-title text-2xl md:text-3xl font-medium text-white leading-tight uppercase">
+                            {activePost.title}
+                          </h4>
+                          <div className="w-12 h-px bg-[#ff5500] group-hover:w-24 transition-all duration-700" />
+                       </div>
+                    </div>
+
+                    {/* Floating Corner Details */}
+                    <div className="absolute top-6 left-6 w-3 h-3 border-t border-l border-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute top-6 right-6 w-3 h-3 border-t border-r border-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Ambient Shadow/Glow following the card */}
+                <div className="absolute -inset-4 bg-[#ff5500]/5 blur-3xl rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+              </Link>
+            </motion.div>
+          </div>
+
         </div>
       </div>
-
-      {/* Bottom rule */}
-      <div className="h-px w-full bg-white/[0.07] mt-16" />
-    </div>
+    </section>
   )
 }

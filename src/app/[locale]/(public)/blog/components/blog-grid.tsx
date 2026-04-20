@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowUpRight, Clock } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { blogPosts, formatDate } from "@/data/blog-posts"
@@ -14,86 +14,73 @@ if (typeof window !== "undefined") {
 
 const ALL = "Todos"
 
-/* ── Category accent map ── */
-const CATEGORY_ACCENT: Record<string, string> = {
-  Visión:    "text-primary border-primary/30 bg-primary/10",
-  Filosofía: "text-zinc-300 border-zinc-600/30 bg-zinc-800/40",
-  Proceso:   "text-emerald-400 border-emerald-400/30 bg-emerald-400/10",
-  Cultura:   "text-violet-400 border-violet-400/30 bg-violet-400/10",
-  Producto:  "text-amber-400 border-amber-400/30 bg-amber-400/10",
-  Diseño:    "text-sky-400 border-sky-400/30 bg-sky-400/10",
-}
-
 function BlogCard({ post, locale }: { post: (typeof blogPosts)[0]; locale: string }) {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const accent  = CATEGORY_ACCENT[post.category] ?? "text-zinc-400 border-zinc-600/30 bg-zinc-800/40"
-
   return (
-    <div
-      ref={cardRef}
-      className="blog-card group flex flex-col border border-white/[0.06] rounded-2xl overflow-hidden bg-white/[0.02] hover:border-white/[0.14] transition-all duration-500 hover:bg-white/[0.04]"
+    <Link
+      href={`/${locale}/blog/${post.slug}`}
+      className="blog-card group relative h-full flex flex-col"
     >
-      {/* Gradient panel */}
-      <div className="relative h-44 overflow-hidden">
-        <div className={`absolute inset-[-10%] bg-gradient-to-br ${post.coverGradient} group-hover:scale-105 transition-transform duration-700`} />
+      <div className="relative flex-1 rounded-[2rem] bg-white/[0.01] backdrop-blur-md border border-white/[0.05] transition-all duration-500 group-hover:bg-white/[0.03] group-hover:border-white/10 group-hover:-translate-y-2 flex flex-col shadow-2xl overflow-hidden">
+        
+        {/* Premium Image Placeholder (Structured space without actual image) */}
+        <div className="relative w-full aspect-[16/10] overflow-hidden p-2">
+          <div className="relative h-full w-full rounded-[1.6rem] overflow-hidden bg-gradient-to-br from-zinc-900 via-black to-zinc-900 border border-white/5 flex items-center justify-center group">
+            {/* Ambient Background Glow */}
+            <div className="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-1000 bg-[radial-gradient(circle_at_50%_50%,rgba(255,85,0,0.1),transparent_70%)]" />
+            
+            {/* Subtle Brand Isotype */}
+            <div className="relative z-10 w-12 h-12 opacity-10 group-hover:opacity-30 transition-all duration-700 group-hover:scale-110">
+              <svg viewBox="0 0 100 100" className="w-full h-full fill-white">
+                <path d="M50 0 L55 45 L100 50 L55 55 L50 100 L45 55 L0 50 L45 45 Z" />
+              </svg>
+            </div>
 
-        {/* Noise */}
-        <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
-          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
-        />
-
-        {/* Category badge */}
-        <div className="absolute top-4 left-4">
-          <span className={`font-poppins text-[9px] tracking-[0.25em] uppercase px-2.5 py-1 rounded-full border backdrop-blur-sm ${accent}`}>
-            {post.category}
-          </span>
+            {/* Noise Texture */}
+            <div className="absolute inset-0 bg-[url('/assets/noise.png')] opacity-[0.03] mix-blend-overlay" />
+            
+            {/* Floating Category Tag */}
+            <div className="absolute top-4 left-4">
+              <span className="font-poppins text-[7px] tracking-[0.4em] uppercase text-[#ff5500] font-bold bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5">
+                {post.category}
+              </span>
+            </div>
+          </div>
         </div>
 
-        {/* Read time */}
-        <div className="absolute top-4 right-4 flex items-center gap-1 text-zinc-500">
-          <Clock size={8} />
-          <span className="font-poppins text-[8px] tracking-[0.15em]">{post.readTime}m</span>
+        {/* Content Part */}
+        <div className="p-8 pt-4 flex flex-col gap-6 relative z-10">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#ff5500]/40" />
+              <span className="font-sans text-[10px] text-zinc-600 uppercase tracking-widest">
+                {post.readTime} min lectura
+              </span>
+            </div>
+
+            <h3 className="font-title text-2xl font-medium tracking-tight text-white leading-[1.1] uppercase group-hover:text-primary transition-colors duration-500">
+              {post.title}
+            </h3>
+          </div>
+
+          <p className="line-clamp-2 font-sans text-[14px] leading-relaxed text-zinc-500 font-light group-hover:text-zinc-400 transition-colors duration-500">
+            {post.excerpt}
+          </p>
+
+          <div className="flex items-center justify-between pt-6 border-t border-white/5 mt-auto">
+            <span className="font-sans text-[10px] text-zinc-600 uppercase tracking-widest">
+              {formatDate(post.date, locale)}
+            </span>
+            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-500">
+               <span className="font-sans text-[9px] text-[#ff5500] font-bold tracking-widest uppercase">Explorar</span>
+               <ArrowUpRight className="w-3 h-3 text-[#ff5500]" />
+            </div>
+          </div>
         </div>
 
-        {/* Hover glow */}
-        <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500" />
-        {/* Bottom fade */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+        {/* Global Noise Overly */}
+        <div className="absolute inset-0 bg-[url('/assets/noise.png')] opacity-[0.015] mix-blend-overlay pointer-events-none" />
       </div>
-
-      {/* Content */}
-      <div className="flex flex-col flex-1 p-6 gap-4">
-        <span className="font-poppins text-[8px] tracking-[0.2em] text-zinc-600 uppercase">
-          {formatDate(post.date, locale)}
-        </span>
-
-        <h3
-          className="font-cygrotesk font-bold text-white leading-tight tracking-tight group-hover:text-primary transition-colors duration-300"
-          style={{ fontSize: "clamp(1rem, 1.8vw, 1.25rem)" }}
-        >
-          {post.title}
-        </h3>
-
-        <p className="font-neue-haas text-zinc-500 text-[13px] leading-relaxed flex-1 line-clamp-3">
-          {post.excerpt}
-        </p>
-
-        <div className="h-px bg-white/[0.05]" />
-
-        <div className="flex items-center justify-between">
-          <span className={`font-poppins text-[8px] tracking-[0.25em] uppercase ${accent.split(" ")[0]}`}>
-            {post.category}
-          </span>
-          <Link
-            href={`/${locale}/blog/${post.slug}`}
-            className="group/lnk inline-flex items-center gap-1 font-neue-haas text-[11px] text-zinc-500 hover:text-white transition-colors duration-200"
-          >
-            Leer
-            <ArrowUpRight className="w-3 h-3 group-hover/lnk:translate-x-0.5 group-hover/lnk:-translate-y-0.5 transition-transform" />
-          </Link>
-        </div>
-      </div>
-    </div>
+    </Link>
   )
 }
 
@@ -107,31 +94,8 @@ export function BlogGrid() {
 
   const shown = active === ALL ? nonFeatured : nonFeatured.filter((p) => p.category === active)
 
-  /* Initial batch animation */
   useEffect(() => {
     const ctx = gsap.context(() => {
-      /* Heading reveal */
-      gsap.from(".grid-heading", {
-        opacity: 0, y: 28,
-        duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: ref.current, start: "top 82%", toggleActions: "play none none reverse" },
-      })
-
-      /* Category pills slide in */
-      gsap.from(".cat-pill", {
-        opacity: 0, x: -14,
-        stagger: 0.07, duration: 0.7, ease: "power3.out",
-        scrollTrigger: { trigger: ".cat-row", start: "top 88%", toggleActions: "play none none reverse" },
-      })
-
-      /* Rule */
-      gsap.from(".grid-rule", {
-        scaleX: 0, transformOrigin: "left center",
-        duration: 1.1, ease: "power2.inOut",
-        scrollTrigger: { trigger: ref.current, start: "top 84%", toggleActions: "play none none reverse" },
-      })
-
-      /* Cards initial reveal */
       gsap.set(".blog-card", { opacity: 0, y: 50 })
       ScrollTrigger.batch(".blog-card", {
         onEnter: (els) =>
@@ -140,45 +104,43 @@ export function BlogGrid() {
         once: true,
       })
     }, ref)
-
     return () => ctx.revert()
   }, [])
 
-  /* Re-animate on filter change */
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.set(".blog-card", { opacity: 0, y: 36 })
-      gsap.to(".blog-card", {
-        opacity: 1, y: 0, stagger: 0.1, duration: 0.9, ease: "power3.out", overwrite: true
-      })
+      gsap.to(".blog-card", { opacity: 1, y: 0, stagger: 0.1, duration: 0.9, ease: "power3.out", overwrite: true })
     })
     return () => ctx.revert()
   }, [active])
 
   return (
     <div ref={ref} className="w-full px-5 sm:px-8 md:px-12 lg:px-16 pb-24 md:pb-36">
-      <div className="grid-rule h-px w-full bg-white/[0.07] mb-12" />
-
       {/* Section header */}
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12">
-        <h2
-          className="grid-heading font-cygrotesk font-black text-white leading-none tracking-tighter"
-          style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)" }}
-        >
-          Todos los{" "}
-          <em className="not-italic italic font-light text-zinc-500">artículos</em>
-        </h2>
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-12 mb-16">
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-4 h-px bg-[#ff5500]" />
+            <span className="font-sans text-[10px] uppercase tracking-[0.4em] text-[#ff5500] font-bold">
+              Explorar
+            </span>
+          </div>
+          <h2 className="font-title text-3xl md:text-5xl font-medium tracking-tighter text-white uppercase">
+            Todos los <span className="font-serif italic bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent capitalize">Artículos</span>
+          </h2>
+        </div>
 
         {/* Category filter */}
-        <div className="cat-row flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActive(cat)}
-              className={`cat-pill font-poppins text-[9px] tracking-[0.22em] uppercase px-4 py-2 rounded-full border transition-all duration-200 ${
+              className={`font-sans text-[10px] tracking-[0.25em] uppercase px-6 py-2.5 rounded-full border transition-all duration-300 ${
                 active === cat
-                  ? "bg-primary border-primary text-white"
-                  : "border-white/[0.1] text-zinc-500 hover:border-white/25 hover:text-zinc-300"
+                  ? "bg-[#ff5500] border-[#ff5500] text-white"
+                  : "border-white/10 text-zinc-500 hover:border-white/30 hover:text-white bg-white/5"
               }`}
             >
               {cat}
@@ -188,7 +150,7 @@ export function BlogGrid() {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
         {shown.map((post) => (
           <BlogCard key={post.slug} post={post} locale={locale} />
         ))}
@@ -197,8 +159,8 @@ export function BlogGrid() {
       {/* Empty state */}
       {shown.length === 0 && (
         <div className="py-24 text-center">
-          <p className="font-neue-haas text-zinc-600 text-sm">
-            No hay artículos en esta categoría todavía.
+          <p className="font-sans text-zinc-600 uppercase tracking-widest text-xs">
+            Próximamente más contenido de elite
           </p>
         </div>
       )}

@@ -1,8 +1,7 @@
 import { getTranslations } from "next-intl/server"
 import { PortfolioHero }     from "./components/portfolio-hero"
-import { PortfolioShowcase } from "./components/portfolio-showcase"
-import { PortfolioProcess }  from "./components/portfolio-process"
-import { PortfolioCTA }      from "./components/portfolio-cta"
+import { ProjectsGrid }      from "./components/ProjectsGrid"
+import { ProjectTestimonials } from "./components/ProjectTestimonials"
 import { AboutBackground }   from "@/components/sections/about/about-background"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -25,17 +24,14 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
     <main className="relative flex flex-col min-h-screen bg-transparent">
       <AboutBackground />
       <div className="relative z-10">
-        {/* 1. Hero — SplitText chars + 3D grid con parallax scroll */}
+        {/* 1. Hero — SplitText chars + 3D grid con carrusel infinito */}
         <PortfolioHero />
 
-        {/* 2. Showcase — cada proyecto como sección editorial full-width */}
-        <PortfolioShowcase />
+        {/* 2. Grid — ClicLab inspired layout with Velion identity */}
+        <ProjectsGrid />
 
-        {/* 3. Process — las 4 fases con stagger y connectors */}
-        <PortfolioProcess />
-
-        {/* 4. CTA — cierre dramático con SplitText + stats grid */}
-        <PortfolioCTA />
+        {/* 3. Testimonials — Filtrables por categoría */}
+        <ProjectTestimonials />
       </div>
     </main>
   )
