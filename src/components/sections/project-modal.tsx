@@ -3,7 +3,6 @@
 import { motion, AnimatePresence } from "framer-motion"
 import { X, ArrowUpRight } from "lucide-react"
 import { Project } from "@/types/project.type"
-import Image from "next/image"
 import { useEffect, useRef } from "react"
 import Lenis from "lenis"
 import { BrowserMockup } from "@/components/ui/device-mockups"
@@ -16,7 +15,7 @@ interface ProjectModalProps {
     locale: string
 }
 
-const EASE = [0.16, 1, 0.3, 1]
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 const containerVariants = {
     hidden: { opacity: 0 },
