@@ -2,7 +2,6 @@
 
 import { motion, AnimatePresence } from "framer-motion"
 import { X, ArrowUpRight } from "lucide-react"
-import { useTranslations } from "next-intl"
 import { Project } from "@/types/project.type"
 import Image from "next/image"
 import { useEffect, useRef } from "react"
@@ -40,16 +39,15 @@ const itemVariants = {
 }
 
 export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalProps) {
-    const t = useTranslations("home.projects.modal")
     const scrollRef = useRef<HTMLDivElement>(null)
-    const lenisRef = useRef<Lenis | null>(null)
 
     useEffect(() => {
         let lenis: Lenis | null = null
         let rafId: number | null = null
+        let prevOverflow = ""
 
         if (isOpen && scrollRef.current) {
-            // Desactivar scroll global y Lenis del fondo
+            prevOverflow = document.body.style.overflow
             document.body.style.overflow = "hidden"
             if (window.__lenis) window.__lenis.stop()
             
@@ -70,15 +68,13 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
                 rafId = requestAnimationFrame(raf)
             }
             rafId = requestAnimationFrame(raf)
-            lenisRef.current = lenis
 
             // Resetear scroll al abrir
             if (scrollRef.current) scrollRef.current.scrollTop = 0
         }
 
         return () => {
-            // Restaurar scroll global
-            document.body.style.overflow = "unset"
+            document.body.style.overflow = prevOverflow ?? ""
             if (window.__lenis) window.__lenis.start()
             
             // Limpieza profunda
@@ -88,7 +84,6 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
             if (rafId) {
                 cancelAnimationFrame(rafId)
             }
-            lenisRef.current = null
         }
     }, [isOpen])
 

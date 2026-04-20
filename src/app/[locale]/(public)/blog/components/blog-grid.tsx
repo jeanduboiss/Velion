@@ -107,6 +107,14 @@ export function BlogGrid() {
     return () => ctx.revert()
   }, [])
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.set(".blog-card", { opacity: 0, y: 36 })
+      gsap.to(".blog-card", { opacity: 1, y: 0, stagger: 0.1, duration: 0.9, ease: "power3.out", overwrite: true })
+    })
+    return () => ctx.revert()
+  }, [active])
+
   return (
     <div ref={ref} className="w-full px-5 sm:px-8 md:px-12 lg:px-16 pb-24 md:pb-36">
       {/* Section header */}

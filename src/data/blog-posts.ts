@@ -140,13 +140,11 @@ export const blogPosts: BlogPost[] = [
 ]
 
 export function formatDate(dateStr: string, locale = "es"): string {
-  try {
-    return new Date(dateStr).toLocaleDateString(locale === "es" ? "es-ES" : "en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    })
-  } catch (e) {
-    return dateStr
-  }
+  const d = new Date(dateStr)
+  if (isNaN(d.getTime())) return dateStr
+  return d.toLocaleDateString(locale === "es" ? "es-ES" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  })
 }

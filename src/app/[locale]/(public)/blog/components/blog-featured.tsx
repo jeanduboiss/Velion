@@ -10,9 +10,9 @@ import { Zap } from "lucide-react"
 
 export function BlogFeatured() {
   const locale = useLocale()
-  const featuredPosts = blogPosts.slice(0, 5)
+  const featuredPosts = blogPosts.filter((p) => p.featured).slice(0, 5)
   const [activeIndex, setActiveIndex] = useState(0)
-  const activePost = featuredPosts[activeIndex]
+  const activePost = featuredPosts[activeIndex] ?? featuredPosts[0]
 
   return (
     <section className="relative w-full px-5 sm:px-8 md:px-12 lg:px-16 py-32 bg-transparent overflow-hidden">

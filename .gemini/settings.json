@@ -10,7 +10,7 @@
         "@notionhq/notion-mcp-server"
       ],
       "env": {
-        "NOTION_TOKEN": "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"
+        "NOTION_TOKEN": "${NOTION_TOKEN}"
       }
     },
     "clickup": {
@@ -20,7 +20,7 @@
         "@taazkareem/clickup-mcp-server"
       ],
       "env": {
-        "CLICKUP_API_KEY": "pk_101149268_L6MY688F69WXFU24VB4T2ONRTMDHL1IF",
+        "CLICKUP_API_KEY": "${CLICKUP_API_KEY}",
         "CLICKUP_TEAM_ID": "90171134657"
       }
     }

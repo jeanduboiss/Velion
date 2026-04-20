@@ -54,9 +54,9 @@ export function ProjectsFan() {
         return rotation.on("change", (v: number) => {
             const normalizedRotation = ((-v % (total * SLOT_DEG)) + (total * SLOT_DEG)) % (total * SLOT_DEG)
             const index = Math.round(normalizedRotation / SLOT_DEG) % total
-            if (index !== activeIndex) setActiveIndex(index)
+            setActiveIndex(prev => prev !== index ? index : prev)
         })
-    }, [rotation, total, activeIndex])
+    }, [rotation, total])
 
     const onPointerDown = useCallback((e: React.PointerEvent) => {
         if (!projects.length) return

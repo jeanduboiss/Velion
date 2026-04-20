@@ -59,7 +59,13 @@ export function AppleDisplayMockup({ src, alt, className, children }: AppleDispl
  * Browser Mockup
  * Diseño de ventana de navegador limpia con controles y bordes redondeados.
  */
-export function BrowserMockup({ src, alt, className }: DeviceMockupProps) {
+interface BrowserMockupProps {
+    src?: string
+    alt: string
+    className?: string
+}
+
+export function BrowserMockup({ src, alt, className }: BrowserMockupProps) {
     return (
         <div className={cn("relative w-full group/browser", className)}>
             {/* Window Container */}
