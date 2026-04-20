@@ -40,28 +40,38 @@ export function CulqiButton({
   const publicKey = process.env.NEXT_PUBLIC_CULQI_PUBLIC_KEY ?? ''
 
   useEffect(() => {
-    let mounted = true
-    // Load Culqi.js if not already loaded
-    if (document.getElementById('culqi-script')) {
+    let addedScript = false
+
+    const init = () => {
+      if (window.Culqi) window.Culqi.publicKey = publicKey
       setReady(true)
-      return () => { mounted = false }
     }
+
+    if (document.getElementById('culqi-script')) {
+      init()
+      return
+    }
+
     const script = document.createElement('script')
     script.id = 'culqi-script'
     script.src = 'https://checkout.culqi.com/js/v4'
     script.async = true
-    script.onload = () => { if (mounted) setReady(true) }
+    script.onload = init
     document.head.appendChild(script)
-    return () => { mounted = false }
-  }, [])
+    addedScript = true
+
+    return () => {
+      if (addedScript) {
+        document.getElementById('culqi-script')?.remove()
+      }
+    }
+  }, [publicKey])
 
   const handlePay = () => {
     if (!ready || !window.Culqi) {
       toast.error('El módulo de pago no está listo, intenta de nuevo')
       return
     }
-
-    window.Culqi.publicKey = publicKey
 
     window.Culqi.settings({
       title: 'Velion Agency',

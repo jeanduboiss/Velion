@@ -94,12 +94,20 @@ export function EmailDashboardClient({
 
   function handleSend(campaignId: string) {
     startTransition(async () => {
-      const result = await sendCampaign(campaignId)
-      if (result.totalFailed > 0 && result.totalSent === 0) {
+      try {
+        const result = await sendCampaign(campaignId)
+        if (result.totalSent > 0 && result.totalFailed === 0) {
+          toast.success(t('sendSuccess', { count: result.totalSent }))
+        } else if (result.totalSent > 0 && result.totalFailed > 0) {
+          toast.warning(t('sendPartial', { sent: result.totalSent, failed: result.totalFailed }))
+        } else {
+          toast.error(t('sendFailed'))
+          return
+        }
+        router.refresh()
+      } catch {
         toast.error(t('sendFailed'))
-        return
       }
-      router.refresh()
     })
   }
 
