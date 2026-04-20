@@ -89,7 +89,7 @@ export async function saveOnboardingAnswer(
     return { success: true }
   } catch (err) {
     console.error('[saveOnboardingAnswer]', err)
-    return { success: false, error: 'Failed to save answer' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to save answer' }
   }
 }
 
@@ -119,7 +119,7 @@ export async function createOnboardingSection(
     return { success: true }
   } catch (err) {
     console.error('[createOnboardingSection]', err)
-    return { success: false, error: 'Failed to create section' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to create section' }
   }
 }
 
@@ -140,7 +140,7 @@ export async function updateOnboardingSection(
     return { success: true }
   } catch (err) {
     console.error('[updateOnboardingSection]', err)
-    return { success: false, error: 'Failed to update section' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to update section' }
   }
 }
 
@@ -153,7 +153,7 @@ export async function deleteOnboardingSection(id: string): Promise<ActionResult>
     return { success: true }
   } catch (err) {
     console.error('[deleteOnboardingSection]', err)
-    return { success: false, error: 'Failed to delete section' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to delete section' }
   }
 }
 
@@ -183,7 +183,7 @@ export async function createOnboardingQuestion(
     return { success: true }
   } catch (err) {
     console.error('[createOnboardingQuestion]', err)
-    return { success: false, error: 'Failed to create question' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to create question' }
   }
 }
 
@@ -204,7 +204,7 @@ export async function updateOnboardingQuestion(
     return { success: true }
   } catch (err) {
     console.error('[updateOnboardingQuestion]', err)
-    return { success: false, error: 'Failed to update question' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to update question' }
   }
 }
 
@@ -217,7 +217,7 @@ export async function deleteOnboardingQuestion(id: string): Promise<ActionResult
     return { success: true }
   } catch (err) {
     console.error('[deleteOnboardingQuestion]', err)
-    return { success: false, error: 'Failed to delete question' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to delete question' }
   }
 }
 
@@ -269,7 +269,7 @@ export async function createResource(
     return { success: true }
   } catch (err) {
     console.error('[createResource]', err)
-    return { success: false, error: 'Failed to create resource' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to create resource' }
   }
 }
 
@@ -294,7 +294,7 @@ export async function updateResource(
     return { success: true }
   } catch (err) {
     console.error('[updateResource]', err)
-    return { success: false, error: 'Failed to update resource' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to update resource' }
   }
 }
 
@@ -307,7 +307,7 @@ export async function deleteResource(id: string): Promise<ActionResult> {
     return { success: true }
   } catch (err) {
     console.error('[deleteResource]', err)
-    return { success: false, error: 'Failed to delete resource' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to delete resource' }
   }
 }
 
@@ -374,7 +374,7 @@ export async function updateLegalContent(
     return { success: true }
   } catch (err) {
     console.error('[updateLegalContent]', err)
-    return { success: false, error: 'Failed to update legal content' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to update legal content' }
   }
 }
 
@@ -394,7 +394,7 @@ export async function publishLegalDocument(
     return { success: true }
   } catch (err) {
     console.error('[publishLegalDocument]', err)
-    return { success: false, error: 'Failed to publish document' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to publish document' }
   }
 }
 
@@ -425,7 +425,7 @@ export async function acceptLegalDocument(
     return { success: true }
   } catch (err) {
     console.error('[acceptLegalDocument]', err)
-    return { success: false, error: 'Failed to accept document' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to accept document' }
   }
 }
 
@@ -449,7 +449,7 @@ export async function uploadAdminFile(
     return { success: true }
   } catch (err) {
     console.error('[uploadAdminFile]', err)
-    return { success: false, error: 'Failed to upload file' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to upload file' }
   }
 }
 
@@ -480,7 +480,7 @@ export async function uploadClientFile(
     return { success: true }
   } catch (err) {
     console.error('[uploadClientFile]', err)
-    return { success: false, error: 'Failed to upload file' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to upload file' }
   }
 }
 
@@ -499,12 +499,13 @@ export async function confirmContractSigned(
     return { success: true }
   } catch (err) {
     console.error('[confirmContractSigned]', err)
-    return { success: false, error: 'Failed to confirm signature' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to confirm signature' }
   }
 }
 
 export async function rejectClientFile(
   projectId: string,
+  reason?: string,
 ): Promise<ActionResult> {
   await requireAdmin()
 
@@ -514,6 +515,7 @@ export async function rejectClientFile(
       data: {
         status: 'pending_client',
         client_file_url: null,
+        rejection_reason: reason ?? null,
       },
     })
 
@@ -521,7 +523,7 @@ export async function rejectClientFile(
     return { success: true }
   } catch (err) {
     console.error('[rejectClientFile]', err)
-    return { success: false, error: 'Failed to reject file' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to reject file' }
   }
 }
 
@@ -577,7 +579,7 @@ export async function createDocSection(
     return { success: true }
   } catch (err) {
     console.error('[createDocSection]', err)
-    return { success: false, error: 'Failed to create section' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to create section' }
   }
 }
 
@@ -597,7 +599,7 @@ export async function updateDocSection(
     return { success: true }
   } catch (err) {
     console.error('[updateDocSection]', err)
-    return { success: false, error: 'Failed to update section' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to update section' }
   }
 }
 
@@ -617,7 +619,7 @@ export async function toggleDocSection(
     return { success: true }
   } catch (err) {
     console.error('[toggleDocSection]', err)
-    return { success: false, error: 'Failed to toggle section' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to toggle section' }
   }
 }
 
@@ -630,7 +632,7 @@ export async function deleteDocSection(id: string): Promise<ActionResult> {
     return { success: true }
   } catch (err) {
     console.error('[deleteDocSection]', err)
-    return { success: false, error: 'Failed to delete section' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to delete section' }
   }
 }
 
@@ -662,7 +664,7 @@ export async function createSectionBlock(
     return { success: true }
   } catch (err) {
     console.error('[createSectionBlock]', err)
-    return { success: false, error: 'Failed to create block' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to create block' }
   }
 }
 
@@ -684,7 +686,7 @@ export async function updateSectionBlock(
     return { success: true }
   } catch (err) {
     console.error('[updateSectionBlock]', err)
-    return { success: false, error: 'Failed to update block' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to update block' }
   }
 }
 
@@ -697,7 +699,7 @@ export async function deleteSectionBlock(id: string): Promise<ActionResult> {
     return { success: true }
   } catch (err) {
     console.error('[deleteSectionBlock]', err)
-    return { success: false, error: 'Failed to delete block' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to delete block' }
   }
 }
 
@@ -738,6 +740,6 @@ export async function saveSectionFormAnswer(
     return { success: true }
   } catch (err) {
     console.error('[saveSectionFormAnswer]', err)
-    return { success: false, error: 'Failed to save answer' }
+    return { success: false, error: err instanceof Error ? err.message : 'Failed to save answer' }
   }
 }

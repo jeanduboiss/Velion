@@ -260,7 +260,7 @@ function ContractContent({ doc, projectId, isAdmin }: ContractContentProps) {
 
   const handleReject = () => {
     startTransition(async () => {
-      await rejectClientFile(projectId)
+      await rejectClientFile(projectId, rejectReason || undefined)
       setShowRejectConfirm(false)
       setRejectReason('')
       router.refresh()

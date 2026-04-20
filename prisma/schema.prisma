@@ -563,6 +563,7 @@ model LegalDocument {
   content_markdown String    @default("")
   admin_file_url   String?
   client_file_url  String?
+  rejection_reason String?
   status           String    @default("draft")
   accepted_at      DateTime? @db.Timestamptz
   accepted_by_id   String?   @db.Uuid

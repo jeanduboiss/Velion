@@ -232,6 +232,16 @@ export async function createTicket(data: {
   type?:           string
   assigned_to_id?: string
 }): Promise<{ success: boolean; ticketId?: string; error?: string }> {
+  if (!TICKET_PRIORITIES.includes(data.priority as typeof TICKET_PRIORITIES[number])) {
+    return { success: false, error: 'Invalid priority value' }
+  }
+  if (data.category && !TICKET_CATEGORIES.includes(data.category as typeof TICKET_CATEGORIES[number])) {
+    return { success: false, error: 'Invalid category value' }
+  }
+  if (data.type && !TICKET_TYPES.includes(data.type as typeof TICKET_TYPES[number])) {
+    return { success: false, error: 'Invalid type value' }
+  }
+
   try {
     const profile = await requireClient()
 
@@ -433,6 +443,9 @@ export async function bulkUpdateStatus(
   ticketIds: string[],
   status: string,
 ): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_STATUSES.includes(status as typeof TICKET_STATUSES[number])) {
+    return { success: false, error: 'Invalid status value' }
+  }
   try {
     const admin = await requireAdmin()
     await prisma.ticket.updateMany({
@@ -457,6 +470,9 @@ export async function bulkUpdatePriority(
   ticketIds: string[],
   priority: string,
 ): Promise<{ success: boolean; error?: string }> {
+  if (!TICKET_PRIORITIES.includes(priority as typeof TICKET_PRIORITIES[number])) {
+    return { success: false, error: 'Invalid priority value' }
+  }
   try {
     const admin = await requireAdmin()
     await prisma.ticket.updateMany({ where: { id: { in: ticketIds } }, data: { priority } })
