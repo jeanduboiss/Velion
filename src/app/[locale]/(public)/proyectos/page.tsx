@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server"
-import { PortfolioHero }     from "./components/portfolio-hero"
+import { PageHero }          from "@/components/sections/page-hero"
 import { ProjectsGrid }      from "./components/ProjectsGrid"
 import { ProjectTestimonials } from "./components/ProjectTestimonials"
-import { AboutBackground }   from "@/components/sections/about/about-background"
+import { ShowcaseStaticBackground } from "@/components/layout/showcase-static-background"
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -19,13 +19,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
-  await params
+  const { locale } = await params
+  const tHero = await getTranslations({ locale, namespace: "ProjectsPage.hero" })
   return (
     <main className="relative flex flex-col min-h-screen bg-transparent">
-      <AboutBackground />
+      <ShowcaseStaticBackground />
       <div className="relative z-10">
-        {/* 1. Hero — SplitText chars + 3D grid con carrusel infinito */}
-        <PortfolioHero />
+        <PageHero
+          eyebrow={tHero("eyebrow")}
+          title={tHero("headlineLine1")}
+          titleAccent={`${tHero("headlineLine2")} ${tHero("headlineLine3")}`}
+          variant="showcase"
+        />
 
         {/* 2. Grid — ClicLab inspired layout with Velion identity */}
         <ProjectsGrid />

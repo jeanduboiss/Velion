@@ -521,10 +521,16 @@
     },
     "hero": {
       "eyebrow": "Services",
-      "title": "Engineering without",
-      "titleAccent": "compromise",
-      "subtitle": "From the first commit to production. Every technical decision has a strategic reason.",
-      "scrollHint": "Scroll"
+      "headlineLine1": "About our",
+      "headlineLine2": "services",
+      "subtitle": "From the first commit to production. Every technical decision",
+      "subtitleHighlight": "has a strategic reason.",
+      "scrollCta": "Scroll",
+      "stats": {
+        "services": "Services",
+        "satisfaction": "Satisfaction",
+        "years": "Years"
+      }
     },
     "showcase": {
       "label": "Capabilities",

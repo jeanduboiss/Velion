@@ -1,5 +1,5 @@
-import { AboutBackground } from "@/components/sections/about/about-background"
-import { PortfolioHero }   from "../proyectos/components/portfolio-hero"
+import { ShowcaseStaticBackground } from "@/components/layout/showcase-static-background"
+import { BlogHero }        from "./components/blog-hero"
 import { BlogFeatured }    from "./components/blog-featured"
 import { BlogGrid }        from "./components/blog-grid"
 
@@ -12,11 +12,10 @@ export const metadata = {
 export default function BlogPage() {
   return (
     <main className="relative flex flex-col min-h-screen bg-transparent">
-      <AboutBackground />
+      <ShowcaseStaticBackground />
 
       <div className="relative z-10">
-        {/* 1. Hero — Ahora igual al de proyectos */}
-        <PortfolioHero namespace="BlogPage.hero" />
+        <BlogHero />
 
         {/* 2. Featured — Artículo destacado "Visión" */}
         <BlogFeatured />

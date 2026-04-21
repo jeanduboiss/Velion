@@ -6,7 +6,7 @@ import { ServicesShowcase } from "./components/services-showcase"
 import { ServicesProcess } from "./components/services-process"
 import { ServicesWhy } from "./components/services-why"
 import { ServicesCTA } from "./components/services-cta"
-import { ServicesAnimatedBg } from "./components/services-animated-bg"
+import { ShowcaseStaticBackground } from "@/components/layout/showcase-static-background"
 
 export async function generateMetadata({
     params,
@@ -24,7 +24,7 @@ export async function generateMetadata({
 export default function ServicesPage() {
     return (
         <main className="relative w-full overflow-x-hidden min-h-screen">
-            <ServicesAnimatedBg />
+            <ShowcaseStaticBackground />
             <div className="relative z-10">
                 <ServicesHero />
                 <ServicesStats />

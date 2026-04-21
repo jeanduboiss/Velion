@@ -521,10 +521,16 @@
     },
     "hero": {
       "eyebrow": "Servicios",
-      "title": "Ingeniería sin",
-      "titleAccent": "compromisos",
-      "subtitle": "Desde el primer commit hasta producción. Cada decisión técnica tiene un porqué estratégico.",
-      "scrollHint": "Scroll"
+      "headlineLine1": "Sobre nuestros",
+      "headlineLine2": "servicios",
+      "subtitle": "Desde el primer commit hasta producción. Cada decisión técnica",
+      "subtitleHighlight": "tiene un porqué estratégico.",
+      "scrollCta": "Scroll",
+      "stats": {
+        "services": "Servicios",
+        "satisfaction": "Satisfacción",
+        "years": "Años"
+      }
     },
     "showcase": {
       "label": "Capacidades",
