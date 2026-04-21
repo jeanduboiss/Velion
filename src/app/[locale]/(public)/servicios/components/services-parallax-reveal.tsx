@@ -15,22 +15,20 @@ type Service = {
   tags: string[]
 }
 
-type ServiceMedia = { src: string; alt: string }
+type ServiceMedia = { src: string }
 
 // Placeholders temporales. Reemplazar por WebP reales (~1600x1200, 4:3, <150KB)
 // y quitar `unoptimized` cuando estén disponibles.
 const SERVICE_MEDIA: ServiceMedia[] = [
-  { src: "/services/desarrollo-software.svg", alt: "Desarrollo de software" },
-  { src: "/services/plataformas-saas.svg", alt: "Plataformas SaaS" },
-  { src: "/services/apps-nativas.svg", alt: "Apps nativas" },
-  { src: "/services/automatizacion.svg", alt: "Automatización e integraciones" },
-  { src: "/services/marca-digital.svg", alt: "Marca y estrategia digital" },
+  { src: "/services/desarrollo-software.svg" },
+  { src: "/services/plataformas-saas.svg" },
+  { src: "/services/apps-nativas.svg" },
+  { src: "/services/automatizacion.svg" },
+  { src: "/services/marca-digital.svg" },
 ]
 
 // Ease custom tipo "ease-out-expo-quart" canónica para reveals premium.
 const SPR_EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
-
-gsap.registerPlugin(ScrollTrigger)
 
 export function ServicesParallaxReveal() {
   const t = useTranslations("servicios.showcase")
@@ -45,7 +43,7 @@ export function ServicesParallaxReveal() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const isDesktop = window.matchMedia("(min-width: 768px)").matches
 
-    const rows = gsap.utils.toArray<HTMLElement>(".spr-row")
+    const rows = gsap.utils.toArray<HTMLElement>(".spr-row", sectionRef.current)
 
     // Reveal: ScrollTrigger.create con onEnter añade la clase `.is-visible` al row.
     // La animación visual la define CSS (transitions). Este patrón es estable
@@ -100,7 +98,7 @@ export function ServicesParallaxReveal() {
     return () => {
       window.clearTimeout(refreshId)
       revealTriggers.forEach(t => t.kill())
-      parallaxTweens.forEach(t => t.scrollTrigger?.kill())
+      parallaxTweens.forEach(t => { t.scrollTrigger?.kill(); t.kill() })
     }
   }, { scope: sectionRef })
 
@@ -164,7 +162,7 @@ export function ServicesParallaxReveal() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-24 md:gap-40">
         {services.map((svc, i) => {
-          const media = SERVICE_MEDIA[i]
+          const media = SERVICE_MEDIA[i] ?? SERVICE_MEDIA[0]
           const side: "left" | "right" = i % 2 === 0 ? "left" : "right"
 
           return (
@@ -184,7 +182,7 @@ export function ServicesParallaxReveal() {
                 <div className="spr-image absolute inset-[-10%] will-change-transform">
                   <Image
                     src={media.src}
-                    alt={media.alt}
+                    alt={svc.name}
                     fill
                     unoptimized
                     sizes="(max-width: 768px) 100vw, 58vw"

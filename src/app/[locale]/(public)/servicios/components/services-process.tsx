@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion"
+import { useState, useEffect, type MouseEvent } from "react"
+import { motion, AnimatePresence, useMotionValue, useMotionTemplate } from "framer-motion"
 import { useTranslations } from "next-intl"
 
 interface Step {
@@ -26,8 +26,9 @@ function Noise() {
 function StepCard({ step, index }: { step: Step; index: number }) {
     const mouseX = useMotionValue(0)
     const mouseY = useMotionValue(0)
+    const background = useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(255,85,0,0.06), transparent 40%)`
 
-    function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
+    function handleMouseMove({ currentTarget, clientX, clientY }: MouseEvent<HTMLDivElement>) {
         const { left, top } = currentTarget.getBoundingClientRect()
         mouseX.set(clientX - left)
         mouseY.set(clientY - top)
@@ -44,11 +45,7 @@ function StepCard({ step, index }: { step: Step; index: number }) {
         >
             <motion.div
                 className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{
-                    background: useSpring(
-                        `radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(255,85,0,0.06), transparent 40%)`
-                    )
-                }}
+                style={{ background }}
             />
 
             <span className="absolute -bottom-4 -right-4 font-title text-[12rem] font-bold text-white/[0.02] leading-none select-none group-hover:text-white/[0.04] transition-colors duration-500">
@@ -99,6 +96,7 @@ export function ServicesProcess() {
 
     return (
         <section className="relative bg-transparent py-32 md:py-48">
+            <Noise />
             <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
                 <header className="mb-24">
                     <motion.div
