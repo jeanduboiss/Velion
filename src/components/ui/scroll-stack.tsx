@@ -300,13 +300,24 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
             card.style.transformOrigin = "top center"
         })
 
-        // Respect prefers-reduced-motion: skip all transform work and bail out.
-        // Cards render in normal document flow as a simple list — no stacking,
-        // no scale, no blur. No scroll listener added either.
-        const reducedMotion =
+        // Bypass conditions — render cards as a plain list, no stacking:
+        //  1. `prefers-reduced-motion`: accessibility.
+        //  2. Mobile (< 768px): iOS/Android show/hide address bar, which
+        //     mutates `window.innerHeight` mid-scroll. stackPositionPx is a
+        //     % of that, so pin positions jump on every viewport change,
+        //     causing visible card bouncing. Mobile also gets native scroll
+        //     only (LenisProvider already disables Lenis there for the same
+        //     reason).
+        const isBypassed =
             typeof window !== "undefined" &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        if (reducedMotion) {
+            (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+                window.matchMedia("(max-width: 767px)").matches)
+        if (isBypassed) {
+            // Also clear the margin-bottom we set above — on mobile the cards
+            // should flow with their natural my-8 spacing, not 100px gaps.
+            cards.forEach((card) => {
+                card.style.marginBottom = ""
+            })
             return () => {
                 cardsRef.current = []
                 transformsCache.clear()
@@ -389,13 +400,15 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     if (useWindowScroll) {
         return (
             <div ref={scrollerRef} className={`relative w-full ${className}`.trim()}>
-                <div className="scroll-stack-inner pt-[8vh] pb-[22rem]">
+                {/* Responsive padding:
+                    - Mobile (no stack effect): pt-4 / pb-8 — cards flow naturally
+                      with no extra buffer.
+                    - Desktop: pt-[8vh] / pb-[22rem] — pt gives breathing room
+                      before the first card pins; pb gives scroll room for the
+                      last card to slide off the viewport-top before the next
+                      section enters from the bottom. */}
+                <div className="scroll-stack-inner pt-4 pb-8 md:pt-[8vh] md:pb-[22rem]">
                     {children}
-                    {/* Spacer so the last pin can release cleanly.
-                       pb-[22rem] ≈ 352px: tuned for current card height (400px)
-                       and stackPosition 14%. Enough room for the last card to
-                       slide off before the next section enters, but not so much
-                       that it feels like dead space. */}
                     <div className="scroll-stack-end w-full h-px" />
                 </div>
             </div>
