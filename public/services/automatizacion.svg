@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16100b"/>
+      <stop offset=".5" stop-color="#20130a"/>
+      <stop offset="1" stop-color="#3a1c0b"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx=".5" cy=".4" r=".6">
+      <stop offset="0" stop-color="#ff5500" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff5500" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#g4)"/>
+  <rect width="1600" height="1200" fill="url(#glow4)"/>
+  <g opacity=".45" stroke="#ff5500" stroke-width="1.5" fill="none">
+    <circle cx="1040" cy="380" r="44"/>
+    <circle cx="1240" cy="300" r="44"/>
+    <circle cx="1240" cy="460" r="44"/>
+    <circle cx="1440" cy="380" r="44"/>
+    <path d="M1084,380 Q1162,340 1196,300"/>
+    <path d="M1084,380 Q1162,420 1196,460"/>
+    <path d="M1284,300 Q1362,340 1396,380"/>
+    <path d="M1284,460 Q1362,420 1396,380"/>
+  </g>
+  <g fill="#ff5500" opacity=".7">
+    <circle cx="1040" cy="380" r="6"/>
+    <circle cx="1240" cy="300" r="6"/>
+    <circle cx="1240" cy="460" r="6"/>
+    <circle cx="1440" cy="380" r="6"/>
+  </g>
+  <g fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="120" y="1080" font-size="96" font-weight="700" letter-spacing="-4">Automatización</text>
+    <text x="120" y="1170" font-size="64" font-weight="300" opacity=".55">e Integraciones</text>
+  </g>
+</svg>

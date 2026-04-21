@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g5" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#190e08"/>
+      <stop offset=".5" stop-color="#231309"/>
+      <stop offset="1" stop-color="#3e1c0a"/>
+    </linearGradient>
+    <radialGradient id="glow5" cx=".25" cy=".7" r=".55">
+      <stop offset="0" stop-color="#ff5500" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff5500" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#g5)"/>
+  <rect width="1600" height="1200" fill="url(#glow5)"/>
+  <g font-family="ui-serif, Georgia, serif" fill="#ff5500" opacity=".5">
+    <text x="1020" y="560" font-size="420" font-weight="800" letter-spacing="-16">V</text>
+  </g>
+  <g opacity=".5">
+    <rect x="1280" y="720" width="60" height="60" fill="#ff5500"/>
+    <rect x="1340" y="720" width="60" height="60" fill="#ffffff" opacity=".8"/>
+    <rect x="1400" y="720" width="60" height="60" fill="#1a1110" stroke="#ff5500" stroke-width="1.5"/>
+  </g>
+  <g fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="120" y="1080" font-size="96" font-weight="700" letter-spacing="-4">Marca</text>
+    <text x="120" y="1170" font-size="64" font-weight="300" opacity=".55">y Estrategia Digital</text>
+  </g>
+</svg>

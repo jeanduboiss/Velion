@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import { ServicesHero } from "./components/services-hero"
 import { ServicesStats } from "./components/services-stats"
-import { ServicesShowcase } from "./components/services-showcase"
+import { ServicesParallaxReveal } from "./components/services-parallax-reveal"
 import { ServicesProcess } from "./components/services-process"
 import { ServicesWhy } from "./components/services-why"
 import { ServicesCTA } from "./components/services-cta"
@@ -28,7 +28,7 @@ export default function ServicesPage() {
             <div className="relative z-10">
                 <ServicesHero />
                 <ServicesStats />
-                <ServicesShowcase />
+                <ServicesParallaxReveal />
                 <ServicesProcess />
                 <ServicesWhy />
                 <ServicesCTA />
