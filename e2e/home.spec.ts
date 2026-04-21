@@ -45,4 +45,42 @@ test.describe("Home page", () => {
         const header = page.locator("header").first()
         await expect(header).toBeVisible()
     })
+
+    test("WhatWeDo ScrollStack renders and doesn't error on scroll", async ({ page }) => {
+        const errors: string[] = []
+        page.on("console", (msg) => {
+            if (msg.type() === "error") errors.push(msg.text())
+        })
+
+        await page.goto("/es")
+        await page.waitForLoadState("networkidle")
+
+        // Section container is attached to the DOM (SSR-rendered).
+        const section = page.locator("#what-we-do-section")
+        await expect(section).toBeAttached()
+
+        // Exactly 5 service cards should render (matches the 5 entries in
+        // `home.whatWeDo.services` translations).
+        const cards = section.locator(".scroll-stack-card")
+        await expect(cards).toHaveCount(5)
+
+        // Scroll through the section and assert no scroll-math regressions.
+        await section.scrollIntoViewIfNeeded()
+        for (let i = 0; i < 12; i++) {
+            await page.mouse.wheel(0, 500)
+            await page.waitForTimeout(100)
+        }
+
+        const criticalErrors = errors.filter(
+            (e) =>
+                !e.includes("favicon") &&
+                !e.includes("404") &&
+                !e.includes("400") &&
+                !e.includes("Failed to load resource") &&
+                !e.includes("HMR") &&
+                !e.includes("WebSocket") &&
+                !e.includes("hydration"),
+        )
+        expect(criticalErrors).toHaveLength(0)
+    })
 })
