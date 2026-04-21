@@ -30,16 +30,18 @@ export default async function AboutPage({
 }: {
   params: Promise<{ locale: string }>
 }) {
-  await params
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: "About.hero" })
   preconnect("https://cdn.jsdelivr.net", { crossOrigin: "anonymous" })
 
   return (
     <main className="relative flex flex-col min-h-screen bg-transparent">
       <AboutBackground />
       <PageHero
-        eyebrow="Nosotros"
-        title="Sobre"
-        titleAccent="nosotros"
+        eyebrow={t("tag")}
+        title={t("headlineLine1")}
+        titleAccent={t("headlineLine2")}
+        scrollLabel={t("scroll")}
       />
       <AboutPillars />
       <AboutBento />

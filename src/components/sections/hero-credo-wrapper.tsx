@@ -6,10 +6,6 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTheme } from "next-themes"
 
-if (typeof window !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger)
-}
-
 const BG_STYLE_DARK = {
     zIndex: 0,
     background: "linear-gradient(180deg, #1c0b04 0%, #0b0908 52%, #000000 100%)",

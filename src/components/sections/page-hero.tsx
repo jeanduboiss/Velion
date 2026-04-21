@@ -4,25 +4,27 @@ import { useRef, useEffect } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import Image from "next/image"
 import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { TypingAnimation } from "@/components/ui/typing-animation"
-import { projects } from "@/data/projects"
+import { pageHeroImages } from "@/data/page-hero-images"
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger)
-}
-
-const row1 = [...projects, ...projects]
-const row2 = [...projects, ...projects]
+const row1 = [...pageHeroImages, ...pageHeroImages]
+const row2 = [...pageHeroImages, ...pageHeroImages]
 
 interface PageHeroProps {
   title: string
   eyebrow: string
   titleAccent?: string
+  scrollLabel?: string
   variant?: "default" | "showcase"
 }
 
-export function PageHero({ title, eyebrow, titleAccent, variant = "default" }: PageHeroProps) {
+export function PageHero({
+  title,
+  eyebrow,
+  titleAccent,
+  scrollLabel = "Scroll",
+  variant = "default",
+}: PageHeroProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const metaRef    = useRef<HTMLDivElement>(null)
   const scrollRef  = useRef<HTMLDivElement>(null)
@@ -63,6 +65,7 @@ export function PageHero({ title, eyebrow, titleAccent, variant = "default" }: P
           translateY: isShowcaseVariant ? 132 : 120,
           filter: isShowcaseVariant ? "blur(8px) brightness(0.72) saturate(0.88)" : "blur(8px) brightness(0.7)",
         }}
+        aria-hidden="true"
         className="absolute inset-0 z-0 pointer-events-none"
       >
         {isShowcaseVariant && (
@@ -77,15 +80,15 @@ export function PageHero({ title, eyebrow, titleAccent, variant = "default" }: P
           transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
           className="flex items-stretch gap-5 mb-5 w-fit"
         >
-          {row1.map((p, i) => (
+          {row1.map((image, i) => (
             <div key={`r1-${i}`} className="flex-shrink-0">
               <div
                 style={{ width: "clamp(280px, 26vw, 420px)", height: "clamp(190px, 18vw, 270px)" }}
                 className={`relative overflow-hidden rounded-2xl ${isShowcaseVariant ? "border border-white/[0.05] shadow-[0_24px_80px_rgba(0,0,0,0.28)]" : "border border-white/[0.07]"}`}
               >
                 <Image
-                  src={p.image}
-                  alt={p.title}
+                  src={image}
+                  alt=""
                   fill
                   className={isShowcaseVariant ? "object-cover brightness-[0.56] saturate-[0.9]" : "object-cover brightness-50"}
                   sizes="420px"
@@ -100,15 +103,15 @@ export function PageHero({ title, eyebrow, titleAccent, variant = "default" }: P
           transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
           className="flex items-stretch gap-5 w-fit"
         >
-          {row2.map((p, i) => (
+          {row2.map((image, i) => (
             <div key={`r2-${i}`} className="flex-shrink-0">
               <div
                 style={{ width: "clamp(280px, 26vw, 420px)", height: "clamp(190px, 18vw, 270px)" }}
                 className={`relative overflow-hidden rounded-2xl ${isShowcaseVariant ? "border border-white/[0.05] shadow-[0_24px_80px_rgba(0,0,0,0.28)]" : "border border-white/[0.07]"}`}
               >
                 <Image
-                  src={p.image}
-                  alt={p.title}
+                  src={image}
+                  alt=""
                   fill
                   className={isShowcaseVariant ? "object-cover brightness-[0.56] saturate-[0.9]" : "object-cover brightness-50"}
                   sizes="420px"
@@ -160,7 +163,7 @@ export function PageHero({ title, eyebrow, titleAccent, variant = "default" }: P
       {/* Scroll indicator */}
       <div ref={scrollRef} className="absolute bottom-8 left-0 right-0 z-20 flex flex-col items-center gap-3">
         <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-white/30">
-          Scroll
+          {scrollLabel}
         </span>
         <motion.div
           animate={{ y: [0, 7, 0] }}

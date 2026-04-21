@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect } from "react"
 import Image from "next/image"
 
 const GRAIN_STYLE = {
@@ -9,6 +10,20 @@ const GRAIN_STYLE = {
 } as const
 
 export function ShowcaseStaticBackground() {
+    useEffect(() => {
+        const previousMode = document.body.getAttribute("data-background")
+        document.body.setAttribute("data-background", "black")
+
+        return () => {
+            if (previousMode) {
+                document.body.setAttribute("data-background", previousMode)
+                return
+            }
+
+            document.body.removeAttribute("data-background")
+        }
+    }, [])
+
     return (
         <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
             <div className="absolute inset-0 bg-[#0b0807]" />
@@ -18,7 +33,6 @@ export function ShowcaseStaticBackground() {
                 alt=""
                 role="presentation"
                 fill
-                priority
                 quality={85}
                 sizes="100vw"
                 className="object-cover object-center opacity-[0.78] scale-[1.02]"

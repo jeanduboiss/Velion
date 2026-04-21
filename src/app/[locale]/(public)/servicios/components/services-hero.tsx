@@ -10,6 +10,7 @@ export function ServicesHero() {
       eyebrow={t("eyebrow")}
       title={t("headlineLine1")}
       titleAccent={t("headlineLine2")}
+      scrollLabel={t("scrollCta")}
       variant="showcase"
     />
   )

@@ -29,6 +29,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           eyebrow={tHero("eyebrow")}
           title={tHero("headlineLine1")}
           titleAccent={`${tHero("headlineLine2")} ${tHero("headlineLine3")}`}
+          scrollLabel={tHero("scrollCta")}
           variant="showcase"
         />
 

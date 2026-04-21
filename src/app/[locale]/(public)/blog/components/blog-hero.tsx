@@ -1,13 +1,17 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import { PageHero } from "@/components/sections/page-hero"
 
 export function BlogHero() {
+  const t = useTranslations("BlogPage.hero")
+
   return (
     <PageHero
-      eyebrow="Journal"
-      title="Ideas que"
-      titleAccent="trascienden"
+      eyebrow={t("eyebrow")}
+      title={t("headlineLine1")}
+      titleAccent={`${t("headlineLine2")} ${t("headlineLine3")}`}
+      scrollLabel={t("scrollCta")}
       variant="showcase"
     />
   )

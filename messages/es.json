@@ -1988,6 +1988,8 @@
     "hero": {
       "title": "Nosotros — Velion",
       "tag": "Sobre Nosotros",
+      "headlineLine1": "Sobre",
+      "headlineLine2": "nosotros",
       "titleStart": "Sobre",
       "titleAccent": "Velion",
       "subtitle": "Cuatro personas. Una obsesión compartida: construir el mejor producto digital que hayas visto.",

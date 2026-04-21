@@ -1769,6 +1769,8 @@
     "hero": {
       "title": "About Us — Velion",
       "tag": "About Us",
+      "headlineLine1": "About",
+      "headlineLine2": "us",
       "titleStart": "About",
       "titleAccent": "Velion",
       "subtitle": "Four people. One shared obsession: build the best digital product you've ever seen.",
