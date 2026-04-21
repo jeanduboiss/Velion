@@ -61,24 +61,21 @@ Dos developers trabajan en paralelo (Jean + Lucas), cada uno con su IA. Para evi
 - **Archivos de alto riesgo** (middleware, layout, schema, configs): verificar `git log` antes de modificar
 - Ver `.Codex/rules/team-coordination.md` para la lista completa
 
-## Documentacion de tareas en Notion
+## Documentacion de tareas en ClickUp
 
-Cada tarea significativa completada en este proyecto DEBE registrarse en la base de datos "Tareas del proyecto" de Velion Platform en Notion, usando el MCP de Notion (herramienta `notion-create-pages`).
-
-- **Data source**: `collection://85dc2623-a1ca-831a-88ec-87c6e723f72d`
-- **Pagina del proyecto Velion Platform** (para la relacion `Proyectos`): `https://www.notion.so/32ec2623a1ca814d8092db94f6fe9bf8`
+Cada tarea significativa completada en este proyecto DEBE registrarse en ClickUp para Velion Platform, usando la integracion disponible en la sesion.
 
 **Cuando documentar**: al terminar una tarea concreta (feature, fix, refactor, seccion, etc.), antes de cerrar la conversacion o al hacer commit. No documentar exploraciones, preguntas sueltas ni micro-ediciones.
 
-**Schema de la pagina** (propiedades de la DB):
-- `Nombre` (title) — descripcion corta de la tarea (ej: "Seccion Stack con arco orbital")
-- `Estado` (status) — `Sin empezar` | `En progreso` | `Listo`
-- `Etapa` (select) — etapa actual del proyecto, tipicamente `05. Etapa de desarrollo`
-- `Fecha` (date) — fecha de completado (hoy)
-- `Persona` (person) — quien la hizo (Jean o Lucas)
-- `Proyectos` (relation) — SIEMPRE enlazar a la pagina "Velion Platform" de arriba
+**Schema de la tarea**:
+- `Nombre` — descripcion corta de la tarea (ej: "Seccion Stack con arco orbital")
+- `Estado` — `Sin empezar` | `En progreso` | `Listo`
+- `Etapa` — etapa actual del proyecto, tipicamente `05. Etapa de desarrollo`
+- `Fecha` — fecha de completado (hoy)
+- `Persona` — quien la hizo (Jean o Lucas)
+- `Proyecto` — SIEMPRE enlazar a "Velion Platform"
 
-Si el usuario dice "no documentes esto en Notion" o similar, respetarlo para esa tarea.
+Si el usuario dice "no documentes esto en ClickUp" o similar, respetarlo para esa tarea.
 
 ## Idioma
 
