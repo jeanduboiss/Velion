@@ -5,19 +5,19 @@ import Image from "next/image"
 import { useTheme } from "next-themes"
 
 const BG_STYLE_DARK = {
-    background: "#000000",
+    background: "linear-gradient(180deg, #170903 0%, #090909 48%, #000000 100%)",
 } as const
 
 const BG_STYLE_LIGHT = {
-    background: "radial-gradient(circle at center, #F0F4F8 0%, #E8EDF4 50%, #E2E8F0 100%)",
+    background: "linear-gradient(180deg, #f3ede7 0%, #ebe3dc 48%, #e4ddd7 100%)",
 } as const
 
 const OVERLAY_STYLE_DARK = {
-    background: "radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%)",
+    background: "linear-gradient(180deg, rgba(10,10,10,0.1) 0%, rgba(10,10,10,0.38) 52%, rgba(0,0,0,0.78) 100%)",
 } as const
 
 const OVERLAY_STYLE_LIGHT = {
-    background: "radial-gradient(circle at center, transparent 0%, rgba(240,244,248,0.4) 50%, rgba(240,244,248,0.7) 100%)",
+    background: "linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(244,239,234,0.26) 55%, rgba(228,221,215,0.58) 100%)",
 } as const
 
 const GRAIN_STYLE = {
@@ -61,33 +61,40 @@ export function GlobalBackground() {
             className={`fixed inset-0 z-[-1] pointer-events-none overflow-hidden transition-colors duration-700 ${isDark ? "bg-[#050608]" : "bg-[#F0F4F8]"} ${isBlackMode ? "!bg-black" : ""}`}
             style={isDark ? BG_STYLE_DARK : BG_STYLE_LIGHT}
         >
-            {/* Fondo base: Imagen sutil */}
-            <div className={`absolute inset-0 z-0 transition-opacity duration-700 ${isBlackMode ? "opacity-0" : "opacity-100"}`}>
-                <Image
-                    src="/assets/images/Fondo.jpg"
-                    alt=""
-                    role="presentation"
-                    fill
-                    className={`object-cover object-center scale-x-[-1] ${isDark ? "opacity-30 grayscale" : "opacity-[0.04]"}`}
-                    priority
-                    quality={75}
-                    sizes="100vw"
-                />
-                {/* Overlay radial suave para profundidad */}
-                <div
-                    className="absolute inset-0 z-0 pointer-events-none"
-                    style={isDark ? OVERLAY_STYLE_DARK : OVERLAY_STYLE_LIGHT}
-                    aria-hidden="true"
-                />
-            </div>
+            {!isBlackMode && (
+                <>
+                    {/* Fondo base: Imagen sutil */}
+                    <div className="absolute inset-0 z-0">
+                        <Image
+                            src="/assets/backgrounds/velion-bg-test.png"
+                            alt=""
+                            role="presentation"
+                            fill
+                            className={`object-cover object-center ${isDark ? "opacity-[0.88]" : "opacity-[0.7]"}`}
+                            priority
+                            quality={75}
+                            sizes="100vw"
+                        />
+                        <div
+                            className={`absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,140,64,0.28),transparent_42%)] ${isDark ? "opacity-100" : "opacity-60"}`}
+                            aria-hidden="true"
+                        />
+                        <div
+                            className="absolute inset-0 z-0 pointer-events-none"
+                            style={isDark ? OVERLAY_STYLE_DARK : OVERLAY_STYLE_LIGHT}
+                            aria-hidden="true"
+                        />
+                    </div>
 
-            {/* Film grain */}
-            <div className={`absolute inset-0 z-[1] pointer-events-none transition-opacity duration-700 ${isBlackMode ? "opacity-0" : (isDark ? "opacity-[0.03]" : "opacity-[0.015]")}`}>
-                <div className="absolute inset-0" style={GRAIN_STYLE} />
-            </div>
+                    {/* Film grain */}
+                    <div className={`absolute inset-0 z-[1] pointer-events-none transition-opacity duration-700 ${isDark ? "opacity-[0.03]" : "opacity-[0.015]"}`}>
+                        <div className="absolute inset-0" style={GRAIN_STYLE} />
+                    </div>
 
-            {/* Overlay degrade */}
-            <div className={`absolute inset-0 z-[2] bg-gradient-to-b transition-opacity duration-700 ${isBlackMode ? "opacity-0" : "opacity-100"} ${isDark ? "from-transparent via-[#050608]/20 to-[#050608]/40" : "from-transparent via-[#F0F4F8]/20 to-[#F0F4F8]/40"}`} />
+                    {/* Overlay degrade */}
+                    <div className={`absolute inset-0 z-[2] bg-gradient-to-b transition-opacity duration-700 opacity-100 ${isDark ? "from-transparent via-[#050608]/20 to-[#050608]/40" : "from-transparent via-[#F0F4F8]/20 to-[#F0F4F8]/40"}`} />
+                </>
+            )}
         </div>
     )
 }

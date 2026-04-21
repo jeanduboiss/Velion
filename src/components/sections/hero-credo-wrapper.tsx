@@ -1,31 +1,27 @@
 "use client"
 
 import { useRef, useEffect, useState } from "react"
+import Image from "next/image"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTheme } from "next-themes"
-import { AnimatedGradient } from "@/components/ui/stripe-animated-gradient"
-
-if (typeof window !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger)
-}
 
 const BG_STYLE_DARK = {
     zIndex: 0,
-    background: "radial-gradient(ellipse 80% 60% at 50% 30%, #3a1a0a 0%, #1a0a04 40%, #000000 100%)",
+    background: "linear-gradient(180deg, #1c0b04 0%, #0b0908 52%, #000000 100%)",
 } as const
 
 const BG_STYLE_LIGHT = {
     zIndex: 0,
-    background: "radial-gradient(ellipse 80% 60% at 50% 30%, #3d5a8a 0%, #5b7fad 40%, #F0F4F8 100%)",
+    background: "linear-gradient(180deg, #f4eee8 0%, #ece3dc 52%, #e4ddd7 100%)",
 } as const
 
 const OVERLAY_DARK = {
-    background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.2) 100%)",
+    background: "linear-gradient(180deg, rgba(5,5,5,0.08) 0%, rgba(12,12,12,0.38) 55%, rgba(0,0,0,0.78) 100%)",
 } as const
 
 const OVERLAY_LIGHT = {
-    background: "linear-gradient(to top, rgba(240,244,248,0.7) 0%, rgba(240,244,248,0.3) 40%, transparent 100%)",
+    background: "linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(244,239,234,0.24) 55%, rgba(228,221,215,0.56) 100%)",
 } as const
 
 const CONTENT_Z = { zIndex: 1 } as const
@@ -152,11 +148,19 @@ export function HeroCredoWrapper({ children }: HeroCredoWrapperProps) {
                 className="fixed inset-0 pointer-events-none transform-gpu z-0"
                 style={isDark ? BG_STYLE_DARK : BG_STYLE_LIGHT}
             >
-                <AnimatedGradient
-                    color1={isDark ? "#ff5500" : "#4968A9"}
-                    color2={isDark ? "#8b1a1a" : "#ffffff"}
-                    color3={isDark ? "#0a0a0a" : "#F0F4F8"}
-                    color4={isDark ? "#0a0a0a" : "#F0F4F8"}
+                <Image
+                    src="/assets/backgrounds/velion-bg-test.png"
+                    alt=""
+                    role="presentation"
+                    fill
+                    className={`object-cover object-center ${isDark ? "opacity-[0.92]" : "opacity-[0.72]"}`}
+                    priority
+                    quality={85}
+                    sizes="100vw"
+                />
+                <div
+                    className={`absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,140,64,0.32),transparent_40%)] ${isDark ? "opacity-100" : "opacity-60"}`}
+                    aria-hidden="true"
                 />
                 <div className="absolute inset-0" style={isDark ? OVERLAY_DARK : OVERLAY_LIGHT} />
             </div>

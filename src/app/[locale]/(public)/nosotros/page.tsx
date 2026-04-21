@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server"
 import { preconnect } from "react-dom"
-import { AboutHero } from "@/components/sections/about/about-hero"
+import { PageHero } from "@/components/sections/page-hero"
 import { AboutBackground } from "@/components/sections/about/about-background"
 import { AboutPillars } from "@/components/sections/about/about-pillars"
 import { AboutBento } from "@/components/sections/about/about-bento"
@@ -30,14 +30,19 @@ export default async function AboutPage({
 }: {
   params: Promise<{ locale: string }>
 }) {
-  await params
-
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: "About.hero" })
   preconnect("https://cdn.jsdelivr.net", { crossOrigin: "anonymous" })
 
   return (
     <main className="relative flex flex-col min-h-screen bg-transparent">
       <AboutBackground />
-      <AboutHero />
+      <PageHero
+        eyebrow={t("tag")}
+        title={t("headlineLine1")}
+        titleAccent={t("headlineLine2")}
+        scrollLabel={t("scroll")}
+      />
       <AboutPillars />
       <AboutBento />
       <AboutStack />
