@@ -9,9 +9,12 @@ export interface ScrollStackItemProps {
     children: ReactNode
 }
 
+// NOTE: `will-change` is NOT set here. `ScrollStack` applies it via inline
+// style only when motion is enabled — keeping it off the base class means
+// users with `prefers-reduced-motion` don't get GPU layers they won't use.
 export const ScrollStackItem: React.FC<ScrollStackItemProps> = ({ children, itemClassName = "" }) => (
     <div
-        className={`scroll-stack-card relative w-full h-80 my-8 p-12 rounded-[40px] shadow-[0_0_30px_rgba(0,0,0,0.1)] box-border origin-top will-change-transform ${itemClassName}`.trim()}
+        className={`scroll-stack-card relative w-full h-80 my-8 p-12 rounded-[40px] shadow-[0_0_30px_rgba(0,0,0,0.1)] box-border origin-top ${itemClassName}`.trim()}
         style={{
             backfaceVisibility: "hidden",
             transformStyle: "preserve-3d",
@@ -30,7 +33,6 @@ interface ScrollStackProps {
     stackPosition?: string
     scaleEndPosition?: string
     baseScale?: number
-    scaleDuration?: number
     rotationAmount?: number
     blurAmount?: number
     useWindowScroll?: boolean
@@ -46,7 +48,6 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     stackPosition = "20%",
     scaleEndPosition = "10%",
     baseScale = 0.85,
-    scaleDuration = 0.5,
     rotationAmount = 0,
     blurAmount = 0,
     useWindowScroll = false,
@@ -126,16 +127,34 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         const stackPositionPx = parsePercentage(stackPosition, containerHeight)
         const scaleEndPositionPx = parsePercentage(scaleEndPosition, containerHeight)
 
-        const endElement = useWindowScroll
-            ? (document.querySelector(".scroll-stack-end") as HTMLElement | null)
-            : (scrollerRef.current?.querySelector(".scroll-stack-end") as HTMLElement | null)
-
+        // Always scope the end-spacer lookup to this instance's wrapper. Using
+        // `document.querySelector` would break if multiple ScrollStack instances
+        // coexisted (it would return the first match, not this instance's).
+        const endElement = scrollerRef.current?.querySelector(".scroll-stack-end") as HTMLElement | null
         const endElementTop = endElement ? getElementOffset(endElement) : 0
 
-        cardsRef.current.forEach((card, i) => {
+        // Pre-compute each card's document offset ONCE per frame. Used both for
+        // the per-card pin math AND for topCardIndex below. Avoids the previous
+        // O(n²) blur pass that re-walked offsetParent chains per (i, j) pair.
+        const cards = cardsRef.current
+        const cardTops = cards.map((c) => getElementOffset(c))
+
+        // topCardIndex = the highest-indexed card that has reached its stack
+        // trigger at the current scroll position. Computed once, reused below.
+        let topCardIndex = 0
+        if (blurAmount) {
+            for (let j = 0; j < cards.length; j++) {
+                const jTriggerStart = cardTops[j] - stackPositionPx - itemStackDistance * j
+                if (scrollTop >= jTriggerStart) {
+                    topCardIndex = j
+                }
+            }
+        }
+
+        cards.forEach((card, i) => {
             if (!card) return
 
-            const cardTop = getElementOffset(card)
+            const cardTop = cardTops[i]
             const triggerStart = cardTop - stackPositionPx - itemStackDistance * i
             const triggerEnd = cardTop - scaleEndPositionPx
             const pinStart = cardTop - stackPositionPx - itemStackDistance * i
@@ -147,20 +166,9 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
             const rotation = rotationAmount ? i * rotationAmount * scaleProgress : 0
 
             let blur = 0
-            if (blurAmount) {
-                let topCardIndex = 0
-                for (let j = 0; j < cardsRef.current.length; j++) {
-                    const jCardTop = getElementOffset(cardsRef.current[j])
-                    const jTriggerStart = jCardTop - stackPositionPx - itemStackDistance * j
-                    if (scrollTop >= jTriggerStart) {
-                        topCardIndex = j
-                    }
-                }
-
-                if (i < topCardIndex) {
-                    const depthInStack = topCardIndex - i
-                    blur = Math.max(0, depthInStack * blurAmount)
-                }
+            if (blurAmount && i < topCardIndex) {
+                const depthInStack = topCardIndex - i
+                blur = Math.max(0, depthInStack * blurAmount)
             }
 
             let translateY = 0
@@ -197,7 +205,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
                 lastTransformsRef.current.set(i, newTransform)
             }
 
-            if (i === cardsRef.current.length - 1) {
+            if (i === cards.length - 1) {
                 const isInView = scrollTop >= pinStart && scrollTop <= pinEnd
                 if (isInView && !stackCompletedRef.current) {
                     stackCompletedRef.current = true
@@ -275,12 +283,12 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     }, [handleScroll, useWindowScroll])
 
     useLayoutEffect(() => {
-        if (!useWindowScroll && !scrollerRef.current) return
+        // Always require the wrapper ref so we can scope card queries to it —
+        // keeps multiple ScrollStack instances on the same page isolated.
+        if (!scrollerRef.current) return
 
         const cards = Array.from(
-            useWindowScroll
-                ? document.querySelectorAll(".scroll-stack-card")
-                : (scrollerRef.current?.querySelectorAll(".scroll-stack-card") ?? []),
+            scrollerRef.current.querySelectorAll(".scroll-stack-card"),
         ) as HTMLElement[]
         cardsRef.current = cards
         const transformsCache = lastTransformsRef.current
@@ -317,7 +325,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
         // Skip scroll work when the section is far from the viewport.
         let intersectionObserver: IntersectionObserver | null = null
-        if (useWindowScroll && scrollerRef.current) {
+        if (useWindowScroll) {
             intersectionObserver = new IntersectionObserver(
                 ([entry]) => {
                     isInViewRef.current = entry.isIntersecting
@@ -369,13 +377,13 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         stackPosition,
         scaleEndPosition,
         baseScale,
-        scaleDuration,
         rotationAmount,
         blurAmount,
         useWindowScroll,
         onStackComplete,
         setupLenis,
         updateCardTransforms,
+        handleScroll,
     ])
 
     if (useWindowScroll) {
