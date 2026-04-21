@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#120a07"/>
+      <stop offset=".6" stop-color="#22110a"/>
+      <stop offset="1" stop-color="#41200b"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx=".8" cy=".7" r=".55">
+      <stop offset="0" stop-color="#ff5500" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ff5500" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#g3)"/>
+  <rect width="1600" height="1200" fill="url(#glow3)"/>
+  <g opacity=".4" transform="translate(1040 200) rotate(-6)">
+    <rect x="0" y="0" width="300" height="620" rx="38" fill="none" stroke="#ff5500" stroke-width="2"/>
+    <rect x="22" y="24" width="256" height="572" rx="26" fill="#ff5500" opacity=".06"/>
+    <circle cx="150" cy="36" r="5" fill="#ff5500" opacity=".6"/>
+    <rect x="50" y="100" width="200" height="60" rx="8" fill="#ff5500" opacity=".25"/>
+    <rect x="50" y="180" width="160" height="12" rx="6" fill="#ff5500" opacity=".4"/>
+    <rect x="50" y="210" width="120" height="12" rx="6" fill="#ff5500" opacity=".3"/>
+  </g>
+  <g fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="120" y="1080" font-size="96" font-weight="700" letter-spacing="-4">Apps</text>
+    <text x="120" y="1170" font-size="64" font-weight="300" opacity=".55">Nativas</text>
+  </g>
+</svg>
