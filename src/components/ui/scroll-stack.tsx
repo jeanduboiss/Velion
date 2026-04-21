@@ -65,6 +65,12 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     // Set by an IntersectionObserver with generous rootMargin so cards are
     // positioned correctly as they slide in.
     const isInViewRef = useRef(true)
+    // Cached container height. Critical for mobile: iOS/Android show and hide
+    // the address bar while scrolling, which mutates `window.innerHeight` —
+    // since `stackPositionPx` is a % of it, live reads would make the pin
+    // positions jump on every bar transition (visible bouncing). We only
+    // refresh this on *real* resize events (delta > 100px).
+    const containerHeightRef = useRef(0)
 
     const calculateProgress = useCallback((scrollTop: number, start: number, end: number) => {
         if (scrollTop < start) return 0
@@ -80,17 +86,20 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     }, [])
 
     const getScrollData = useCallback(() => {
+        // Always use the cached containerHeight (stable across address-bar
+        // transitions). Falls back to a live read only if the cache is empty
+        // (first tick before useLayoutEffect has set it).
         if (useWindowScroll) {
             return {
                 scrollTop: window.scrollY,
-                containerHeight: window.innerHeight,
+                containerHeight: containerHeightRef.current || window.innerHeight,
                 scrollContainer: document.documentElement,
             }
         } else {
             const scroller = scrollerRef.current
             return {
                 scrollTop: scroller ? scroller.scrollTop : 0,
-                containerHeight: scroller ? scroller.clientHeight : 0,
+                containerHeight: containerHeightRef.current || (scroller ? scroller.clientHeight : 0),
                 scrollContainer: scroller,
             }
         }
@@ -300,21 +309,12 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
             card.style.transformOrigin = "top center"
         })
 
-        // Bypass conditions — render cards as a plain list, no stacking:
-        //  1. `prefers-reduced-motion`: accessibility.
-        //  2. Mobile (< 768px): iOS/Android show/hide address bar, which
-        //     mutates `window.innerHeight` mid-scroll. stackPositionPx is a
-        //     % of that, so pin positions jump on every viewport change,
-        //     causing visible card bouncing. Mobile also gets native scroll
-        //     only (LenisProvider already disables Lenis there for the same
-        //     reason).
-        const isBypassed =
+        // Accessibility: if the user prefers reduced motion, render cards as a
+        // plain list — no stacking, no scale, no blur, no scroll listener.
+        const reducedMotion =
             typeof window !== "undefined" &&
-            (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-                window.matchMedia("(max-width: 767px)").matches)
-        if (isBypassed) {
-            // Also clear the margin-bottom we set above — on mobile the cards
-            // should flow with their natural my-8 spacing, not 100px gaps.
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        if (reducedMotion) {
             cards.forEach((card) => {
                 card.style.marginBottom = ""
             })
@@ -323,6 +323,12 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
                 transformsCache.clear()
             }
         }
+
+        // Cache container height ONCE at mount. Live reads would bounce on
+        // mobile whenever the address bar shows/hides (it mutates innerHeight).
+        containerHeightRef.current = useWindowScroll
+            ? window.innerHeight
+            : scrollerRef.current?.clientHeight ?? 0
 
         // willChange + GPU promotion only when we'll actually animate them.
         cards.forEach((card) => {
@@ -348,8 +354,19 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
             intersectionObserver.observe(scrollerRef.current)
         }
 
-        // Trigger a recompute on resize (layout shifts) so offset reads stay fresh.
-        const onResize = () => handleScroll()
+        // Refresh cached height on resize, but only for *real* resizes
+        // (orientation change, window drag, tab ui change). Small deltas
+        // (<100px) are almost always the mobile address bar — ignoring them
+        // keeps the pin positions stable while scrolling.
+        const onResize = () => {
+            const newHeight = useWindowScroll
+                ? window.innerHeight
+                : scrollerRef.current?.clientHeight ?? 0
+            if (Math.abs(newHeight - containerHeightRef.current) >= 100) {
+                containerHeightRef.current = newHeight
+            }
+            handleScroll()
+        }
         if (useWindowScroll) {
             window.addEventListener("resize", onResize, { passive: true })
         }
@@ -400,14 +417,11 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     if (useWindowScroll) {
         return (
             <div ref={scrollerRef} className={`relative w-full ${className}`.trim()}>
-                {/* Responsive padding:
-                    - Mobile (no stack effect): pt-4 / pb-8 — cards flow naturally
-                      with no extra buffer.
-                    - Desktop: pt-[8vh] / pb-[22rem] — pt gives breathing room
-                      before the first card pins; pb gives scroll room for the
-                      last card to slide off the viewport-top before the next
-                      section enters from the bottom. */}
-                <div className="scroll-stack-inner pt-4 pb-8 md:pt-[8vh] md:pb-[22rem]">
+                {/* pt-[8vh]: breathing room before first card pins.
+                    pb-[22rem]: scroll room for the last card to slide off the
+                    viewport-top before the next section enters from the
+                    bottom. Tuned for card height 320-360px + stackPosition 14%. */}
+                <div className="scroll-stack-inner pt-[6vh] md:pt-[8vh] pb-[18rem] md:pb-[22rem]">
                     {children}
                     <div className="scroll-stack-end w-full h-px" />
                 </div>
