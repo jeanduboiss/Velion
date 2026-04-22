@@ -4,7 +4,6 @@ import React, { useRef, useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
-import { cn } from "@/lib/utils"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { ArrowUpRight, Sparkles, Layers, Box, Cpu } from "lucide-react"
@@ -48,10 +47,10 @@ const NOISE_STYLE = {
     backgroundSize: "180px 180px",
 } as const
 
-function PremiumCard({ demo, index }: { demo: typeof DEMOS[0], index: number }) {
+function PremiumCard({ demo, index: _index }: { demo: typeof DEMOS[0], index: number }) {
     const cardRef = useRef<HTMLDivElement>(null);
     const spotlightRef = useRef<HTMLDivElement>(null);
-    const [isHovered, setIsHovered] = useState(false);
+    const [_isHovered, setIsHovered] = useState(false);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!cardRef.current || !spotlightRef.current) return;

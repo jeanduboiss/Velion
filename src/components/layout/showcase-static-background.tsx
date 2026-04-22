@@ -40,7 +40,7 @@ export function ShowcaseStaticBackground() {
 
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,119,46,0.18),transparent_38%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_35%,rgba(255,85,0,0.07),transparent_32%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,6,5,0.08)_0%,rgba(10,7,6,0.18)_34%,rgba(9,6,5,0.38)_100%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,6,5,0.08)_0%,rgba(10,7,6,0.18)_34%,rgba(9,6,5,0.78)_100%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_34%,rgba(0,0,0,0.14)_70%,rgba(0,0,0,0.42)_100%)]" />
 
             <div className="absolute inset-0 opacity-[0.02]">

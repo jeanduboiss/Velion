@@ -169,9 +169,6 @@ export function ServicesProcessDeck() {
             </div>
 
             {steps.map((step, i) => {
-                const parts = step.title.split(" ")
-                const lastWord = parts.pop() ?? step.title
-                const firstPart = parts.join(" ")
                 return (
                     <div
                         key={step.title}

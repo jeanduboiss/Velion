@@ -1,6 +1,6 @@
 import createMiddleware from 'next-intl/middleware'
 import { updateSession } from '@/lib/supabase/middleware'
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 
 const intlMiddleware = createMiddleware({
     locales: ['en', 'es'],

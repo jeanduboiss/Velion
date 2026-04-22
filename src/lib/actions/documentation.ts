@@ -3,7 +3,6 @@
 import { prisma } from '@/lib/prisma/client'
 import type { InputJsonValue } from '@/generated/prisma/internal/prismaNamespace'
 import {
-  getCurrentUserProfile,
   requireAdmin,
   requireClient,
 } from '@/lib/auth/permissions'

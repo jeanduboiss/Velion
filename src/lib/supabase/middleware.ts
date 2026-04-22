@@ -60,7 +60,7 @@ export async function updateSession(request: NextRequest) {
     }
 
     return supabaseResponse
-  } catch (error) {
+  } catch (_error) {
     // Si algo falla, dejamos pasar la petición para no romper la web
     return NextResponse.next({ request })
   }

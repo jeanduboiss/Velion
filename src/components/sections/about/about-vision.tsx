@@ -125,7 +125,7 @@ export function AboutVision() {
           opacity: 0, x: -30, duration: 0.9, ease: "power3.out",
           scrollTrigger: { trigger: eyebrowRef.current, start: "top 88%" },
         })
-        ;[card0Ref, card1Ref].forEach((ref, i) => {
+        ;[card0Ref, card1Ref].forEach((ref) => {
           gsap.from(ref.current, {
             opacity: 0, y: 60, duration: 1.2, ease: "power4.out",
             scrollTrigger: { trigger: ref.current, start: "top 82%" },

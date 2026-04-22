@@ -6,8 +6,6 @@ import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { ArrowUpRight } from "lucide-react"
 import { TypingAnimation } from "@/components/ui/typing-animation"
-import { useTheme } from "next-themes"
-import { useState, useEffect } from "react"
 
 const SECTION_STYLE = { minHeight: "100vh" } as const
 const CONTENT_Z = { zIndex: 2 } as const
@@ -45,10 +43,6 @@ export function Hero() {
     const params   = useParams()
     const locale   = (params?.locale as string) || "es"
     const t        = useTranslations("home.hero")
-    const { resolvedTheme } = useTheme()
-    const [mounted, setMounted] = useState(false)
-    useEffect(() => setMounted(true), [])
-
     return (
         <section
             className="relative flex flex-col justify-center overflow-hidden"

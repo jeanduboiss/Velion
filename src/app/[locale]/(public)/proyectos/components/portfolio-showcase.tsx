@@ -9,7 +9,6 @@ import { SplitText } from "gsap/SplitText"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { projects } from "@/data/projects"
 import { useTranslations } from "next-intl"
-import { useLocale } from "next-intl"
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(SplitText, ScrollTrigger)
@@ -33,7 +32,6 @@ function ProjectRow({
   reversed?: boolean
 }) {
   const t        = useTranslations("ProjectsPage.showcase")
-  const locale   = useLocale()
   const rowRef   = useRef<HTMLDivElement>(null)
   const imgRef   = useRef<HTMLDivElement>(null)
   const infoRef  = useRef<HTMLDivElement>(null)

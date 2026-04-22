@@ -1,6 +1,16 @@
 {
   "extends": ["next/core-web-vitals", "next/typescript"],
   "ignorePatterns": ["src/components/ui/stripe-shader.js"],
+  "rules": {
+    "@typescript-eslint/no-unused-vars": ["warn", {
+      "vars": "all",
+      "varsIgnorePattern": "^_",
+      "args": "after-used",
+      "argsIgnorePattern": "^_",
+      "caughtErrorsIgnorePattern": "^_",
+      "ignoreRestSiblings": true
+    }]
+  },
   "overrides": [
     {
       "files": ["src/components/sections/projects-fan.tsx"],

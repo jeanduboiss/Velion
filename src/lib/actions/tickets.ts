@@ -2,7 +2,6 @@
 
 import { prisma } from '@/lib/prisma/client'
 import {
-  getCurrentUserProfile,
   requireAdmin,
   requireClient,
 } from '@/lib/auth/permissions'

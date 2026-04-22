@@ -1,10 +1,9 @@
 "use client"
 
-import { useRef, useState, useCallback, useMemo, useEffect } from "react"
+import { useRef, useState, useCallback, useMemo } from "react"
 import { useTranslations } from "next-intl"
 import { useParams } from "next/navigation"
-import Image from "next/image"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion } from "framer-motion"
 import gsap from "gsap"
 import { BrowserMockup } from "@/components/ui/device-mockups"
 import {
@@ -20,7 +19,6 @@ import {
     Trophy,
     ArrowRight,
     ArrowLeft,
-    Plus,
     ArrowUpRight,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
@@ -247,7 +245,7 @@ interface DemoCardProps {
     cardRef: (el: HTMLDivElement | HTMLAnchorElement | null) => void
 }
 
-function DemoCard({ demo, locale, index, cardRef }: DemoCardProps) {
+function DemoCard({ demo, locale, index: _index, cardRef }: DemoCardProps) {
     const title = (demo.title as Record<string, string>)[locale] || (demo.title as Record<string, string>).es || ''
     const description = (demo.description as Record<string, string>)[locale] || (demo.description as Record<string, string>).es || ''
     const Wrapper = demo.preview_url ? "a" : "div"

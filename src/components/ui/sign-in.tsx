@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import React, { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
@@ -286,21 +287,23 @@ export function AuthPage({
       <div className="hidden md:flex md:w-1/2 h-[100dvh] items-center justify-center p-4">
         <div className="animate-slide-right animate-delay-300 relative w-full h-full rounded-3xl overflow-hidden border border-white/[0.04]">
           {/* Background image */}
-          <img
+          <Image
             src="/assets/images/Fondo.png"
             alt=""
-            className="absolute inset-0 w-full h-full object-cover select-none"
-            draggable={false}
+            fill
+            className="object-cover select-none"
             aria-hidden="true"
+            priority
           />
           {/* Centered logo: Velion-03 in white */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <img
+            <Image
               src="/assets/logos/Velion-03.svg"
               alt="Velion"
+              width={400}
+              height={400}
               className="relative z-10 w-[55%] max-w-[400px] h-auto select-none"
               style={{ filter: 'brightness(0) invert(1)' }}
-              draggable={false}
             />
           </div>
         </div>

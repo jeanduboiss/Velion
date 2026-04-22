@@ -5,7 +5,6 @@ import {
   motion,
   useScroll,
   useTransform,
-  useSpring,
 } from "framer-motion"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
@@ -17,60 +16,6 @@ import { projects } from "@/data/projects"
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(SplitText, ScrollTrigger)
-}
-
-/* ─── Single card in the 3D grid ─── */
-function GridCard({
-  project,
-  tx,
-}: {
-  project: (typeof projects)[0]
-  tx: ReturnType<typeof useSpring>
-}) {
-  return (
-    <motion.div
-      style={{
-        x: tx,
-        width: "clamp(280px, 26vw, 420px)",
-        height: "clamp(190px, 18vw, 270px)",
-        flexShrink: 0,
-      }}
-      whileHover={{ y: -10, scale: 1.03 }}
-      transition={{ type: "spring", stiffness: 340, damping: 24 }}
-      className="group relative overflow-hidden rounded-2xl border border-white/[0.07]"
-    >
-      <Image
-        src={project.image}
-        alt={project.title}
-        fill
-        className="object-cover transition-all duration-600 group-hover:scale-105 group-hover:brightness-70"
-        sizes="420px"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-      <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-      {/* Category */}
-      <div className="absolute top-4 left-4">
-        <span className="font-poppins text-[8px] tracking-[0.3em] uppercase text-white/60 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/[0.07]">
-          {project.category}
-        </span>
-      </div>
-
-      {/* Hover info */}
-      <div className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-        <p className="font-cygrotesk font-bold text-white text-base tracking-tight leading-tight">
-          {project.title}
-        </p>
-        {project.metrics && (
-          <p className="font-poppins text-[9px] tracking-[0.2em] uppercase text-primary mt-1">
-            {project.metrics.value} {project.metrics.label}
-          </p>
-        )}
-      </div>
-
-      <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/0 group-hover:ring-white/[0.1] transition-all duration-300" />
-    </motion.div>
-  )
 }
 
 /* ─── Hero ─── */

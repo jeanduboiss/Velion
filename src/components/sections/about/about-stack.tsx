@@ -15,7 +15,6 @@ import { ArrowUpRight } from "lucide-react"
 
 const CDN = "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons"
 const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons"
-const ICONS = "/assets/icons"
 
 type StackItem = { name: string; src: string; color?: string; useImg?: boolean }
 type MemberStack = { name: string; roleKey: "jean" | "lucas" | "fernando" | "juan"; items: StackItem[] }

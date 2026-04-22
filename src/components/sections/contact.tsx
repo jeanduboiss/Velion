@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { motion, useMotionValue, useSpring, useInView } from "framer-motion"
+import { motion, useMotionValue, useSpring } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react"
@@ -160,7 +160,6 @@ function ContactInfoItem({
 export function Contact() {
     const t = useTranslations("home.contact")
     const sectionRef = useRef<HTMLElement>(null)
-    const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
 
     return (
         <section

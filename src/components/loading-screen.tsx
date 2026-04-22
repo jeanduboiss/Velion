@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { AnimatedGradient } from "@/components/ui/stripe-animated-gradient"
 
 /* ── Path data extraído de Velion-01.svg (viewBox 0 0 2770.5 2048) ── */
 const PATHS = [
