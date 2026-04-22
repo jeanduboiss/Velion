@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Outfit, Inter, Poppins } from "next/font/google"
+import { Outfit, Inter, Poppins, Bebas_Neue } from "next/font/google"
 import { LenisProvider } from "@/components/providers/lenis-provider"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { NextIntlClientProvider } from "next-intl"
@@ -30,6 +30,13 @@ const poppins = Poppins({
     subsets: ["latin"],
     weight: ["300", "400", "500", "600", "700", "800", "900"],
     variable: "--font-poppins",
+    display: "swap",
+})
+
+const bebasNeue = Bebas_Neue({
+    subsets: ["latin"],
+    weight: ["400"],
+    variable: "--font-bebas",
     display: "swap",
 })
 
@@ -66,7 +73,7 @@ export default async function RootLayout({
     const cssVars = `:root { --color-primary: ${config.primary_color}; --color-secondary: ${config.secondary_color}; --color-accent: ${config.accent_color}; }`
 
     return (
-        <html lang={locale} className={`${outfit.variable} ${inter.variable} ${poppins.variable}`} suppressHydrationWarning>
+        <html lang={locale} className={`${outfit.variable} ${inter.variable} ${poppins.variable} ${bebasNeue.variable}`} suppressHydrationWarning>
             <head>
                 <style dangerouslySetInnerHTML={{ __html: cssVars }} />
             </head>

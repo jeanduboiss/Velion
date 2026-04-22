@@ -57,7 +57,9 @@ export function Footer() {
   ]
 
   return (
-    <footer className="relative z-10 w-full text-white border-t border-white/[0.07]">
+    <>
+      <div className="pointer-events-none h-32 md:h-48 w-full bg-gradient-to-b from-transparent to-black/60 -mb-px relative z-10" />
+      <footer className="relative z-10 w-full text-white border-t border-white/[0.07]">
 
       {/* ── 4-col main grid ──────────────────────────────────────── */}
       <div className="px-6 md:px-10 lg:px-14 py-12 md:py-16 grid grid-cols-1 md:grid-cols-[1.3fr_1fr_1fr_1fr] gap-10 md:gap-12 lg:gap-16 items-start">
@@ -110,5 +112,6 @@ export function Footer() {
       </div>
 
     </footer>
+    </>
   )
 }

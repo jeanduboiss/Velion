@@ -27,7 +27,6 @@ export default function ServicesPage() {
                 <ServicesStats />
                 <ServicesParallaxReveal />
                 <ServicesProcessDeck />
-                {/* ServicesCTA temporarily hidden */}
             </ServicesPageWrapper>
         </main>
     )

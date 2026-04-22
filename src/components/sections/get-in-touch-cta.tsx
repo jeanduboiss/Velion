@@ -51,7 +51,7 @@ export function GetInTouchCTA() {
     return (
         <section
             ref={sectionRef}
-            className="relative w-full py-24 md:py-32"
+            className="relative w-full py-14 md:py-20"
         >
             <div className="max-w-[1400px] mx-auto px-5 md:px-10">
                 <div className="relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden">
@@ -66,7 +66,7 @@ export function GetInTouchCTA() {
                     {/* Outer ring */}
                     <div className="absolute inset-0 rounded-[2rem] md:rounded-[2.5rem] ring-1 ring-inset ring-white/[0.15]" />
 
-                    <div className="relative z-10 p-8 md:p-14 lg:p-16">
+                    <div className="relative z-10 p-6 md:p-10 lg:p-12">
                     <div className="flex flex-col gap-10 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-12">
                         <div className="flex flex-col gap-8 md:gap-12">
                             <div className="git-eyebrow flex items-center gap-3">
@@ -78,7 +78,7 @@ export function GetInTouchCTA() {
 
                             <h2
                                 className="git-title font-title font-medium text-white leading-[0.85] tracking-[-0.03em]"
-                                style={{ fontSize: "clamp(3rem, 10vw, 8.5rem)" }}
+                                style={{ fontSize: "clamp(2.2rem, 7vw, 6rem)" }}
                             >
                                 {t("title")}
                             </h2>

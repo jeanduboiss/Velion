@@ -74,6 +74,10 @@ const config: Config = {
     			poppins: [
     				'var(--font-poppins)',
     				'sans-serif'
+    			],
+    			bebas: [
+    				'var(--font-bebas)',
+    				'sans-serif'
     			]
     		},
     		letterSpacing: {
