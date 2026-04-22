@@ -300,14 +300,14 @@ export function Navbar() {
                                         </div>
 
                                         <h3
-                                            className="font-cygrotesk font-black text-white tracking-[-0.04em] leading-[0.9]"
-                                            style={{ fontSize: "clamp(2.8rem, 4vw, 3.8rem)" }}
+                                            className="font-bebas text-white tracking-[0.01em] leading-[0.9]"
+                                            style={{ fontSize: "clamp(3.2rem, 4.5vw, 4.4rem)" }}
                                         >
                                             {t("ctaTitle")}
                                         </h3>
                                         <h3
-                                            className="font-cygrotesk font-black text-[#ff5500] tracking-[-0.04em] leading-[0.9] mb-5"
-                                            style={{ fontSize: "clamp(2.8rem, 4vw, 3.8rem)" }}
+                                            className="font-bebas text-[#ff5500] tracking-[0.01em] leading-[0.9] mb-5"
+                                            style={{ fontSize: "clamp(3.2rem, 4.5vw, 4.4rem)" }}
                                         >
                                             {t("ctaAccent")}
                                         </h3>
