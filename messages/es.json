@@ -499,7 +499,8 @@
         "services": "Servicios",
         "projects": "Proyectos",
         "process": "Proceso",
-        "blog": "Blog"
+        "blog": "Blog",
+        "demos": "Demos"
       },
       "exploreLabel": "Explorar",
       "exploreLinks": {
@@ -2169,9 +2170,10 @@
       "subtitleHighlight": "ingeniería de alto rendimiento.",
       "scrollCta": "Explorar artículos",
       "stats": {
-        "projects": "Artículos",
-        "satisfaction": "Lectores",
-        "years": "Frecuencia"
+        "articles": "Artículos",
+        "value": "Valor Real",
+        "frequency": "Frecuencia",
+        "frequencyValue": "Semanal"
       }
     },
     "cta": {
@@ -2180,6 +2182,57 @@
       "subtitle": "Seguimos construyendo. Seguimos aprendiendo. Seguimos escribiendo sobre lo que importa.",
       "button": "Trabajemos juntos",
       "topicsLabel": "Temas que vienen"
+    },
+    "grid": {
+      "title": "Todos los",
+      "titleAccent": "Artículos",
+      "all": "Todos",
+      "categories": {
+        "Ingeniería": "Ingeniería",
+        "Innovación": "Innovación",
+        "Estrategia": "Estrategia"
+      },
+      "readTime": "{minutes} min lectura",
+      "explore": "Explorar",
+      "upcoming": "Próximamente más contenido de elite",
+      "eyebrow": "Explorar"
+    },
+    "detail": {
+      "readTime": "{minutes} min lectura",
+      "writtenBy": "Escrito por",
+      "author": "Equipo Editorial Velion",
+      "backToBlog": "Volver al Blog",
+      "newsletterTitle": "¿Te interesa profundizar en estos temas?",
+      "newsletterSub": "Suscríbete a nuestra newsletter para recibir contenido exclusivo.",
+      "journal": "Velion Journal",
+      "journalSub": "Perspectivas sobre el futuro digital",
+      "close": "Cerrar"
+    }
+  },
+  "DemosPage": {
+    "hero": {
+      "eyebrow": "Soluciones Listas",
+      "headlineLine1": "Productos",
+      "headlineLine2": "elite listos",
+      "headlineLine3": "para despegar.",
+      "subtitle": "Ingeniería de alto nivel empaquetada en soluciones prediseñadas.",
+      "subtitleHighlight": "Ahorra meses de desarrollo con nuestras bases de código premium.",
+      "scrollCta": "Explorar demos",
+      "stats": {
+        "available": "Demos Disponibles",
+        "customizable": "Personalizables",
+        "deployment": "Tiempo de Despliegue"
+      }
+    },
+    "grid": {
+      "titleStart": "Explora nuestras",
+      "titleAccent": "Demos",
+      "subtitle": "Seleccionadas por rendimiento y diseño",
+      "preview": "Vista Previa",
+      "contact": "Me Interesa",
+      "ctaTitle": "¿Necesitas una solución a medida?",
+      "ctaDescription": "Si ninguna demo se ajusta perfectamente a tu visión, construimos tu plataforma desde cero con el mismo estándar de calidad.",
+      "ctaButton": "Iniciar Proyecto Personalizado"
     }
   }
 }

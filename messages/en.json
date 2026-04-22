@@ -499,7 +499,8 @@
         "services": "Services",
         "projects": "Projects",
         "process": "Process",
-        "blog": "Blog"
+        "blog": "Blog",
+        "demos": "Demos"
       },
       "exploreLabel": "Explore",
       "exploreLinks": {
@@ -1950,17 +1951,69 @@
       "subtitleHighlight": "high-performance engineering.",
       "scrollCta": "Explore articles",
       "stats": {
-        "projects": "Articles",
-        "satisfaction": "Readers",
-        "years": "Frequency"
+        "articles": "Articles",
+        "value": "Real Value",
+        "frequency": "Frequency",
+        "frequencyValue": "Weekly"
       }
     },
     "cta": {
-      "eyebrow": "Coming soon",
+      "eyebrow": "Coming Soon",
       "title": "More perspectives on the way.",
       "subtitle": "We keep building. We keep learning. We keep writing about what matters.",
       "button": "Let's work together",
-      "topicsLabel": "Topics coming up"
+      "topicsLabel": "Upcoming topics"
+    },
+    "grid": {
+      "title": "All",
+      "titleAccent": "Articles",
+      "all": "All",
+      "categories": {
+        "Ingeniería": "Engineering",
+        "Innovación": "Innovation",
+        "Estrategia": "Strategy"
+      },
+      "readTime": "{minutes} min read",
+      "explore": "Explore",
+      "upcoming": "Upcoming more elite content",
+      "eyebrow": "Explore"
+    },
+    "detail": {
+      "readTime": "{minutes} min read",
+      "writtenBy": "Written by",
+      "author": "Velion Editorial Team",
+      "backToBlog": "Back to Blog",
+      "newsletterTitle": "Interested in diving deeper?",
+      "newsletterSub": "Subscribe to our newsletter to receive exclusive content.",
+      "journal": "Velion Journal",
+      "journalSub": "Perspectives on the digital future",
+      "close": "Close"
+    }
+  },
+  "DemosPage": {
+    "hero": {
+      "eyebrow": "Ready Solutions",
+      "headlineLine1": "Elite",
+      "headlineLine2": "products ready",
+      "headlineLine3": "for take-off.",
+      "subtitle": "High-level engineering packaged in pre-designed solutions.",
+      "subtitleHighlight": "Save months of development with our premium codebases.",
+      "scrollCta": "Explore demos",
+      "stats": {
+        "available": "Available Demos",
+        "customizable": "Customizable",
+        "deployment": "Deployment Time"
+      }
+    },
+    "grid": {
+      "titleStart": "Explore our",
+      "titleAccent": "Demos",
+      "subtitle": "Selected for performance and design",
+      "preview": "Live Preview",
+      "contact": "I'm Interested",
+      "ctaTitle": "Need a bespoke solution?",
+      "ctaDescription": "If no demo perfectly fits your vision, we build your platform from scratch with the same quality standard.",
+      "ctaButton": "Start Custom Project"
     }
   }
 }

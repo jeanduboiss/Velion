@@ -157,7 +157,15 @@ class MiniGl {
             getDeclaration(name, type, length) {
               const uniform = this;
               if (uniform.excludeFrom !== type) {
-                if ("array" === uniform.type)
+                if ("array" === uniform.type) {
+                  if (!uniform.value || uniform.value.length === 0) {
+                    // Si el array está vacío (como u_waveLayers al inicio), 
+                    // devolvemos una declaración mínima para que el shader compile.
+                    if (name === "u_waveLayers") {
+                      return `struct WaveLayers { vec3 color; vec2 noiseFreq; float noiseSpeed; float noiseFlow; float noiseSeed; float noiseFloor; float noiseCeil; };\nuniform WaveLayers u_waveLayers[1];\nconst int u_waveLayers_length = 0;`;
+                    }
+                    return `\nconst int ${name}_length = 0;`;
+                  }
                   return (
                     uniform.value[0].getDeclaration(
                       name,
@@ -165,6 +173,7 @@ class MiniGl {
                       uniform.value.length,
                     ) + `\nconst int ${name}_length = ${uniform.value.length};`
                   );
+                }
                 if ("struct" === uniform.type) {
                   let name_no_prefix = name.replace("u_", "");
                   return (

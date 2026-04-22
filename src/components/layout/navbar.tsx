@@ -19,6 +19,7 @@ const mainLinks = [
     { key: "projects", href: "/proyectos" },
     { key: "process",  href: "/proceso"   },
     { key: "blog",     href: "/blog"      },
+    { key: "demos",    href: "/demos"     },
 ] as const
 
 const socialLinks = [
@@ -270,7 +271,7 @@ export function Navbar() {
                                                 ))}
                                             </nav>
                                             
-                                            {/* Col 2: 2 links */}
+                                            {/* Col 2: 3 links */}
                                             <nav className="flex flex-col flex-1">
                                                 {mainLinks.slice(4).map((link, index) => (
                                                     <NavLinkRow
@@ -278,7 +279,7 @@ export function Navbar() {
                                                         href={`/${locale}${link.href}`}
                                                         label={t(`mainLinks.${link.key}`)}
                                                         onClose={closeMenu}
-                                                        showBorder={index !== 1}
+                                                        showBorder={index !== 2}
                                                     />
                                                 ))}
                                             </nav>

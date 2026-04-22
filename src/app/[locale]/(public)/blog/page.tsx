@@ -1,7 +1,7 @@
-import { AboutBackground } from "@/components/sections/about/about-background"
-import { PortfolioHero }   from "../proyectos/components/portfolio-hero"
-import { BlogFeatured }    from "./components/blog-featured"
-import { BlogGrid }        from "./components/blog-grid"
+import { AboutBackground }    from "@/components/sections/about/about-background"
+import { BlogPortfolioHero } from "./components/blog-portfolio-hero"
+import { BlogFeatured }      from "./components/blog-featured"
+import { BlogGrid }          from "./components/blog-grid"
 
 export const metadata = {
   title: "Journal | Velion Agency",
@@ -15,8 +15,8 @@ export default function BlogPage() {
       <AboutBackground />
 
       <div className="relative z-10">
-        {/* 1. Hero — Ahora igual al de proyectos */}
-        <PortfolioHero namespace="BlogPage.hero" />
+        {/* 1. Hero — Ahora con cartas de blog */}
+        <BlogPortfolioHero namespace="BlogPage.hero" />
 
         {/* 2. Featured — Artículo destacado "Visión" */}
         <BlogFeatured />
