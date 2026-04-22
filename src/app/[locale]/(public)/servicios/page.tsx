@@ -3,10 +3,8 @@ import { getTranslations } from "next-intl/server"
 import { ServicesHero } from "./components/services-hero"
 import { ServicesStats } from "./components/services-stats"
 import { ServicesParallaxReveal } from "./components/services-parallax-reveal"
-import { ServicesProcess } from "./components/services-process"
-import { ServicesWhy } from "./components/services-why"
-import { ServicesCTA } from "./components/services-cta"
-import { ShowcaseStaticBackground } from "@/components/layout/showcase-static-background"
+import { ServicesProcessDeck } from "./components/services-process-deck"
+import { ServicesPageWrapper } from "./components/services-page-wrapper"
 
 export async function generateMetadata({
     params,
@@ -24,15 +22,13 @@ export async function generateMetadata({
 export default function ServicesPage() {
     return (
         <main className="relative w-full overflow-x-hidden min-h-screen">
-            <ShowcaseStaticBackground />
-            <div className="relative z-10">
+            <ServicesPageWrapper>
                 <ServicesHero />
                 <ServicesStats />
                 <ServicesParallaxReveal />
-                <ServicesProcess />
-                <ServicesWhy />
-                <ServicesCTA />
-            </div>
+                <ServicesProcessDeck />
+                {/* ServicesCTA temporarily hidden */}
+            </ServicesPageWrapper>
         </main>
     )
 }

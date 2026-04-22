@@ -110,6 +110,7 @@ export function ServicesParallaxReveal() {
 
   return (
     <section
+      id="services-reveal-section"
       ref={sectionRef}
       className="relative w-full py-28 md:py-40 overflow-hidden overflow-x-hidden"
     >

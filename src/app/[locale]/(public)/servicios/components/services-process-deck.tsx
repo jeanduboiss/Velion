@@ -29,6 +29,14 @@ const CARD_FINAL = [
     { x: 0,      y: 0,      rotation:  -5 },
 ] as const
 
+const CARD_BORDER = [
+    "#ff5500",
+    "#3b82f6",
+    "#10b981",
+    "#f59e0b",
+    "#ec4899",
+] as const
+
 export function ServicesProcessDeck() {
     const t = useTranslations("servicios")
     const sectionRef = useRef<HTMLElement>(null)
@@ -186,6 +194,7 @@ export function ServicesProcessDeck() {
                             backgroundColor: "rgba(5,5,10,0.55)",
                             backdropFilter: "blur(20px)",
                             WebkitBackdropFilter: "blur(20px)",
+                            border: `7px solid ${CARD_BORDER[i] ?? CARD_BORDER[0]}`,
                         }}
                     >
                         {/* Logo centrado — mismos paths que loading-screen */}

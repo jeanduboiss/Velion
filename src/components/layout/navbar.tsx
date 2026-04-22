@@ -84,6 +84,7 @@ export function Navbar() {
 
     useEffect(() => {
         if (isOpen) {
+            window.dispatchEvent(new CustomEvent("navmenu:open"))
             const scrollY = window.scrollY
             const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
             document.body.style.position = "fixed"
@@ -98,6 +99,7 @@ export function Navbar() {
                 document.body.style.overflow = ""
                 document.body.style.paddingRight = ""
                 window.scrollTo(0, scrollY)
+                window.dispatchEvent(new CustomEvent("navmenu:close"))
             }
         }
     }, [isOpen])

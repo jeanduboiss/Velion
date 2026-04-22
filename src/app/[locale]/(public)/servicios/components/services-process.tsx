@@ -10,19 +10,6 @@ interface Step {
     body: string
 }
 
-function Noise() {
-    return (
-        <div 
-            className="absolute inset-0 w-full h-full opacity-[0.08] pointer-events-none z-0"
-            style={{ 
-                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-                backgroundRepeat: 'repeat',
-                backgroundSize: '180px 180px'
-            }}
-        />
-    )
-}
-
 function StepCard({ step, index }: { step: Step; index: number }) {
     const mouseX = useMotionValue(0)
     const mouseY = useMotionValue(0)
@@ -91,12 +78,11 @@ export function ServicesProcess() {
     }, [])
 
     if (!mounted) {
-        return <section className="relative bg-transparent py-32 md:py-48" />
+        return <section id="services-process-section" className="relative bg-transparent py-32 md:py-48" />
     }
 
     return (
-        <section className="relative bg-transparent py-32 md:py-48">
-            <Noise />
+        <section id="services-process-section" className="relative bg-transparent py-32 md:py-48">
             <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
                 <header className="mb-24">
                     <motion.div
