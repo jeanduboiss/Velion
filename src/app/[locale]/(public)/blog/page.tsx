@@ -4,7 +4,7 @@ import { BlogFeatured }    from "./components/blog-featured"
 import { BlogGrid }        from "./components/blog-grid"
 
 export const metadata = {
-  title: "Journal | Velion Agency",
+  title: "Journal | Velion Studio",
   description:
     "Perspectivas sobre diseño de elite, ingeniería de alto rendimiento y la visión tecnológica de Velion.",
 }

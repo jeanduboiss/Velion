@@ -62,7 +62,6 @@ export function ServicesParallaxReveal() {
             start: "top 88%",
             end:   "top 15%",
             scrub: 0.5,
-            lazy: false,
             fastScrollEnd: true,
             onLeave:     () => { imageWrap.style.willChange = "auto"; content.style.willChange = "auto" },
             onEnterBack: () => { imageWrap.style.willChange = "transform, opacity"; content.style.willChange = "transform, opacity" },

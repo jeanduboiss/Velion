@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Velion Agency — Ingenieria Digital de Alto Rendimiento",
+    "title": "Velion Studio — Ingenieria Digital de Alto Rendimiento",
     "description": "Construimos arquitecturas escalables y software de mision critica. Ingenieria de elite desde el primer commit."
   },
   "errors": {
@@ -68,10 +68,27 @@
         "faq": "FAQ",
         "support": "Soporte"
       },
-      "copyright": "Velion Agency. Todos los derechos reservados.",
-      "madeBy": "Hecho por Lucas Cruz Avila",
+      "copyright": "Velion Studio. Todos los derechos reservados.",
+      "madeBy": "Hecho por Lucas Cruz Ávila",
       "ctaHeadline": "Hagamos algo que escale.",
-      "ctaButton": "Iniciar Proyecto"
+      "ctaButton": "Iniciar Proyecto",
+      "newsletter": {
+        "title": "Recibe actualizaciones",
+        "placeholder": "tu@email.com",
+        "submit": "Suscribirse",
+        "success": "¡Listo! Revisa tu correo.",
+        "error": "Algo falló. Intenta de nuevo."
+      },
+      "columns": {
+        "company": "Empresa",
+        "resources": "Recursos",
+        "legal": "Legal"
+      },
+      "legal": {
+        "privacy": "Política de Privacidad",
+        "terms": "Términos y Condiciones",
+        "cookies": "Política de Cookies"
+      }
     },
     "hero": {
       "headlineLine1": "Ingeniería Digital",
@@ -516,7 +533,7 @@
   },
   "servicios": {
     "meta": {
-      "title": "Servicios — Velion Agency",
+      "title": "Servicios — Velion Studio",
       "description": "Desde arquitecturas SaaS hasta apps nativas. Ingeniería de elite desde el primer commit hasta producción."
     },
     "hero": {
@@ -1956,7 +1973,7 @@
   "ProjectsPage": {
     "metadata": {
       "title": "Proyectos",
-      "description": "Portafolio de proyectos de Velion Agency — soluciones digitales de alto rendimiento que transforman negocios."
+      "description": "Portafolio de proyectos de Velion Studio — soluciones digitales de alto rendimiento que transforman negocios."
     },
     "hero": {
       "eyebrow": "Portafolio",
@@ -2204,7 +2221,7 @@
   },
   "Contact": {
     "metadata": {
-      "title": "Contacto — Velion Agency",
+      "title": "Contacto — Velion Studio",
       "description": "Comencemos algo grande. Contáctanos para hablar sobre tu próximo proyecto digital."
     },
     "title": "Hablemos de tu",
@@ -2259,5 +2276,32 @@
       "large": "$15k - $50k",
       "enterprise": "Más de $50k"
     }
+  },
+  "GetInTouch": {
+    "eyebrow": "Trabaja con nosotros",
+    "title": "Hablemos.",
+    "studioLabel": "Nuestro estudio",
+    "studioBody": "Enviamos como máquinas pero abrazamos como humanos. IA, Fintech, Medtech — lo que imagines.",
+    "ariaButton": "Contáctanos"
+  },
+  "Proceso": {
+    "title": "Nuestro Proceso",
+    "subtitle": "Cómo llevamos tu proyecto de idea a producción.",
+    "comingSoon": "Próximamente"
+  },
+  "Privacy": {
+    "title": "Política de Privacidad",
+    "updatedAt": "Actualizado — abril 2026",
+    "body": "Este contenido se encuentra en preparación. Para cualquier consulta contáctanos en hola@velion.dev."
+  },
+  "Terms": {
+    "title": "Términos y Condiciones",
+    "updatedAt": "Actualizado — abril 2026",
+    "body": "Este contenido se encuentra en preparación. Para cualquier consulta contáctanos en hola@velion.dev."
+  },
+  "Cookies": {
+    "title": "Política de Cookies",
+    "updatedAt": "Actualizado — abril 2026",
+    "body": "Este contenido se encuentra en preparación. Para cualquier consulta contáctanos en hola@velion.dev."
   }
 }

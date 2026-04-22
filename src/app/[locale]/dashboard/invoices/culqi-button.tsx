@@ -74,7 +74,7 @@ export function CulqiButton({
     }
 
     window.Culqi.settings({
-      title: 'Velion Agency',
+      title: 'Velion Studio',
       currency: currency.toUpperCase(),
       amount: totalCents,
       order: invoiceNumber,

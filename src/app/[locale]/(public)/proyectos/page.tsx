@@ -8,10 +8,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: "ProjectsPage.metadata" })
   return {
-    title: `${t("title")} | Velion Agency`,
+    title: `${t("title")} | Velion Studio`,
     description: t("description"),
     openGraph: {
-      title: `${t("title")} | Velion Agency`,
+      title: `${t("title")} | Velion Studio`,
       description: t("description"),
       images: ["/assets/logos/Velion-01.svg"],
     },

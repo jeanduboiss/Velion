@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
         currency_code: currencyCode,
         email,
         source_id: token,
-        description: `Factura ${invoice.invoice_number} - Velion Agency`,
+        description: `Factura ${invoice.invoice_number} - Velion Studio`,
         capture: true,
       }),
     })

@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "title": "Velion Agency — High Performance Digital Engineering",
+    "title": "Velion Studio — High Performance Digital Engineering",
     "description": "We build scalable architectures and mission-critical software. Elite engineering from the first commit."
   },
   "errors": {
@@ -481,10 +481,27 @@
         "faq": "FAQ",
         "support": "Support"
       },
-      "copyright": "Velion Agency. All rights reserved.",
-      "madeBy": "Made by Lucas Cruz Avila",
+      "copyright": "Velion Studio. All rights reserved.",
+      "madeBy": "Made by Lucas Cruz Ávila",
       "ctaHeadline": "Let's build something that scales.",
-      "ctaButton": "Start a Project"
+      "ctaButton": "Start a Project",
+      "newsletter": {
+        "title": "Stay updated",
+        "placeholder": "your@email.com",
+        "submit": "Subscribe",
+        "success": "Done! Check your inbox.",
+        "error": "Something went wrong. Try again."
+      },
+      "columns": {
+        "company": "Company",
+        "resources": "Resources",
+        "legal": "Legal"
+      },
+      "legal": {
+        "privacy": "Privacy Policy",
+        "terms": "Terms & Conditions",
+        "cookies": "Cookie Policy"
+      }
     },
     "navbar": {
       "menu": "Menu",
@@ -516,7 +533,7 @@
   },
   "servicios": {
     "meta": {
-      "title": "Services — Velion Agency",
+      "title": "Services — Velion Studio",
       "description": "From SaaS architectures to native apps. Elite engineering from the first commit to production."
     },
     "hero": {
@@ -1738,7 +1755,7 @@
   "ProjectsPage": {
     "metadata": {
       "title": "Projects",
-      "description": "Velion Agency project portfolio — high-performance digital solutions that transform businesses."
+      "description": "Velion Studio project portfolio — high-performance digital solutions that transform businesses."
     },
     "hero": {
       "eyebrow": "Portfolio",
@@ -1985,7 +2002,7 @@
   },
   "Contact": {
     "metadata": {
-      "title": "Contact — Velion Agency",
+      "title": "Contact — Velion Studio",
       "description": "Let's start something big. Contact us to talk about your next digital project."
     },
     "title": "Let's talk about your",
@@ -2040,5 +2057,32 @@
       "large": "$15k - $50k",
       "enterprise": "More than $50k"
     }
+  },
+  "GetInTouch": {
+    "eyebrow": "Work with us",
+    "title": "Get in touch.",
+    "studioLabel": "Our studio",
+    "studioBody": "We ship like machines but hug like humans. AI, Fintech, Medtech — you name it.",
+    "ariaButton": "Contact us"
+  },
+  "Proceso": {
+    "title": "Our Process",
+    "subtitle": "How we take your project from idea to production.",
+    "comingSoon": "Coming soon"
+  },
+  "Privacy": {
+    "title": "Privacy Policy",
+    "updatedAt": "Updated — April 2026",
+    "body": "This content is being prepared. For any inquiries, contact us at hola@velion.dev."
+  },
+  "Terms": {
+    "title": "Terms & Conditions",
+    "updatedAt": "Updated — April 2026",
+    "body": "This content is being prepared. For any inquiries, contact us at hola@velion.dev."
+  },
+  "Cookies": {
+    "title": "Cookie Policy",
+    "updatedAt": "Updated — April 2026",
+    "body": "This content is being prepared. For any inquiries, contact us at hola@velion.dev."
   }
 }

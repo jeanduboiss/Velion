@@ -15,10 +15,10 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "About.hero" })
 
   return {
-    title: `${t("title")} | Velion Agency`,
+    title: `${t("title")} | Velion Studio`,
     description: t("subtitle"),
     openGraph: {
-      title: `${t("title")} | Velion Agency`,
+      title: `${t("title")} | Velion Studio`,
       description: t("subtitle"),
       images: ["/assets/logos/Velion-01.svg"],
     },
