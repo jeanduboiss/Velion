@@ -40,9 +40,7 @@ export default async function HomePage() {
                 <Demos demos={demos} />
 
                 {config.show_what_we_do && (
-                    <SectionReveal>
-                        <WhatWeDo />
-                    </SectionReveal>
+                    <WhatWeDo />
                 )}
 
                 {config.show_projects && (

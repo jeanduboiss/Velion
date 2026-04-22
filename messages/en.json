@@ -109,23 +109,53 @@
       "services": [
         {
           "title": "Software Development",
-          "description": "Custom software from scratch: web apps, dashboards, portals, marketplaces. Full-stack with React/Next.js, robust backend, documented APIs, automated testing, and real-time communication with WebSockets."
+          "description": "Custom software from scratch: web apps, dashboards, portals, marketplaces. Full-stack with React/Next.js, robust backend, documented APIs, automated testing, and real-time communication with WebSockets.",
+          "features": [
+            { "title": "Custom architecture", "description": "Clean code, strict typing, and modular architecture that scales without painful refactors." },
+            { "title": "Core Web Vitals", "description": "LCP < 2.5s, minimal bundle, and strategic server/client rendering for visible performance." },
+            { "title": "Testing from day one", "description": "Unit, integration, and e2e automated. Every push passes CI before reaching production." },
+            { "title": "Documented APIs", "description": "End-to-end typed contracts. Fewer integration bugs, clean handoff between teams." }
+          ]
         },
         {
           "title": "SaaS Platforms",
-          "description": "Production-ready SaaS with multi-tenant architecture, SSO/2FA, automated billing, usage analytics, onboarding flows, and admin panels. Designed to scale."
+          "description": "Production-ready SaaS with multi-tenant architecture, SSO/2FA, automated billing, usage analytics, onboarding flows, and admin panels. Designed to scale.",
+          "features": [
+            { "title": "Real multi-tenant", "description": "Data separation per tenant from the schema, not code-level filters that get forgotten." },
+            { "title": "Frictionless billing", "description": "Stripe Billing, upgrades, downgrades, and invoices without manual intervention." },
+            { "title": "Enterprise auth", "description": "SSO, 2FA, and RBAC with access auditing included from day one." },
+            { "title": "Onboarding that converts", "description": "Guided flows, activation checklists, and trial-to-paid analytics." }
+          ]
         },
         {
           "title": "Native Apps",
-          "description": "Native apps in Swift (iOS) and Kotlin (Android) at 60fps. Full access to native APIs, push notifications, and publishing on App Store and Google Play."
+          "description": "Native apps in Swift (iOS) and Kotlin (Android) at 60fps. Full access to native APIs, push notifications, and publishing on App Store and Google Play.",
+          "features": [
+            { "title": "Pure Swift & Kotlin", "description": "No cross-platform layers. Native code at guaranteed 60fps, no wrapper degradation." },
+            { "title": "Smart push", "description": "Segmented and geolocated notifications with APNs and FCM." },
+            { "title": "Offline-first", "description": "Automatic sync on reconnect. The app works without internet." },
+            { "title": "Publishing included", "description": "Build pipeline, signing, screenshots, and review until App Store and Play Store approval." }
+          ]
         },
         {
           "title": "Automation & Integrations",
-          "description": "Workflows with n8n, integrations with Slack, Notion, Discord, and CRMs. Web scraping, automated reports, and data pipelines that eliminate manual tasks."
+          "description": "Workflows with n8n, integrations with Slack, Notion, Discord, and CRMs. Web scraping, automated reports, and data pipelines that eliminate manual tasks.",
+          "features": [
+            { "title": "n8n as engine", "description": "Versioned, reproducible, and self-hostable visual flows with no vendor lock-in." },
+            { "title": "Zero-downtime", "description": "Resilient pipelines with automatic retries, dead-letter queues, and alerts." },
+            { "title": "80+ connectors", "description": "Slack, Notion, HubSpot, Sheets, Gmail, WhatsApp, and more ready from day one." },
+            { "title": "Scraping + ETL", "description": "Extraction, transformation, and loading into automatic reports and live dashboards." }
+          ]
         },
         {
           "title": "Branding & Digital Strategy",
-          "description": "Full brand identity: logo, colors, typography, and guidelines. Plus SEO, landing pages, A/B testing, content strategy, and email sequences."
+          "description": "Full brand identity: logo, colors, typography, and guidelines. Plus SEO, landing pages, A/B testing, content strategy, and email sequences.",
+          "features": [
+            { "title": "Full identity", "description": "Logo, palette, typography, guidelines, and brandbook delivered in Figma." },
+            { "title": "Technical SEO", "description": "Audit, Core Web Vitals, structured data, and link building strategy." },
+            { "title": "Continuous A/B", "description": "Hypotheses, variants, and data-driven decisions, not opinions." },
+            { "title": "Email + content", "description": "Activation sequences, nurturing, and newsletter segmented by behavior." }
+          ]
         }
       ]
     },
