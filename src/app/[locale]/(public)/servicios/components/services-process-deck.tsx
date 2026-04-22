@@ -29,13 +29,7 @@ const CARD_FINAL = [
     { x: 0,      y: 0,      rotation:  -5 },
 ] as const
 
-const CARD_BORDER = [
-    "#ff5500",
-    "#3b82f6",
-    "#10b981",
-    "#f59e0b",
-    "#ec4899",
-] as const
+const CARD_BORDER_IMAGE = "linear-gradient(135deg, rgba(74,111,165,0.2) 0%, rgba(12,12,22,0.2) 40%, rgba(204,34,0,0.2) 65%, rgba(255,102,0,0.2) 100%) 1"
 
 export function ServicesProcessDeck() {
     const t = useTranslations("servicios")
@@ -191,17 +185,16 @@ export function ServicesProcessDeck() {
                         ].join(" ")}
                         style={{
                             zIndex: i + 1,
-                            backgroundColor: "rgba(5,5,10,0.55)",
-                            backdropFilter: "blur(20px)",
-                            WebkitBackdropFilter: "blur(20px)",
-                            border: `7px solid ${CARD_BORDER[i] ?? CARD_BORDER[0]}`,
+                            backgroundColor: "rgb(8,8,14)",
+                            border: "7px solid",
+                            borderImage: CARD_BORDER_IMAGE,
                         }}
                     >
                         {/* Logo centrado — mismos paths que loading-screen */}
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                             <svg
                                 viewBox="0 0 2770.5 2048"
-                                className="w-[58%] opacity-[0.13]"
+                                className="w-[58%] opacity-10"
                                 fill="white"
                                 aria-hidden
                             >

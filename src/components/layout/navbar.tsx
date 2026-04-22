@@ -17,7 +17,6 @@ const mainLinks = [
     { key: "about",    href: "/nosotros"  },
     { key: "services", href: "/servicios" },
     { key: "projects", href: "/proyectos" },
-    { key: "process",  href: "/proceso"   },
     { key: "blog",     href: "/blog"      },
 ] as const
 
