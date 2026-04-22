@@ -664,22 +664,31 @@
       "titleAccent": "sin intermediarios",
       "items": [
         {
-          "title": "Directo con los ingenieros",
-          "body": "Trabajas con quien escribe el código, no con account managers. Decisiones técnicas en tiempo real."
+          "title": "Contacto",
+          "body": "Nos envías un resumen detallado del proyecto."
         },
         {
-          "title": "Código que posees",
-          "body": "Sin vendor lock-in. Sin dependencias ocultas. El repositorio es tuyo desde el primer commit."
+          "title": "Presupuesto",
+          "body": "Analizamos el proyecto a fondo y te enviamos la cotización para llevar a cabo el trabajo."
         },
         {
-          "title": "Stack de producción",
-          "body": "Next.js, TypeScript, tests automatizados. El mismo stack que usan las empresas Fortune 500."
+          "title": "Aprobado",
+          "body": "Una vez aceptas el presupuesto, te pedimos toda la información necesaria para poder empezar a trabajar."
         },
         {
-          "title": "Visibilidad total",
-          "body": "Updates diarios, acceso al repo, métricas en vivo. Nunca te quedas sin saber qué pasa con tu proyecto."
+          "title": "Feedback",
+          "body": "A medida que vamos avanzando, iremos enviándote actualizaciones para recibir feedback."
+        },
+        {
+          "title": "Lanzamiento",
+          "body": "Te entregamos el proyecto sin contratiempos y con un resultado que superará tus expectativas."
         }
       ]
+    },
+    "processDeck": {
+      "eyebrow": "Nuestro Proceso",
+      "title": "Así",
+      "titleAccent": "trabajamos"
     }
   },
   "dashboard": {

@@ -664,22 +664,31 @@
       "titleAccent": "no middlemen",
       "items": [
         {
-          "title": "Direct with engineers",
-          "body": "You work with whoever writes the code, not account managers. Real-time technical decisions."
+          "title": "Contact",
+          "body": "You send us a detailed summary of the project."
         },
         {
-          "title": "Code you own",
-          "body": "No vendor lock-in. No hidden dependencies. The repository is yours from the first commit."
+          "title": "Quote",
+          "body": "We analyze the project thoroughly and send you the estimate to carry out the work."
         },
         {
-          "title": "Production stack",
-          "body": "Next.js, TypeScript, automated tests. The same stack used by Fortune 500 companies."
+          "title": "Approved",
+          "body": "Once you accept the quote, we gather all the information needed to get started."
         },
         {
-          "title": "Full visibility",
-          "body": "Daily updates, repo access, live metrics. You're never left wondering what's happening with your project."
+          "title": "Feedback",
+          "body": "As we progress, we'll send you updates to gather your feedback along the way."
+        },
+        {
+          "title": "Launch",
+          "body": "We deliver your project without issues and with a result that will exceed your expectations."
         }
       ]
+    },
+    "processDeck": {
+      "eyebrow": "Our Process",
+      "title": "How we",
+      "titleAccent": "deliver"
     }
   },
   "dashboard": {
