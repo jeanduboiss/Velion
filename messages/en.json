@@ -516,7 +516,8 @@
         "services": "Services",
         "projects": "Projects",
         "process": "Process",
-        "blog": "Blog"
+        "blog": "Blog",
+        "demos": "Demos"
       },
       "exploreLabel": "Explore",
       "exploreLinks": {
@@ -547,7 +548,10 @@
         "services": "Services",
         "satisfaction": "Satisfaction",
         "years": "Years"
-      }
+      },
+      "scrollHint": "Scroll",
+      "title": "Engineering without",
+      "titleAccent": "compromise"
     },
     "showcase": {
       "label": "Capabilities",
@@ -1989,7 +1993,11 @@
       "stats": {
         "projects": "Articles",
         "satisfaction": "Readers",
-        "years": "Frequency"
+        "years": "Frequency",
+        "articles": "Articles",
+        "frequency": "Frequency",
+        "frequencyValue": "Weekly",
+        "value": "Real Value"
       }
     },
     "cta": {
@@ -1998,6 +2006,31 @@
       "subtitle": "We keep building. We keep learning. We keep writing about what matters.",
       "button": "Let's work together",
       "topicsLabel": "Topics coming up"
+    },
+    "detail": {
+      "author": "Velion Editorial Team",
+      "backToBlog": "Back to Blog",
+      "close": "Close",
+      "journal": "Velion Journal",
+      "journalSub": "Perspectives on the digital future",
+      "newsletterSub": "Subscribe to our newsletter to receive exclusive content.",
+      "newsletterTitle": "Interested in diving deeper?",
+      "readTime": "{minutes} min read",
+      "writtenBy": "Written by"
+    },
+    "grid": {
+      "all": "All",
+      "categories": {
+        "Estrategia": "Strategy",
+        "Ingeniería": "Engineering",
+        "Innovación": "Innovation"
+      },
+      "explore": "Explore",
+      "eyebrow": "Explore",
+      "readTime": "{minutes} min read",
+      "title": "All",
+      "titleAccent": "Articles",
+      "upcoming": "Upcoming more elite content"
     }
   },
   "Contact": {
@@ -2084,5 +2117,31 @@
     "title": "Cookie Policy",
     "updatedAt": "Updated — April 2026",
     "body": "This content is being prepared. For any inquiries, contact us at hola@velion.dev."
+  },
+  "DemosPage": {
+    "grid": {
+      "contact": "I'm Interested",
+      "ctaButton": "Start Custom Project",
+      "ctaDescription": "If no demo perfectly fits your vision, we build your platform from scratch with the same quality standard.",
+      "ctaTitle": "Need a bespoke solution?",
+      "preview": "Live Preview",
+      "subtitle": "Selected for performance and design",
+      "titleAccent": "Demos",
+      "titleStart": "Explore our"
+    },
+    "hero": {
+      "eyebrow": "Ready Solutions",
+      "headlineLine1": "Elite",
+      "headlineLine2": "products ready",
+      "headlineLine3": "for take-off.",
+      "scrollCta": "Explore demos",
+      "stats": {
+        "available": "Available Demos",
+        "customizable": "Customizable",
+        "deployment": "Deployment Time"
+      },
+      "subtitle": "High-level engineering packaged in pre-designed solutions.",
+      "subtitleHighlight": "Save months of development with our premium codebases."
+    }
   }
 }

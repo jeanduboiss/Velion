@@ -516,7 +516,8 @@
         "services": "Servicios",
         "projects": "Proyectos",
         "process": "Proceso",
-        "blog": "Blog"
+        "blog": "Blog",
+        "demos": "Demos"
       },
       "exploreLabel": "Explorar",
       "exploreLinks": {
@@ -547,7 +548,10 @@
         "services": "Servicios",
         "satisfaction": "Satisfacción",
         "years": "Años"
-      }
+      },
+      "scrollHint": "Scroll",
+      "title": "Ingeniería sin",
+      "titleAccent": "compromisos"
     },
     "showcase": {
       "label": "Capacidades",
@@ -2208,7 +2212,11 @@
       "stats": {
         "projects": "Artículos",
         "satisfaction": "Lectores",
-        "years": "Frecuencia"
+        "years": "Frecuencia",
+        "articles": "Artículos",
+        "frequency": "Frecuencia",
+        "frequencyValue": "Semanal",
+        "value": "Valor Real"
       }
     },
     "cta": {
@@ -2217,6 +2225,31 @@
       "subtitle": "Seguimos construyendo. Seguimos aprendiendo. Seguimos escribiendo sobre lo que importa.",
       "button": "Trabajemos juntos",
       "topicsLabel": "Temas que vienen"
+    },
+    "detail": {
+      "author": "Equipo Editorial Velion",
+      "backToBlog": "Volver al Blog",
+      "close": "Cerrar",
+      "journal": "Velion Journal",
+      "journalSub": "Perspectivas sobre el futuro digital",
+      "newsletterSub": "Suscríbete a nuestra newsletter para recibir contenido exclusivo.",
+      "newsletterTitle": "¿Te interesa profundizar en estos temas?",
+      "readTime": "{minutes} min lectura",
+      "writtenBy": "Escrito por"
+    },
+    "grid": {
+      "all": "Todos",
+      "categories": {
+        "Estrategia": "Estrategia",
+        "Ingeniería": "Ingeniería",
+        "Innovación": "Innovación"
+      },
+      "explore": "Explorar",
+      "eyebrow": "Explorar",
+      "readTime": "{minutes} min lectura",
+      "title": "Todos los",
+      "titleAccent": "Artículos",
+      "upcoming": "Próximamente más contenido de elite"
     }
   },
   "Contact": {
@@ -2303,5 +2336,31 @@
     "title": "Política de Cookies",
     "updatedAt": "Actualizado — abril 2026",
     "body": "Este contenido se encuentra en preparación. Para cualquier consulta contáctanos en hola@velion.dev."
+  },
+  "DemosPage": {
+    "grid": {
+      "contact": "Me Interesa",
+      "ctaButton": "Iniciar Proyecto Personalizado",
+      "ctaDescription": "Si ninguna demo se ajusta perfectamente a tu visión, construimos tu plataforma desde cero con el mismo estándar de calidad.",
+      "ctaTitle": "¿Necesitas una solución a medida?",
+      "preview": "Vista Previa",
+      "subtitle": "Seleccionadas por rendimiento y diseño",
+      "titleAccent": "Demos",
+      "titleStart": "Explora nuestras"
+    },
+    "hero": {
+      "eyebrow": "Soluciones Listas",
+      "headlineLine1": "Productos",
+      "headlineLine2": "elite listos",
+      "headlineLine3": "para despegar.",
+      "scrollCta": "Explorar demos",
+      "stats": {
+        "available": "Demos Disponibles",
+        "customizable": "Personalizables",
+        "deployment": "Tiempo de Despliegue"
+      },
+      "subtitle": "Ingeniería de alto nivel empaquetada en soluciones prediseñadas.",
+      "subtitleHighlight": "Ahorra meses de desarrollo con nuestras bases de código premium."
+    }
   }
 }

@@ -1,18 +1,26 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
-import { blogPosts } from "@/data/blog-posts"
+import { blogPosts, BlogPost } from "@/data/blog-posts"
 import { useLocale } from "next-intl"
 import { Zap } from "lucide-react"
+import { BlogDetailModal } from "./blog-detail-modal"
 
 export function BlogFeatured() {
   const locale = useLocale()
   const featuredPosts = blogPosts.filter((p) => p.featured).slice(0, 5)
   const [activeIndex, setActiveIndex] = useState(0)
   const activePost = featuredPosts[activeIndex] ?? featuredPosts[0]
+
+  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  const handleOpenPost = (post: BlogPost) => {
+    setSelectedPost(post)
+    setIsModalOpen(true)
+  }
 
   return (
     <section className="relative w-full px-5 sm:px-8 md:px-12 lg:px-16 py-32 bg-transparent overflow-hidden">
@@ -42,7 +50,7 @@ export function BlogFeatured() {
                 <div
                   key={post.slug}
                   onMouseEnter={() => setActiveIndex(index)}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => handleOpenPost(post)}
                   className="group relative py-8 cursor-pointer border-b border-white/5"
                 >
                   <div className="relative z-10 flex items-center gap-8 pl-4">
@@ -75,7 +83,10 @@ export function BlogFeatured() {
             <motion.div 
               className="w-full max-w-[380px] mt-24"
             >
-              <Link href={`/${locale}/blog/${activePost.slug}`} className="block relative aspect-[4/5] group">
+              <button 
+                onClick={() => handleOpenPost(activePost)}
+                className="block relative aspect-[4/5] group w-full text-left"
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePost.slug}
@@ -118,12 +129,20 @@ export function BlogFeatured() {
 
                 {/* Ambient Shadow/Glow following the card */}
                 <div className="absolute -inset-4 bg-[#ff5500]/5 blur-3xl rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-              </Link>
+              </button>
             </motion.div>
           </div>
 
         </div>
       </div>
+
+      {/* Modal Integration */}
+      <BlogDetailModal 
+        post={selectedPost}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        locale={locale}
+      />
     </section>
   )
 }
