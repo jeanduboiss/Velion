@@ -4,7 +4,7 @@ import { memo } from "react"
 import { Apple, Bell, Workflow } from "lucide-react"
 
 const GLASS =
-    "absolute top-6 right-0 bottom-0 left-6 overflow-hidden rounded-tl-xl bg-white/[0.04] backdrop-blur-3xl border border-white/[0.08] shadow-2xl"
+    "absolute top-6 right-0 bottom-0 left-6 overflow-hidden rounded-tl-xl bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] shadow-2xl"
 
 // --- 2. SaaS: Metrics dashboard ---
 export const MetricsVisual = memo(function MetricsVisual() {
@@ -68,7 +68,7 @@ export const PhoneVisual = memo(function PhoneVisual() {
     return (
         <div className={GLASS}>
             <div className="absolute inset-0 flex items-end justify-center pb-4">
-                <div className="relative w-[160px] h-[250px] rounded-[28px] border border-white/15 bg-black/60 backdrop-blur-xl overflow-hidden shadow-2xl">
+                <div className="relative w-[160px] h-[250px] rounded-[28px] border border-white/15 bg-black/60 backdrop-blur-md overflow-hidden shadow-2xl">
                     <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-4 rounded-full bg-black/80 border border-white/10" />
                     <div className="absolute top-8 inset-x-3 flex items-center justify-between font-mono text-[8px] text-white/60">
                         <span>9:41</span>

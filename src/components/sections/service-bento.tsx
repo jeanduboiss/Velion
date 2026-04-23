@@ -181,7 +181,7 @@ export const ServiceBento = memo(function ServiceBento({
         <div className="grid gap-3 sm:gap-4 lg:grid-cols-3 lg:grid-rows-2">
             {/* bigLeft — row-span-2 */}
             <div className="relative lg:row-span-2">
-                <div className="absolute inset-px rounded-2xl bg-white/[0.03] backdrop-blur-2xl lg:rounded-l-[2rem]" />
+                <div className="absolute inset-px rounded-2xl bg-white/[0.03] backdrop-blur-lg lg:rounded-l-[2rem]" />
                 <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1rem+1px)] lg:rounded-l-[calc(2rem+1px)]">
                     <div className="flex-1 px-8 pt-10 pb-6 sm:px-10 sm:pt-12">
                         <span className="block font-mono text-[11px] tracking-[0.35em] uppercase text-[#ff5500]/70 mb-6">
@@ -207,7 +207,7 @@ export const ServiceBento = memo(function ServiceBento({
 
             {/* midTop */}
             <div className="relative max-lg:row-start-1">
-                <div className="absolute inset-px rounded-2xl bg-white/[0.03] backdrop-blur-2xl max-lg:rounded-t-[2rem]" />
+                <div className="absolute inset-px rounded-2xl bg-white/[0.03] backdrop-blur-lg max-lg:rounded-t-[2rem]" />
                 <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1rem+1px)] max-lg:rounded-t-[calc(2rem+1px)]">
                     <div className="px-8 pt-8 sm:px-10 sm:pt-10">
                         <p className="font-title text-lg tracking-[-0.03em] text-white">
@@ -233,7 +233,7 @@ export const ServiceBento = memo(function ServiceBento({
 
             {/* midBot */}
             <div className="relative max-lg:row-start-3 lg:col-start-2 lg:row-start-2">
-                <div className="absolute inset-px rounded-2xl bg-white/[0.03] backdrop-blur-2xl" />
+                <div className="absolute inset-px rounded-2xl bg-white/[0.03] backdrop-blur-lg" />
                 <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1rem+1px)]">
                     <div className="px-8 pt-8 sm:px-10 sm:pt-10">
                         <p className="font-title text-lg tracking-[-0.03em] text-white">
@@ -261,7 +261,7 @@ export const ServiceBento = memo(function ServiceBento({
 
             {/* bigRight — row-span-2 */}
             <div className="relative lg:row-span-2">
-                <div className="absolute inset-px rounded-2xl bg-white/[0.03] backdrop-blur-2xl max-lg:rounded-b-[2rem] lg:rounded-r-[2rem]" />
+                <div className="absolute inset-px rounded-2xl bg-white/[0.03] backdrop-blur-lg max-lg:rounded-b-[2rem] lg:rounded-r-[2rem]" />
                 <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1rem+1px)] max-lg:rounded-b-[calc(2rem+1px)] lg:rounded-r-[calc(2rem+1px)]">
                     <div className="px-8 pt-8 pb-3 sm:px-10 sm:pt-10 sm:pb-0">
                         <p className="font-title text-lg tracking-[-0.03em] text-white">

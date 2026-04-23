@@ -226,6 +226,9 @@ export function WhatWeDo() {
                                     style={{
                                         opacity: i === 0 ? 1 : 0,
                                         visibility: i === 0 ? "visible" : "hidden",
+                                        willChange: "opacity",
+                                        transform: "translateZ(0)",
+                                        contain: "paint",
                                     }}
                                 >
                                     <ServiceBento
