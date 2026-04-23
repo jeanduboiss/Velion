@@ -8,6 +8,7 @@ import { BlogPost, formatDate } from "@/data/blog-posts"
 import { useCallback, useRef, useState } from "react"
 import { useScrollLock } from "@/hooks/use-scroll-lock"
 import { useInertSiblings } from "@/hooks/use-inert-siblings"
+import { useEscapeKey } from "@/hooks/use-escape-key"
 
 const INERT_TARGETS = ["header"]
 
@@ -90,12 +91,15 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
   return (
     <motion.div
       ref={containerRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={post.title}
       initial={{ y: "100%" }}
       animate={{ y: 0 }}
       exit={{ y: "100%" }}
-      transition={{ 
+      transition={{
         duration: 0.7, // Velocidad optimizada
-        ease: [0.16, 1, 0.3, 1] 
+        ease: [0.16, 1, 0.3, 1]
       }}
       className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-[60px] overflow-y-auto scrollbar-hide border-t border-white/10 will-change-transform"
       data-lenis-prevent="true"
@@ -268,6 +272,7 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
 export function BlogDetailModal({ post, isOpen, onClose, locale }: BlogDetailModalProps) {
   useScrollLock(isOpen)
   useInertSiblings(isOpen, INERT_TARGETS)
+  useEscapeKey(isOpen, onClose)
 
   if (!post) return null
 

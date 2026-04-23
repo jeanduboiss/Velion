@@ -8,6 +8,7 @@ import Lenis from "lenis"
 import { BrowserMockup } from "@/components/ui/device-mockups"
 import { cn } from "@/lib/utils"
 import { useScrollLock } from "@/hooks/use-scroll-lock"
+import { useEscapeKey } from "@/hooks/use-escape-key"
 
 interface ProjectModalProps {
     project: Project | null
@@ -42,6 +43,7 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
     const scrollRef = useRef<HTMLDivElement>(null)
 
     useScrollLock(isOpen)
+    useEscapeKey(isOpen, onClose)
 
     useEffect(() => {
         if (!isOpen || !scrollRef.current) return
@@ -80,7 +82,12 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
     return (
         <AnimatePresence mode="wait">
             {isOpen && (
-                <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-10">
+                <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={project.title}
+                    className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-10"
+                >
                     {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}
