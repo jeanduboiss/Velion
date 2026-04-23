@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
+import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 
 /* ── Path data extraído de Velion-01.svg (viewBox 0 0 2770.5 2048) ── */
@@ -39,6 +40,9 @@ let introShown = false
 
 export function LoadingScreen() {
   const [visible, setVisible] = useState(true)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => { setMounted(true) }, [])
 
   useEffect(() => {
     if (introShown) {
@@ -78,7 +82,9 @@ export function LoadingScreen() {
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
   }, [])
 
-  return (
+  if (!mounted) return null
+
+  const overlay = (
     <AnimatePresence>
       {visible && (
         <motion.div
@@ -147,4 +153,6 @@ export function LoadingScreen() {
       )}
     </AnimatePresence>
   )
+
+  return createPortal(overlay, document.body)
 }
