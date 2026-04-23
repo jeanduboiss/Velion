@@ -2,6 +2,7 @@
 
 import { useRef, useEffect } from "react"
 import Link from "next/link"
+import { useParams } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 import gsap from "gsap"
 import { SplitText } from "gsap/SplitText"
@@ -20,6 +21,8 @@ const NEXT_TOPICS = [
 
 export function BlogCTA() {
   const t = useTranslations("BlogPage.cta")
+  const params = useParams()
+  const locale = (params?.locale as string) || "es"
   const sectionRef = useRef<HTMLElement>(null)
   const titleRef   = useRef<HTMLHeadingElement>(null)
   const btnRef     = useRef<HTMLDivElement>(null)
@@ -113,7 +116,7 @@ export function BlogCTA() {
           <div ref={btnRef}>
             <MagneticButton>
               <Link
-                href="/contacto"
+                href={`/${locale}/contacto`}
                 className="group relative inline-flex items-center gap-3 px-8 py-4 bg-primary text-white font-bold rounded-xl overflow-hidden transition-all duration-500 hover:scale-105 active:scale-95"
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />

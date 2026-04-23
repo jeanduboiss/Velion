@@ -139,8 +139,8 @@ export function DemosExplorer({ demos, locale }: { demos: DemoData[], locale: st
                         </p>
                     </div>
 
-                    <Link 
-                        href="/contacto"
+                    <Link
+                        href={`/${locale}/contacto`}
                         className="relative z-10 px-14 py-6 rounded-full bg-[#ff5500] text-white hover:bg-[#ff7a2e] transition-all duration-500 font-sans text-xs uppercase tracking-[0.3em] font-bold shadow-2xl shadow-[#ff5500]/20 active:scale-95"
                     >
                         {dt("ctaButton")}
@@ -169,17 +169,19 @@ function ExplorerCard({ demo, locale }: { demo: DemoData, locale: string }) {
                     
                     {/* Hover Overlay */}
                     <div className="absolute inset-0 bg-black/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center gap-4">
-                        <a 
-                            href={demo.preview_url || "#"} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-3 px-8 py-4 rounded-full bg-white text-black font-sans text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-[#ff5500] hover:text-white transition-all duration-300"
-                        >
-                            <ExternalLink size={14} />
-                            {dt("preview")}
-                        </a>
-                        <Link 
-                            href="/contacto"
+                        {demo.preview_url && (
+                            <a
+                                href={demo.preview_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-3 px-8 py-4 rounded-full bg-white text-black font-sans text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-[#ff5500] hover:text-white transition-all duration-300"
+                            >
+                                <ExternalLink size={14} />
+                                {dt("preview")}
+                            </a>
+                        )}
+                        <Link
+                            href={`/${locale}/contacto`}
                             className="flex items-center gap-3 px-8 py-4 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white font-sans text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-white/20 transition-all duration-300"
                         >
                             <Mail size={14} />

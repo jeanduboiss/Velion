@@ -209,12 +209,11 @@ export function Navbar() {
                         <Link href={`/${locale}`} aria-label="Velion" className="absolute left-1/2 -translate-x-1/2 z-10">
                             <div className="relative h-8 w-[110px] md:h-9 md:w-[130px] hover:opacity-70 transition-opacity">
                                 <Image
-                                    src="/assets/logos/Velion-03.svg"
+                                    src="/assets/logos/Velion-02.svg"
                                     alt="Velion"
                                     fill
                                     className="object-contain brightness-0 invert"
                                     priority
-                                    unoptimized
                                 />
                             </div>
                         </Link>
