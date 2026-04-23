@@ -31,7 +31,13 @@ const CARD_FINAL = [
 
 const CARD_BORDER_IMAGE = "linear-gradient(135deg, rgba(74,111,165,0.2) 0%, rgba(12,12,22,0.2) 40%, rgba(204,34,0,0.2) 65%, rgba(255,102,0,0.2) 100%) 1"
 
-export function ServicesProcessDeck() {
+interface ProcessDeckProps {
+    sectionId?: string
+}
+
+export function ProcessDeck({
+    sectionId = "process-deck-section",
+}: ProcessDeckProps = {}) {
     const t = useTranslations("servicios")
     const sectionRef = useRef<HTMLElement>(null)
     const steps = t.raw("why.items") as Step[]
@@ -88,12 +94,18 @@ export function ServicesProcessDeck() {
             scrollTrigger: {
                 trigger: sectionRef.current,
                 start: "top top",
-                end: `+=${N * window.innerHeight * 0.5}`, // 0.5 vh por card, igual que ClicLab
+                end: () => `+=${N * window.innerHeight * 0.5}`,
                 pin: true,
                 scrub: 1,
                 pinSpacing: true,
+                invalidateOnRefresh: true,
             },
         })
+
+        // Re-calcular posiciones después de que secciones dynamic (ssr:false) hidraten
+        const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 600)
+        const onLoad = () => ScrollTrigger.refresh()
+        window.addEventListener("load", onLoad, { once: true })
 
         // Header: nítido al inicio, se blurrea con la primera fase de entrada.
         tl.to(".spd-header", {
@@ -137,14 +149,14 @@ export function ServicesProcessDeck() {
         })
 
         return () => {
-            tl.scrollTrigger?.kill()
-            tl.kill()
+            window.clearTimeout(refreshTimer)
+            window.removeEventListener("load", onLoad)
         }
     }, { scope: sectionRef })
 
     return (
         <section
-            id="services-process-deck-section"
+            id={sectionId}
             ref={sectionRef}
             className="relative w-full h-screen overflow-hidden"
         >

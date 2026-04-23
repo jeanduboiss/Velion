@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server"
 import { ServicesHero } from "./components/services-hero"
 import { ServicesStats } from "./components/services-stats"
 import { ServicesParallaxReveal } from "./components/services-parallax-reveal"
-import { ServicesProcessDeck } from "./components/services-process-deck"
+import { ProcessDeck } from "@/components/sections/process-deck"
 import { ServicesPageWrapper } from "./components/services-page-wrapper"
 
 export async function generateMetadata({
@@ -26,7 +26,7 @@ export default function ServicesPage() {
                 <ServicesHero />
                 <ServicesStats />
                 <ServicesParallaxReveal />
-                <ServicesProcessDeck />
+                <ProcessDeck sectionId="services-process-deck-section" />
             </ServicesPageWrapper>
         </main>
     )

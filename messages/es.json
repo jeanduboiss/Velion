@@ -154,52 +154,52 @@
       "services": [
         {
           "title": "Desarrollo de Software",
-          "description": "Software a medida desde cero: aplicaciones web, dashboards, portales, marketplaces. Full-stack con React/Next.js, backend robusto, APIs documentadas, testing automatizado y comunicacion en tiempo real con WebSockets.",
+          "description": "Software a medida desde cero: aplicaciones web, paneles de control, portales y marketplaces construidos para crecer con tu negocio.",
           "features": [
-            { "title": "Arquitectura a medida", "description": "Codigo limpio, tipado estricto y arquitectura modular que escala sin refactors dolorosos." },
-            { "title": "Core Web Vitals", "description": "LCP < 2.5 s, bundle minimo y rendering estrategico server / client para performance visible." },
-            { "title": "Testing desde dia uno", "description": "Unit, integracion y e2e automatizados. Cada push pasa pipeline antes de llegar a produccion." },
-            { "title": "APIs documentadas", "description": "Contratos tipados end-to-end. Menos bugs en integracion, handoff limpio entre equipos." }
+            { "title": "Aplicaciones web", "description": "Webs y plataformas a medida, rapidas y construidas para escalar con tu negocio." },
+            { "title": "Paneles de control", "description": "Dashboards con datos en tiempo real, graficos y exportaciones listas para usar." },
+            { "title": "Conexiones entre sistemas", "description": "Integramos tus herramientas para que la informacion fluya sin copiar y pegar." },
+            { "title": "Marketplaces", "description": "Portales donde multiples usuarios compran, venden y se comunican en un mismo lugar." }
           ]
         },
         {
           "title": "Plataformas SaaS",
-          "description": "SaaS listo para produccion con arquitectura multi-tenant, SSO/2FA, facturacion automatizada, analiticas de uso, flujos de onboarding y paneles de administracion. Disenado para escalar.",
+          "description": "Sistemas por suscripcion listos para vender: cobro automatico, accesos seguros y un panel para administrar todo desde un solo lugar.",
           "features": [
-            { "title": "Multi-tenant real", "description": "Separacion de datos por tenant desde el schema, no filtros en codigo que se olvidan." },
-            { "title": "Billing sin friccion", "description": "Stripe Billing, upgrades, downgrades y facturas sin intervencion manual." },
-            { "title": "Auth enterprise", "description": "SSO, 2FA y RBAC con auditoria de accesos incluida desde el primer dia." },
-            { "title": "Onboarding que convierte", "description": "Flows guiados, checklists de activacion y analytics de trial-to-paid." }
+            { "title": "Sistema por suscripcion", "description": "Cada cliente con su propio espacio, sus datos y sus usuarios completamente separados." },
+            { "title": "Cobros automaticos", "description": "Pagos, renovaciones, cambios de plan y facturas generadas solas, sin intervenir." },
+            { "title": "Accesos seguros", "description": "Inicio de sesion con dos pasos, roles y permisos por tipo de usuario." },
+            { "title": "Panel de administracion", "description": "Gestionas usuarios, clientes, permisos y metricas desde un solo lugar." }
           ]
         },
         {
           "title": "Apps Nativas",
-          "description": "Aplicaciones nativas en Swift (iOS) y Kotlin (Android) a 60fps. Acceso completo a APIs nativas, notificaciones push y publicacion en App Store y Google Play.",
+          "description": "Aplicaciones para iPhone y Android rapidas, fluidas y publicadas en App Store y Google Play bajo tu marca.",
           "features": [
-            { "title": "Swift y Kotlin puros", "description": "Sin capas cruzadas. Codigo nativo a 60fps garantizados, sin degradacion por wrapper." },
-            { "title": "Push inteligente", "description": "Notificaciones segmentadas y geolocalizadas con APNs y FCM." },
-            { "title": "Offline-first", "description": "Sincronizacion automatica al reconectar. La app funciona sin internet." },
-            { "title": "Publicacion incluida", "description": "Build pipeline, firma, screenshots y revision hasta aprobacion en App Store y Play Store." }
+            { "title": "App para iPhone", "description": "Aplicacion nativa para iOS, rapida y con acceso a todas las funciones del telefono." },
+            { "title": "App para Android", "description": "Aplicacion nativa para Android, optimizada para todos los tamanos de pantalla." },
+            { "title": "Notificaciones", "description": "Avisos en tiempo real que llegan al telefono aunque la app este cerrada." },
+            { "title": "Funciona sin internet", "description": "La app sigue funcionando sin conexion y sincroniza todo al volver online." }
           ]
         },
         {
-          "title": "Automatizacion e Integraciones",
-          "description": "Workflows con n8n, integraciones con Slack, Notion, Discord y CRMs. Web scraping, reportes automatizados y pipelines de datos que eliminan tareas manuales.",
+          "title": "Automatizaciones e Integraciones",
+          "description": "Tareas que hoy haces a mano, hechas solas: flujos automaticos, conexiones entre tus herramientas y reportes que se generan solos.",
           "features": [
-            { "title": "n8n como motor", "description": "Flujos visuales versionados, reproducibles y self-hosteable sin vendor lock-in." },
-            { "title": "Zero-downtime", "description": "Pipelines resilientes con reintentos automaticos, dead-letter queues y alertas." },
-            { "title": "80+ conectores", "description": "Slack, Notion, HubSpot, Sheets, Gmail, WhatsApp y mas listos desde el dia uno." },
-            { "title": "Scraping + ETL", "description": "Extraccion, transformacion y carga en reportes automaticos y dashboards vivos." }
+            { "title": "Tareas automaticas", "description": "Procesos repetitivos hechos solos. Menos trabajo manual, menos errores." },
+            { "title": "Conexion de herramientas", "description": "Unimos Slack, Notion, Sheets, Gmail, WhatsApp y las herramientas que ya usas." },
+            { "title": "Extraccion de datos web", "description": "Recopilamos informacion publica de la web a escala y te la entregamos lista." },
+            { "title": "Reportes automaticos", "description": "Reportes e indicadores que se generan solos, siempre con datos actualizados." }
           ]
         },
         {
           "title": "Marca y Estrategia Digital",
-          "description": "Identidad de marca completa: logotipo, colores, tipografia y guidelines. Ademas, SEO, landing pages, A/B testing, estrategia de contenido y secuencias de email.",
+          "description": "Identidad visual, presencia en buscadores, paginas que convierten y campanas de email que generan ventas reales.",
           "features": [
-            { "title": "Identidad completa", "description": "Logotipo, paleta, tipografia, guidelines y brandbook entregados en Figma." },
-            { "title": "SEO tecnico", "description": "Auditoria, Core Web Vitals, structured data y estrategia de link building." },
-            { "title": "A/B continuo", "description": "Hipotesis, variantes y decisiones basadas en datos, no en opiniones." },
-            { "title": "Email + contenido", "description": "Secuencias de activacion, nurturing y newsletter segmentado por comportamiento." }
+            { "title": "Identidad visual", "description": "Logo, colores, tipografias y un brandbook para que tu marca sea reconocible en todos lados." },
+            { "title": "Posicionamiento en buscadores", "description": "Optimizamos tu web para que Google la encuentre y te posicione arriba." },
+            { "title": "Paginas que convierten", "description": "Landing pages disenadas para transformar visitas en clientes reales." },
+            { "title": "Campanas de email", "description": "Secuencias automaticas de correos segmentados por comportamiento de cada usuario." }
           ]
         }
       ]

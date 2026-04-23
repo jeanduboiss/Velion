@@ -1,23 +1,13 @@
-import dynamic from "next/dynamic"
 import { Hero } from "@/components/sections/hero"
 import { HeroCredoWrapper } from "@/components/sections/hero-credo-wrapper"
-import { Process } from "@/components/sections/process"
+import { ProcessDeckClient } from "@/components/sections/process-deck-client"
 import { ProjectsFanClient } from "@/components/sections/projects-fan-client"
-import { SectionReveal } from "@/components/motion/section-reveal"
 import { WhatWeDo } from "@/components/sections/what-we-do"
+import { Demos } from "@/components/sections/demos"
+import { TechStack } from "@/components/sections/tech-stack"
+import { Testimonials } from "@/components/sections/testimonials"
 import { getSiteConfig } from "@/lib/actions/config"
 import { getDemos } from "@/lib/actions/demos"
-
-// Lazy-load heavy below-fold sections
-const Demos = dynamic(
-    () => import("@/components/sections/demos").then((m) => ({ default: m.Demos }))
-)
-const TechStack = dynamic(
-    () => import("@/components/sections/tech-stack").then((m) => ({ default: m.TechStack }))
-)
-const Testimonials = dynamic(
-    () => import("@/components/sections/testimonials").then((m) => ({ default: m.Testimonials }))
-)
 
 export default async function HomePage() {
     const [config, rawDemos] = await Promise.all([getSiteConfig(), getDemos()])
@@ -43,31 +33,15 @@ export default async function HomePage() {
                     <WhatWeDo />
                 )}
 
-                {config.show_projects && (
-                    <SectionReveal>
-                        <ProjectsFanClient />
-                    </SectionReveal>
-                )}
+                {config.show_projects && <ProjectsFanClient />}
 
                 {config.show_process && (
-                    <SectionReveal>
-                        <div className="content-auto">
-                            <Process />
-                        </div>
-                    </SectionReveal>
+                    <ProcessDeckClient sectionId="process-section" />
                 )}
 
-                {config.show_tech_stack && (
-                    <SectionReveal>
-                        <TechStack />
-                    </SectionReveal>
-                )}
+                {config.show_tech_stack && <TechStack />}
 
-                {config.show_testimonials && (
-                    <SectionReveal>
-                        <Testimonials />
-                    </SectionReveal>
-                )}
+                {config.show_testimonials && <Testimonials />}
             </HeroCredoWrapper>
         </main>
     )

@@ -109,52 +109,52 @@
       "services": [
         {
           "title": "Software Development",
-          "description": "Custom software from scratch: web apps, dashboards, portals, marketplaces. Full-stack with React/Next.js, robust backend, documented APIs, automated testing, and real-time communication with WebSockets.",
+          "description": "Custom software from scratch: web apps, dashboards, portals, and marketplaces built to grow with your business.",
           "features": [
-            { "title": "Custom architecture", "description": "Clean code, strict typing, and modular architecture that scales without painful refactors." },
-            { "title": "Core Web Vitals", "description": "LCP < 2.5s, minimal bundle, and strategic server/client rendering for visible performance." },
-            { "title": "Testing from day one", "description": "Unit, integration, and e2e automated. Every push passes CI before reaching production." },
-            { "title": "Documented APIs", "description": "End-to-end typed contracts. Fewer integration bugs, clean handoff between teams." }
+            { "title": "Web applications", "description": "Custom web apps and platforms, fast and built to scale with your business." },
+            { "title": "Control dashboards", "description": "Dashboards with real-time data, charts, and ready-to-use exports." },
+            { "title": "System connections", "description": "We connect your tools so information flows without copy-pasting." },
+            { "title": "Marketplaces", "description": "Portals where multiple users buy, sell, and communicate in one place." }
           ]
         },
         {
           "title": "SaaS Platforms",
-          "description": "Production-ready SaaS with multi-tenant architecture, SSO/2FA, automated billing, usage analytics, onboarding flows, and admin panels. Designed to scale.",
+          "description": "Subscription-based systems ready to sell: automatic billing, secure access, and one panel to manage everything.",
           "features": [
-            { "title": "Real multi-tenant", "description": "Data separation per tenant from the schema, not code-level filters that get forgotten." },
-            { "title": "Frictionless billing", "description": "Stripe Billing, upgrades, downgrades, and invoices without manual intervention." },
-            { "title": "Enterprise auth", "description": "SSO, 2FA, and RBAC with access auditing included from day one." },
-            { "title": "Onboarding that converts", "description": "Guided flows, activation checklists, and trial-to-paid analytics." }
+            { "title": "Subscription system", "description": "Each client with their own space, data, and users fully separated." },
+            { "title": "Automatic billing", "description": "Payments, renewals, plan changes, and invoices generated on their own." },
+            { "title": "Secure access", "description": "Two-step login, roles, and permissions by user type." },
+            { "title": "Admin panel", "description": "Manage users, clients, permissions, and metrics from one place." }
           ]
         },
         {
           "title": "Native Apps",
-          "description": "Native apps in Swift (iOS) and Kotlin (Android) at 60fps. Full access to native APIs, push notifications, and publishing on App Store and Google Play.",
+          "description": "Fast, fluid iPhone and Android apps, published on App Store and Google Play under your brand.",
           "features": [
-            { "title": "Pure Swift & Kotlin", "description": "No cross-platform layers. Native code at guaranteed 60fps, no wrapper degradation." },
-            { "title": "Smart push", "description": "Segmented and geolocated notifications with APNs and FCM." },
-            { "title": "Offline-first", "description": "Automatic sync on reconnect. The app works without internet." },
-            { "title": "Publishing included", "description": "Build pipeline, signing, screenshots, and review until App Store and Play Store approval." }
+            { "title": "iPhone app", "description": "Native iOS app, fast and with access to every phone feature." },
+            { "title": "Android app", "description": "Native Android app, optimized for every screen size." },
+            { "title": "Notifications", "description": "Real-time alerts that reach the phone even when the app is closed." },
+            { "title": "Works offline", "description": "The app keeps working without internet and syncs everything on reconnect." }
           ]
         },
         {
-          "title": "Automation & Integrations",
-          "description": "Workflows with n8n, integrations with Slack, Notion, Discord, and CRMs. Web scraping, automated reports, and data pipelines that eliminate manual tasks.",
+          "title": "Automations & Integrations",
+          "description": "Tasks you do manually, done automatically: flows, connections between your tools, and reports that generate themselves.",
           "features": [
-            { "title": "n8n as engine", "description": "Versioned, reproducible, and self-hostable visual flows with no vendor lock-in." },
-            { "title": "Zero-downtime", "description": "Resilient pipelines with automatic retries, dead-letter queues, and alerts." },
-            { "title": "80+ connectors", "description": "Slack, Notion, HubSpot, Sheets, Gmail, WhatsApp, and more ready from day one." },
-            { "title": "Scraping + ETL", "description": "Extraction, transformation, and loading into automatic reports and live dashboards." }
+            { "title": "Automatic tasks", "description": "Repetitive processes done on their own. Less manual work, fewer errors." },
+            { "title": "Tool connections", "description": "We connect Slack, Notion, Sheets, Gmail, WhatsApp and the tools you already use." },
+            { "title": "Web data extraction", "description": "We collect public web data at scale and deliver it ready to use." },
+            { "title": "Automatic reports", "description": "Reports and metrics that generate themselves, always with fresh data." }
           ]
         },
         {
           "title": "Branding & Digital Strategy",
-          "description": "Full brand identity: logo, colors, typography, and guidelines. Plus SEO, landing pages, A/B testing, content strategy, and email sequences.",
+          "description": "Visual identity, search engine presence, pages that convert, and email campaigns that generate real sales.",
           "features": [
-            { "title": "Full identity", "description": "Logo, palette, typography, guidelines, and brandbook delivered in Figma." },
-            { "title": "Technical SEO", "description": "Audit, Core Web Vitals, structured data, and link building strategy." },
-            { "title": "Continuous A/B", "description": "Hypotheses, variants, and data-driven decisions, not opinions." },
-            { "title": "Email + content", "description": "Activation sequences, nurturing, and newsletter segmented by behavior." }
+            { "title": "Visual identity", "description": "Logo, colors, typography, and brandbook so your brand is recognizable anywhere." },
+            { "title": "Search engine presence", "description": "We optimize your site so Google finds it and ranks it higher." },
+            { "title": "Pages that convert", "description": "Landing pages designed to turn visitors into real customers." },
+            { "title": "Email campaigns", "description": "Automatic email sequences segmented by each user's behavior." }
           ]
         }
       ]

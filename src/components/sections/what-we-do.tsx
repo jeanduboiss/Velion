@@ -162,12 +162,6 @@ export function WhatWeDo() {
 
                     return () => {
                         st.kill()
-                        bentoRefs.current.forEach((el) => {
-                            if (el) gsap.set(el, { clearProps: "all" })
-                        })
-                        dotRefs.current.forEach((dot) => {
-                            if (dot) gsap.set(dot, { clearProps: "all" })
-                        })
                         activeIndexRef.current = 0
                     }
                 },
@@ -228,10 +222,8 @@ export function WhatWeDo() {
                                     ref={(el) => {
                                         bentoRefs.current[i] = el
                                     }}
-                                    className="w-full"
+                                    className={`w-full ${i === 0 ? "relative" : "absolute inset-0"}`}
                                     style={{
-                                        position: i === 0 ? "relative" : "absolute",
-                                        inset: i === 0 ? undefined : 0,
                                         opacity: i === 0 ? 1 : 0,
                                         visibility: i === 0 ? "visible" : "hidden",
                                     }}

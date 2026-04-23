@@ -3,6 +3,12 @@
 import { memo } from "react"
 import type { LucideIcon } from "lucide-react"
 import { InteractiveTerminal, type TerminalTab } from "@/components/ui/interactive-terminal"
+import {
+    MetricsVisual,
+    PhoneVisual,
+    WorkflowVisual,
+    BrandVisual,
+} from "@/components/ui/service-visuals"
 
 export interface ServiceFeature {
     title: string
@@ -18,19 +24,19 @@ interface ServiceBentoProps {
 }
 
 const STATS = [
-    { value: "< 100 ms", label: "p95 API latency" },
-    { value: "99.9 %", label: "uptime SLA" },
-    { value: "60 fps", label: "native guaranteed" },
-    { value: "10×", label: "faster than manual" },
-    { value: "+340 %", label: "conversion lift avg." },
+    { value: "< 1s", label: "Tiempo de carga" },
+    { value: "99.9 %", label: "Disponibilidad" },
+    { value: "60 fps", label: "Rendimiento nativo" },
+    { value: "10×", label: "Mas rapido que manual" },
+    { value: "+340 %", label: "Aumento de conversion" },
 ]
 
 const CHIPS = [
-    ["Next.js 15", "TypeScript", "Prisma", "Supabase"],
-    ["Stripe", "SSO / 2FA", "RBAC", "Multi-tenant"],
-    ["Swift", "Kotlin", "APNs", "FCM"],
-    ["n8n", "REST / GraphQL", "Webhooks", "ETL"],
-    ["Figma", "Core Web Vitals", "A/B", "Email"],
+    ["Aplicaciones web", "Paneles", "Conexiones", "Marketplaces"],
+    ["Suscripciones", "Cobros", "Accesos", "Administracion"],
+    ["iPhone", "Android", "Notificaciones", "Sin internet"],
+    ["Tareas automaticas", "Integraciones", "Extraccion", "Reportes"],
+    ["Identidad", "Buscadores", "Landing pages", "Email"],
 ]
 
 const TERMINAL_TABS: TerminalTab[][] = [
@@ -182,10 +188,10 @@ export const ServiceBento = memo(function ServiceBento({
                             {num}
                         </span>
                         <h3 className="font-title text-[clamp(2rem,4vw,3.25rem)] leading-[0.92] tracking-[-0.04em] text-white mb-4">
-                            {f0?.title ?? title}
+                            {title}
                         </h3>
                         <p className="font-sans text-sm leading-[1.65] text-white/50 max-w-[340px]">
-                            {f0?.description ?? description}
+                            {description}
                         </p>
                     </div>
                     <div className="relative flex items-end justify-end px-8 pb-8 sm:px-10 sm:pb-10 min-h-[160px]">
@@ -266,7 +272,11 @@ export const ServiceBento = memo(function ServiceBento({
                         </p>
                     </div>
                     <div className="relative flex-1 min-h-[200px]">
-                        <InteractiveTerminal tabs={terminalTabs} />
+                        {index === 0 && <InteractiveTerminal tabs={terminalTabs} />}
+                        {index === 1 && <MetricsVisual />}
+                        {index === 2 && <PhoneVisual />}
+                        {index === 3 && <WorkflowVisual />}
+                        {index === 4 && <BrandVisual />}
                     </div>
                 </div>
                 <div className="pointer-events-none absolute inset-px rounded-2xl outline outline-white/[0.06] max-lg:rounded-b-[2rem] lg:rounded-r-[2rem]" />
