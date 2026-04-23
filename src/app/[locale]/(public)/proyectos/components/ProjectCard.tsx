@@ -13,17 +13,19 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
   return (
-    <motion.div
+    <motion.button
+      type="button"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ 
-        duration: 0.8, 
+      transition={{
+        duration: 0.8,
         delay: index * 0.1,
-        ease: [0.21, 0.47, 0.32, 0.98] 
+        ease: [0.21, 0.47, 0.32, 0.98]
       }}
       viewport={{ once: true }}
       onClick={() => onClick(project)}
-      className="group relative flex flex-col gap-6 cursor-pointer"
+      aria-label={`${project.title} — ${project.category}`}
+      className="group relative flex flex-col gap-6 cursor-pointer text-left w-full bg-transparent border-0 p-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5500] rounded-xl"
     >
       {/* Image Container with Browser Mockup */}
       <div className="relative w-full transition-transform duration-500 ease-out group-hover:scale-[1.01]">
@@ -56,7 +58,7 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
           {project.description}
         </p>
       </div>
-    </motion.div>
+    </motion.button>
   )
 }
 
