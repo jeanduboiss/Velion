@@ -274,17 +274,17 @@ export function BlogDetailModal({ post, isOpen, onClose, locale }: BlogDetailMod
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={(o) => { if (!o) onClose() }}>
-      <Dialog.Portal forceMount>
-        <AnimatePresence>
-          {isOpen && (
+      <AnimatePresence>
+        {isOpen && (
+          <Dialog.Portal forceMount>
             <BlogModalContent
               post={post}
               onClose={onClose}
               locale={locale}
             />
-          )}
-        </AnimatePresence>
-      </Dialog.Portal>
+          </Dialog.Portal>
+        )}
+      </AnimatePresence>
     </Dialog.Root>
   )
 }
