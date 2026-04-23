@@ -192,12 +192,12 @@ export function Navbar() {
 
                         {/* Center: Logo */}
                         <Link href={`/${locale}`} aria-label="Velion" className="absolute left-1/2 -translate-x-1/2 z-10">
-                            <div className="relative h-8 w-[110px] md:h-9 md:w-[130px] hover:opacity-70 transition-opacity">
+                            <div className="relative h-8 w-8 md:h-9 md:w-9 hover:opacity-70 transition-opacity">
                                 <Image
-                                    src="/assets/logos/Velion-02.svg"
+                                    src="/favicon.svg"
                                     alt="Velion"
                                     fill
-                                    className="object-contain brightness-0 invert"
+                                    className="object-contain"
                                     priority
                                 />
                             </div>
