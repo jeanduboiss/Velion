@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useRef } from "react"
 import { motion } from "framer-motion"
 import { ArrowRight, Code2, LineChart, Sparkles, Layers } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -231,11 +231,16 @@ function OrganicBlobs() {
 
 /* ─── Ultra-Premium Bento Card Wrapper ─── */
 function PremiumBento({ title, subtitle, icon: Icon, delay, className = "", children }: { title: string, subtitle: string, icon: React.ElementType, delay: number, className?: string, children: React.ReactNode }) {
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+    const glowRef = useRef<HTMLDivElement>(null)
 
     function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
         const rect = e.currentTarget.getBoundingClientRect()
-        setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+        const x = e.clientX - rect.left
+        const y = e.clientY - rect.top
+        const el = glowRef.current
+        if (!el) return
+        el.style.setProperty("--mx", `${x}px`)
+        el.style.setProperty("--my", `${y}px`)
     }
 
     return (
@@ -252,8 +257,9 @@ function PremiumBento({ title, subtitle, icon: Icon, delay, className = "", chil
             }}
         >
             <div
+                ref={glowRef}
                 className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none mix-blend-screen"
-                style={{ background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(37,99,235,0.08), transparent 40%)` }}
+                style={{ background: "radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(37,99,235,0.08), transparent 40%)" }}
             />
 
             <NoiseFilter />
