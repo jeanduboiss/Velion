@@ -1,12 +1,13 @@
 "use client"
 
-import React, { useRef, useState, useEffect } from "react"
+import React, { useRef, useState } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useGSAP } from "@gsap/react"
 import { ArrowUpRight, Sparkles, Layers, Box, Cpu } from "lucide-react"
 
 const DEMOS = [
@@ -158,8 +159,7 @@ export function Empathy() {
     const titleRef = useRef<HTMLDivElement>(null)
     const cardsContainerRef = useRef<HTMLDivElement>(null)
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
+    useGSAP(() => {
             gsap.set(titleRef.current, { y: 0, autoAlpha: 1, scale: 1, filter: "blur(0px)" })
             gsap.set(cardsContainerRef.current, { autoAlpha: 0, y: 100, x: 0, pointerEvents: "none" })
 
@@ -218,10 +218,7 @@ export function Empathy() {
             })
 
             tl.to({}, { duration: 1.5 })
-        }, containerRef)
-
-        return () => ctx.revert()
-    }, [])
+    }, { scope: containerRef })
 
     return (
         // Contenedor ALTO: su height define cuánto scroll debe consumir el usuario.
