@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useCallback, useRef, useEffect, memo } from "react"
+import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import {
     motion,
@@ -49,6 +50,8 @@ function useFanScale() {
 
 export function ProjectsFan() {
     const t = useTranslations("home.projects")
+    const params = useParams()
+    const locale = (params?.locale as string) || "es"
     const total = projects.length
     const rotation = useMotionValue(0)
 
@@ -286,7 +289,7 @@ export function ProjectsFan() {
                 project={selectedProject}
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                locale={(typeof window !== "undefined" && window.location.pathname.split("/")[1]) || "es"}
+                locale={locale}
             />
         </section>
     )

@@ -5,6 +5,26 @@ import { motion, MotionProps, useInView } from "framer-motion"
 
 import { cn } from "@/lib/utils"
 
+type MotionAny = React.ComponentType<MotionProps & { ref?: React.Ref<unknown>; className?: string; children?: React.ReactNode }>
+const motionComponentCache = new WeakMap<object, MotionAny>()
+const motionStringCache = new Map<string, MotionAny>()
+
+function getMotionComponent(Component: React.ElementType): MotionAny {
+  if (typeof Component === "string") {
+    const hit = motionStringCache.get(Component)
+    if (hit) return hit
+    const created = motion.create(Component as keyof React.JSX.IntrinsicElements, { forwardMotionProps: true }) as unknown as MotionAny
+    motionStringCache.set(Component, created)
+    return created
+  }
+  const key = Component as unknown as object
+  const hit = motionComponentCache.get(key)
+  if (hit) return hit
+  const created = motion.create(Component, { forwardMotionProps: true }) as unknown as MotionAny
+  motionComponentCache.set(key, created)
+  return created
+}
+
 interface TypingAnimationProps extends MotionProps {
   children?: string
   words?: string[]
@@ -39,9 +59,7 @@ export function TypingAnimation({
   cursorStyle = "line",
   ...props
 }: TypingAnimationProps) {
-  const MotionComponent = motion.create(Component, {
-    forwardMotionProps: true,
-  })
+  const MotionComponent = useMemo(() => getMotionComponent(Component), [Component])
 
   const [displayedText, setDisplayedText] = useState<string>("")
   const [currentWordIndex, setCurrentWordIndex] = useState(0)

@@ -34,7 +34,6 @@ export function AppleDisplayMockup({ src, alt, className, children }: AppleDispl
                                     fill
                                     className="object-cover object-top brightness-[1.05] pointer-events-none select-none"
                                     sizes="(max-width: 1024px) 100vw, 80vw"
-                                    priority
                                     draggable={false}
                                 />
                                 {/* Reflections */}
@@ -92,7 +91,6 @@ export function BrowserMockup({ src, alt, className }: BrowserMockupProps) {
                                 fill
                                 className="object-cover object-top transition-transform duration-700 group-hover/browser:scale-[1.01] brightness-[0.95] group-hover:brightness-100"
                                 sizes="(max-width: 1024px) 100vw, 80vw"
-                                priority
                                 draggable={false}
                             />
                             {/* Subtle Dark Overlay */}

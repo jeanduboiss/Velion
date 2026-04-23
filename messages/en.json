@@ -739,7 +739,8 @@
     "processDeck": {
       "eyebrow": "Our Process",
       "title": "How we",
-      "titleAccent": "deliver"
+      "titleAccent": "deliver",
+      "subtitle": "From kickoff to launch, we work in short phases with visible deliverables and constant feedback to reduce uncertainty."
     }
   },
   "dashboard": {
