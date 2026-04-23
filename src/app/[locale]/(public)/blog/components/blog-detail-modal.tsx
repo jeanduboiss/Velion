@@ -6,10 +6,7 @@ import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { BlogPost, formatDate } from "@/data/blog-posts"
 import { useCallback, useRef, useState } from "react"
-import { useScrollLock } from "@/hooks/use-scroll-lock"
-import { useInertSiblings } from "@/hooks/use-inert-siblings"
-
-const INERT_TARGETS = ["header"]
+import * as Dialog from "@radix-ui/react-dialog"
 
 interface BlogDetailModalProps {
   post: BlogPost | null
@@ -88,18 +85,20 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
   })
 
   return (
+    <Dialog.Content asChild forceMount aria-describedby={undefined}>
     <motion.div
       ref={containerRef}
       initial={{ y: "100%" }}
       animate={{ y: 0 }}
       exit={{ y: "100%" }}
-      transition={{ 
+      transition={{
         duration: 0.7, // Velocidad optimizada
-        ease: [0.16, 1, 0.3, 1] 
+        ease: [0.16, 1, 0.3, 1]
       }}
       className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-[60px] overflow-y-auto scrollbar-hide border-t border-white/10 will-change-transform"
       data-lenis-prevent="true"
     >
+      <Dialog.Title className="sr-only">{post.title}</Dialog.Title>
       <div className="fixed inset-0 pointer-events-none bg-gradient-to-b from-white/[0.08] via-transparent to-transparent z-[-1]" />
 
       <motion.div 
@@ -109,13 +108,15 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
 
       <nav className="fixed top-0 left-0 right-0 z-[210] px-6 py-8 flex justify-between items-center pointer-events-none">
         <div className="flex items-center gap-4 pointer-events-auto">
+            <Dialog.Close asChild>
             <button
-            onClick={onClose}
+            type="button"
             className="flex items-center gap-3 px-6 py-3 rounded-full bg-white/5 backdrop-blur-2xl border border-white/10 hover:bg-white/10 transition-all duration-500 group text-white/70 hover:text-white"
           >
             <X className="w-3.5 h-3.5 transition-transform duration-500 group-hover:rotate-90" />
             <span className="font-sans text-[9px] uppercase tracking-[0.3em] font-medium">{t("close")}</span>
           </button>
+            </Dialog.Close>
         </div>
         
         <div className="flex items-center gap-3 pointer-events-auto">
@@ -252,34 +253,38 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
           </div>
 
           <footer className="mt-24 pt-20 border-t border-white/5 flex justify-center">
-            <button 
-              onClick={onClose}
-              className="px-12 py-5 rounded-full border border-white/10 hover:border-[#ff5500] hover:text-[#ff5500] transition-all duration-500 font-sans text-[10px] uppercase tracking-[0.3em] font-bold"
-            >
-              {t("backToBlog")}
-            </button>
+            <Dialog.Close asChild>
+              <button
+                type="button"
+                className="px-12 py-5 rounded-full border border-white/10 hover:border-[#ff5500] hover:text-[#ff5500] transition-all duration-500 font-sans text-[10px] uppercase tracking-[0.3em] font-bold"
+              >
+                {t("backToBlog")}
+              </button>
+            </Dialog.Close>
           </footer>
         </div>
       </main>
     </motion.div>
+    </Dialog.Content>
   )
 }
 
 export function BlogDetailModal({ post, isOpen, onClose, locale }: BlogDetailModalProps) {
-  useScrollLock(isOpen)
-  useInertSiblings(isOpen, INERT_TARGETS)
-
   if (!post) return null
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <BlogModalContent
-          post={post}
-          onClose={onClose}
-          locale={locale}
-        />
-      )}
-    </AnimatePresence>
+    <Dialog.Root open={isOpen} onOpenChange={(o) => { if (!o) onClose() }}>
+      <AnimatePresence>
+        {isOpen && (
+          <Dialog.Portal forceMount>
+            <BlogModalContent
+              post={post}
+              onClose={onClose}
+              locale={locale}
+            />
+          </Dialog.Portal>
+        )}
+      </AnimatePresence>
+    </Dialog.Root>
   )
 }
