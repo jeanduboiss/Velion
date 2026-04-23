@@ -3,7 +3,8 @@
 import { motion, AnimatePresence } from "framer-motion"
 import { X, ArrowUpRight } from "lucide-react"
 import { Project } from "@/types/project.type"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import Lenis from "lenis"
 import { BrowserMockup } from "@/components/ui/device-mockups"
 import { cn } from "@/lib/utils"
@@ -41,7 +42,9 @@ const itemVariants = {
 
 export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalProps) {
     const scrollRef = useRef<HTMLDivElement>(null)
+    const [mounted, setMounted] = useState(false)
 
+    useEffect(() => { setMounted(true) }, [])
     useScrollLock(isOpen)
     useEscapeKey(isOpen, onClose)
 
@@ -75,11 +78,12 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
     }, [isOpen])
 
     if (!project) return null
+    if (!mounted) return null
 
     const longDesc = project.longDescription?.[locale as "es" | "en"] || project.description
     const solutionText = project.solution?.[locale as "es" | "en"]
 
-    return (
+    return createPortal(
         <AnimatePresence mode="wait">
             {isOpen && (
                 <div
@@ -266,6 +270,7 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
                     </motion.div>
                 </div>
             )}
-        </AnimatePresence>
+        </AnimatePresence>,
+        document.body
     )
 }

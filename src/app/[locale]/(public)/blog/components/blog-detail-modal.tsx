@@ -5,7 +5,8 @@ import { X, Clock, Calendar, Share2 } from "lucide-react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { BlogPost, formatDate } from "@/data/blog-posts"
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { useScrollLock } from "@/hooks/use-scroll-lock"
 import { useInertSiblings } from "@/hooks/use-inert-siblings"
 import { useEscapeKey } from "@/hooks/use-escape-key"
@@ -270,13 +271,17 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
 }
 
 export function BlogDetailModal({ post, isOpen, onClose, locale }: BlogDetailModalProps) {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
+
   useScrollLock(isOpen)
   useInertSiblings(isOpen, INERT_TARGETS)
   useEscapeKey(isOpen, onClose)
 
   if (!post) return null
+  if (!mounted) return null
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <BlogModalContent
@@ -285,6 +290,7 @@ export function BlogDetailModal({ post, isOpen, onClose, locale }: BlogDetailMod
           locale={locale}
         />
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }
