@@ -5,9 +5,9 @@ import { X, ArrowUpRight } from "lucide-react"
 import { Project } from "@/types/project.type"
 import { useEffect, useRef } from "react"
 import Lenis from "lenis"
-import * as Dialog from "@radix-ui/react-dialog"
 import { BrowserMockup } from "@/components/ui/device-mockups"
 import { cn } from "@/lib/utils"
+import { useScrollLock } from "@/hooks/use-scroll-lock"
 
 interface ProjectModalProps {
     project: Project | null
@@ -40,6 +40,8 @@ const itemVariants = {
 
 export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalProps) {
     const scrollRef = useRef<HTMLDivElement>(null)
+
+    useScrollLock(isOpen)
 
     useEffect(() => {
         if (!isOpen || !scrollRef.current) return
@@ -76,56 +78,51 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
     const solutionText = project.solution?.[locale as "es" | "en"]
 
     return (
-        <Dialog.Root open={isOpen} onOpenChange={(o) => { if (!o) onClose() }}>
-            <AnimatePresence mode="wait">
-                {isOpen && (
-                    <Dialog.Portal forceMount>
-                        <Dialog.Overlay asChild forceMount>
-                            <motion.div
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                exit={{ opacity: 0 }}
-                                className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-sm"
-                            />
-                        </Dialog.Overlay>
-                        <Dialog.Content asChild forceMount aria-describedby={undefined}>
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.96, y: 20 }}
-                                animate={{ opacity: 1, scale: 1, y: 0 }}
-                                exit={{ opacity: 0, scale: 0.96, y: 15 }}
-                                transition={{ duration: 0.4, ease: EASE }}
-                                className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-10"
+        <AnimatePresence mode="wait">
+            {isOpen && (
+                <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-10">
+                    {/* Backdrop */}
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={onClose}
+                        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+                    />
+
+                    {/* Contenedor Modal (High-Performance Liquid Glass) */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.96, y: 20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.96, y: 15 }}
+                        transition={{ duration: 0.4, ease: EASE }}
+                        className="relative w-full max-w-7xl h-full max-h-[90vh] overflow-hidden rounded-[3.5rem] shadow-[0_0_100px_rgba(0,0,0,0.5)] flex flex-col group will-change-[transform,opacity]"
+                    >
+                        {/* Liquid Glass Layers (Optimized) */}
+                        <div className="absolute inset-0 -z-20 bg-zinc-950/40 backdrop-blur-[30px]" />
+                        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white/[0.05] to-transparent" />
+                        
+                        {/* Decorative mesh */}
+                        <div className="absolute -top-[30%] -left-[20%] w-[80%] h-[80%] bg-[#c2210f]/10 blur-[120px] rounded-full pointer-events-none" />
+                        <div className="absolute -bottom-[30%] -right-[20%] w-[80%] h-[80%] bg-[#e87121]/10 blur-[120px] rounded-full pointer-events-none" />
+
+                        <div className="absolute inset-0 border border-white/10 rounded-[3.5rem] pointer-events-none" />
+
+                        {/* Close Button */}
+                        <div className="absolute top-8 right-10 z-50 pointer-events-none">
+                            <button
+                                onClick={onClose}
+                                className="pointer-events-auto group flex items-center gap-3 px-6 py-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-500 backdrop-blur-md"
                             >
-                                <div className="relative w-full max-w-7xl h-full max-h-[90vh] overflow-hidden rounded-[3.5rem] shadow-[0_0_100px_rgba(0,0,0,0.5)] flex flex-col group will-change-[transform,opacity]">
-                                    {/* Liquid Glass Layers (Optimized) */}
-                                    <div className="absolute inset-0 -z-20 bg-zinc-950/40 backdrop-blur-[30px]" />
-                                    <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white/[0.05] to-transparent" />
+                                <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/40 group-hover:text-white">Cerrar</span>
+                                <X size={18} className="text-white group-hover:rotate-90 transition-transform duration-500" />
+                            </button>
+                        </div>
 
-                                    {/* Decorative mesh */}
-                                    <div className="absolute -top-[30%] -left-[20%] w-[80%] h-[80%] bg-[#c2210f]/10 blur-[120px] rounded-full pointer-events-none" />
-                                    <div className="absolute -bottom-[30%] -right-[20%] w-[80%] h-[80%] bg-[#e87121]/10 blur-[120px] rounded-full pointer-events-none" />
-
-                                    <div className="absolute inset-0 border border-white/10 rounded-[3.5rem] pointer-events-none" />
-
-                                    <Dialog.Title className="sr-only">{project.title}</Dialog.Title>
-
-                                    {/* Close Button */}
-                                    <div className="absolute top-8 right-10 z-50 pointer-events-none">
-                                        <Dialog.Close asChild>
-                                            <button
-                                                type="button"
-                                                className="pointer-events-auto group flex items-center gap-3 px-6 py-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-500 backdrop-blur-md"
-                                            >
-                                                <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/40 group-hover:text-white">Cerrar</span>
-                                                <X size={18} className="text-white group-hover:rotate-90 transition-transform duration-500" />
-                                            </button>
-                                        </Dialog.Close>
-                                    </div>
-
-                                    <div
-                                        ref={scrollRef}
-                                        className="flex-1 overflow-hidden no-scrollbar relative z-10"
-                                    >
+                        <div 
+                            ref={scrollRef}
+                            className="flex-1 overflow-hidden no-scrollbar relative z-10"
+                        >
                             <motion.div 
                                 data-lenis-content
                                 variants={containerVariants}
@@ -258,13 +255,10 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
                                     </motion.section>
                                 )}
                             </motion.div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        </Dialog.Content>
-                    </Dialog.Portal>
-                )}
-            </AnimatePresence>
-        </Dialog.Root>
+                        </div>
+                    </motion.div>
+                </div>
+            )}
+        </AnimatePresence>
     )
 }
