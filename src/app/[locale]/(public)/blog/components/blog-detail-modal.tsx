@@ -5,7 +5,7 @@ import { X, Clock, Calendar, Share2 } from "lucide-react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { BlogPost, formatDate } from "@/data/blog-posts"
-import { useRef } from "react"
+import { useCallback, useRef, useState } from "react"
 import { useScrollLock } from "@/hooks/use-scroll-lock"
 import { useInertSiblings } from "@/hooks/use-inert-siblings"
 
@@ -51,8 +51,31 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
   const containerRef = useRef<HTMLDivElement>(null)
   const t = useTranslations("BlogPage.detail")
   const gt = useTranslations("BlogPage.grid")
-  
+  const [shareFeedback, setShareFeedback] = useState<"idle" | "copied" | "shared">("idle")
+
   const author = getAuthorByPost(post.category)
+
+  const handleShare = useCallback(async () => {
+    if (typeof window === "undefined") return
+    const url = window.location.href
+    const title = post.title
+    const text = post.excerpt
+
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        await navigator.share({ title, text, url })
+        setShareFeedback("shared")
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        setShareFeedback("copied")
+      }
+    } catch {
+      // User cancelled native share sheet — no-op
+      return
+    }
+
+    setTimeout(() => setShareFeedback("idle"), 2000)
+  }, [post.title, post.excerpt])
 
   const { scrollYProgress } = useScroll({
     container: containerRef,
@@ -96,7 +119,12 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
         </div>
         
         <div className="flex items-center gap-3 pointer-events-auto">
-          <button className="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 backdrop-blur-2xl border border-white/10 hover:bg-white/10 transition-all duration-500 text-white/70 hover:text-white">
+          <button
+            type="button"
+            onClick={handleShare}
+            aria-label={t("share")}
+            className="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 backdrop-blur-2xl border border-white/10 hover:bg-white/10 transition-all duration-500 text-white/70 hover:text-white"
+          >
             <Share2 className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -156,9 +184,15 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
                 </p>
                 
                 <div className="hidden lg:flex flex-col gap-6 pt-10 border-t border-white/5">
-                   <button className="w-fit flex items-center gap-3 text-white/30 hover:text-white transition-colors group">
+                   <button
+                     type="button"
+                     onClick={handleShare}
+                     className="w-fit flex items-center gap-3 text-white/30 hover:text-white transition-colors group"
+                   >
                       <Share2 className="w-3.5 h-3.5" />
-                      <span className="font-sans text-[8px] uppercase tracking-[0.3em]">Compartir Artículo</span>
+                      <span className="font-sans text-[8px] uppercase tracking-[0.3em]">
+                        {shareFeedback === "copied" ? t("shareCopied") : shareFeedback === "shared" ? t("shareDone") : t("shareArticle")}
+                      </span>
                    </button>
                 </div>
               </div>

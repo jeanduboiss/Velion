@@ -2046,6 +2046,10 @@
       "newsletterSub": "Subscribe to our newsletter to receive exclusive content.",
       "newsletterTitle": "Interested in diving deeper?",
       "readTime": "{minutes} min read",
+      "share": "Share",
+      "shareArticle": "Share article",
+      "shareCopied": "Link copied",
+      "shareDone": "Shared",
       "writtenBy": "Written by"
     },
     "grid": {
