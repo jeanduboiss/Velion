@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react"
 import Lenis from "lenis"
 import { BrowserMockup } from "@/components/ui/device-mockups"
 import { cn } from "@/lib/utils"
+import { useScrollLock } from "@/hooks/use-scroll-lock"
 
 interface ProjectModalProps {
     project: Project | null
@@ -40,49 +41,34 @@ const itemVariants = {
 export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalProps) {
     const scrollRef = useRef<HTMLDivElement>(null)
 
+    useScrollLock(isOpen)
+
     useEffect(() => {
-        let lenis: Lenis | null = null
-        let rafId: number | null = null
-        let prevOverflow = ""
+        if (!isOpen || !scrollRef.current) return
 
-        if (isOpen && scrollRef.current) {
-            prevOverflow = document.body.style.overflow
-            document.body.style.overflow = "hidden"
-            if (window.__lenis) window.__lenis.stop()
-            
-            // Inicializar Lenis para el modal
-            lenis = new Lenis({
-                wrapper: scrollRef.current,
-                content: scrollRef.current.querySelector('[data-lenis-content]') as HTMLElement,
-                duration: 1.4,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                lerp: 0.1,
-                smoothWheel: true,
-                wheelMultiplier: 1.1,
-                touchMultiplier: 2,
-            })
+        const lenis = new Lenis({
+            wrapper: scrollRef.current,
+            content: scrollRef.current.querySelector('[data-lenis-content]') as HTMLElement,
+            duration: 1.4,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            lerp: 0.1,
+            smoothWheel: true,
+            wheelMultiplier: 1.1,
+            touchMultiplier: 2,
+        })
 
-            function raf(time: number) {
-                lenis?.raf(time)
-                rafId = requestAnimationFrame(raf)
-            }
+        let rafId = 0
+        function raf(time: number) {
+            lenis.raf(time)
             rafId = requestAnimationFrame(raf)
-
-            // Resetear scroll al abrir
-            if (scrollRef.current) scrollRef.current.scrollTop = 0
         }
+        rafId = requestAnimationFrame(raf)
+
+        scrollRef.current.scrollTop = 0
 
         return () => {
-            document.body.style.overflow = prevOverflow ?? ""
-            if (window.__lenis) window.__lenis.start()
-            
-            // Limpieza profunda
-            if (lenis) {
-                lenis.destroy()
-            }
-            if (rafId) {
-                cancelAnimationFrame(rafId)
-            }
+            lenis.destroy()
+            cancelAnimationFrame(rafId)
         }
     }, [isOpen])
 

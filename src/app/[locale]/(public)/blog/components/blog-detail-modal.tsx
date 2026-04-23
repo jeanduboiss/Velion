@@ -5,7 +5,8 @@ import { X, Clock, Calendar, Share2 } from "lucide-react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { BlogPost, formatDate } from "@/data/blog-posts"
-import { useEffect, useRef } from "react"
+import { useRef } from "react"
+import { useScrollLock } from "@/hooks/use-scroll-lock"
 
 interface BlogDetailModalProps {
   post: BlogPost | null
@@ -228,30 +229,17 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
 }
 
 export function BlogDetailModal({ post, isOpen, onClose, locale }: BlogDetailModalProps) {
-  // Manejo de Lenis y Body Scroll
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden"
-      if (window.__lenis) window.__lenis.stop()
-    } else {
-      document.body.style.overflow = ""
-      if (window.__lenis) window.__lenis.start()
-    }
+  useScrollLock(isOpen)
 
-    return () => {
-      document.body.style.overflow = ""
-      if (window.__lenis) window.__lenis.start()
-    }
-  }, [isOpen])
   if (!post) return null
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <BlogModalContent 
-          post={post} 
-          onClose={onClose} 
-          locale={locale} 
+        <BlogModalContent
+          post={post}
+          onClose={onClose}
+          locale={locale}
         />
       )}
     </AnimatePresence>

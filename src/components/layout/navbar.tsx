@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl"
 import { ArrowUpRight } from "lucide-react"
 import gsap from "gsap"
 import { cn } from "@/lib/utils"
+import { useScrollLock } from "@/hooks/use-scroll-lock"
 import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
 
@@ -82,25 +83,13 @@ export function Navbar() {
     const locale = (params?.locale as string) || "es"
     const t = useTranslations("home.navbar")
 
+    useScrollLock(isOpen)
+
     useEffect(() => {
-        if (isOpen) {
-            window.dispatchEvent(new CustomEvent("navmenu:open"))
-            const scrollY = window.scrollY
-            const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
-            document.body.style.position = "fixed"
-            document.body.style.top = `-${scrollY}px`
-            document.body.style.width = "100%"
-            document.body.style.overflow = "hidden"
-            document.body.style.paddingRight = `${scrollbarWidth}px`
-            return () => {
-                document.body.style.position = ""
-                document.body.style.top = ""
-                document.body.style.width = ""
-                document.body.style.overflow = ""
-                document.body.style.paddingRight = ""
-                window.scrollTo(0, scrollY)
-                window.dispatchEvent(new CustomEvent("navmenu:close"))
-            }
+        if (!isOpen) return
+        window.dispatchEvent(new CustomEvent("navmenu:open"))
+        return () => {
+            window.dispatchEvent(new CustomEvent("navmenu:close"))
         }
     }, [isOpen])
 
