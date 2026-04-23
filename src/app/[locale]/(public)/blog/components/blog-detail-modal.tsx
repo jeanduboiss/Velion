@@ -5,7 +5,13 @@ import { X, Clock, Calendar, Share2 } from "lucide-react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { BlogPost, formatDate } from "@/data/blog-posts"
-import { useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
+import { useScrollLock } from "@/hooks/use-scroll-lock"
+import { useInertSiblings } from "@/hooks/use-inert-siblings"
+import { useEscapeKey } from "@/hooks/use-escape-key"
+
+const INERT_TARGETS = ["header"]
 
 interface BlogDetailModalProps {
   post: BlogPost | null
@@ -47,8 +53,31 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
   const containerRef = useRef<HTMLDivElement>(null)
   const t = useTranslations("BlogPage.detail")
   const gt = useTranslations("BlogPage.grid")
-  
+  const [shareFeedback, setShareFeedback] = useState<"idle" | "copied" | "shared">("idle")
+
   const author = getAuthorByPost(post.category)
+
+  const handleShare = useCallback(async () => {
+    if (typeof window === "undefined") return
+    const url = window.location.href
+    const title = post.title
+    const text = post.excerpt
+
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        await navigator.share({ title, text, url })
+        setShareFeedback("shared")
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        setShareFeedback("copied")
+      }
+    } catch {
+      // User cancelled native share sheet — no-op
+      return
+    }
+
+    setTimeout(() => setShareFeedback("idle"), 2000)
+  }, [post.title, post.excerpt])
 
   const { scrollYProgress } = useScroll({
     container: containerRef,
@@ -63,24 +92,27 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
   return (
     <motion.div
       ref={containerRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={post.title}
       initial={{ y: "100%" }}
       animate={{ y: 0 }}
       exit={{ y: "100%" }}
-      transition={{ 
+      transition={{
         duration: 0.7, // Velocidad optimizada
-        ease: [0.16, 1, 0.3, 1] 
+        ease: [0.16, 1, 0.3, 1]
       }}
-      className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-[60px] overflow-y-auto scrollbar-hide border-t border-white/10 will-change-transform"
+      className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-[60px] overflow-y-auto scrollbar-hide border-t border-white/10 will-change-transform"
       data-lenis-prevent="true"
     >
       <div className="fixed inset-0 pointer-events-none bg-gradient-to-b from-white/[0.08] via-transparent to-transparent z-[-1]" />
 
       <motion.div 
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff5500] to-transparent z-[120] origin-left"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff5500] to-transparent z-[220] origin-left"
         style={{ scaleX }}
       />
 
-      <nav className="fixed top-0 left-0 right-0 z-[110] px-6 py-8 flex justify-between items-center pointer-events-none">
+      <nav className="fixed top-0 left-0 right-0 z-[210] px-6 py-8 flex justify-between items-center pointer-events-none">
         <div className="flex items-center gap-4 pointer-events-auto">
             <button
             onClick={onClose}
@@ -92,7 +124,12 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
         </div>
         
         <div className="flex items-center gap-3 pointer-events-auto">
-          <button className="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 backdrop-blur-2xl border border-white/10 hover:bg-white/10 transition-all duration-500 text-white/70 hover:text-white">
+          <button
+            type="button"
+            onClick={handleShare}
+            aria-label={t("share")}
+            className="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 backdrop-blur-2xl border border-white/10 hover:bg-white/10 transition-all duration-500 text-white/70 hover:text-white"
+          >
             <Share2 className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -152,9 +189,15 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
                 </p>
                 
                 <div className="hidden lg:flex flex-col gap-6 pt-10 border-t border-white/5">
-                   <button className="w-fit flex items-center gap-3 text-white/30 hover:text-white transition-colors group">
+                   <button
+                     type="button"
+                     onClick={handleShare}
+                     className="w-fit flex items-center gap-3 text-white/30 hover:text-white transition-colors group"
+                   >
                       <Share2 className="w-3.5 h-3.5" />
-                      <span className="font-sans text-[8px] uppercase tracking-[0.3em]">Compartir Artículo</span>
+                      <span className="font-sans text-[8px] uppercase tracking-[0.3em]">
+                        {shareFeedback === "copied" ? t("shareCopied") : shareFeedback === "shared" ? t("shareDone") : t("shareArticle")}
+                      </span>
                    </button>
                 </div>
               </div>
@@ -228,32 +271,26 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
 }
 
 export function BlogDetailModal({ post, isOpen, onClose, locale }: BlogDetailModalProps) {
-  // Manejo de Lenis y Body Scroll
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden"
-      if (window.__lenis) window.__lenis.stop()
-    } else {
-      document.body.style.overflow = ""
-      if (window.__lenis) window.__lenis.start()
-    }
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
 
-    return () => {
-      document.body.style.overflow = ""
-      if (window.__lenis) window.__lenis.start()
-    }
-  }, [isOpen])
+  useScrollLock(isOpen)
+  useInertSiblings(isOpen, INERT_TARGETS)
+  useEscapeKey(isOpen, onClose)
+
   if (!post) return null
+  if (!mounted) return null
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <BlogModalContent 
-          post={post} 
-          onClose={onClose} 
-          locale={locale} 
+        <BlogModalContent
+          post={post}
+          onClose={onClose}
+          locale={locale}
         />
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }

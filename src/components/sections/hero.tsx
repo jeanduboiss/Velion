@@ -95,25 +95,29 @@ export function Hero() {
                         className="flex flex-wrap items-center gap-3"
                     >
                         {/* Primary */}
-                        <a href="#projects-section" suppressHydrationWarning>
-                            <motion.button
-                                variants={primaryBtnVariants} initial="rest" whileHover="hover" whileTap="tap"
-                                transition={springTransition}
-                                className="group relative h-12 px-7 rounded-full text-[14px] font-semibold flex items-center gap-2 overflow-hidden"
-                            >
-                                <span className="absolute inset-0 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-500 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 pointer-events-none" />
-                                <motion.span variants={primaryTextVariants} transition={{ duration: 0.25 }} className="relative z-10">
-                                    {t("ctaPrimary")}
-                                </motion.span>
-                                <motion.span variants={primaryArrowVariants} transition={{ duration: 0.25 }} className="relative z-10">
-                                    <ArrowUpRight size={15} />
-                                </motion.span>
-                            </motion.button>
-                        </a>
+                        <motion.a
+                            href="#projects-section"
+                            suppressHydrationWarning
+                            variants={primaryBtnVariants} initial="rest" whileHover="hover" whileTap="tap"
+                            transition={springTransition}
+                            className="group relative h-12 px-7 rounded-full text-[14px] font-semibold flex items-center gap-2 overflow-hidden"
+                        >
+                            <span className="absolute inset-0 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-500 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 pointer-events-none" />
+                            <motion.span variants={primaryTextVariants} transition={{ duration: 0.25 }} className="relative z-10">
+                                {t("ctaPrimary")}
+                            </motion.span>
+                            <motion.span variants={primaryArrowVariants} transition={{ duration: 0.25 }} className="relative z-10">
+                                <ArrowUpRight size={15} />
+                            </motion.span>
+                        </motion.a>
 
                         {/* Secondary */}
-                        <Link href={`/${locale}/contacto`} suppressHydrationWarning>
-                            <motion.button
+                        <Link
+                            href={`/${locale}/contacto`}
+                            suppressHydrationWarning
+                            className="inline-flex"
+                        >
+                            <motion.span
                                 variants={secondaryBtnVariants} initial="rest" whileHover="hover" whileTap="tap"
                                 transition={springTransition}
                                 className="h-12 px-7 rounded-full border text-[14px] font-semibold flex items-center gap-2 md:backdrop-blur-sm"
@@ -121,7 +125,7 @@ export function Hero() {
                                 <motion.span variants={secondaryTextVariants} transition={{ duration: 0.25 }}>
                                     {t("ctaSecondary")}
                                 </motion.span>
-                            </motion.button>
+                            </motion.span>
                         </Link>
                     </motion.div>
                 </div>

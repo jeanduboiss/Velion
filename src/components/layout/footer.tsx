@@ -104,7 +104,7 @@ export function Footer() {
           <NavCol links={legalLinks} />
           <p
             suppressHydrationWarning
-            className="text-[11px] font-medium tracking-[0.04em] text-white/40 mt-auto pt-8 whitespace-nowrap -ml-16"
+            className="text-[11px] font-medium tracking-[0.04em] text-white/40 mt-auto pt-8"
           >
             © {new Date().getFullYear()} Velion Studio, Todos los derechos reservados.
           </p>

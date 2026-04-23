@@ -1,15 +1,6 @@
 'use client'
 
-import { ChatCircle, EnvelopeSimple, TwitterLogo, Phone, MapPin } from '@phosphor-icons/react'
-
-function AvailableDot() {
-  return (
-    <span className="relative flex h-2 w-2">
-      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-    </span>
-  )
-}
+import { EnvelopeSimple, Phone, MapPin } from '@phosphor-icons/react'
 
 function InfoSection({
   title,
@@ -65,14 +56,11 @@ export function ContactInfo() {
   return (
     <div className="flex flex-col space-y-8 pt-1 lg:pt-0">
       <InfoSection
-        title="Chatea con nosotros"
-        subtitle="Habla con nuestro equipo cuando quieras."
+        title="Escríbenos"
+        subtitle="Respondemos en horario laboral."
         showDivider={false}
-        badge={<AvailableDot />}
       >
-        <InfoLink href="#" icon={ChatCircle} label="Iniciar un chat en vivo" />
         <InfoLink href="mailto:hola@velion.dev" icon={EnvelopeSimple} label="hola@velion.dev" />
-        <InfoLink href="#" icon={TwitterLogo} label="Escríbenos en X" />
       </InfoSection>
 
       <InfoSection title="Llámanos" subtitle="Lun–Vie de 9am a 6pm.">

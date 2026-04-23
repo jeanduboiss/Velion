@@ -41,17 +41,19 @@ export function BlogFeatured() {
               </span>
             </div>
 
-            <h2 className="font-title text-4xl md:text-5xl font-medium tracking-[-0.04em] text-white uppercase mb-16 leading-[0.9] whitespace-nowrap">
+            <h2 className="font-title text-4xl md:text-5xl font-medium tracking-[-0.04em] text-white uppercase mb-16 leading-[0.9]">
               Artículos <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent normal-case">Destacados</span>
             </h2>
 
             <div className="flex flex-col relative">
               {featuredPosts.map((post, index) => (
-                <div
+                <button
+                  type="button"
                   key={post.slug}
                   onMouseEnter={() => setActiveIndex(index)}
+                  onFocus={() => setActiveIndex(index)}
                   onClick={() => handleOpenPost(post)}
-                  className="group relative py-8 cursor-pointer border-b border-white/5"
+                  className="group relative py-8 cursor-pointer border-b border-white/5 text-left w-full"
                 >
                   <div className="relative z-10 flex items-center gap-8 pl-4">
                     <span className={`font-title text-4xl transition-all duration-500 ${
@@ -73,7 +75,7 @@ export function BlogFeatured() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>

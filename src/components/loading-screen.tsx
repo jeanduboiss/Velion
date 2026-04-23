@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
+import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 
 /* ── Path data extraído de Velion-01.svg (viewBox 0 0 2770.5 2048) ── */
@@ -32,13 +33,16 @@ const PATH_TIMING = [
 // El path más largo termina en: 0.1 + 1.6 = 1.7s
 const DRAW_DONE  = 1.75  // momento en que arranca el fill
 const FILL_DUR   = 0.55  // duración del llenado
-const EXIT_DELAY = 3000  // ms antes de iniciar salida
+const MIN_VISIBLE_MS = Math.ceil((DRAW_DONE + FILL_DUR) * 1000) // 2300ms, cubre draw + fill
 
 // Variable de módulo: se resetea en cada recarga completa, persiste entre rutas
 let introShown = false
 
 export function LoadingScreen() {
   const [visible, setVisible] = useState(true)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => { setMounted(true) }, [])
 
   useEffect(() => {
     if (introShown) {
@@ -46,8 +50,29 @@ export function LoadingScreen() {
       return
     }
     introShown = true
-    const t = setTimeout(() => setVisible(false), EXIT_DELAY)
-    return () => clearTimeout(t)
+
+    const startedAt = performance.now()
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout> | null = null
+
+    const hide = () => {
+      if (cancelled) return
+      const elapsed = performance.now() - startedAt
+      const remaining = Math.max(0, MIN_VISIBLE_MS - elapsed)
+      timer = setTimeout(() => { if (!cancelled) setVisible(false) }, remaining)
+    }
+
+    if (document.readyState === "complete") {
+      hide()
+    } else {
+      window.addEventListener("load", hide, { once: true })
+    }
+
+    return () => {
+      cancelled = true
+      if (timer) clearTimeout(timer)
+      window.removeEventListener("load", hide)
+    }
   }, [])
 
   // Data URL del SVG de máscara: los paths rellenos de blanco = zona visible
@@ -57,7 +82,9 @@ export function LoadingScreen() {
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
   }, [])
 
-  return (
+  if (!mounted) return null
+
+  const overlay = (
     <AnimatePresence>
       {visible && (
         <motion.div
@@ -126,4 +153,6 @@ export function LoadingScreen() {
       )}
     </AnimatePresence>
   )
+
+  return createPortal(overlay, document.body)
 }

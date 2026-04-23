@@ -739,7 +739,8 @@
     "processDeck": {
       "eyebrow": "Nuestro Proceso",
       "title": "Así",
-      "titleAccent": "trabajamos"
+      "titleAccent": "trabajamos",
+      "subtitle": "Del kick-off al lanzamiento, trabajamos en fases cortas con entregables visibles y feedback constante para reducir incertidumbre."
     }
   },
   "dashboard": {
@@ -2265,6 +2266,10 @@
       "newsletterSub": "Suscríbete a nuestra newsletter para recibir contenido exclusivo.",
       "newsletterTitle": "¿Te interesa profundizar en estos temas?",
       "readTime": "{minutes} min lectura",
+      "share": "Compartir",
+      "shareArticle": "Compartir artículo",
+      "shareCopied": "Link copiado",
+      "shareDone": "Compartido",
       "writtenBy": "Escrito por"
     },
     "grid": {

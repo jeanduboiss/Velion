@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useCallback, useRef, useEffect, memo } from "react"
+import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import {
     motion,
@@ -28,18 +29,21 @@ const SLOT_DEG = 46
 
 /** Responsive scale factor — shrinks the fan on narrow viewports so the
  *  820px card doesn't overflow a 375px phone screen. */
+function computeFanScale(w: number) {
+    if (w < 640) return 0.42
+    if (w < 768) return 0.55
+    if (w < 1024) return 0.72
+    if (w < 1280) return 0.88
+    return 1
+}
+
 function useFanScale() {
-    const [scale, setScale] = useState(1)
+    const [scale, setScale] = useState(() => {
+        if (typeof window === "undefined") return 1
+        return computeFanScale(window.innerWidth)
+    })
     useEffect(() => {
-        const compute = () => {
-            if (typeof window === "undefined") return
-            const w = window.innerWidth
-            if (w < 640) setScale(0.42)
-            else if (w < 768) setScale(0.55)
-            else if (w < 1024) setScale(0.72)
-            else if (w < 1280) setScale(0.88)
-            else setScale(1)
-        }
+        const compute = () => setScale(computeFanScale(window.innerWidth))
         compute()
         window.addEventListener("resize", compute, { passive: true })
         return () => window.removeEventListener("resize", compute)
@@ -49,6 +53,8 @@ function useFanScale() {
 
 export function ProjectsFan() {
     const t = useTranslations("home.projects")
+    const params = useParams()
+    const locale = (params?.locale as string) || "es"
     const total = projects.length
     const rotation = useMotionValue(0)
 
@@ -286,7 +292,7 @@ export function ProjectsFan() {
                 project={selectedProject}
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                locale={(typeof window !== "undefined" && window.location.pathname.split("/")[1]) || "es"}
+                locale={locale}
             />
         </section>
     )

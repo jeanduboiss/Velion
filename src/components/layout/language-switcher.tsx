@@ -13,7 +13,9 @@ export function LanguageSwitcher() {
         if (locale === currentLocale) return
         const segments = pathname.split('/')
         segments[1] = locale
-        router.push(segments.join('/'))
+        const search = typeof window !== "undefined" ? window.location.search : ""
+        const hash = typeof window !== "undefined" ? window.location.hash : ""
+        router.push(segments.join('/') + search + hash)
     }
 
     return (

@@ -1,11 +1,13 @@
 "use client"
 
-import React, { useRef, useState, useEffect } from "react"
+import React, { useRef, useState } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
+import { useParams } from "next/navigation"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useGSAP } from "@gsap/react"
 import { ArrowUpRight, Sparkles, Layers, Box, Cpu } from "lucide-react"
 
 const DEMOS = [
@@ -150,13 +152,14 @@ function PremiumCard({ demo, index: _index }: { demo: typeof DEMOS[0], index: nu
 
 
 export function Empathy() {
+    const params = useParams()
+    const locale = (params?.locale as string) || "es"
     const sectionRef = useRef<HTMLElement>(null)
     const containerRef = useRef<HTMLDivElement>(null)
     const titleRef = useRef<HTMLDivElement>(null)
     const cardsContainerRef = useRef<HTMLDivElement>(null)
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
+    useGSAP(() => {
             gsap.set(titleRef.current, { y: 0, autoAlpha: 1, scale: 1, filter: "blur(0px)" })
             gsap.set(cardsContainerRef.current, { autoAlpha: 0, y: 100, x: 0, pointerEvents: "none" })
 
@@ -215,10 +218,7 @@ export function Empathy() {
             })
 
             tl.to({}, { duration: 1.5 })
-        }, containerRef)
-
-        return () => ctx.revert()
-    }, [])
+    }, { scope: containerRef })
 
     return (
         // Contenedor ALTO: su height define cuánto scroll debe consumir el usuario.
@@ -283,7 +283,7 @@ export function Empathy() {
                             Descubrimos <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] to-[#ffaa33]">horizontes.</span>
                         </h3>
 
-                        <Link href="/es/proyectos" className="z-10 group">
+                        <Link href={`/${locale}/proyectos`} className="z-10 group">
                             <motion.div
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
