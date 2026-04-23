@@ -176,7 +176,7 @@ export function ProcessDeck({
                 </h2>
 
                 <h3 className="font-sans text-white text-xl md:text-2xl leading-relaxed font-light text-center max-w-2xl mt-6">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    {t("processDeck.subtitle")}
                 </h3>
             </div>
 
