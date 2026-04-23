@@ -10,8 +10,11 @@ import { ArrowUpRight } from "lucide-react"
 import gsap from "gsap"
 import { cn } from "@/lib/utils"
 import { useScrollLock } from "@/hooks/use-scroll-lock"
+import { useInertSiblings } from "@/hooks/use-inert-siblings"
 import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
+
+const MENU_INERT_TARGETS = ["main", "footer"]
 
 const mainLinks = [
     { key: "home",     href: "/"          },
@@ -84,6 +87,7 @@ export function Navbar() {
     const t = useTranslations("home.navbar")
 
     useScrollLock(isOpen)
+    useInertSiblings(isOpen, MENU_INERT_TARGETS)
 
     useEffect(() => {
         if (!isOpen) return

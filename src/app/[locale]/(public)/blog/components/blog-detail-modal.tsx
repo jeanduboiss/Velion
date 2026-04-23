@@ -7,6 +7,9 @@ import { useTranslations } from "next-intl"
 import { BlogPost, formatDate } from "@/data/blog-posts"
 import { useRef } from "react"
 import { useScrollLock } from "@/hooks/use-scroll-lock"
+import { useInertSiblings } from "@/hooks/use-inert-siblings"
+
+const INERT_TARGETS = ["header"]
 
 interface BlogDetailModalProps {
   post: BlogPost | null
@@ -71,17 +74,17 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
         duration: 0.7, // Velocidad optimizada
         ease: [0.16, 1, 0.3, 1] 
       }}
-      className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-[60px] overflow-y-auto scrollbar-hide border-t border-white/10 will-change-transform"
+      className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-[60px] overflow-y-auto scrollbar-hide border-t border-white/10 will-change-transform"
       data-lenis-prevent="true"
     >
       <div className="fixed inset-0 pointer-events-none bg-gradient-to-b from-white/[0.08] via-transparent to-transparent z-[-1]" />
 
       <motion.div 
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff5500] to-transparent z-[120] origin-left"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff5500] to-transparent z-[220] origin-left"
         style={{ scaleX }}
       />
 
-      <nav className="fixed top-0 left-0 right-0 z-[110] px-6 py-8 flex justify-between items-center pointer-events-none">
+      <nav className="fixed top-0 left-0 right-0 z-[210] px-6 py-8 flex justify-between items-center pointer-events-none">
         <div className="flex items-center gap-4 pointer-events-auto">
             <button
             onClick={onClose}
@@ -230,6 +233,7 @@ function BlogModalContent({ post, onClose, locale }: { post: BlogPost; onClose: 
 
 export function BlogDetailModal({ post, isOpen, onClose, locale }: BlogDetailModalProps) {
   useScrollLock(isOpen)
+  useInertSiblings(isOpen, INERT_TARGETS)
 
   if (!post) return null
 
