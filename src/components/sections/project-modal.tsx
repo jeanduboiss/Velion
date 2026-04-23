@@ -77,9 +77,10 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
 
     return (
         <Dialog.Root open={isOpen} onOpenChange={(o) => { if (!o) onClose() }}>
-            <AnimatePresence mode="wait">
-                {isOpen && (
-                    <Dialog.Portal forceMount>
+            <Dialog.Portal forceMount>
+                <AnimatePresence mode="wait">
+                    {isOpen && (
+                        <>
                         <Dialog.Overlay asChild forceMount>
                             <motion.div
                                 initial={{ opacity: 0 }}
@@ -262,9 +263,10 @@ export function ProjectModal({ project, isOpen, onClose, locale }: ProjectModalP
                                 </div>
                             </motion.div>
                         </Dialog.Content>
-                    </Dialog.Portal>
-                )}
-            </AnimatePresence>
+                        </>
+                    )}
+                </AnimatePresence>
+            </Dialog.Portal>
         </Dialog.Root>
     )
 }
