@@ -28,15 +28,19 @@ const SERVICE_ICONS: readonly LucideIcon[] = [
 // With N=5 and a 704px viewport the budget works out to:
 //   top: 10%·704 + 16·4 = 134   (navbar 72 → ~60px clearance)
 //   cardH budget: 704 − 134 − 40 = 530
+// Scroll budget tuned: itemDistance 40 (was 80) and endClearance 40 (was 180)
+// cut ~300px of "dead" scroll where nothing visually changes, keeping the
+// pre-stack rhythm intact. releaseClearance still guarantees the last card
+// exits cleanly because it's max()'d against cardH+stackPos+step·(N-1).
 const STACK_CONFIG = {
     stackPosition: "14%",
     scaleEndPosition: "6%",
-    itemDistance: 80,
+    itemDistance: 40,
     itemScale: 0.02,
     itemStackDistance: 16,
     baseScale: 0.9,
     blurAmount: 0,
-    endClearance: 180,
+    endClearance: 40,
     useWindowScroll: true,
 } as const
 

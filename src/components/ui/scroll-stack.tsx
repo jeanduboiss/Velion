@@ -483,8 +483,11 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
             <div ref={scrollerRef} className={`relative w-full ${className}`.trim()}>
                 <div className="scroll-stack-inner pt-[6vh] md:pt-[10vh]">
                     {children}
-                    {/* Real spacer before the end marker. Padding does not move the marker. */}
-                    <div className="w-full h-[56rem] md:h-[72rem]" />
+                    {/* Real spacer before the end marker. releaseClearance
+                        handles the actual pin-release window, so this only
+                        needs to be large enough to absorb the clearance —
+                        anything extra is dead scroll. */}
+                    <div className="w-full h-[24rem] md:h-[32rem]" />
                     <div className="scroll-stack-end w-full h-px" />
                 </div>
             </div>
