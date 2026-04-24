@@ -22,20 +22,28 @@ const SERVICE_ICONS: readonly LucideIcon[] = [
     Palette,
 ] as const
 
+// Pin geometry must satisfy:
+//   stackPosition·H + itemStackDistance·(N-1) + cardH ≤ H − safety
+// With N=5, 18%·H + 96 + 580 overflowed a 704px viewport by ~100px (last
+// card clipped at the bottom). Lower the top offset and step so the entire
+// final card fits on common laptop heights (≥700px).
 const STACK_CONFIG = {
-    stackPosition: "18%",
-    scaleEndPosition: "8%",
+    stackPosition: "6%",
+    scaleEndPosition: "2%",
     itemDistance: 80,
     itemScale: 0.02,
-    itemStackDistance: 24,
+    itemStackDistance: 16,
     baseScale: 0.9,
     blurAmount: 0,
     endClearance: 180,
     useWindowScroll: true,
 } as const
 
+// Cap card height to the viewport so short screens (MacBook Air ~704px)
+// don't clip the bottom of the last pinned card.
 const SHELL_CLASS =
-    "!h-[580px] xl:!h-[620px] bg-[#0a0a0a] border border-white/[0.08] " +
+    "!h-[clamp(420px,72vh,580px)] xl:!h-[clamp(460px,74vh,620px)] " +
+    "bg-[#0a0a0a] border border-white/[0.08] " +
     "overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)]"
 
 const SHELL_GLOW_STYLE: CSSProperties = {
