@@ -29,8 +29,8 @@ const SERVICE_ICONS: readonly LucideIcon[] = [
 //   top: 10%·704 + 16·4 = 134   (navbar 72 → ~60px clearance)
 //   cardH budget: 704 − 134 − 40 = 530
 const STACK_CONFIG = {
-    stackPosition: "10%",
-    scaleEndPosition: "4%",
+    stackPosition: "14%",
+    scaleEndPosition: "6%",
     itemDistance: 80,
     itemScale: 0.02,
     itemStackDistance: 16,
@@ -42,10 +42,10 @@ const STACK_CONFIG = {
 
 // Card height tracks viewport so last pinned card fits between navbar and
 // viewport bottom on short laptops (≥700px). Hard caps preserve the design
-// on larger screens.
+// on larger screens. Budget: top = 14%·H + 64, bottomClearance ≥ 46.
 const SHELL_CLASS =
-    "!h-[clamp(420px,calc(100vh-174px),580px)] " +
-    "xl:!h-[clamp(460px,calc(100vh-204px),620px)] " +
+    "!h-[clamp(400px,calc(100vh-210px),560px)] " +
+    "xl:!h-[clamp(440px,calc(100vh-240px),600px)] " +
     "bg-[#0a0a0a] border border-white/[0.08] " +
     "overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)]"
 
