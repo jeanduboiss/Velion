@@ -21,6 +21,7 @@ interface ServiceBentoProps {
     description: string
     Icon: LucideIcon
     features: ServiceFeature[]
+    isActive?: boolean
 }
 
 const STATS = [
@@ -167,6 +168,7 @@ export const ServiceBento = memo(function ServiceBento({
     description,
     Icon,
     features,
+    isActive = true,
 }: ServiceBentoProps) {
     const num = String(index + 1).padStart(2, "0")
     const stat = STATS[index]
@@ -175,10 +177,10 @@ export const ServiceBento = memo(function ServiceBento({
         { name: "index.ts", code: "" },
     ]
 
-    const [f0, f1, f2, f3] = features
+    const [, f1, f2, f3] = features
 
     return (
-        <div className="grid gap-3 sm:gap-4 lg:grid-cols-3 lg:grid-rows-2">
+        <div className="grid h-full gap-3 sm:gap-4 lg:grid-cols-3 lg:grid-rows-2">
             {/* bigLeft — row-span-2 */}
             <div className="relative lg:row-span-2">
                 <div className="absolute inset-px rounded-2xl bg-white/[0.03] backdrop-blur-2xl lg:rounded-l-[2rem]" />
@@ -272,7 +274,7 @@ export const ServiceBento = memo(function ServiceBento({
                         </p>
                     </div>
                     <div className="relative flex-1 min-h-[200px]">
-                        {index === 0 && <InteractiveTerminal tabs={terminalTabs} />}
+                        {index === 0 && <InteractiveTerminal tabs={terminalTabs} isActive={isActive} />}
                         {index === 1 && <MetricsVisual />}
                         {index === 2 && <PhoneVisual />}
                         {index === 3 && <WorkflowVisual />}

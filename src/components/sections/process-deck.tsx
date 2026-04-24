@@ -113,10 +113,14 @@ export function ProcessDeck({
             },
         })
 
-        // Re-calcular posiciones después de que secciones dynamic (ssr:false) hidraten
-        const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 600)
-        const onLoad = () => ScrollTrigger.refresh()
-        window.addEventListener("load", onLoad, { once: true })
+        // ScrollTrigger.refresh() is needed after all ssr:false dynamic sections
+        // (WhatWeDo, ProjectsFanClient) settle their heights. window.load has
+        // already fired by the time this component mounts, so the "load" listener
+        // never triggers. Multiple staggered refreshes cover the hydration window.
+        if (document.readyState === "complete") ScrollTrigger.refresh()
+        const refreshTimer1 = window.setTimeout(() => ScrollTrigger.refresh(), 300)
+        const refreshTimer2 = window.setTimeout(() => ScrollTrigger.refresh(), 1200)
+        const refreshTimer3 = window.setTimeout(() => ScrollTrigger.refresh(), 2500)
 
         // Header: nítido al inicio, se blurrea con la primera fase de entrada.
         tl.to(".spd-header", {
@@ -160,8 +164,9 @@ export function ProcessDeck({
         })
 
         return () => {
-            window.clearTimeout(refreshTimer)
-            window.removeEventListener("load", onLoad)
+            window.clearTimeout(refreshTimer1)
+            window.clearTimeout(refreshTimer2)
+            window.clearTimeout(refreshTimer3)
         }
     }, { scope: sectionRef })
 

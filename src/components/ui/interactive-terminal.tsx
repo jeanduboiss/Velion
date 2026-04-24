@@ -12,6 +12,7 @@ interface InteractiveTerminalProps {
     tabs: TerminalTab[]
     typingSpeed?: number
     className?: string
+    isActive?: boolean
 }
 
 const DEFAULT_SPEED = 18
@@ -20,6 +21,7 @@ export function InteractiveTerminal({
     tabs,
     typingSpeed = DEFAULT_SPEED,
     className = "",
+    isActive = true,
 }: InteractiveTerminalProps) {
     const [activeIdx, setActiveIdx] = useState(0)
     const [typed, setTyped] = useState("")
@@ -30,7 +32,7 @@ export function InteractiveTerminal({
     const active = tabs[activeIdx]
 
     useEffect(() => {
-        if (!active) return
+        if (!active || !isActive) return
         setTyped("")
         let i = 0
         const full = active.code
@@ -47,7 +49,7 @@ export function InteractiveTerminal({
         return () => {
             if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current)
         }
-    }, [active, typingSpeed])
+    }, [active, typingSpeed, isActive])
 
     const handleCopy = async () => {
         if (!active) return
