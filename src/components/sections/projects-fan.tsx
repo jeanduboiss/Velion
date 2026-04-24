@@ -38,10 +38,12 @@ function computeFanScale(w: number) {
 }
 
 function useFanScale() {
-    const [scale, setScale] = useState(() => {
-        if (typeof window === "undefined") return 1
-        return computeFanScale(window.innerWidth)
-    })
+    // Always start at 1 so SSR and first-client render agree. Reading
+    // window.innerWidth in the initializer would give 0.88 on a typical
+    // desktop while SSR used 1, producing a hydration mismatch on every
+    // width/height/transform downstream of `scale`. The real value is
+    // applied in useEffect post-hydration.
+    const [scale, setScale] = useState(1)
     useEffect(() => {
         const compute = () => setScale(computeFanScale(window.innerWidth))
         compute()
