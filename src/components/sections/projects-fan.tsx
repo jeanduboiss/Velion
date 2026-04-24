@@ -60,6 +60,15 @@ export function ProjectsFan() {
     const total = projects.length
     const rotation = useMotionValue(0)
 
+    // Client-only gate. framer-motion v11 serializes motion-driven styles
+    // differently between the server (`"820px"`, `"0.7"`, `"-38"`) and the
+    // client (`820`, `0.7`, `-38`), plus higher float precision in transform
+    // strings — every FanCard throws a hydration mismatch. We can't use
+    // `dynamic({ssr:false})` here because that triggers the CSR bailout +
+    // `insertBefore` crash. Render a non-motion stub until after hydration.
+    const [mounted, setMounted] = useState(false)
+    useEffect(() => setMounted(true), [])
+
     const [isHoveringInteract, setIsHoveringInteract] = useState(false)
     const [isPressed, setIsPressed] = useState(false)
     const [selectedProject, setSelectedProject] = useState<Project | null>(null)
@@ -147,6 +156,19 @@ export function ProjectsFan() {
     }, [])
 
     if (!projects.length) return null
+
+    // Pre-hydration stub: reserves layout (same outer section + height) so
+    // scroll position and page height don't jump when the real fan swaps in.
+    if (!mounted) {
+        return (
+            <section
+                id="projects-section"
+                aria-hidden
+                className="relative w-full pt-10 md:pt-16 pb-16 md:pb-32 overflow-hidden bg-transparent"
+                style={{ minHeight: `${BASE_HEIGHT}px` }}
+            />
+        )
+    }
 
     return (
         <section
