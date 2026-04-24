@@ -23,13 +23,14 @@ const SERVICE_ICONS: readonly LucideIcon[] = [
 ] as const
 
 // Pin geometry must satisfy:
-//   stackPosition·H + itemStackDistance·(N-1) + cardH ≤ H − safety
-// With N=5, 18%·H + 96 + 580 overflowed a 704px viewport by ~100px (last
-// card clipped at the bottom). Lower the top offset and step so the entire
-// final card fits on common laptop heights (≥700px).
+//   stackPosition·H + itemStackDistance·(N-1) + cardH ≤ H − bottomSafety
+// Also leave room for the sticky navbar (~72px) above the first stacked card.
+// With N=5 and a 704px viewport the budget works out to:
+//   top: 10%·704 + 16·4 = 134   (navbar 72 → ~60px clearance)
+//   cardH budget: 704 − 134 − 40 = 530
 const STACK_CONFIG = {
-    stackPosition: "6%",
-    scaleEndPosition: "2%",
+    stackPosition: "10%",
+    scaleEndPosition: "4%",
     itemDistance: 80,
     itemScale: 0.02,
     itemStackDistance: 16,
@@ -39,10 +40,12 @@ const STACK_CONFIG = {
     useWindowScroll: true,
 } as const
 
-// Cap card height to the viewport so short screens (MacBook Air ~704px)
-// don't clip the bottom of the last pinned card.
+// Card height tracks viewport so last pinned card fits between navbar and
+// viewport bottom on short laptops (≥700px). Hard caps preserve the design
+// on larger screens.
 const SHELL_CLASS =
-    "!h-[clamp(420px,72vh,580px)] xl:!h-[clamp(460px,74vh,620px)] " +
+    "!h-[clamp(420px,calc(100vh-174px),580px)] " +
+    "xl:!h-[clamp(460px,calc(100vh-204px),620px)] " +
     "bg-[#0a0a0a] border border-white/[0.08] " +
     "overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.5)]"
 
