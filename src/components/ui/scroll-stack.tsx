@@ -290,22 +290,30 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
         })
     }, [updateCardTransforms])
 
+    // Share the same rAF slot as handleScroll so Lenis ticks and window scroll
+    // events coalesce to one update per frame. Previously Lenis ran sync while
+    // window.scroll ran rAF-lagged: at scrollTop≈pinEnd that dual pass
+    // alternated the pin/release branches and bounced the last card.
     const handleLenisScroll = useCallback(() => {
-        updateCardTransforms()
+        if (rafIdRef.current !== null) return
+        rafIdRef.current = requestAnimationFrame(() => {
+            rafIdRef.current = null
+            updateCardTransforms()
+        })
     }, [updateCardTransforms])
 
     const setupLenis = useCallback(() => {
         if (useWindowScroll) {
-            // Piggyback on the site's global Lenis (LenisProvider). Updating on
-            // Lenis' own tick keeps transforms locked to eased scroll and avoids
-            // the one-frame catch-up that reads as a rubber-band bounce.
-            // Intentionally NOT binding window.scroll: Lenis mutates <html>
-            // transform which refires window.scroll, causing a second rAF-lagged
-            // updateCardTransforms per frame. At scrollTop≈pinEnd that dual
-            // pass alternated the pin/release branches and bounced the last
-            // card visibly.
+            // Piggyback on the site's global Lenis (LenisProvider) when it's
+            // ready. Fallback to native window.scroll guarantees updates even
+            // if LenisProvider mounts after ScrollStack's useLayoutEffect
+            // (child effects run before parent effects, so window.__lenis may
+            // still be undefined on the first tick). Both listeners share
+            // rafIdRef so they coalesce to one update per frame — no double
+            // pass, no rebound at scrollTop≈pinEnd.
             globalLenisRef.current = window.__lenis ?? null
             globalLenisRef.current?.on("scroll", handleLenisScroll)
+            window.addEventListener("scroll", handleScroll, { passive: true })
             return null
         } else {
             const scroller = scrollerRef.current
@@ -425,6 +433,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
         return () => {
             if (useWindowScroll) {
+                window.removeEventListener("scroll", handleScroll)
                 window.removeEventListener("resize", onResize)
             }
             if (globalLenisRef.current) {
