@@ -79,6 +79,10 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
     // Last emitted topCardIndex. Lets us fire `onActiveCardChange` only on
     // index change, not per frame.
     const lastTopCardIndexRef = useRef(-1)
+    // Once the last card crosses pinEnd, freeze its translateY. Prevents a
+    // visible rebound when Lenis' eased scroll overshoots and scrollTop
+    // oscillates around pinEnd for 2-3 frames at release time.
+    const lastCardFrozenYRef = useRef<number | null>(null)
 
     const calculateProgress = useCallback((scrollTop: number, start: number, end: number) => {
         if (scrollTop < start) return 0
@@ -205,11 +209,20 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
             let translateY = 0
             const isPinned = scrollTop >= pinStart && scrollTop <= pinEnd
+            const isLast = i === cards.length - 1
 
             if (isPinned) {
                 translateY = scrollTop - cardTop + stackPositionPx + itemStackDistance * i
+                if (isLast) lastCardFrozenYRef.current = null
             } else if (scrollTop > pinEnd) {
-                translateY = pinEnd - cardTop + stackPositionPx + itemStackDistance * i
+                if (isLast && lastCardFrozenYRef.current !== null) {
+                    translateY = lastCardFrozenYRef.current
+                } else {
+                    translateY = pinEnd - cardTop + stackPositionPx + itemStackDistance * i
+                    if (isLast) lastCardFrozenYRef.current = translateY
+                }
+            } else if (isLast) {
+                lastCardFrozenYRef.current = null
             }
 
             const newTransform = {
@@ -286,9 +299,13 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
             // Piggyback on the site's global Lenis (LenisProvider). Updating on
             // Lenis' own tick keeps transforms locked to eased scroll and avoids
             // the one-frame catch-up that reads as a rubber-band bounce.
+            // Intentionally NOT binding window.scroll: Lenis mutates <html>
+            // transform which refires window.scroll, causing a second rAF-lagged
+            // updateCardTransforms per frame. At scrollTop≈pinEnd that dual
+            // pass alternated the pin/release branches and bounced the last
+            // card visibly.
             globalLenisRef.current = window.__lenis ?? null
             globalLenisRef.current?.on("scroll", handleLenisScroll)
-            window.addEventListener("scroll", handleScroll, { passive: true })
             return null
         } else {
             const scroller = scrollerRef.current
@@ -408,7 +425,6 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
 
         return () => {
             if (useWindowScroll) {
-                window.removeEventListener("scroll", handleScroll)
                 window.removeEventListener("resize", onResize)
             }
             if (globalLenisRef.current) {
@@ -433,6 +449,7 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
             transformsCache.clear()
             isUpdatingRef.current = false
             lastTopCardIndexRef.current = -1
+            lastCardFrozenYRef.current = null
         }
     }, [
         itemDistance,
