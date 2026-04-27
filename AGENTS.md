@@ -2,7 +2,9 @@
 
 ## Reglas Globales, Agentes y ClickUp
 
-Este repo complementa el `AGENTS.md` global en `/Users/jxan/.codex/AGENTS.md`. Sigue sus reglas de idioma, RTK y operacion. Al cerrar una tarea significativa, documenta el trabajo en ClickUp para Velion Platform, salvo indicacion contraria de Jean. Registra que se hizo, estado final, fecha, responsable y verificaciones relevantes.
+Este repo complementa el `AGENTS.md` global en `/Users/jxan/.codex/AGENTS.md`. Sigue sus reglas de idioma, RTK y operacion. Al cerrar una tarea significativa, usa siempre la skill `clickup-documentacion` para documentar el trabajo en ClickUp para Velion Platform, salvo indicacion contraria de Jean.
+
+La documentacion de cierre debe quedar como tarea de ClickUp en la lista/fase correcta, no como Doc suelto ni comentario aislado. La tarea debe registrar que se hizo, estado final, fecha, responsable, PR/branch si aplica y verificaciones relevantes. No omitas este paso al cerrar trabajo sostenido.
 
 ## Estructura del Proyecto
 
