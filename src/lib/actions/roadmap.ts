@@ -21,6 +21,25 @@ export async function getRoadmapItems(projectId: string) {
   })
 }
 
+export async function getRoadmapItemsForProjects(projectIds: string[]) {
+  const profile = await requireClient()
+  const uniqueProjectIds = [...new Set(projectIds)]
+
+  if (uniqueProjectIds.length === 0) return []
+
+  if (profile.role !== 'admin') {
+    const allowedProjects = await prisma.clientProject.count({
+      where: { id: { in: uniqueProjectIds }, client_id: profile.id },
+    })
+    if (allowedProjects !== uniqueProjectIds.length) throw new Error('Access denied')
+  }
+
+  return prisma.roadmapItem.findMany({
+    where: { project_id: { in: uniqueProjectIds } },
+    orderBy: [{ project_id: 'asc' }, { start_date: 'asc' }, { sort_order: 'asc' }],
+  })
+}
+
 export async function getAllRoadmapItems() {
   await requireAdmin()
   return prisma.roadmapItem.findMany({

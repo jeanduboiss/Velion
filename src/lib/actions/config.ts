@@ -3,6 +3,7 @@
 import { prisma } from '@/lib/prisma/client'
 import { requireAdmin } from '@/lib/auth/permissions'
 import { logAudit } from '@/lib/audit'
+import { revalidateTag, unstable_cache } from 'next/cache'
 import { z } from 'zod'
 
 const hexColorRegex = /^#[0-9a-fA-F]{6}$/
@@ -86,13 +87,17 @@ const DEFAULT_SITE_CONFIG = {
 
 export type SiteConfig = typeof DEFAULT_SITE_CONFIG
 
+const SITE_CONFIG_CACHE_TAG = 'site-config'
+
+const getCachedSiteConfig = unstable_cache(
+  async () => prisma.siteConfiguration.findFirst(),
+  ['site-config'],
+  { revalidate: 300, tags: [SITE_CONFIG_CACHE_TAG] }
+)
+
 export async function getSiteConfig() {
   try {
-    let config = await prisma.siteConfiguration.findFirst()
-    if (!config) {
-      config = await prisma.siteConfiguration.create({ data: {} })
-    }
-    return config
+    return (await getCachedSiteConfig()) ?? { ...DEFAULT_SITE_CONFIG }
   } catch {
     // If DATABASE_URL is not set or DB is unreachable, return defaults
     return { ...DEFAULT_SITE_CONFIG }
@@ -127,6 +132,8 @@ export async function updateSiteConfig(
       entityId: config.id,
       metadata: { site_name: parsed.data.site_name },
     })
+
+    revalidateTag(SITE_CONFIG_CACHE_TAG)
 
     return { success: true }
   } catch (error) {

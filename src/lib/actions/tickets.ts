@@ -153,6 +153,52 @@ export async function getProjectTickets(
   return { items, total, page, pageSize: limit, totalPages: Math.ceil(total / limit) }
 }
 
+/* ─── Get client tickets across projects (client view, paginated) ─── */
+
+export async function getClientTickets(
+  filters?: TicketFilters,
+  sort?: TicketSort,
+  pagination?: TicketPage,
+) {
+  const profile = await requireClient()
+
+  if (profile.role === 'admin') {
+    return getAllTickets(filters, sort, pagination)
+  }
+
+  const where = buildWhere({
+    project: { client_id: profile.id, is_active: true },
+  }, filters)
+  const orderBy = buildOrderBy(sort)
+  const page   = pagination?.page     ?? 1
+  const limit  = pagination?.pageSize ?? 25
+  const skip   = (page - 1) * limit
+
+  const [items, total] = await Promise.all([
+    prisma.ticket.findMany({
+      where,
+      include: {
+        ...TICKET_INCLUDE,
+        project: { select: { id: true, project_name: true, project_slug: true } },
+      },
+      orderBy,
+      skip,
+      take: limit,
+    }),
+    prisma.ticket.count({ where }),
+  ])
+
+  if (sort?.field === 'priority') {
+    items.sort((a, b) => {
+      const aOrder = PRIORITY_ORDER[a.priority] ?? 99
+      const bOrder = PRIORITY_ORDER[b.priority] ?? 99
+      return sort.dir === 'asc' ? aOrder - bOrder : bOrder - aOrder
+    })
+  }
+
+  return { items, total, page, pageSize: limit, totalPages: Math.ceil(total / limit) }
+}
+
 /* ─── Get all tickets (admin, paginated) ─── */
 
 export async function getAllTickets(

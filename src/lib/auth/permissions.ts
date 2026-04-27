@@ -1,28 +1,12 @@
 import { cache } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import { prisma } from '@/lib/prisma/client'
+import type { Profile } from '@/generated/prisma/client'
 import type { UserRole, ProfileWithRole } from './types'
 
 export type { UserRole, ProfileWithRole }
 
-/**
- * Obtiene el perfil del usuario actual con su rol.
- * Memoizado por request via React cache() — se puede llamar
- * multiples veces en layout + page + server actions sin queries duplicadas.
- */
-export const getCurrentUserProfile = cache(async (): Promise<ProfileWithRole | null> => {
-  const supabase = await createClient()
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) return null
-
-  const profile = await prisma.profile.findUnique({
-    where: { id: user.id },
-  })
-
+function toProfileWithRole(profile: Profile | null): ProfileWithRole | null {
   if (!profile) return null
 
   return {
@@ -42,6 +26,35 @@ export const getCurrentUserProfile = cache(async (): Promise<ProfileWithRole | n
     last_sign_in_at: profile.last_sign_in_at?.toISOString() ?? null,
     onboarding_completed: profile.onboarding_completed,
   }
+}
+
+export const getCurrentSessionProfile = cache(async (): Promise<{
+  userId: string | null
+  profile: ProfileWithRole | null
+}> => {
+  const supabase = await createClient()
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) return { userId: null, profile: null }
+
+  const profile = await prisma.profile.findUnique({
+    where: { id: user.id },
+  })
+
+  return { userId: user.id, profile: toProfileWithRole(profile) }
+})
+
+/**
+ * Obtiene el perfil del usuario actual con su rol.
+ * Memoizado por request via React cache() — se puede llamar
+ * multiples veces en layout + page + server actions sin queries duplicadas.
+ */
+export const getCurrentUserProfile = cache(async (): Promise<ProfileWithRole | null> => {
+  const { profile } = await getCurrentSessionProfile()
+  return profile
 })
 
 /**
@@ -134,4 +147,3 @@ export async function getAllUsers(): Promise<ProfileWithRole[]> {
     onboarding_completed: p.onboarding_completed,
   }))
 }
-
