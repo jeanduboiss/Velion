@@ -3,6 +3,10 @@
 import Image from "next/image"
 import { cn } from "@/lib/utils"
 
+function shouldBypassImageOptimization(src: string) {
+    return src.endsWith(".svg")
+}
+
 interface DeviceMockupProps {
     src: string
     alt: string
@@ -32,6 +36,7 @@ export function AppleDisplayMockup({ src, alt, className, children }: AppleDispl
                                     src={src}
                                     alt={alt}
                                     fill
+                                    unoptimized={shouldBypassImageOptimization(src)}
                                     className="object-cover object-top brightness-[1.05] pointer-events-none select-none"
                                     sizes="(max-width: 1024px) 100vw, 80vw"
                                     draggable={false}
@@ -89,6 +94,7 @@ export function BrowserMockup({ src, alt, className }: BrowserMockupProps) {
                                 src={src}
                                 alt={alt}
                                 fill
+                                unoptimized={shouldBypassImageOptimization(src)}
                                 className="object-cover object-top transition-transform duration-700 group-hover/browser:scale-[1.01] brightness-[0.95] group-hover:brightness-100"
                                 sizes="(max-width: 1024px) 100vw, 80vw"
                                 draggable={false}
@@ -128,6 +134,7 @@ export function IPhoneMockup({ src, alt, className }: DeviceMockupProps) {
                             src={src}
                             alt={alt}
                             fill
+                            unoptimized={shouldBypassImageOptimization(src)}
                             className="object-cover object-center contrast-[1.05] brightness-[1.02] pointer-events-none select-none"
                             sizes="(max-width: 768px) 40vw, 20vw"
                             draggable={false}

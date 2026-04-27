@@ -32,13 +32,14 @@ export function WhatWeDo() {
     const services = t.raw("services") as ServiceItem[]
 
     const sectionRef = useRef<HTMLElement>(null)
+    const pinRef = useRef<HTMLDivElement>(null)
     const bentoRefs = useRef<(HTMLDivElement | null)[]>([])
     const dotRefs = useRef<(HTMLButtonElement | null)[]>([])
     const activeIndexRef = useRef(0)
 
     useGSAP(
         () => {
-            if (!sectionRef.current) return
+            if (!sectionRef.current || !pinRef.current) return
 
             const mm = gsap.matchMedia()
 
@@ -113,9 +114,9 @@ export function WhatWeDo() {
                     const perBento = window.innerHeight * 0.55
                     const st = ScrollTrigger.create({
                         trigger: sectionRef.current,
+                        pin: pinRef.current,
                         start: "top top",
                         end: `+=${perBento * (N - 1)}`,
-                        pin: true,
                         pinSpacing: true,
                         pinType: "transform",
                         anticipatePin: 1,
@@ -166,6 +167,10 @@ export function WhatWeDo() {
                     }
                 },
             )
+
+            return () => {
+                mm.revert()
+            }
         },
         { scope: sectionRef },
     )
@@ -176,7 +181,10 @@ export function WhatWeDo() {
             id="what-we-do-section"
             className="relative min-h-screen"
         >
-            <div className="h-full max-w-[1600px] mx-auto px-6 md:px-8 lg:px-20 pt-20 md:pt-32 pb-20 flex flex-col">
+            <div
+                ref={pinRef}
+                className="h-full max-w-[1600px] mx-auto px-6 md:px-8 lg:px-20 pt-20 md:pt-32 pb-20 flex flex-col"
+            >
                 {/* Section header */}
                 <div className="mb-10 md:mb-14 shrink-0">
                     <div className="flex items-center gap-3 mb-5 md:mb-6">
@@ -203,14 +211,15 @@ export function WhatWeDo() {
                         {/* Mobile: stack vertical (all visible) */}
                         <div className="flex flex-col gap-12 lg:hidden">
                             {services.map((service, i) => (
-                                <ServiceBento
-                                    key={i}
-                                    index={i}
-                                    title={service.title}
-                                    description={service.description}
-                                    Icon={SERVICE_ICONS[i] ?? Code2}
-                                    features={service.features}
-                                />
+                                <div key={i}>
+                                    <ServiceBento
+                                        index={i}
+                                        title={service.title}
+                                        description={service.description}
+                                        Icon={SERVICE_ICONS[i] ?? Code2}
+                                        features={service.features}
+                                    />
+                                </div>
                             ))}
                         </div>
 
@@ -219,6 +228,7 @@ export function WhatWeDo() {
                             {services.map((service, i) => (
                                 <div
                                     key={i}
+                                    data-testid="what-we-do-card"
                                     ref={(el) => {
                                         bentoRefs.current[i] = el
                                     }}

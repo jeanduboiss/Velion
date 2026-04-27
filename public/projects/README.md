@@ -8,14 +8,14 @@ Los archivos deben seguir la nomenclatura definida en `src/data/projects.ts`:
 
 ```
 projects/
-├── liga-mockup.png          # Sistema de Ligas (Featured - Mockup 3D)
-├── erp-screenshot.png        # ERP Corporativo (Regular - Screenshot)
-├── fintech-screenshot.png    # Dashboard Fintech (Regular - Screenshot)
-├── booking-mockup.png        # SaaS Reservaciones (Featured - Mockup 3D)
-├── ecommerce-screenshot.png  # E-commerce Premium (Regular - Screenshot)
-├── fitness-screenshot.png    # App Fitness (Regular - Screenshot)
-├── realestate-mockup.png     # Plataforma Inmobiliaria (Featured - Mockup 3D)
-└── lms-screenshot.png        # LMS Educativo (Regular - Screenshot)
+├── liga-mockup.svg          # Sistema de Ligas (Featured - Mockup 3D)
+├── erp-screenshot.svg        # ERP Corporativo (Regular - Screenshot)
+├── fintech-screenshot.svg    # Dashboard Fintech (Regular - Screenshot)
+├── booking-mockup.svg        # SaaS Reservaciones (Featured - Mockup 3D)
+├── ecommerce-screenshot.svg  # E-commerce Premium (Regular - Screenshot)
+├── fitness-screenshot.svg    # App Fitness (Regular - Screenshot)
+├── realestate-mockup.svg     # Plataforma Inmobiliaria (Featured - Mockup 3D)
+└── lms-screenshot.svg        # LMS Educativo (Regular - Screenshot)
 ```
 
 ## Especificaciones Técnicas
@@ -79,7 +79,7 @@ Antes de lanzar a producción, asegúrate de:
 
 ## Performance Tips
 
-- Primera imagen (liga-mockup.png) usa `loading="eager"` → debe estar super optimizada
+- Primera imagen (liga-mockup.svg) usa `loading="eager"` → debe estar super optimizada
 - Resto de imágenes usan `loading="lazy"` → pueden ser ligeramente más pesadas
 - Considera usar `<picture>` con fallback PNG si necesitas soporte IE11
 

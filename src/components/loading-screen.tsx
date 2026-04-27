@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect, useMemo } from "react"
-import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
 
 /* ── Path data extraído de Velion-01.svg (viewBox 0 0 2770.5 2048) ── */
@@ -84,7 +83,7 @@ export function LoadingScreen() {
 
   if (!mounted) return null
 
-  const overlay = (
+  return (
     <AnimatePresence>
       {visible && (
         <motion.div
@@ -153,6 +152,4 @@ export function LoadingScreen() {
       )}
     </AnimatePresence>
   )
-
-  return createPortal(overlay, document.body)
 }

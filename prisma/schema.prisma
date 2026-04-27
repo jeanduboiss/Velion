@@ -15,19 +15,19 @@ enum UserRole {
 }
 
 model Profile {
-  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  email         String?
-  full_name     String?
-  role          UserRole @default(user)
-  is_client     Boolean  @default(false)
-  avatar_url          String?
-  bio                 String?
-  website             String?
-  company             String?
-  job_title           String?
-  email_notifications Boolean   @default(true)
-  created_at    DateTime @default(now()) @db.Timestamptz
-  updated_at    DateTime @default(now()) @updatedAt @db.Timestamptz
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email                String?
+  full_name            String?
+  role                 UserRole  @default(user)
+  is_client            Boolean   @default(false)
+  avatar_url           String?
+  bio                  String?
+  website              String?
+  company              String?
+  job_title            String?
+  email_notifications  Boolean   @default(true)
+  created_at           DateTime  @default(now()) @db.Timestamptz
+  updated_at           DateTime  @default(now()) @updatedAt @db.Timestamptz
   last_sign_in_at      DateTime? @db.Timestamptz
   onboarding_completed Boolean   @default(false)
 
@@ -35,13 +35,17 @@ model Profile {
   favorites               DemoFavorite[]
   clientProjects          ClientProject[]
   auditLogs               AuditLog[]
-  ticketsAuthored         Ticket[]                  @relation("TicketAuthor")
-  ticketsAssigned         Ticket[]                  @relation("TicketAssignee")
-  ticketComments          TicketComment[]            @relation("CommentAuthor")
-  adminNotes              TicketAdminNote[]          @relation("AdminNoteAuthor")
+  ticketsAuthored         Ticket[]                 @relation("TicketAuthor")
+  ticketsAssigned         Ticket[]                 @relation("TicketAssignee")
+  ticketComments          TicketComment[]          @relation("CommentAuthor")
+  adminNotes              TicketAdminNote[]        @relation("AdminNoteAuthor")
   billing                 ClientBilling?
   notificationPreferences NotificationPreferences?
 
+  @@index([role])
+  @@index([is_client])
+  @@index([created_at])
+  @@index([onboarding_completed])
   @@map("profiles")
 }
 
@@ -52,8 +56,8 @@ model Demo {
   slug          String   @unique
   industry      String
   type_label    String
-  title         Json    // {"es": "...", "en": "..."}
-  description   Json    // {"es": "...", "en": "..."}
+  title         Json // {"es": "...", "en": "..."}
+  description   Json // {"es": "...", "en": "..."}
   features      String[] @default([])
   thumbnail_url String?
   preview_url   String?
@@ -63,16 +67,20 @@ model Demo {
   updated_at    DateTime @default(now()) @updatedAt @db.Timestamptz
 
   // Marketplace fields
-  long_description Json?      // {"es": "...", "en": "..."} - markdown
-  screenshots      String[]   @default([])
-  tech_stack       String[]   @default([])
-  demo_type        String     @default("template")
+  long_description Json? // {"es": "...", "en": "..."} - markdown
+  screenshots      String[] @default([])
+  tech_stack       String[] @default([])
+  demo_type        String   @default("template")
   price_label      String?
-  is_featured      Boolean    @default(false)
+  is_featured      Boolean  @default(false)
 
   // Relations
   favorites DemoFavorite[]
 
+  @@index([is_published, sort_order])
+  @@index([industry])
+  @@index([demo_type])
+  @@index([is_featured, sort_order])
   @@map("demos")
 }
 
@@ -87,6 +95,7 @@ model DemoFavorite {
   demo Demo    @relation(fields: [demo_id], references: [id], onDelete: Cascade)
 
   @@unique([user_id, demo_id])
+  @@index([demo_id])
   @@map("demo_favorites")
 }
 
@@ -104,31 +113,36 @@ model ClientProject {
   updated_at   DateTime @default(now()) @updatedAt @db.Timestamptz
 
   // Extended fields
-  budget_estimated Decimal?  @db.Decimal(12, 2)
-  budget_currency  String    @default("USD")
-  start_date       DateTime? @db.Date
-  end_date         DateTime? @db.Date
-  technologies     String[]  @default([])
-  repo_url         String?
-  status           String    @default("planning")
-  logo_url         String?
-  internal_notes   String?
-  priority         String    @default("medium")
-  progress         Int       @default(0)
+  budget_estimated  Decimal?  @db.Decimal(12, 2)
+  budget_currency   String    @default("USD")
+  start_date        DateTime? @db.Date
+  end_date          DateTime? @db.Date
+  technologies      String[]  @default([])
+  repo_url          String?
+  status            String    @default("planning")
+  logo_url          String?
+  internal_notes    String?
+  priority          String    @default("medium")
+  progress          Int       @default(0)
   clarity_api_token String?
 
   // Relations
-  client       Profile          @relation(fields: [client_id], references: [id], onDelete: Cascade)
-  changelog    ChangelogEntry[]
-  tickets      Ticket[]
-  roadmapItems RoadmapItem[]
-  documents    ProjectDocument[]
-  invoices     Invoice[]
+  client                 Profile                 @relation(fields: [client_id], references: [id], onDelete: Cascade)
+  changelog              ChangelogEntry[]
+  tickets                Ticket[]
+  roadmapItems           RoadmapItem[]
+  documents              ProjectDocument[]
+  invoices               Invoice[]
   onboardingSections     OnboardingSection[]
   documentationResources DocumentationResource[]
   legalDocuments         LegalDocument[]
   documentationSections  DocumentationSection[]
 
+  @@index([client_id])
+  @@index([client_id, is_active])
+  @@index([is_active, project_name])
+  @@index([updated_at])
+  @@index([clarity_api_token])
   @@map("client_projects")
 }
 
@@ -147,21 +161,24 @@ model ChangelogEntry {
   // Relations
   project ClientProject @relation(fields: [project_id], references: [id], onDelete: Cascade)
 
+  @@index([project_id])
+  @@index([project_id, published_at])
+  @@index([is_published, published_at])
   @@map("changelog_entries")
 }
 
 // ─── Site Configuration (singleton) ───
 
 model SiteConfiguration {
-  id               String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
 
   // Branding
-  site_name        String  @default("Velion Studio")
-  primary_color    String  @default("#ff5500")
-  secondary_color  String  @default("#050505")
-  accent_color     String  @default("#e87121")
-  logo_url         String?
-  favicon_url      String?
+  site_name       String  @default("Velion Studio")
+  primary_color   String  @default("#ff5500")
+  secondary_color String  @default("#050505")
+  accent_color    String  @default("#e87121")
+  logo_url        String?
+  favicon_url     String?
 
   // SEO
   meta_title       String?
@@ -193,14 +210,14 @@ model SiteConfiguration {
   contact_address String?
 
   // Section toggles
-  maintenance_mode    Boolean @default(false)
-  show_testimonials   Boolean @default(true)
-  show_tech_stack     Boolean @default(true)
-  show_demos          Boolean @default(true)
-  show_process        Boolean @default(true)
-  show_projects       Boolean @default(true)
-  show_problem        Boolean @default(true)
-  show_what_we_do     Boolean @default(true)
+  maintenance_mode  Boolean @default(false)
+  show_testimonials Boolean @default(true)
+  show_tech_stack   Boolean @default(true)
+  show_demos        Boolean @default(true)
+  show_process      Boolean @default(true)
+  show_projects     Boolean @default(true)
+  show_problem      Boolean @default(true)
+  show_what_we_do   Boolean @default(true)
 
   // Timestamps
   created_at DateTime @default(now()) @db.Timestamptz
@@ -214,10 +231,10 @@ model SiteConfiguration {
 model AuditLog {
   id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   user_id     String   @db.Uuid
-  action      String   // "create" | "update" | "delete"
-  entity_type String   // "profile" | "demo" | "project" | "changelog" | "config" | "ticket" | "invoice"
+  action      String // "create" | "update" | "delete"
+  entity_type String // "profile" | "demo" | "project" | "changelog" | "config" | "ticket" | "invoice"
   entity_id   String?  @db.Uuid
-  metadata    Json?    // {before, after} or extra context
+  metadata    Json? // {before, after} or extra context
   ip_address  String?
   created_at  DateTime @default(now()) @db.Timestamptz
 
@@ -225,6 +242,7 @@ model AuditLog {
 
   @@index([user_id])
   @@index([entity_type, entity_id])
+  @@index([entity_type, created_at])
   @@index([created_at])
   @@map("audit_logs")
 }
@@ -243,31 +261,37 @@ model TicketLabel {
 }
 
 model Ticket {
-  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  project_id      String    @db.Uuid
-  author_id       String    @db.Uuid
-  assigned_to_id  String?   @db.Uuid
-  number          Int
-  title           String
-  description     String
-  status          String    @default("open")
-  priority        String    @default("medium")
-  category        String    @default("product")
-  type            String    @default("bug")
-  created_at      DateTime  @default(now()) @db.Timestamptz
-  updated_at      DateTime  @default(now()) @updatedAt @db.Timestamptz
-  closed_at       DateTime? @db.Timestamptz
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id     String    @db.Uuid
+  author_id      String    @db.Uuid
+  assigned_to_id String?   @db.Uuid
+  number         Int
+  title          String
+  description    String
+  status         String    @default("open")
+  priority       String    @default("medium")
+  category       String    @default("product")
+  type           String    @default("bug")
+  created_at     DateTime  @default(now()) @db.Timestamptz
+  updated_at     DateTime  @default(now()) @updatedAt @db.Timestamptz
+  closed_at      DateTime? @db.Timestamptz
 
-  project    ClientProject          @relation(fields: [project_id], references: [id], onDelete: Cascade)
-  author     Profile                @relation("TicketAuthor", fields: [author_id], references: [id])
-  assignedTo Profile?               @relation("TicketAssignee", fields: [assigned_to_id], references: [id], onDelete: SetNull)
-  comments    TicketComment[]
-  labels      TicketLabelAssignment[]
-  adminNotes  TicketAdminNote[]
+  project    ClientProject           @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  author     Profile                 @relation("TicketAuthor", fields: [author_id], references: [id])
+  assignedTo Profile?                @relation("TicketAssignee", fields: [assigned_to_id], references: [id], onDelete: SetNull)
+  comments   TicketComment[]
+  labels     TicketLabelAssignment[]
+  adminNotes TicketAdminNote[]
 
   @@unique([project_id, number])
   @@index([project_id, status])
+  @@index([status, created_at])
+  @@index([priority, created_at])
+  @@index([category])
+  @@index([type])
+  @@index([author_id])
   @@index([assigned_to_id])
+  @@index([created_at])
   @@map("tickets")
 }
 
@@ -282,6 +306,8 @@ model TicketComment {
   ticket Ticket  @relation(fields: [ticket_id], references: [id], onDelete: Cascade)
   author Profile @relation("CommentAuthor", fields: [author_id], references: [id])
 
+  @@index([ticket_id])
+  @@index([author_id])
   @@map("ticket_comments")
 }
 
@@ -293,6 +319,7 @@ model TicketLabelAssignment {
   label  TicketLabel @relation(fields: [label_id], references: [id], onDelete: Cascade)
 
   @@id([ticket_id, label_id])
+  @@index([label_id])
   @@map("ticket_label_assignments")
 }
 
@@ -328,6 +355,7 @@ model RoadmapItem {
   project ClientProject @relation(fields: [project_id], references: [id], onDelete: Cascade)
 
   @@index([project_id])
+  @@index([project_id, start_date, sort_order])
   @@map("roadmap_items")
 }
 
@@ -345,33 +373,34 @@ model ProjectDocument {
   created_at   DateTime @default(now()) @db.Timestamptz
   updated_at   DateTime @default(now()) @updatedAt @db.Timestamptz
 
-  project  ClientProject    @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  project  ClientProject     @relation(fields: [project_id], references: [id], onDelete: Cascade)
   parent   ProjectDocument?  @relation("DocTree", fields: [parent_id], references: [id])
   children ProjectDocument[] @relation("DocTree")
 
   @@unique([project_id, slug])
   @@index([project_id])
+  @@index([parent_id])
   @@map("project_documents")
 }
 
 // ─── Invoices ───
 
 model Invoice {
-  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  project_id      String   @db.Uuid
-  invoice_number  String   @unique
-  status          String   @default("draft") // draft | sent | paid | overdue | cancelled
-  issue_date      DateTime @db.Date
-  due_date        DateTime @db.Date
-  subtotal        Decimal  @db.Decimal(10, 2)
-  tax_rate        Decimal  @default(0) @db.Decimal(5, 2)
-  tax_amount      Decimal  @default(0) @db.Decimal(10, 2)
-  total           Decimal  @db.Decimal(10, 2)
-  currency        String   @default("USD")
-  notes           String?
-  paid_at         DateTime? @db.Timestamptz
-  created_at      DateTime @default(now()) @db.Timestamptz
-  updated_at      DateTime @default(now()) @updatedAt @db.Timestamptz
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  project_id     String    @db.Uuid
+  invoice_number String    @unique
+  status         String    @default("draft") // draft | sent | paid | overdue | cancelled
+  issue_date     DateTime  @db.Date
+  due_date       DateTime  @db.Date
+  subtotal       Decimal   @db.Decimal(10, 2)
+  tax_rate       Decimal   @default(0) @db.Decimal(5, 2)
+  tax_amount     Decimal   @default(0) @db.Decimal(10, 2)
+  total          Decimal   @db.Decimal(10, 2)
+  currency       String    @default("USD")
+  notes          String?
+  paid_at        DateTime? @db.Timestamptz
+  created_at     DateTime  @default(now()) @db.Timestamptz
+  updated_at     DateTime  @default(now()) @updatedAt @db.Timestamptz
 
   // Stripe
   stripe_checkout_session_id String?
@@ -383,6 +412,9 @@ model Invoice {
 
   @@index([project_id])
   @@index([status])
+  @@index([status, paid_at])
+  @@index([project_id, created_at])
+  @@index([created_at])
   @@map("invoices")
 }
 
@@ -396,17 +428,18 @@ model InvoiceItem {
 
   invoice Invoice @relation(fields: [invoice_id], references: [id], onDelete: Cascade)
 
+  @@index([invoice_id])
   @@map("invoice_items")
 }
 
 // ─── Email Marketing ───
 
 model EmailTemplate {
-  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name      String   @unique
-  subject   String
-  body_html String
-  body_json Json?
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String   @unique
+  subject    String
+  body_html  String
+  body_json  Json?
   created_at DateTime @default(now()) @db.Timestamptz
   updated_at DateTime @default(now()) @updatedAt @db.Timestamptz
 
@@ -432,6 +465,9 @@ model EmailCampaign {
   template EmailTemplate @relation(fields: [template_id], references: [id])
   logs     EmailLog[]
 
+  @@index([template_id])
+  @@index([status])
+  @@index([created_at])
   @@map("email_campaigns")
 }
 
@@ -449,6 +485,7 @@ model EmailLog {
 
   @@index([campaign_id])
   @@index([to_email])
+  @@index([created_at])
   @@map("email_logs")
 }
 
@@ -499,7 +536,7 @@ model OnboardingSection {
   created_at  DateTime @default(now()) @db.Timestamptz
   updated_at  DateTime @default(now()) @updatedAt @db.Timestamptz
 
-  project   ClientProject       @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  project   ClientProject        @relation(fields: [project_id], references: [id], onDelete: Cascade)
   questions OnboardingQuestion[]
 
   @@index([project_id])
@@ -514,8 +551,8 @@ model OnboardingQuestion {
   sort_order  Int      @default(0)
   created_at  DateTime @default(now()) @db.Timestamptz
 
-  section  OnboardingSection  @relation(fields: [section_id], references: [id], onDelete: Cascade)
-  answers  OnboardingAnswer[]
+  section OnboardingSection  @relation(fields: [section_id], references: [id], onDelete: Cascade)
+  answers OnboardingAnswer[]
 
   @@index([section_id])
   @@map("onboarding_questions")
@@ -602,8 +639,8 @@ model SectionBlock {
   created_at DateTime @default(now()) @db.Timestamptz
   updated_at DateTime @default(now()) @updatedAt @db.Timestamptz
 
-  section      DocumentationSection @relation(fields: [section_id], references: [id], onDelete: Cascade)
-  formAnswers  SectionFormAnswer[]
+  section     DocumentationSection @relation(fields: [section_id], references: [id], onDelete: Cascade)
+  formAnswers SectionFormAnswer[]
 
   @@index([section_id])
   @@map("section_blocks")

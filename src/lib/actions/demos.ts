@@ -4,6 +4,24 @@ import { revalidatePath, unstable_cache } from 'next/cache'
 import { prisma } from '@/lib/prisma/client'
 import { getUser } from '@/lib/actions/auth'
 
+const LEGACY_DEMO_THUMBNAILS: Record<string, string> = {
+  '/projects/booking-mockup.png': '/projects/booking-mockup.svg',
+  '/projects/ecommerce-screenshot.png': '/projects/ecommerce-screenshot.svg',
+  '/projects/erp-screenshot.png': '/projects/erp-screenshot.svg',
+  '/projects/realestate-mockup.png': '/projects/realestate-mockup.svg',
+  '/projects/lms-screenshot.png': '/projects/lms-screenshot.svg',
+  '/projects/liga-mockup.png': '/projects/liga-mockup.svg',
+  '/projects/fitness-screenshot.png': '/projects/fitness-screenshot.svg',
+  '/projects/fintech-screenshot.png': '/projects/fintech-screenshot.svg',
+}
+
+function normalizeDemoThumbnail<T extends { thumbnail_url: string | null }>(demo: T): T {
+  if (!demo.thumbnail_url) return demo
+  const thumbnailUrl = LEGACY_DEMO_THUMBNAILS[demo.thumbnail_url] ?? demo.thumbnail_url
+  if (thumbnailUrl === demo.thumbnail_url) return demo
+  return { ...demo, thumbnail_url: thumbnailUrl }
+}
+
 const getCachedDemos = unstable_cache(
   async () =>
     prisma.demo.findMany({
@@ -16,14 +34,16 @@ const getCachedDemos = unstable_cache(
 )
 
 export async function getDemos() {
-  return getCachedDemos()
+  const demos = await getCachedDemos()
+  return demos.map(normalizeDemoThumbnail)
 }
 
 export async function getDemo(slug: string) {
-  return prisma.demo.findUnique({
+  const demo = await prisma.demo.findUnique({
     where: { slug },
     include: { _count: { select: { favorites: true } } },
   })
+  return demo ? normalizeDemoThumbnail(demo) : null
 }
 
 export async function searchDemos(filters?: {
@@ -55,22 +75,27 @@ export async function searchDemos(filters?: {
     ]
   }
 
-  return prisma.demo.findMany({
+  const demos = await prisma.demo.findMany({
     where,
     orderBy: [{ is_featured: 'desc' }, { sort_order: 'asc' }],
     include: { _count: { select: { favorites: true } } },
   })
+  return demos.map(normalizeDemoThumbnail)
 }
 
 export async function getUserFavorites() {
   const user = await getUser()
   if (!user) return []
 
-  return prisma.demoFavorite.findMany({
+  const favorites = await prisma.demoFavorite.findMany({
     where: { user_id: user.id },
     include: { demo: true },
     orderBy: { created_at: 'desc' },
   })
+  return favorites.map((favorite) => ({
+    ...favorite,
+    demo: normalizeDemoThumbnail(favorite.demo),
+  }))
 }
 
 export async function toggleFavorite(demoId: string) {

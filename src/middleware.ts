@@ -7,21 +7,38 @@ const intlMiddleware = createMiddleware({
     defaultLocale: 'es',
 })
 
+const localePrefixPattern = /^\/(en|es)(?=\/|$)/
+
+function getPathnameWithoutLocale(pathname: string) {
+    return pathname.replace(localePrefixPattern, '') || '/'
+}
+
+function needsSessionCheck(pathnameWithoutLocale: string) {
+    return (
+        pathnameWithoutLocale.startsWith('/dashboard') ||
+        pathnameWithoutLocale.startsWith('/profile') ||
+        pathnameWithoutLocale.startsWith('/admin') ||
+        pathnameWithoutLocale.startsWith('/auth/login') ||
+        pathnameWithoutLocale.startsWith('/auth/register')
+    )
+}
+
 export async function middleware(request: NextRequest) {
     try {
-        // 1. Ejecutar el middleware de Supabase para manejar la sesión
+        const pathnameWithoutLocale = getPathnameWithoutLocale(request.nextUrl.pathname)
+
+        if (!needsSessionCheck(pathnameWithoutLocale)) {
+            return intlMiddleware(request)
+        }
+
         const supabaseResponse = await updateSession(request)
 
-        // 2. Si es una redirección de auth, retornarla inmediatamente
         if (supabaseResponse.status === 307 || supabaseResponse.status === 308) {
             return supabaseResponse
         }
 
-        // 3. Ejecutar el middleware de internacionalización
         const response = intlMiddleware(request)
 
-        // 4. IMPORTANTE: Transferir las cookies de sesión de Supabase a la respuesta de intl
-        // Esto asegura que el token refrescado se guarde en el navegador
         supabaseResponse.cookies.getAll().forEach((cookie) => {
             response.cookies.set(cookie)
         })
@@ -31,7 +48,6 @@ export async function middleware(request: NextRequest) {
         if (process.env.NODE_ENV === 'development') {
             console.error('Critical middleware error:', error)
         }
-        // Devolver una respuesta básica de intl en caso de error crítico para evitar el 500
         return intlMiddleware(request)
     }
 }

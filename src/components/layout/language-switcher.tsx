@@ -40,6 +40,10 @@ export function LanguageSwitcher() {
             {['es', 'en'].map((lang) => (
                 <button
                     key={lang}
+                    type="button"
+                    data-testid={`language-switch-${lang}`}
+                    aria-label={`Switch language to ${lang.toUpperCase()}`}
+                    aria-pressed={currentLocale === lang}
                     onClick={() => switchLanguage(lang)}
                     className="relative flex-1 h-full flex items-center justify-center text-[11px] font-medium tracking-[0.1em] uppercase z-10 rounded-full"
                 >

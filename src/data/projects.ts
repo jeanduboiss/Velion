@@ -156,8 +156,8 @@ export const projects: Project[] = [
         },
         gallery: [
             "/projects/velion-finance-new.jpg",
-            "/projects/fintech-screenshot.png",
-            "/projects/booking-mockup.png"
+            "/projects/fintech-screenshot.svg",
+            "/projects/booking-mockup.svg"
         ],
         type: "featured",
         category: "WEB APP & DASHBOARD",

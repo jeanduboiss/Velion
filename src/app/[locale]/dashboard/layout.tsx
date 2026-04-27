@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation"
-import { createClient } from "@/lib/supabase/server"
-import { getCurrentUserProfile } from "@/lib/auth/permissions"
+import { getCurrentSessionProfile } from "@/lib/auth/permissions"
 import { DashboardShell } from "@/components/dashboard/dashboard-shell"
 
 export default async function DashboardLayout({
@@ -11,17 +10,12 @@ export default async function DashboardLayout({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const { userId, profile } = await getCurrentSessionProfile()
 
-  // No hay sesión de Supabase → a login (sin loop porque middleware no redirige sin sesión)
-  if (!user) {
+  if (!userId) {
     redirect(`/${locale}/auth/login`)
   }
 
-  const profile = await getCurrentUserProfile()
-
-  // Sesión existe pero no hay profile en DB → signOut para romper el loop
   if (!profile) {
     const { signOut } = await import("@/lib/actions/auth")
     await signOut(locale)

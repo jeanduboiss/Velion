@@ -3,7 +3,7 @@ import { redirect } from "next/navigation"
 import { getCurrentUserProfile } from "@/lib/auth/permissions"
 import {
   getClientProjectsForTickets,
-  getProjectTickets,
+  getClientTickets,
   getAllTickets,
   getAdminUsers,
   type TicketFilters,
@@ -75,19 +75,7 @@ export default async function TicketsPage({
   const [projects, assignableUsers, ticketResult] = await Promise.all([
     getClientProjectsForTickets(),
     isAdmin ? getAdminUsers() : Promise.resolve([]),
-    isAdmin
-      ? getAllTickets(filters, sort, pagination)
-      : (async () => {
-          const ps = await getClientProjectsForTickets()
-          if (ps.length === 0) return { items: [], total: 0, page: 1, pageSize: 25, totalPages: 0 }
-          // For clients, merge tickets from all their projects
-          const allResults = await Promise.all(
-            ps.map((p) => getProjectTickets(p.id, filters, sort, pagination))
-          )
-          const items = allResults.flatMap((r) => r.items)
-          const total = allResults.reduce((acc, r) => acc + r.total, 0)
-          return { items, total, page: pagination.page, pageSize: pagination.pageSize, totalPages: Math.ceil(total / pagination.pageSize) }
-        })(),
+    isAdmin ? getAllTickets(filters, sort, pagination) : getClientTickets(filters, sort, pagination),
   ])
 
   return (
