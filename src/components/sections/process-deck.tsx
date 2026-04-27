@@ -51,10 +51,11 @@ export function ProcessDeck({
 }: ProcessDeckProps = {}) {
     const t = useTranslations("servicios")
     const sectionRef = useRef<HTMLElement>(null)
+    const pinRef = useRef<HTMLDivElement>(null)
     const steps = t.raw("why.items") as Step[]
 
     useGSAP(() => {
-        if (!sectionRef.current) return
+        if (!sectionRef.current || !pinRef.current) return
 
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         const cards = gsap.utils.toArray<HTMLElement>(".spd-card", sectionRef.current)
@@ -106,7 +107,7 @@ export function ProcessDeck({
                 trigger: sectionRef.current,
                 start: "top top",
                 end: () => `+=${N * window.innerHeight * 0.5}`,
-                pin: true,
+                pin: pinRef.current,
                 scrub: 1,
                 pinSpacing: true,
                 invalidateOnRefresh: true,
@@ -169,86 +170,88 @@ export function ProcessDeck({
         <section
             id={sectionId}
             ref={sectionRef}
-            className="relative w-full h-screen overflow-hidden"
+            className="relative w-full"
         >
-            {/* Sprite: 1 definicion, usada por <use> en cada card */}
-            <svg
-                aria-hidden
-                width="0"
-                height="0"
-                style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}
-            >
-                <symbol id={VELION_LOGO_SYMBOL_ID} viewBox="0 0 2770.5 2048">
-                    {VELION_LOGO_PATHS.map((d, i) => (
-                        <path key={i} d={d} />
-                    ))}
-                </symbol>
-            </svg>
+            <div ref={pinRef} className="relative w-full h-screen overflow-hidden">
+                {/* Sprite: 1 definicion, usada por <use> en cada card */}
+                <svg
+                    aria-hidden
+                    width="0"
+                    height="0"
+                    style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}
+                >
+                    <symbol id={VELION_LOGO_SYMBOL_ID} viewBox="0 0 2770.5 2048">
+                        {VELION_LOGO_PATHS.map((d, i) => (
+                            <path key={i} d={d} />
+                        ))}
+                    </symbol>
+                </svg>
 
-            <div className="spd-header relative z-0 flex flex-col items-center justify-center h-full max-w-[1800px] mx-auto px-6 md:px-12 pointer-events-none">
-                <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-px bg-[#ff5500]" />
-                    <span className="font-poppins text-[11px] tracking-[0.5em] uppercase text-[#ff5500] font-bold">
-                        {t("processDeck.eyebrow")}
-                    </span>
+                <div className="spd-header relative z-0 flex flex-col items-center justify-center h-full max-w-[1800px] mx-auto px-6 md:px-12 pointer-events-none">
+                    <div className="flex items-center gap-4 mb-6">
+                        <div className="w-12 h-px bg-[#ff5500]" />
+                        <span className="font-poppins text-[11px] tracking-[0.5em] uppercase text-[#ff5500] font-bold">
+                            {t("processDeck.eyebrow")}
+                        </span>
+                    </div>
+
+                    <h2 className="font-title font-medium text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.85] tracking-tighter text-white text-center max-w-4xl">
+                        {t("processDeck.title")}{" "}
+                        <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff8800] to-[#ffaa33] bg-clip-text text-transparent">
+                            {t("processDeck.titleAccent")}
+                        </span>
+                    </h2>
+
+                    <h3 className="font-sans text-white text-xl md:text-2xl leading-relaxed font-light text-center max-w-2xl mt-6">
+                        {t("processDeck.subtitle")}
+                    </h3>
                 </div>
 
-                <h2 className="font-title font-medium text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.85] tracking-tighter text-white text-center max-w-4xl">
-                    {t("processDeck.title")}{" "}
-                    <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff8800] to-[#ffaa33] bg-clip-text text-transparent">
-                        {t("processDeck.titleAccent")}
-                    </span>
-                </h2>
-
-                <h3 className="font-sans text-white text-xl md:text-2xl leading-relaxed font-light text-center max-w-2xl mt-6">
-                    {t("processDeck.subtitle")}
-                </h3>
+                {steps.map((step, i) => {
+                    return (
+                        <div
+                            key={step.title}
+                            className={[
+                                "spd-card absolute overflow-hidden",
+                                "top-1/2 left-1/2",
+                                "will-change-transform",
+                                "max-md:w-[80%] md:w-[45%] xl:w-[28%]",
+                                "h-[60%] md:h-[62%] xl:h-[65%]",
+                                "flex flex-col gap-2",
+                            ].join(" ")}
+                            style={{
+                                zIndex: i + 1,
+                                backgroundColor: "rgb(8,8,14)",
+                                border: "7px solid",
+                                borderImage: CARD_BORDER_IMAGE,
+                            }}
+                        >
+                            {/* Logo centrado — referenciado desde <symbol> único */}
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <svg
+                                    viewBox="0 0 2770.5 2048"
+                                    className="w-[58%] opacity-10"
+                                    fill="white"
+                                    aria-hidden
+                                >
+                                    <use href={`#${VELION_LOGO_SYMBOL_ID}`} />
+                                </svg>
+                            </div>
+                            <div className="relative z-10 p-6 md:p-8 mt-auto">
+                                <p className="font-serif italic font-normal !text-[8vw] md:!text-[3.8vw] xl:!text-[2vw] leading-[1.25] tracking-[1px] bg-gradient-to-r from-[#ff5500] via-[#ff8800] to-[#ffaa33] bg-clip-text text-transparent">
+                                    ({String(i + 1).padStart(2, "0")})
+                                </p>
+                                <h3 className="font-title text-white font-bold uppercase !text-[8vw] md:!text-[4vw] xl:!text-[1.7vw] leading-[1.15] tracking-[1px] mt-2">
+                                    {step.title}
+                                </h3>
+                                <p className="font-sans text-white/70 !text-[3.5vw] md:!text-[1.4vw] xl:!text-[0.9vw] leading-[1.4] tracking-[0.3px] mt-4 max-w-md">
+                                    {step.body}
+                                </p>
+                            </div>
+                        </div>
+                    )
+                })}
             </div>
-
-            {steps.map((step, i) => {
-                return (
-                    <div
-                        key={step.title}
-                        className={[
-                            "spd-card absolute overflow-hidden",
-                            "top-1/2 left-1/2",
-                            "will-change-transform",
-                            "max-md:w-[80%] md:w-[45%] xl:w-[28%]",
-                            "h-[60%] md:h-[62%] xl:h-[65%]",
-                            "flex flex-col gap-2",
-                        ].join(" ")}
-                        style={{
-                            zIndex: i + 1,
-                            backgroundColor: "rgb(8,8,14)",
-                            border: "7px solid",
-                            borderImage: CARD_BORDER_IMAGE,
-                        }}
-                    >
-                        {/* Logo centrado — referenciado desde <symbol> único */}
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <svg
-                                viewBox="0 0 2770.5 2048"
-                                className="w-[58%] opacity-10"
-                                fill="white"
-                                aria-hidden
-                            >
-                                <use href={`#${VELION_LOGO_SYMBOL_ID}`} />
-                            </svg>
-                        </div>
-                        <div className="relative z-10 p-6 md:p-8 mt-auto">
-                            <p className="font-serif italic font-normal !text-[8vw] md:!text-[3.8vw] xl:!text-[2vw] leading-[1.25] tracking-[1px] bg-gradient-to-r from-[#ff5500] via-[#ff8800] to-[#ffaa33] bg-clip-text text-transparent">
-                                ({String(i + 1).padStart(2, "0")})
-                            </p>
-                            <h3 className="font-title text-white font-bold uppercase !text-[8vw] md:!text-[4vw] xl:!text-[1.7vw] leading-[1.15] tracking-[1px] mt-2">
-                                {step.title}
-                            </h3>
-                            <p className="font-sans text-white/70 !text-[3.5vw] md:!text-[1.4vw] xl:!text-[0.9vw] leading-[1.4] tracking-[0.3px] mt-4 max-w-md">
-                                {step.body}
-                            </p>
-                        </div>
-                    </div>
-                )
-            })}
         </section>
     )
 }
