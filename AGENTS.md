@@ -1,98 +1,29 @@
-# AGENTS.md
+# Repository Guidelines
 
-This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
+## Reglas Globales, Agentes y ClickUp
 
-## Comandos
+Este repo complementa el `AGENTS.md` global en `/Users/jxan/.codex/AGENTS.md`. Sigue sus reglas de idioma, RTK y operacion. Al cerrar una tarea significativa, documenta el trabajo en ClickUp para Velion Platform, salvo indicacion contraria de Jean. Registra que se hizo, estado final, fecha, responsable y verificaciones relevantes.
 
-```bash
-pnpm dev              # Servidor de desarrollo en localhost:3000
-pnpm build            # Build de produccion (ejecuta prisma generate primero)
-pnpm lint             # ESLint
-pnpm dlx prisma generate  # Regenerar cliente Prisma tras cambios en el schema
-pnpm dlx prisma migrate dev --name <name>  # Crear migracion
+## Estructura del Proyecto
 
-# Tests E2E (Playwright)
-pnpm dlx playwright test              # Ejecutar todos los tests e2e
-pnpm dlx playwright test e2e/home.spec.ts  # Ejecutar un archivo de test individual
-```
+Velion es una plataforma Next.js 15 con App Router, React 19 y TypeScript. El codigo principal vive en `src/`: rutas en `src/app`, componentes en `src/components`, hooks en `src/hooks`, utilidades en `src/lib`, i18n en `src/i18n` y tipos en `src/types`. Los tests end-to-end estan en `e2e/`. Los assets publicos estan en `public/`. Prisma usa `prisma/` y `prisma.config.ts`.
 
-## Arquitectura
+## Comandos de Desarrollo, Build y Test
 
-**Next.js 15 App Router** con i18n mediante `next-intl`. Todas las paginas en `src/app/[locale]/`. Locale por defecto: `es`, soportados: `es`, `en`. Traducciones en `messages/`.
+Usa `pnpm` como gestor de paquetes. `pnpm dev` inicia Next.js en `http://localhost:3000`. `pnpm build` genera Prisma Client y compila produccion. `pnpm start` sirve el build. `pnpm lint` ejecuta ESLint. `pnpm exec playwright test` corre los E2E de `e2e/` y levanta el servidor desde Playwright si hace falta.
 
-### Grupos de rutas
-- `(public)/` — Paginas publicas: home, servicios, proceso, proyectos, nosotros, blog
-- `auth/` — Login/registro (Supabase Auth)
-- `dashboard/` — Portal de cliente: tickets, facturas, changelog, roadmap, docs, configuracion, metricas
-- `admin/` — Panel de administracion: gestion de usuarios, configuracion del sitio, gestion de proyectos
+## Estilo de Codigo y Convenciones
 
-### Capa de datos
-- **Supabase** para auth y PostgreSQL
-- **Prisma** (v7) como ORM — schema en `prisma/schema.prisma`, cliente en `src/generated/prisma`
-- **Supabase client** via helpers en `src/lib/supabase/` (server.ts, client.ts, admin.ts, middleware.ts)
-- Server actions en `src/lib/actions/` — un archivo por dominio, usando `next-safe-action`
+Escribe codigo, nombres de archivos, ramas y commits en ingles. Mantén TypeScript estricto y usa `@/*` para imports desde `src/*`. Componentes en PascalCase, hooks como `useSomething`, utilidades en camelCase y rutas segun App Router. No agregues comentarios en cada archivo; usalos solo para decisiones, restricciones o logica compleja. ESLint extiende `next/core-web-vitals` y `next/typescript`; variables o argumentos no usados deben empezar con `_`.
 
-### Auth y permisos
-- Middleware (`src/middleware.ts`) encadena refresco de sesion + enrutamiento i18n
-- Roles: `user`, `admin`, flag `is_client` — via `src/lib/auth/permissions.ts`
-- `getCurrentUserProfile()` memoizado con React `cache()`
-- Admin: `requireAdmin()`, cliente: `requireClient()`
+## Guias de Testing
 
-### UI
-- **Tailwind CSS v3** tema oscuro (fondo negro, rojo `#c2210f`)
-- **shadcn/ui** (new-york) en `src/components/ui/`
-- Magic UI + Animate UI registries
-- Animaciones: Framer Motion + GSAP + Lenis
-- Fuentes: `font-title` (CyGrotesk), `font-sans` (Neue Haas), `font-poppins`
-- Iconos: Phosphor Icons + Lucide
+Los tests E2E usan Playwright y viven en `e2e/*.spec.ts`. Cubre flujos visibles: home, i18n, navegacion, responsive y scroll. Antes de cerrar cambios de UI o routing, ejecuta `pnpm exec playwright test`; para cambios menores, al menos `pnpm lint`. Mantén tests independientes y basados en comportamiento observable.
 
-### Pagos
-- Stripe en `src/app/api/stripe/` y `src/lib/actions/stripe.ts`
+## Commits y Pull Requests
 
-### Alias
-- `@/*` → `src/*`
+El historial usa Conventional Commits con scope: `feat(public): ...`, `fix(navbar): ...`, `perf(public): ...`, `chore: ...`. No hagas push directo a `main` o `develop`; crea ramas `feature/*` y abre PR. Incluye descripcion, comandos ejecutados, issues relacionados y screenshots o videos si afecta UI.
 
-## Equipo y branching
+## Seguridad y Configuracion
 
-Dos developers trabajan en paralelo (Jean + Lucas), cada uno con su IA. Para evitar conflictos:
-
-- **Branching**: `main` (produccion) ← `develop` (integracion) ← `feature/*` (trabajo individual)
-- **Nunca pushear directo a main o develop** — siempre feature branch + PR
-- **Archivos de alto riesgo** (middleware, layout, schema, configs): verificar `git log` antes de modificar
-- Ver `.Codex/rules/team-coordination.md` para la lista completa
-
-## Documentacion de tareas en ClickUp
-
-Cada tarea significativa completada en este proyecto DEBE registrarse en ClickUp para Velion Platform, usando la integracion disponible en la sesion.
-
-**Cuando documentar**: al terminar una tarea concreta (feature, fix, refactor, seccion, etc.), antes de cerrar la conversacion o al hacer commit. No documentar exploraciones, preguntas sueltas ni micro-ediciones.
-
-**Schema de la tarea**:
-- `Nombre` — descripcion corta de la tarea (ej: "Seccion Stack con arco orbital")
-- `Estado` — `Sin empezar` | `En progreso` | `Listo`
-- `Etapa` — etapa actual del proyecto, tipicamente `05. Etapa de desarrollo`
-- `Fecha` — fecha de completado (hoy)
-- `Persona` — quien la hizo (Jean o Lucas)
-- `Proyecto` — SIEMPRE enlazar a "Velion Platform"
-
-Si el usuario dice "no documentes esto en ClickUp" o similar, respetarlo para esa tarea.
-
-## Idioma
-
-Espanol para comentarios, variables en algunos lugares, y contenido visible. Identificadores de codigo (funciones, componentes) en ingles.
-
-## Skills disponibles (referencia)
-
-Skills instaladas que se pueden invocar para profundizar en temas especificos cuando las reglas en `.Codex/rules/` no sean suficientes:
-
-- `/vercel-react-best-practices` — React performance (69 reglas detalladas con ejemplos)
-- `/next-best-practices` — Convenciones Next.js (file conventions, RSC, async APIs, metadata, bundling)
-- `/nextjs-app-router-patterns` — Patrones avanzados App Router (streaming, parallel routes)
-- `/gsap-core` — API core de GSAP (tweens, easing, stagger, matchMedia, ScrollTrigger)
-- `/supabase-postgres-best-practices` — Postgres (33 reglas: queries, indices, RLS, schema)
-- `/next-intl-add-language` — Guia paso a paso para agregar un idioma nuevo
-- `/brainstorming` — Explorar intencion y requisitos antes de implementar features nuevas
-- `/writing-plans` — Crear planes detallados con tareas de 2-5 min
-- `/test-driven-development` — Ciclo RED-GREEN-REFACTOR
-- `/systematic-debugging` — Proceso de 4 fases para encontrar root cause
-- `/verification-before-completion` — Verificar con evidencia antes de declarar completo
+No commitees secretos ni `.env.local`. Son areas de alto riesgo: `src/middleware.ts`, layouts globales, auth, i18n, Prisma, Stripe, Supabase y configuraciones de build. Revisa contexto e historial antes de modificarlas.
