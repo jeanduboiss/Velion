@@ -10,10 +10,10 @@ Los archivos deben seguir la nomenclatura definida en `src/data/projects.ts`:
 projects/
 ├── liga-mockup.svg          # Sistema de Ligas (Featured - Mockup 3D)
 ├── erp-screenshot.svg        # ERP Corporativo (Regular - Screenshot)
-├── fintech-screenshot.png    # Dashboard Fintech (Regular - Screenshot)
+├── fintech-screenshot.svg    # Dashboard Fintech (Regular - Screenshot)
 ├── booking-mockup.svg        # SaaS Reservaciones (Featured - Mockup 3D)
 ├── ecommerce-screenshot.svg  # E-commerce Premium (Regular - Screenshot)
-├── fitness-screenshot.png    # App Fitness (Regular - Screenshot)
+├── fitness-screenshot.svg    # App Fitness (Regular - Screenshot)
 ├── realestate-mockup.svg     # Plataforma Inmobiliaria (Featured - Mockup 3D)
 └── lms-screenshot.svg        # LMS Educativo (Regular - Screenshot)
 ```

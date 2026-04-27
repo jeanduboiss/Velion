@@ -1,6 +1,8 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+const localePrefixPattern = /^\/(en|es)(?=\/|$)/
+
 export async function updateSession(request: NextRequest) {
   try {
     const supabaseResponse = NextResponse.next({
@@ -36,9 +38,9 @@ export async function updateSession(request: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser()
 
     const pathname = request.nextUrl.pathname
-    const localeMatch = pathname.match(/^\/(en|es)/)
+    const localeMatch = pathname.match(localePrefixPattern)
     const locale = localeMatch ? localeMatch[1] : 'es'
-    const pathnameWithoutLocale = pathname.replace(/^\/(en|es)/, '') || '/'
+    const pathnameWithoutLocale = pathname.replace(localePrefixPattern, '') || '/'
 
     // Rutas protegidas (Login requerido)
     const isProtectedRoute =

@@ -11,6 +11,8 @@ const LEGACY_DEMO_THUMBNAILS: Record<string, string> = {
   '/projects/realestate-mockup.png': '/projects/realestate-mockup.svg',
   '/projects/lms-screenshot.png': '/projects/lms-screenshot.svg',
   '/projects/liga-mockup.png': '/projects/liga-mockup.svg',
+  '/projects/fitness-screenshot.png': '/projects/fitness-screenshot.svg',
+  '/projects/fintech-screenshot.png': '/projects/fintech-screenshot.svg',
 }
 
 function normalizeDemoThumbnail<T extends { thumbnail_url: string | null }>(demo: T): T {

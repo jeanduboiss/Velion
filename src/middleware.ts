@@ -7,8 +7,10 @@ const intlMiddleware = createMiddleware({
     defaultLocale: 'es',
 })
 
+const localePrefixPattern = /^\/(en|es)(?=\/|$)/
+
 function getPathnameWithoutLocale(pathname: string) {
-    return pathname.replace(/^\/(en|es)/, '') || '/'
+    return pathname.replace(localePrefixPattern, '') || '/'
 }
 
 function needsSessionCheck(pathnameWithoutLocale: string) {

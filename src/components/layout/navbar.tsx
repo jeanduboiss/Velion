@@ -237,6 +237,9 @@ export function Navbar() {
                         {showContent && (
                             <motion.div
                                 id="site-navigation-menu"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-label={t("menu")}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: 10 }}

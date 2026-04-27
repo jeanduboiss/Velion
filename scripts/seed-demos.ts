@@ -146,7 +146,7 @@ const DEMOS = [
       en: 'Management system for sports clubs. Facility booking, membership management, workout tracking, and member communication.',
     },
     features: ['Reservas', 'Membresías', 'Tracking', 'Comunicación'],
-    thumbnail_url: '/projects/fitness-screenshot.png',
+    thumbnail_url: '/projects/fitness-screenshot.svg',
     sort_order: 8,
     demo_type: 'saas',
   },
