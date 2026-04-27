@@ -38,7 +38,7 @@ for (const vp of viewports) {
 
         test("navbar is visible", async ({ page }) => {
             await page.goto("/es", { waitUntil: "domcontentloaded" })
-            const header = page.locator("header").first()
+            const header = page.getByTestId("site-header")
             await expect(header).toBeVisible({ timeout: 10000 })
         })
     })

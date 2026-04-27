@@ -154,7 +154,10 @@ export function Navbar() {
 
     return (
         <>
-            <header className="fixed top-0 left-0 right-0 z-[100] flex justify-center pt-5 pointer-events-none">
+            <header
+                data-testid="site-header"
+                className="fixed top-0 left-0 right-0 z-[100] flex justify-center pt-5 pointer-events-none"
+            >
                 <div
                     ref={panelRef}
                     className={cn(
@@ -179,7 +182,11 @@ export function Navbar() {
                         <div className="flex items-center gap-3 z-20">
                             <button
                                 type="button"
+                                data-testid="site-menu-button"
                                 aria-label={isOpen ? t("closeMenu") : t("openMenu")}
+                                aria-expanded={isOpen}
+                                aria-controls="site-navigation-menu"
+                                aria-haspopup="dialog"
                                 onClick={isOpen ? closeMenu : openMenu}
                                 className="flex items-center gap-3 group"
                             >
@@ -229,6 +236,7 @@ export function Navbar() {
                     <AnimatePresence>
                         {showContent && (
                             <motion.div
+                                id="site-navigation-menu"
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: 10 }}

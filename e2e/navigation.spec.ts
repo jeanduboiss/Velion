@@ -2,16 +2,15 @@ import { test, expect } from "@playwright/test"
 
 test.describe("Navigation", () => {
     test("navbar menu opens and shows links", async ({ page }) => {
-        await page.goto("/es")
-        await page.waitForLoadState("networkidle")
+        await page.goto("/es", { waitUntil: "domcontentloaded" })
 
         // Find and click the menu button
-        const menuButton = page.locator("button").filter({ hasText: /menu/i }).first()
+        const menuButton = page.getByTestId("site-menu-button")
         await expect(menuButton).toBeVisible()
         await menuButton.click()
 
         // Wait for panel animation to complete
-        await page.waitForTimeout(2000)
+        await expect(menuButton).toHaveAttribute("aria-expanded", "true")
 
         // Panel should show navigation links
         const navLink = page.getByText("Nosotros").first()

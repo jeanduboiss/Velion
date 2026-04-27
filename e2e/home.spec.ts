@@ -7,11 +7,10 @@ test.describe("Home page", () => {
             if (msg.type() === "error") errors.push(msg.text())
         })
 
-        await page.goto("/es")
-        await page.waitForLoadState("networkidle")
+        await page.goto("/es", { waitUntil: "domcontentloaded" })
 
         // Wait for dynamic hero to render
-        await page.waitForTimeout(2000)
+        await expect(page.locator("h1")).toBeVisible({ timeout: 10000 })
 
         // Footer should exist in DOM
         await expect(page.locator("footer")).toBeAttached()
@@ -42,7 +41,7 @@ test.describe("Home page", () => {
         await page.goto("/es")
         await page.waitForLoadState("domcontentloaded")
 
-        const header = page.locator("header").first()
+        const header = page.getByTestId("site-header")
         await expect(header).toBeVisible()
     })
 
@@ -52,8 +51,7 @@ test.describe("Home page", () => {
             if (msg.type() === "error") errors.push(msg.text())
         })
 
-        await page.goto("/es")
-        await page.waitForLoadState("networkidle")
+        await page.goto("/es", { waitUntil: "domcontentloaded" })
 
         // Section container is attached to the DOM (SSR-rendered).
         const section = page.locator("#what-we-do-section")
@@ -61,7 +59,7 @@ test.describe("Home page", () => {
 
         // Exactly 5 service cards should render (matches the 5 entries in
         // `home.whatWeDo.services` translations).
-        const cards = section.locator(".scroll-stack-card")
+        const cards = section.locator('[data-testid="what-we-do-card"]')
         await expect(cards).toHaveCount(5)
 
         // Scroll through the section and assert no scroll-math regressions.
