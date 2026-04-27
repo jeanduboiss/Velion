@@ -83,4 +83,23 @@ test.describe("Home page", () => {
         )
         expect(criticalErrors).toHaveLength(0)
     })
+
+    test("WhatWeDo mounts only the active responsive layout", async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 900 })
+        await page.goto("/es")
+        await page.waitForLoadState("networkidle")
+
+        const section = page.locator("#what-we-do-section")
+        await expect(section).toBeAttached()
+
+        await expect(section.getByText("Desarrollo de Software", { exact: true })).toHaveCount(1)
+        await expect(section.locator(".scroll-stack-card")).toHaveCount(5)
+
+        await page.setViewportSize({ width: 390, height: 844 })
+        await page.reload()
+        await page.waitForLoadState("networkidle")
+
+        await expect(section.getByText("Desarrollo de Software", { exact: true })).toHaveCount(1)
+        await expect(section.locator(".scroll-stack-card")).toHaveCount(0)
+    })
 })

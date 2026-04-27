@@ -27,8 +27,6 @@ const BASE_TOP_OFFSET = 335
 const BASE_DRAG_PX_DEG = 0.08
 const SLOT_DEG = 46
 
-/** Responsive scale factor — shrinks the fan on narrow viewports so the
- *  820px card doesn't overflow a 375px phone screen. */
 function computeFanScale(w: number) {
     if (w < 640) return 0.42
     if (w < 768) return 0.55
@@ -38,11 +36,6 @@ function computeFanScale(w: number) {
 }
 
 function useFanScale() {
-    // Always start at 1 so SSR and first-client render agree. Reading
-    // window.innerWidth in the initializer would give 0.88 on a typical
-    // desktop while SSR used 1, producing a hydration mismatch on every
-    // width/height/transform downstream of `scale`. The real value is
-    // applied in useEffect post-hydration.
     const [scale, setScale] = useState(1)
     useEffect(() => {
         const compute = () => setScale(computeFanScale(window.innerWidth))
@@ -60,12 +53,6 @@ export function ProjectsFan() {
     const total = projects.length
     const rotation = useMotionValue(0)
 
-    // Client-only gate. framer-motion v11 serializes motion-driven styles
-    // differently between the server (`"820px"`, `"0.7"`, `"-38"`) and the
-    // client (`820`, `0.7`, `-38`), plus higher float precision in transform
-    // strings — every FanCard throws a hydration mismatch. We can't use
-    // `dynamic({ssr:false})` here because that triggers the CSR bailout +
-    // `insertBefore` crash. Render a non-motion stub until after hydration.
     const [mounted, setMounted] = useState(false)
     useEffect(() => setMounted(true), [])
 
@@ -157,8 +144,6 @@ export function ProjectsFan() {
 
     if (!projects.length) return null
 
-    // Pre-hydration stub: reserves layout (same outer section + height) so
-    // scroll position and page height don't jump when the real fan swaps in.
     if (!mounted) {
         return (
             <section

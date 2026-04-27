@@ -73,9 +73,9 @@ export function InteractiveTerminal({
 
     return (
         <div
-            className={`absolute top-6 right-0 bottom-0 left-6 overflow-hidden rounded-tl-xl bg-white/[0.04] backdrop-blur-3xl border border-white/[0.08] shadow-2xl ${className}`}
+            className={`absolute top-6 right-0 bottom-0 left-6 overflow-hidden rounded-tl-xl bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] shadow-2xl ${className}`}
         >
-            <div className="flex items-center justify-between bg-white/[0.02] backdrop-blur-2xl border-b border-white/[0.08]">
+            <div className="flex items-center justify-between bg-white/[0.02] backdrop-blur-lg border-b border-white/[0.08]">
                 <div className="-mb-px flex text-xs font-medium text-white/40">
                     {tabs.map((tab, i) => {
                         const isActive = i === activeIdx

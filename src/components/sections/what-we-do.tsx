@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import type { CSSProperties } from "react"
 import { useTranslations } from "next-intl"
 import { Code2, LayoutDashboard, Smartphone, Workflow, Palette } from "lucide-react"
@@ -22,16 +22,6 @@ const SERVICE_ICONS: readonly LucideIcon[] = [
     Palette,
 ] as const
 
-// Pin geometry must satisfy:
-//   stackPosition·H + itemStackDistance·(N-1) + cardH ≤ H − bottomSafety
-// Also leave room for the sticky navbar (~72px) above the first stacked card.
-// With N=5 and a 704px viewport the budget works out to:
-//   top: 10%·704 + 16·4 = 134   (navbar 72 → ~60px clearance)
-//   cardH budget: 704 − 134 − 40 = 530
-// Scroll budget tuned: itemDistance 40 (was 80) and endClearance 40 (was 180)
-// cut ~300px of "dead" scroll where nothing visually changes, keeping the
-// pre-stack rhythm intact. releaseClearance still guarantees the last card
-// exits cleanly because it's max()'d against cardH+stackPos+step·(N-1).
 const STACK_CONFIG = {
     stackPosition: "14%",
     scaleEndPosition: "6%",
@@ -44,9 +34,6 @@ const STACK_CONFIG = {
     useWindowScroll: true,
 } as const
 
-// Card height tracks viewport so last pinned card fits between navbar and
-// viewport bottom on short laptops (≥700px). Hard caps preserve the design
-// on larger screens. Budget: top = 14%·H + 64, bottomClearance ≥ 46.
 const SHELL_CLASS =
     "!h-[clamp(400px,calc(100vh-210px),560px)] " +
     "xl:!h-[clamp(440px,calc(100vh-240px),600px)] " +
@@ -59,10 +46,26 @@ const SHELL_GLOW_STYLE: CSSProperties = {
         "radial-gradient(ellipse 50% 40% at 0% 100%, rgba(255,122,51,0.06) 0%, transparent 60%)",
 }
 
+function useIsDesktop() {
+    const [isDesktop, setIsDesktop] = useState<boolean | null>(null)
+
+    useEffect(() => {
+        const query = window.matchMedia("(min-width: 1024px)")
+        const update = () => setIsDesktop(query.matches)
+
+        update()
+        query.addEventListener("change", update)
+        return () => query.removeEventListener("change", update)
+    }, [])
+
+    return isDesktop
+}
+
 export function WhatWeDo() {
     const t = useTranslations("home.whatWeDo")
     const services = t.raw("services") as ServiceItem[]
 
+    const isDesktop = useIsDesktop()
     const [topCardIndex, setTopCardIndex] = useState(0)
 
     const handleActiveCardChange = useCallback((idx: number) => {
@@ -89,45 +92,47 @@ export function WhatWeDo() {
                 </p>
             </div>
 
-            {/* Mobile: stack vertical */}
-            <div className="max-w-[1600px] mx-auto px-6 md:px-8 lg:hidden">
-                <div className="flex flex-col gap-12">
-                    {services.map((service, i) => (
-                        <ServiceBento
-                            key={i}
-                            index={i}
-                            title={service.title}
-                            description={service.description}
-                            Icon={SERVICE_ICONS[i] ?? Code2}
-                            features={service.features}
-                        />
-                    ))}
-                </div>
-            </div>
-
-            {/* Desktop: ScrollStack parallax-sticky */}
-            <div className="hidden lg:block max-w-[1600px] mx-auto px-6 md:px-8 lg:px-20">
-                <ScrollStack {...STACK_CONFIG} onActiveCardChange={handleActiveCardChange}>
-                    {services.map((service, i) => (
-                        <ScrollStackItem key={i} itemClassName={SHELL_CLASS}>
-                            <div
-                                className="absolute inset-0 pointer-events-none rounded-[40px]"
-                                style={SHELL_GLOW_STYLE}
+            {isDesktop === false && (
+                <div className="max-w-[1600px] mx-auto px-6 md:px-8">
+                    <div className="flex flex-col gap-12">
+                        {services.map((service, i) => (
+                            <ServiceBento
+                                key={i}
+                                index={i}
+                                title={service.title}
+                                description={service.description}
+                                Icon={SERVICE_ICONS[i] ?? Code2}
+                                features={service.features}
                             />
-                            <div className="relative h-full p-4 md:p-6 lg:p-8">
-                                <ServiceBento
-                                    index={i}
-                                    title={service.title}
-                                    description={service.description}
-                                    Icon={SERVICE_ICONS[i] ?? Code2}
-                                    features={service.features}
-                                    isActive={i === topCardIndex}
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {isDesktop && (
+                <div className="max-w-[1600px] mx-auto px-6 md:px-8 lg:px-20">
+                    <ScrollStack {...STACK_CONFIG} onActiveCardChange={handleActiveCardChange}>
+                        {services.map((service, i) => (
+                            <ScrollStackItem key={i} itemClassName={SHELL_CLASS}>
+                                <div
+                                    className="absolute inset-0 pointer-events-none rounded-[40px]"
+                                    style={SHELL_GLOW_STYLE}
                                 />
-                            </div>
-                        </ScrollStackItem>
-                    ))}
-                </ScrollStack>
-            </div>
+                                <div className="relative h-full p-4 md:p-6 lg:p-8">
+                                    <ServiceBento
+                                        index={i}
+                                        title={service.title}
+                                        description={service.description}
+                                        Icon={SERVICE_ICONS[i] ?? Code2}
+                                        features={service.features}
+                                        isActive={i === topCardIndex}
+                                    />
+                                </div>
+                            </ScrollStackItem>
+                        ))}
+                    </ScrollStack>
+                </div>
+            )}
         </section>
     )
 }

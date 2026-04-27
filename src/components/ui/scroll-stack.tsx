@@ -410,15 +410,17 @@ const ScrollStack: React.FC<ScrollStackProps> = ({
             intersectionObserver.observe(scrollerRef.current)
         }
 
-        // Refresh cached height on resize, but only for *real* resizes
-        // (orientation change, window drag, tab ui change). Small deltas
-        // (<100px) are almost always the mobile address bar — ignoring them
-        // keeps the pin positions stable while scrolling.
         const onResize = () => {
             const newHeight = useWindowScroll
                 ? window.innerHeight
                 : scrollerRef.current?.clientHeight ?? 0
-            if (Math.abs(newHeight - containerHeightRef.current) >= 100) {
+            const heightDelta = Math.abs(newHeight - containerHeightRef.current)
+            const isMobileViewport =
+                useWindowScroll &&
+                (window.matchMedia("(pointer: coarse)").matches || window.navigator.maxTouchPoints > 0) &&
+                window.matchMedia("(max-width: 1023px)").matches
+
+            if (!isMobileViewport || heightDelta >= 100) {
                 containerHeightRef.current = newHeight
             }
             handleScroll()
