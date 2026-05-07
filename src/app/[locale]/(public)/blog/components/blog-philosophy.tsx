@@ -1,15 +1,15 @@
-"use client"
+"use client";
 
-import { useRef, useEffect } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useRef, useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger)
+  gsap.registerPlugin(ScrollTrigger);
 }
 
 const STATEMENT =
-  "No publicamos para el algoritmo. Publicamos para quienes construyen el futuro digital — los que saben que detrás de cada gran producto hay una forma de pensar que vale la pena compartir."
+  "No publicamos para el algoritmo. Publicamos para quienes construyen el futuro digital — los que saben que detrás de cada gran producto hay una forma de pensar que vale la pena compartir.";
 
 const PILLARS = [
   {
@@ -27,36 +27,38 @@ const PILLARS = [
     title: "Para construir mejor",
     desc: "El objetivo no es impresionar. Es que salgas con algo que cambie cómo haces tu trabajo.",
   },
-]
+];
 
 export function BlogPhilosophy() {
-  const sectionRef    = useRef<HTMLElement>(null)
-  const containerRef  = useRef<HTMLDivElement>(null)
-  const textRef       = useRef<HTMLParagraphElement>(null)
-  const pillarsRef    = useRef<HTMLDivElement>(null)
-  const eyebrowRef    = useRef<HTMLDivElement>(null)
+  const sectionRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const pillarsRef = useRef<HTMLDivElement>(null);
+  const eyebrowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       /* Eyebrow */
       gsap.from(eyebrowRef.current, {
-        opacity: 0, x: -24,
-        duration: 0.9, ease: "power3.out",
+        opacity: 0,
+        x: -24,
+        duration: 0.9,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: eyebrowRef.current,
           start: "top 88%",
           toggleActions: "play none none reverse",
         },
-      })
+      });
 
       /* Word-by-word scrub */
-      if (!textRef.current) return
-      const words = textRef.current.innerText.split(" ")
+      if (!textRef.current) return;
+      const words = textRef.current.innerText.split(" ");
       textRef.current.innerHTML = words
         .map((w) => `<span class="inline-block whitespace-pre">${w} </span>`)
-        .join("")
+        .join("");
 
-      const spans = textRef.current.querySelectorAll("span")
+      const spans = textRef.current.querySelectorAll("span");
 
       gsap.fromTo(
         spans,
@@ -72,8 +74,8 @@ export function BlogPhilosophy() {
             end: "bottom 22%",
             scrub: 2,
           },
-        }
-      )
+        },
+      );
 
       /* Border line draw */
       gsap.from(".philo-rule", {
@@ -86,7 +88,7 @@ export function BlogPhilosophy() {
           start: "top 85%",
           toggleActions: "play none none reverse",
         },
-      })
+      });
 
       /* Pillars stagger */
       gsap.from(".philo-pillar", {
@@ -100,11 +102,11 @@ export function BlogPhilosophy() {
           start: "top 80%",
           toggleActions: "play none none reverse",
         },
-      })
-    }, sectionRef)
+      });
+    }, sectionRef);
 
-    return () => ctx.revert()
-  }, [])
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
@@ -118,7 +120,7 @@ export function BlogPhilosophy() {
         {/* Eyebrow */}
         <div ref={eyebrowRef} className="flex items-center gap-4 mb-16">
           <span className="w-10 h-px bg-primary shrink-0" />
-          <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
+          <span className="font-sans text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
             Por qué existe este blog
           </span>
         </div>
@@ -127,7 +129,7 @@ export function BlogPhilosophy() {
         <div ref={containerRef} className="max-w-5xl mb-24">
           <p
             ref={textRef}
-            className="font-neue-haas font-light text-zinc-600 leading-tight"
+            className="font-sans font-light text-zinc-600 leading-tight"
             style={{ fontSize: "clamp(1.8rem, 4vw, 3.6rem)" }}
           >
             {STATEMENT}
@@ -141,17 +143,17 @@ export function BlogPhilosophy() {
             {PILLARS.map(({ icon, title, desc }) => (
               <div key={icon} className="philo-pillar space-y-5">
                 <span
-                  className="font-cygrotesk font-black text-white/[0.06] leading-none select-none"
+                  className="font-title font-black text-white/[0.06] leading-none select-none"
                   style={{ fontSize: "clamp(3rem, 6vw, 5rem)" }}
                   aria-hidden
                 >
                   {icon}
                 </span>
                 <div className="space-y-2">
-                  <h3 className="font-cygrotesk font-bold text-white uppercase tracking-widest text-sm">
+                  <h3 className="font-title font-bold text-white uppercase tracking-widest text-sm">
                     {title}
                   </h3>
-                  <p className="font-neue-haas text-zinc-500 text-[14px] leading-relaxed">
+                  <p className="font-sans text-zinc-500 text-[14px] leading-relaxed">
                     {desc}
                   </p>
                 </div>
@@ -161,5 +163,5 @@ export function BlogPhilosophy() {
         </div>
       </div>
     </section>
-  )
+  );
 }

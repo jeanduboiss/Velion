@@ -167,7 +167,7 @@ function CardFront({ member }: { member: MemberConfig }) {
         </h3>
         <div className={`w-10 h-[2px] mt-3 mb-2 ${member.bgAccent}`} />
         <span
-          className={`font-poppins text-[10px] tracking-[0.3em] uppercase font-semibold ${member.accentColor}`}
+          className={`font-sans text-[10px] tracking-[0.3em] uppercase font-semibold ${member.accentColor}`}
         >
           {member.role}
         </span>
@@ -188,7 +188,7 @@ function CardFront({ member }: { member: MemberConfig }) {
             {t("education")}
           </span>
           <span
-            className={`text-[9px] font-poppins font-bold tracking-[0.2em] uppercase ${member.accentColor}`}
+            className={`text-[9px] font-sans font-bold tracking-[0.2em] uppercase ${member.accentColor}`}
           >
             {member.archetype}
           </span>
@@ -363,7 +363,7 @@ export function AboutTeam() {
           <div className="max-w-7xl mx-auto space-y-4">
             <div className="flex items-center gap-4">
               <span className="w-12 h-px bg-primary shrink-0" />
-              <span className="text-primary font-poppins text-[10px] tracking-[0.45em] uppercase font-semibold">
+              <span className="text-primary font-sans text-[10px] tracking-[0.45em] uppercase font-semibold">
                 {t("eyebrow")}
               </span>
             </div>
@@ -458,7 +458,7 @@ export function AboutTeam() {
 function MobileRole({ member }: { member: MemberConfig }) {
   return (
     <span
-      className={`font-poppins text-[9px] tracking-[0.35em] uppercase font-semibold ${member.accentColor}`}
+      className={`font-sans text-[9px] tracking-[0.35em] uppercase font-semibold ${member.accentColor}`}
     >
       {member.role}
     </span>
@@ -486,7 +486,7 @@ function MobileFooter({ member }: { member: MemberConfig }) {
           {t("education")}
         </span>
         <span
-          className={`text-[9px] font-poppins font-bold tracking-[0.2em] uppercase ${member.accentColor}`}
+          className={`text-[9px] font-sans font-bold tracking-[0.2em] uppercase ${member.accentColor}`}
         >
           {member.archetype}
         </span>

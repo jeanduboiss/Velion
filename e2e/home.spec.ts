@@ -45,7 +45,7 @@ test.describe("Home page", () => {
         await expect(header).toBeVisible()
     })
 
-    test("WhatWeDo ScrollStack renders and doesn't error on scroll", async ({ page }) => {
+    test("WhatWeDo service system renders and doesn't error on scroll", async ({ page }) => {
         const errors: string[] = []
         page.on("console", (msg) => {
             if (msg.type() === "error") errors.push(msg.text())
@@ -57,12 +57,18 @@ test.describe("Home page", () => {
         const section = page.locator("#what-we-do-section")
         await expect(section).toBeAttached()
 
-        // Exactly 5 service cards should render (matches the 5 entries in
+        // Exactly 5 service entries should render (matches the 5 entries in
         // `home.whatWeDo.services` translations).
-        const cards = section.locator('[data-testid="what-we-do-card"]')
-        await expect(cards).toHaveCount(5)
+        const services = section.locator('[data-testid="what-we-do-service"]')
+        await expect(services).toHaveCount(5)
+        await expect(section.getByRole("heading", {
+            name: "Hacemos las cosas diferentes",
+        })).toBeAttached()
+        await expect(section.getByRole("link", {
+            name: /COMIENZA TU PROYECTO/i,
+        })).toHaveAttribute("href", "/es/contacto")
 
-        // Scroll through the section and assert no scroll-math regressions.
+        // Scroll through the section and assert no public-section regressions.
         await section.scrollIntoViewIfNeeded()
         for (let i = 0; i < 12; i++) {
             await page.mouse.wheel(0, 500)

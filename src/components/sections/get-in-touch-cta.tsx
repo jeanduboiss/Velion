@@ -71,7 +71,7 @@ export function GetInTouchCTA() {
                         <div className="flex flex-col gap-8 md:gap-12">
                             <div className="git-eyebrow flex items-center gap-3">
                                 <span className="w-10 h-px bg-[#ff5500]/70 shrink-0" />
-                                <span className="font-poppins text-[10px] tracking-[0.45em] uppercase text-white/45 font-medium">
+                                <span className="font-sans text-[10px] tracking-[0.45em] uppercase text-white/45 font-medium">
                                     {t("eyebrow")}
                                 </span>
                             </div>
@@ -103,7 +103,7 @@ export function GetInTouchCTA() {
                 <div className="md:hidden mt-10 px-2 flex flex-col gap-4">
                     <div className="flex items-center gap-3">
                         <span className="w-10 h-px bg-[#ff5500]/70 shrink-0" />
-                        <span className="font-poppins text-[10px] tracking-[0.45em] uppercase text-white/45 font-medium">
+                        <span className="font-sans text-[10px] tracking-[0.45em] uppercase text-white/45 font-medium">
                             {t("studioLabel")}
                         </span>
                     </div>

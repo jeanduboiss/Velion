@@ -136,14 +136,14 @@ export function AboutManifesto() {
           {/* Eyebrow */}
           <div ref={eyebrowRef} className="mb-12 md:mb-16 flex items-center gap-4">
             <span className="w-12 h-px bg-primary shrink-0" />
-            <span className="text-primary font-poppins text-[10px] tracking-[0.45em] uppercase font-semibold">
+            <span className="text-primary font-sans text-[10px] tracking-[0.45em] uppercase font-semibold">
               {t("eyebrow")}
             </span>
           </div>
 
           {/* Main manifesto text with vertical word reveal */}
           <div ref={wordsContainerRef} className="max-w-5xl">
-            <p className="text-4xl md:text-6xl lg:text-7xl font-cygrotesk font-bold tracking-tighter leading-tight text-white">
+            <p className="text-4xl md:text-6xl lg:text-7xl font-title font-bold tracking-tighter leading-tight text-white">
               {words.map((word, i) => (
                 <span
                   key={`${word}-${i}`}
@@ -165,7 +165,7 @@ export function AboutManifesto() {
             {/* Accent phrase */}
             <p
               ref={accentRef}
-              className="mt-8 text-2xl md:text-3xl lg:text-4xl font-cygrotesk font-bold tracking-tight text-primary"
+              className="mt-8 text-2xl md:text-3xl lg:text-4xl font-title font-bold tracking-tight text-primary"
             >
               {t("accent")}
             </p>
@@ -204,10 +204,10 @@ export function AboutManifesto() {
                 <div className="w-11 h-11 rounded-xl bg-primary/[0.08] border border-primary/20 flex items-center justify-center text-primary text-base font-bold select-none">
                   {icon}
                 </div>
-                <h4 className="text-white font-cygrotesk font-bold uppercase tracking-widest text-xs">
+                <h4 className="text-white font-title font-bold uppercase tracking-widest text-xs">
                   {title}
                 </h4>
-                <p className="text-zinc-500 text-sm font-neue-haas leading-relaxed">
+                <p className="text-zinc-500 text-sm font-sans leading-relaxed">
                   {desc}
                 </p>
               </div>

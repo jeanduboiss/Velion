@@ -124,7 +124,7 @@ export function AboutCTA() {
       >
         <h2
           ref={titleRef}
-          className="text-4xl md:text-6xl lg:text-7xl font-cygrotesk font-black text-white tracking-tighter leading-tight"
+          className="text-4xl md:text-6xl lg:text-7xl font-title font-black text-white tracking-tighter leading-tight"
         >
           {t("title")}
         </h2>
@@ -136,7 +136,7 @@ export function AboutCTA() {
               className="group relative inline-flex items-center gap-3 px-10 py-5 bg-primary text-white font-bold rounded-xl overflow-hidden transition-all duration-500 hover:scale-105 active:scale-95"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
-              <span className="relative z-10 font-cygrotesk uppercase tracking-widest text-sm">
+              <span className="relative z-10 font-title uppercase tracking-widest text-sm">
                 {t("button")}
               </span>
               <ArrowRight className="relative z-10 w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />

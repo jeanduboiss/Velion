@@ -64,19 +64,11 @@ const config: Config = {
     		},
     		fontFamily: {
     			title: [
-    				'var(--font-cygrotesk)',
+    				'var(--font-title, var(--font-unbounded, "Unbounded"))',
     				'sans-serif'
     			],
     			sans: [
-    				'var(--font-neue-haas)',
-    				'sans-serif'
-    			],
-    			poppins: [
-    				'var(--font-poppins)',
-    				'sans-serif'
-    			],
-    			bebas: [
-    				'var(--font-bebas)',
+    				'var(--font-body, var(--font-raleway, "Raleway"))',
     				'sans-serif'
     			]
     		},

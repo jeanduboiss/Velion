@@ -1,15 +1,14 @@
 "use client"
 
-import { useRef } from "react"
-import { useTranslations } from "next-intl"
-import { Code2, LayoutDashboard, Smartphone, Workflow, Palette } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
-import { useGSAP } from "@gsap/react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { ServiceBento, type ServiceFeature } from "@/components/sections/service-bento"
+import type { ReactNode } from "react"
+import { useLocale, useTranslations } from "next-intl"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 
-if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger)
+interface ServiceFeature {
+    title: string
+    description: string
+}
 
 interface ServiceItem {
     title: string
@@ -17,261 +16,197 @@ interface ServiceItem {
     features: ServiceFeature[]
 }
 
-const SERVICE_ICONS: readonly LucideIcon[] = [
-    Code2,
-    LayoutDashboard,
-    Smartphone,
-    Workflow,
-    Palette,
-] as const
+interface ServicePanelProps {
+    service: ServiceItem
+    index: number
+    scopeLabel: string
+    modulesLabel: string
+}
 
-const N = 5
+function getNumber(index: number) {
+    return String(index + 1).padStart(2, "0")
+}
+
+function getCount(value: number) {
+    return String(value).padStart(2, "0")
+}
+
+function SplitLine({
+    children,
+    className = "",
+}: {
+    children: ReactNode
+    className?: string
+}) {
+    return (
+        <span className={`block overflow-hidden ${className}`}>
+            <span className="block">{children}</span>
+        </span>
+    )
+}
+
+function ServicePanel({ service, index, scopeLabel, modulesLabel }: ServicePanelProps) {
+    return (
+        <article
+            data-testid="what-we-do-service"
+            className="group relative border-t border-[#f7f2ec]/14 py-10 text-[#f7f2ec] first:border-t-0 first:pt-0 last:pb-0 md:py-12 lg:grid lg:grid-cols-[8.5rem_minmax(0,1fr)] lg:gap-10"
+        >
+            <div className="mb-6 flex items-center justify-between gap-4 lg:mb-0 lg:block">
+                <SplitLine className="w-fit">
+                    <span className="font-sans text-[12px] font-medium uppercase tracking-[0.34em] text-[#ff8a3d]">
+                        ( {getNumber(index)} )
+                    </span>
+                </SplitLine>
+
+                <span className="rounded-full border border-[#ff5500]/25 bg-[#ff5500]/10 px-3 py-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-[#ff8a3d] lg:mt-7 lg:inline-block">
+                    {modulesLabel}
+                </span>
+            </div>
+
+            <div>
+                <div className="grid gap-6 xl:grid-cols-[minmax(0,0.92fr)_minmax(260px,0.58fr)] xl:gap-10">
+                    <div>
+                        <p className="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[#f7f2ec]/38">
+                            {scopeLabel}
+                        </p>
+                        <h3 className="mt-3 max-w-[700px] font-title text-4xl font-medium leading-[0.96] text-[#f7f2ec] sm:text-5xl lg:text-6xl">
+                            {service.title}
+                        </h3>
+                        <p className="mt-5 max-w-[620px] font-sans text-[15px] leading-7 text-[#f7f2ec]/58 sm:text-base">
+                            {service.description}
+                        </p>
+                    </div>
+
+                    <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+                        {service.features.map((feature, featureIndex) => (
+                            <li
+                                key={feature.title}
+                                className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-t border-[#f7f2ec]/10 pt-3"
+                            >
+                                <span className="font-sans text-[11px] leading-6 tracking-[0.22em] text-[#ff8a3d]">
+                                    {getNumber(featureIndex)}
+                                </span>
+                                <span className="font-sans text-sm font-medium leading-6 text-[#f7f2ec]/82">
+                                    {feature.title}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </article>
+    )
+}
+
+function DeliveryMap({ markers }: { markers: string[] }) {
+    return (
+        <div className="mt-8">
+            <div className="relative grid gap-3 sm:grid-cols-5">
+                {markers.map((marker, index) => (
+                    <div key={marker} className="relative flex items-center gap-3 sm:block">
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[#ff5500]/40 bg-[#ff5500]/14 font-sans text-[10px] font-medium text-[#ff8a3d]">
+                            {getNumber(index)}
+                        </span>
+                        <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#f7f2ec]/58 sm:mt-3 sm:block">
+                            {marker}
+                        </span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
+}
 
 export function WhatWeDo() {
     const t = useTranslations("home.whatWeDo")
+    const locale = useLocale()
     const services = t.raw("services") as ServiceItem[]
-
-    const sectionRef = useRef<HTMLElement>(null)
-    const pinRef = useRef<HTMLDivElement>(null)
-    const bentoRefs = useRef<(HTMLDivElement | null)[]>([])
-    const dotRefs = useRef<(HTMLButtonElement | null)[]>([])
-    const activeIndexRef = useRef(0)
-
-    useGSAP(
-        () => {
-            if (!sectionRef.current || !pinRef.current) return
-
-            const mm = gsap.matchMedia()
-
-            mm.add(
-                {
-                    isDesktop: "(min-width: 768px)",
-                    reduceMotion: "(prefers-reduced-motion: reduce)",
-                },
-                (context) => {
-                    const { isDesktop, reduceMotion } = context.conditions as {
-                        isDesktop: boolean
-                        reduceMotion: boolean
-                    }
-
-                    if (!isDesktop) return
-
-                    const fadeDur = reduceMotion ? 0 : 0.5
-
-                    // Set initial states — first bento visible, rest hidden
-                    bentoRefs.current.forEach((el, i) => {
-                        if (!el) return
-                        gsap.set(el, {
-                            autoAlpha: i === 0 ? 1 : 0,
-                        })
-                    })
-
-                    activeIndexRef.current = 0
-
-                    const updateActiveBento = (newIndex: number) => {
-                        if (newIndex === activeIndexRef.current) return
-                        const prev = activeIndexRef.current
-                        activeIndexRef.current = newIndex
-
-                        const prevEl = bentoRefs.current[prev]
-                        const nextEl = bentoRefs.current[newIndex]
-
-                        // Crossfade puro, sin movimiento ni scale (evita mareo sobre glass)
-                        if (prevEl) {
-                            gsap.to(prevEl, {
-                                autoAlpha: 0,
-                                duration: fadeDur,
-                                ease: "sine.inOut",
-                                overwrite: "auto",
-                            })
-                        }
-                        if (nextEl) {
-                            gsap.to(nextEl, {
-                                autoAlpha: 1,
-                                duration: fadeDur,
-                                ease: "sine.inOut",
-                                overwrite: "auto",
-                            })
-                        }
-
-                        dotRefs.current.forEach((dot, i) => {
-                            if (!dot) return
-                            const isActive = i === newIndex
-                            gsap.to(dot, {
-                                backgroundColor: isActive
-                                    ? "#ff5500"
-                                    : "rgba(255,255,255,0.15)",
-                                scale: isActive ? 1.4 : 1,
-                                duration: reduceMotion ? 0 : 0.25,
-                                ease: "sine.inOut",
-                                overwrite: "auto",
-                            })
-                            dot.setAttribute("aria-current", isActive ? "step" : "false")
-                        })
-                    }
-
-                    // Scroll por bento: 55vh cada uno (más compacto que 1 viewport)
-                    const perBento = window.innerHeight * 0.55
-                    const st = ScrollTrigger.create({
-                        trigger: sectionRef.current,
-                        pin: pinRef.current,
-                        start: "top top",
-                        end: `+=${perBento * (N - 1)}`,
-                        pinSpacing: true,
-                        pinType: "transform",
-                        anticipatePin: 1,
-                        snap: {
-                            snapTo: 1 / (N - 1),
-                            duration: { min: 0.2, max: 0.4 },
-                            delay: 0.03,
-                            ease: "power2.inOut",
-                        },
-                        onUpdate: (self) => {
-                            const newIndex = Math.round(self.progress * (N - 1))
-                            updateActiveBento(newIndex)
-                        },
-                        onRefresh: (self) => {
-                            // Sync visible bento to current scroll position after refresh/remount
-                            const idx = Math.max(
-                                0,
-                                Math.min(N - 1, Math.round(self.progress * (N - 1))),
-                            )
-                            bentoRefs.current.forEach((el, i) => {
-                                if (!el) return
-                                gsap.set(el, {
-                                    autoAlpha: i === idx ? 1 : 0,
-                                })
-                            })
-                            dotRefs.current.forEach((dot, i) => {
-                                if (!dot) return
-                                const isActive = i === idx
-                                gsap.set(dot, {
-                                    backgroundColor: isActive
-                                        ? "#ff5500"
-                                        : "rgba(255,255,255,0.15)",
-                                    scale: isActive ? 1.4 : 1,
-                                })
-                                dot.setAttribute(
-                                    "aria-current",
-                                    isActive ? "step" : "false",
-                                )
-                            })
-                            activeIndexRef.current = idx
-                        },
-                    })
-
-
-                    return () => {
-                        st.kill()
-                        activeIndexRef.current = 0
-                    }
-                },
-            )
-
-            return () => {
-                mm.revert()
-            }
-        },
-        { scope: sectionRef },
-    )
+    const markers = t.raw("markers") as string[]
 
     return (
         <section
-            ref={sectionRef}
             id="what-we-do-section"
-            className="relative min-h-screen"
+            className="relative scroll-mt-28 overflow-visible bg-transparent px-4 py-24 text-[#f7f2ec] sm:px-6 md:py-32 lg:px-10"
         >
-            <div
-                ref={pinRef}
-                className="h-full max-w-[1600px] mx-auto px-6 md:px-8 lg:px-20 pt-20 md:pt-32 pb-20 flex flex-col"
-            >
-                {/* Section header */}
-                <div className="mb-10 md:mb-14 shrink-0">
-                    <div className="flex items-center gap-3 mb-5 md:mb-6">
-                        <div className="w-5 h-px bg-[#ff5500]" />
-                        <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
-                            {t("eyebrow")}
-                        </span>
-                    </div>
-                    <h2 className="font-title font-medium text-[clamp(2rem,5vw,4rem)] leading-[0.95] tracking-[-0.04em] text-white max-w-[680px]">
-                        {t("headline")}{" "}
-                        <span className="font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
-                            {t("headlineAccent")}
-                        </span>
-                    </h2>
-                    <p className="text-base md:text-xl text-white/50 leading-relaxed max-w-md mt-5 md:mt-6">
-                        {t("subtitle")}
-                    </p>
-                </div>
-
-                {/* Bentos + dot indicator */}
-                <div className="flex-1 flex flex-col lg:flex-row gap-8 lg:gap-6 items-start min-h-0">
-                    {/* Bento stack area */}
-                    <div className="relative flex-1 w-full">
-                        {/* Mobile: stack vertical (all visible) */}
-                        <div className="flex flex-col gap-12 lg:hidden">
-                            {services.map((service, i) => (
-                                <div key={i}>
-                                    <ServiceBento
-                                        index={i}
-                                        title={service.title}
-                                        description={service.description}
-                                        Icon={SERVICE_ICONS[i] ?? Code2}
-                                        features={service.features}
-                                    />
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Desktop: absolute overlay (controlled by GSAP) */}
-                        <div className="hidden lg:block relative w-full">
-                            {services.map((service, i) => (
-                                <div
-                                    key={i}
-                                    data-testid="what-we-do-card"
-                                    ref={(el) => {
-                                        bentoRefs.current[i] = el
-                                    }}
-                                    className={`w-full ${i === 0 ? "relative" : "absolute inset-0"}`}
-                                    style={{
-                                        opacity: i === 0 ? 1 : 0,
-                                        visibility: i === 0 ? "visible" : "hidden",
-                                    }}
-                                >
-                                    <ServiceBento
-                                        index={i}
-                                        title={service.title}
-                                        description={service.description}
-                                        Icon={SERVICE_ICONS[i] ?? Code2}
-                                        features={service.features}
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Dot indicator — desktop only */}
+            <div className="relative mx-auto max-w-[1440px]">
+                <div className="relative overflow-hidden rounded-[2rem] border border-[#f7f2ec]/12 bg-[#090807]/46 shadow-[0_24px_90px_rgba(0,0,0,0.28)] backdrop-blur-2xl">
                     <div
-                        className="hidden lg:flex flex-col items-center gap-3 py-2 shrink-0"
-                        role="tablist"
-                        aria-label={t("eyebrow")}
-                    >
-                        {services.map((service, i) => (
-                            <button
-                                key={i}
-                                ref={(el) => {
-                                    dotRefs.current[i] = el
-                                }}
-                                role="tab"
-                                aria-label={service.title}
-                                aria-current={i === 0 ? "step" : "false"}
-                                className="w-2 h-2 rounded-full transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5500] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                                style={{
-                                    backgroundColor: i === 0 ? "#ff5500" : "rgba(255,255,255,0.15)",
-                                    transform: i === 0 ? "scale(1.4)" : "scale(1)",
-                                }}
-                            />
-                        ))}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-45"
+                        style={{
+                            backgroundImage:
+                                "linear-gradient(rgba(247,242,236,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(247,242,236,0.045) 1px, transparent 1px)",
+                            backgroundSize: "68px 68px",
+                        }}
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff8a3d]/70 to-transparent" />
+
+                    <div className="relative grid gap-14 p-6 sm:p-8 md:p-10 lg:grid-cols-[0.86fr_1.14fr] lg:gap-12 lg:p-12 xl:p-14">
+                        <div className="lg:sticky lg:top-28 lg:self-start">
+                            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.34em] text-[#ff5500]">
+                                {t("eyebrow")}
+                            </p>
+
+                            <h2
+                                aria-label={`${t("headline")} ${t("headlineAccent")}`}
+                                className="mt-7 max-w-[760px] font-title text-5xl font-medium leading-[0.92] text-[#f7f2ec] sm:text-6xl xl:text-7xl"
+                            >
+                                <span className="block">{t("headline")}</span>
+                                <span className="block text-[#ff8a3d]">
+                                    {t("headlineAccent")}
+                                </span>
+                            </h2>
+
+                            <p className="mt-6 max-w-[540px] font-sans text-base leading-7 text-[#f7f2ec]/62 sm:text-lg">
+                                {t("subtitle")}
+                            </p>
+
+                            <div className="mt-8 grid max-w-[500px] grid-cols-2 gap-3">
+                                <div className="rounded-2xl border border-[#f7f2ec]/10 bg-[#f7f2ec]/[0.045] p-4">
+                                    <span className="font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-[#f7f2ec]/38">
+                                        {t("operatingRange")}
+                                    </span>
+                                    <span className="mt-3 block font-title text-3xl font-medium text-[#f7f2ec]">
+                                        {t("serviceCount")}
+                                    </span>
+                                </div>
+                                <div className="rounded-2xl border border-[#ff5500]/20 bg-[#ff5500]/10 p-4">
+                                    <span className="font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-[#ff8a3d]">
+                                        {t("deliveryMap")}
+                                    </span>
+                                    <span className="mt-3 block font-title text-3xl font-medium text-[#f7f2ec]">
+                                        {getCount(markers.length)}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <DeliveryMap markers={markers} />
+
+                            <Link
+                                href={`/${locale}/contacto`}
+                                className="group mt-10 inline-flex min-h-12 items-center gap-3 rounded-full border border-[#ff5500]/65 bg-[#ff5500]/12 px-5 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ff8a3d] backdrop-blur-sm transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#ff5500] hover:bg-[#ff5500] hover:text-[#f7f2ec] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5500]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090807]"
+                            >
+                                {t("cta")}
+                                <ArrowUpRight
+                                    aria-hidden="true"
+                                    className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                />
+                            </Link>
+                        </div>
+
+                        <div className="relative">
+                            {services.map((service, index) => (
+                                <ServicePanel
+                                    key={service.title}
+                                    service={service}
+                                    index={index}
+                                    scopeLabel={t("scopeLabel")}
+                                    modulesLabel={t("modulesCount", {
+                                        count: service.features.length,
+                                    })}
+                                />
+                            ))}
+                        </div>
                     </div>
                 </div>
             </div>

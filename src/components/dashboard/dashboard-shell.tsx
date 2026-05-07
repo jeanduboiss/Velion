@@ -14,7 +14,7 @@ interface DashboardShellProps {
 
 export function DashboardShell({ profile, children }: DashboardShellProps) {
   return (
-    <SidebarProvider className="font-poppins">
+    <SidebarProvider className="font-sans">
       <DashboardSidebar profile={profile} />
       <SidebarInset className="min-w-0 h-svh">
         <DashboardHeader isAdmin={profile.role === "admin"} />

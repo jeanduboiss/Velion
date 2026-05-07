@@ -10,7 +10,7 @@ import { FooterNewsletter } from '@/components/layout/footer-newsletter'
 
 function ColHeading({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-poppins text-[9px] tracking-[0.45em] uppercase text-white/30 mb-3">
+    <p className="font-sans text-[9px] tracking-[0.45em] uppercase text-white/30 mb-3">
       {children}
     </p>
   )

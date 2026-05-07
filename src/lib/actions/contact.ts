@@ -27,7 +27,7 @@ export async function submitContactForm(
   const { firstName, lastName, email, phone, services, message } = parsed.data
 
   const htmlBody = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; background: #111111; color: #ffffff; padding: 32px; border-radius: 16px;">
+    <div style="font-family: 'Raleway', sans-serif; max-width: 600px; margin: 0 auto; background: #111111; color: #ffffff; padding: 32px; border-radius: 16px;">
       <h1 style="font-size: 24px; margin-bottom: 24px; color: #c2210f;">Nuevo contacto desde la web</h1>
       <table style="width: 100%; border-collapse: collapse;">
         <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">

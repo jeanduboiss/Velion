@@ -43,7 +43,7 @@ function TickerRow({
         {tripled.map((item, i) => (
           <span
             key={i}
-            className={`inline-flex items-center gap-5 mx-6 font-poppins text-[9px] tracking-[0.38em] uppercase whitespace-nowrap ${
+            className={`inline-flex items-center gap-5 mx-6 font-sans text-[9px] tracking-[0.38em] uppercase whitespace-nowrap ${
               dim ? "text-white/[0.12]" : "text-white/[0.22]"
             }`}
           >

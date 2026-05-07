@@ -12,6 +12,7 @@ const CONTENT_Z = { zIndex: 2 } as const
 const WATERMARK_Z = { zIndex: 50 } as const
 const WATERMARK_BLUR = { filter: "blur(2px)" } as const
 const HEADLINE_FONT = { fontSize: "clamp(2.6rem, 5vw, 4.6rem)" } as const
+const HEADLINE_ACCENT_FONT = { fontFamily: 'var(--font-raleway, "Raleway")', fontStyle: "normal" } as const
 const CTA_INITIAL = { opacity: 0, y: 14 } as const
 const CTA_ANIMATE = { opacity: 1, y: 0 } as const
 const CTA_TRANSITION = { duration: 0.8, delay: 0.55 } as const
@@ -74,7 +75,8 @@ export function Hero() {
                         </TypingAnimation>
                         <TypingAnimation
                             as="span"
-                            className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-serif italic font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent"
+                            className="block font-medium leading-[0.92] tracking-[-0.04em] bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent"
+                            style={HEADLINE_ACCENT_FONT}
                             duration={60}
                             delay={600 + (t("headlineLine1").length + t("headlineLine2").length) * 60}
                             showCursor={true} cursorStyle="line" startOnView={false}

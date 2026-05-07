@@ -112,7 +112,7 @@ export function AboutHero() {
           ref={badgeRef}
           className="mb-8 md:mb-10 px-5 py-2 rounded-full border border-white/[0.08] bg-white/[0.03] backdrop-blur-sm"
         >
-          <span className="font-poppins text-[10px] md:text-[11px] tracking-[0.3em] uppercase text-white/50 font-medium">
+          <span className="font-sans text-[10px] md:text-[11px] tracking-[0.3em] uppercase text-white/50 font-medium">
             {t("tag")}
           </span>
         </div>
@@ -121,7 +121,7 @@ export function AboutHero() {
         <div className="overflow-hidden mb-7 md:mb-9">
           <h1
             ref={titleRef}
-            className="font-cygrotesk font-medium leading-[1.05] tracking-[-0.04em] text-white"
+            className="font-title font-medium leading-[1.05] tracking-[-0.04em] text-white"
             style={{ fontSize: "clamp(2rem, 5vw, 4.2rem)" }}
           >
             <span className="block">{t("statementLine1")}</span>
@@ -132,7 +132,7 @@ export function AboutHero() {
         {/* Subtitle */}
         <p
           ref={subtitleRef}
-          className="font-neue-haas text-white/40 text-sm md:text-base leading-relaxed max-w-xl"
+          className="font-sans text-white/40 text-sm md:text-base leading-relaxed max-w-xl"
         >
           {t("subtitle")}
         </p>
@@ -144,7 +144,7 @@ export function AboutHero() {
         className="absolute bottom-10 md:bottom-14 left-1/2 -translate-x-1/2 z-10"
       >
         <div className="flex flex-col items-center gap-3">
-          <span className="font-poppins text-[9px] md:text-[10px] tracking-[0.4em] uppercase text-white/25 font-medium">
+          <span className="font-sans text-[9px] md:text-[10px] tracking-[0.4em] uppercase text-white/25 font-medium">
             {t("scroll")}
           </span>
           <div className="w-px h-14 bg-white/[0.06] relative overflow-hidden">

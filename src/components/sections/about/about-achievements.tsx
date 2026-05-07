@@ -148,10 +148,10 @@ export function AboutAchievements() {
         ref={titleRef}
         className="sticky top-[15vh] z-10 flex flex-col items-center px-6 pt-20 pb-16 pointer-events-none"
       >
-        <p className="font-poppins text-xs tracking-[0.3em] uppercase text-primary/80 mb-4">
+        <p className="font-sans text-xs tracking-[0.3em] uppercase text-primary/80 mb-4">
           Track Record
         </p>
-        <h2 className="font-cygrotesk text-5xl md:text-7xl font-bold text-white tracking-tighter text-center">
+        <h2 className="font-title text-5xl md:text-7xl font-bold text-white tracking-tighter text-center">
           Resultados que hablan
         </h2>
       </div>
@@ -168,12 +168,12 @@ export function AboutAchievements() {
             }}
           >
             {/* Card number indicator */}
-            <div className="absolute top-6 right-8 font-poppins text-xs tracking-widest text-white/20">
+            <div className="absolute top-6 right-8 font-sans text-xs tracking-widest text-white/20">
               0{i + 1}
             </div>
 
             {/* Big stat number */}
-            <div className="text-6xl md:text-8xl font-cygrotesk font-bold text-white tracking-tighter leading-none mb-4">
+            <div className="text-6xl md:text-8xl font-title font-bold text-white tracking-tighter leading-none mb-4">
               <Counter
                 value={stat.value}
                 suffix={stat.suffix}
@@ -185,12 +185,12 @@ export function AboutAchievements() {
             <div className="h-px w-16 bg-gradient-to-r from-primary/60 to-transparent mb-5" />
 
             {/* Label */}
-            <p className="font-poppins text-xs tracking-[0.25em] uppercase text-white/50 mb-3">
+            <p className="font-sans text-xs tracking-[0.25em] uppercase text-white/50 mb-3">
               {stat.label}
             </p>
 
             {/* Description */}
-            <p className="font-neue-haas text-base md:text-lg text-white/40 leading-relaxed max-w-md">
+            <p className="font-sans text-base md:text-lg text-white/40 leading-relaxed max-w-md">
               {CARD_DESCRIPTIONS[stat.key]}
             </p>
           </div>

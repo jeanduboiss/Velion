@@ -196,7 +196,7 @@ function ExplorerCard({ demo, locale }: { demo: DemoData, locale: string }) {
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="w-1 h-1 rounded-full bg-[#ff5500]" />
-                        <span className="font-poppins text-[10px] uppercase tracking-[0.3em] text-[#ff5500] font-bold">
+                        <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-[#ff5500] font-bold">
                             {t(`industries.${demo.industry}`)}
                         </span>
                     </div>
