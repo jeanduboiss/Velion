@@ -295,13 +295,13 @@ export function Navbar() {
                                         </div>
 
                                         <h3
-                                            className="font-bebas text-white tracking-[0.01em] leading-[0.9]"
+                                            className="font-title text-white tracking-[0.01em] leading-[0.9]"
                                             style={{ fontSize: "clamp(3.2rem, 4.5vw, 4.4rem)" }}
                                         >
                                             {t("ctaTitle")}
                                         </h3>
                                         <h3
-                                            className="font-bebas text-[#ff5500] tracking-[0.01em] leading-[0.9] mb-5"
+                                            className="font-title text-[#ff5500] tracking-[0.01em] leading-[0.9] mb-5"
                                             style={{ fontSize: "clamp(3.2rem, 4.5vw, 4.4rem)" }}
                                         >
                                             {t("ctaAccent")}
@@ -309,7 +309,7 @@ export function Navbar() {
 
                                         <div className="w-8 h-px bg-white/10 mb-5" />
 
-                                        <p className="font-neue-haas text-white/30 text-[13px] leading-relaxed mb-8 max-w-[22ch]">
+                                        <p className="font-sans text-white/30 text-[13px] leading-relaxed mb-8 max-w-[22ch]">
                                             {t("ctaSubtitle")}
                                         </p>
 
@@ -327,7 +327,7 @@ export function Navbar() {
                                                 className="group/btn relative h-12 w-full rounded-xl flex items-center justify-center gap-2.5 bg-primary overflow-hidden cursor-pointer"
                                             >
                                                 <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-[200%] transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12 pointer-events-none" />
-                                                <span className="relative z-10 font-cygrotesk uppercase tracking-widest text-[11px] font-bold text-white">
+                                                <span className="relative z-10 font-title uppercase tracking-widest text-[11px] font-bold text-white">
                                                     {t("ctaButton")}
                                                 </span>
                                                 <ArrowUpRight className="relative z-10 w-4 h-4 text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />

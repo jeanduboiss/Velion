@@ -137,7 +137,7 @@ export function PageHero({
         >
           <div ref={metaRef} className="flex items-center gap-3">
             <span className="w-6 h-px bg-primary shrink-0" />
-            <span className="font-poppins text-[9px] tracking-[0.45em] text-primary font-semibold">
+            <span className="font-sans text-[9px] tracking-[0.45em] text-primary font-semibold">
               {eyebrow}
             </span>
             <span className="w-6 h-px bg-primary shrink-0" />
@@ -170,7 +170,7 @@ export function PageHero({
 
         {/* Scroll indicator */}
         <div ref={scrollRef} className="absolute bottom-8 left-0 right-0 z-20 flex flex-col items-center gap-3">
-          <span className="font-poppins text-[9px] tracking-[0.3em] text-white/30">
+          <span className="font-sans text-[9px] tracking-[0.3em] text-white/30">
             {scrollLabel}
           </span>
           <motion.div

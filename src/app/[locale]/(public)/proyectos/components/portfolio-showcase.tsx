@@ -162,7 +162,7 @@ function ProjectRow({
 
       {/* Year badge */}
       <div className="absolute top-5 right-5">
-        <span className="font-poppins text-[9px] tracking-[0.3em] uppercase text-white/50 bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full border border-white/[0.08]">
+        <span className="font-sans text-[9px] tracking-[0.3em] uppercase text-white/50 bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full border border-white/[0.08]">
           {project.year}
         </span>
       </div>
@@ -177,13 +177,13 @@ function ProjectRow({
       {/* Number + category */}
       <div className={`proj-info-item-${index} flex items-center gap-4`}>
         <span
-          className={`proj-num-${index} font-cygrotesk font-black text-white/[0.06] leading-none select-none`}
+          className={`proj-num-${index} font-title font-black text-white/[0.06] leading-none select-none`}
           style={{ fontSize: "clamp(3rem, 6vw, 5rem)" }}
           aria-hidden
         >
           {numLabel}
         </span>
-        <span className={`font-poppins text-[9px] tracking-[0.35em] uppercase px-3 py-1 rounded-full border ${accent}`}>
+        <span className={`font-sans text-[9px] tracking-[0.35em] uppercase px-3 py-1 rounded-full border ${accent}`}>
           {project.category}
         </span>
       </div>
@@ -192,7 +192,7 @@ function ProjectRow({
       <div className="overflow-hidden">
         <h2
           ref={titleRef}
-          className="font-cygrotesk font-black text-white leading-none tracking-tighter"
+          className="font-title font-black text-white leading-none tracking-tighter"
           style={{ fontSize: "clamp(2rem, 4vw, 3.8rem)" }}
         >
           {project.title}
@@ -200,7 +200,7 @@ function ProjectRow({
       </div>
 
       {/* Description */}
-      <p className={`proj-info-item-${index} font-neue-haas text-zinc-400 text-[15px] leading-relaxed max-w-md`}>
+      <p className={`proj-info-item-${index} font-sans text-zinc-400 text-[15px] leading-relaxed max-w-md`}>
         {project.description}
       </p>
 
@@ -209,7 +209,7 @@ function ProjectRow({
         {project.technologies.map((tech) => (
           <span
             key={tech}
-            className="font-poppins text-[9px] tracking-[0.15em] uppercase text-zinc-500 px-3 py-1.5 border border-white/[0.07] rounded-full bg-white/[0.02] hover:border-white/20 hover:text-zinc-300 transition-all duration-200"
+            className="font-sans text-[9px] tracking-[0.15em] uppercase text-zinc-500 px-3 py-1.5 border border-white/[0.07] rounded-full bg-white/[0.02] hover:border-white/20 hover:text-zinc-300 transition-all duration-200"
           >
             {tech}
           </span>
@@ -226,7 +226,7 @@ function ProjectRow({
             className="group inline-flex items-center gap-3 px-6 py-3 border border-white/[0.1] rounded-xl text-white/60 hover:text-white hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 w-fit"
           >
             <ExternalLink size={14} />
-            <span className="font-neue-haas text-[13px]">{t("visitProject")}</span>
+            <span className="font-sans text-[13px]">{t("visitProject")}</span>
             <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
         </div>
@@ -292,7 +292,7 @@ export function PortfolioShowcase() {
         {/* Section label */}
         <div className="showcase-heading flex items-center gap-4 mb-16 md:mb-24">
           <span className="w-10 h-px bg-primary shrink-0" />
-          <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
+          <span className="font-sans text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
             Trabajo seleccionado
           </span>
         </div>

@@ -24,7 +24,7 @@ export default async function CookiesPage({
   return (
     <main className="relative flex flex-col min-h-screen bg-transparent">
       <section className="max-w-[800px] mx-auto px-6 py-24 md:py-32">
-        <p className="font-poppins text-[10px] tracking-[0.4em] uppercase text-white/40 mb-4">
+        <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-white/40 mb-4">
           {t("updatedAt")}
         </p>
         <h1

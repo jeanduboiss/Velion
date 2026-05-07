@@ -7,8 +7,8 @@
    ======================================== */
 
 :root {
-  --font-cygrotesk: "CyGrotesk Key", "Outfit", "Inter", system-ui, sans-serif;
-  --font-neue-haas: "Neue Haas Grotesk Display Pro", "Inter", system-ui, sans-serif;
+  --font-title: var(--font-unbounded, "Unbounded", system-ui, sans-serif);
+  --font-body: var(--font-raleway, "Raleway", system-ui, sans-serif);
 
   /* Global Scale Factor - Simula el 80% de zoom del navegador */
   font-size: 13px; 
@@ -23,7 +23,7 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-neue-haas);
+  font-family: var(--font-body);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
@@ -31,7 +31,7 @@ body {
 
 /* Typography System */
 h1, h2, h3 {
-  font-family: var(--font-cygrotesk);
+  font-family: var(--font-title);
   letter-spacing: -0.04em;
 }
 

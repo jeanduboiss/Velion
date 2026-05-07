@@ -1,28 +1,28 @@
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
-import type { ChangelogEntry as ChangelogEntryType } from '@/generated/prisma/client'
-import { Badge } from '@/components/ui/badge'
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import type { ChangelogEntry as ChangelogEntryType } from "@/generated/prisma/client";
+import { Badge } from "@/components/ui/badge";
 
 const TYPE_STYLES: Record<string, string> = {
-  feature: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-  fix: 'bg-red-500/10 text-red-400 border-red-500/20',
-  improvement: 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20',
-  update: 'bg-[#ff7a2e]/10 accent-gradient-text border-[#ff7a2e]/20',
-}
+  feature: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  fix: "bg-red-500/10 text-red-400 border-red-500/20",
+  improvement: "bg-zinc-500/10 text-zinc-400 border-zinc-500/20",
+  update: "bg-[#ff7a2e]/10 accent-gradient-text border-[#ff7a2e]/20",
+};
 
 interface ChangelogEntryProps {
-  entry: ChangelogEntryType
-  locale: string
-  typeLabels: Record<string, string>
-  publishedAtLabel: string
+  entry: ChangelogEntryType;
+  locale: string;
+  typeLabels: Record<string, string>;
+  publishedAtLabel: string;
 }
 
 function formatDate(date: Date, locale: string): string {
-  return new Intl.DateTimeFormat(locale === 'es' ? 'es-CL' : 'en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(date)
+  return new Intl.DateTimeFormat(locale === "es" ? "es-CL" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(date);
 }
 
 export function ChangelogEntry({
@@ -31,7 +31,7 @@ export function ChangelogEntry({
   typeLabels,
   publishedAtLabel,
 }: ChangelogEntryProps) {
-  const typeStyle = TYPE_STYLES[entry.type] ?? TYPE_STYLES.update
+  const typeStyle = TYPE_STYLES[entry.type] ?? TYPE_STYLES.update;
 
   return (
     <div className="bg-[#1c1c1c] border border-white/[0.06] rounded-2xl p-6 shadow-[0_0_30px_6px_rgba(0,0,0,0.7)]">
@@ -106,19 +106,19 @@ export function ChangelogEntry({
               </a>
             ),
             code: ({ className, children }) => {
-              const isBlock = className?.includes('language-')
+              const isBlock = className?.includes("language-");
               if (isBlock) {
                 return (
                   <code className="block bg-[#242424] rounded-lg p-4 text-sm text-white/80 font-mono overflow-x-auto mb-3">
                     {children}
                   </code>
-                )
+                );
               }
               return (
                 <code className="bg-[#242424] rounded px-1.5 py-0.5 text-sm text-white/80 font-mono">
                   {children}
                 </code>
-              )
+              );
             },
             pre: ({ children }) => (
               <pre className="bg-[#242424] rounded-lg p-4 overflow-x-auto mb-3">
@@ -126,14 +126,16 @@ export function ChangelogEntry({
               </pre>
             ),
             blockquote: ({ children }) => (
-              <blockquote className="border-l-2 border-[#ff7a2e]/40 pl-4 italic text-white/50 mb-3">
+              <blockquote className="border-l-2 border-[#ff7a2e]/40 pl-4 text-white/50 mb-3">
                 {children}
               </blockquote>
             ),
             hr: () => <hr className="border-white/[0.06] my-4" />,
             table: ({ children }) => (
               <div className="overflow-x-auto mb-3">
-                <table className="w-full text-sm text-white/70">{children}</table>
+                <table className="w-full text-sm text-white/70">
+                  {children}
+                </table>
               </div>
             ),
             th: ({ children }) => (
@@ -150,7 +152,7 @@ export function ChangelogEntry({
               <strong className="font-semibold text-white">{children}</strong>
             ),
             em: ({ children }) => (
-              <em className="italic text-white/60">{children}</em>
+              <span className=" text-white/60">{children}</span>
             ),
           }}
         >
@@ -158,5 +160,5 @@ export function ChangelogEntry({
         </ReactMarkdown>
       </div>
     </div>
-  )
+  );
 }

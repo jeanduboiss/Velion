@@ -1,23 +1,23 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { useTranslations } from "next-intl"
+import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 /* ─── Tipos ────────────────────────────────────────────── */
 
 interface Pillar {
-  number: string
-  title: string
-  description: string
+  number: string;
+  title: string;
+  description: string;
 }
 
 /* ─── Datos (contenido desde traducciones) ─────────────── */
 
-const PILLAR_KEYS = ["craft", "engineering", "impact"] as const
+const PILLAR_KEYS = ["craft", "engineering", "impact"] as const;
 
 /* ─── Animation variants ───────────────────────────────── */
 
-const EASE_EXPO_OUT = [0.16, 1, 0.3, 1] as const
+const EASE_EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 
 const headerContainerVariants = {
   hidden: {},
@@ -27,7 +27,7 @@ const headerContainerVariants = {
       delayChildren: 0.1,
     },
   },
-}
+};
 
 const headerChildVariants = {
   hidden: { opacity: 0, y: 40, filter: "blur(10px)" },
@@ -37,7 +37,7 @@ const headerChildVariants = {
     filter: "blur(0px)",
     transition: { duration: 1, ease: EASE_EXPO_OUT },
   },
-}
+};
 
 const pillarRowVariants = {
   hidden: { opacity: 0, y: 60, filter: "blur(12px)" },
@@ -51,7 +51,7 @@ const pillarRowVariants = {
       ease: EASE_EXPO_OUT,
     },
   }),
-}
+};
 
 /* ─── Fila individual de pilar ─────────────────────────── */
 
@@ -88,19 +88,19 @@ function PillarRow({ pillar, index }: { pillar: Pillar; index: number }) {
         {pillar.description}
       </p>
     </motion.div>
-  )
+  );
 }
 
 /* ─── Componente principal ─────────────────────────────── */
 
 export function AboutPillars() {
-  const t = useTranslations("About.pillars")
+  const t = useTranslations("About.pillars");
 
   const pillars: Pillar[] = PILLAR_KEYS.map((key, i) => ({
     number: String(i + 1).padStart(2, "0"),
     title: t(`items.${key}.title`),
     description: t(`items.${key}.description`),
-  }))
+  }));
 
   return (
     <section
@@ -127,15 +127,14 @@ export function AboutPillars() {
             </span>
           </motion.div>
 
-          {/* Titulo con acento en serif italic */}
+          {/* Titulo con acento en serif */}
           <motion.h2
             variants={headerChildVariants}
             className="font-title font-medium text-[clamp(2.2rem,5vw,5rem)] leading-[0.9] tracking-[-0.04em] text-white mb-8"
           >
-            {t("titleLine1")}{" "}
-            <br />
+            {t("titleLine1")} <br />
             {t("titleLine2Prefix")}{" "}
-            <span className="font-serif italic font-light bg-clip-text text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33]">
+            <span className="font-sans font-light bg-clip-text text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33]">
               {t("titleAccent")}
             </span>
           </motion.h2>
@@ -157,7 +156,12 @@ export function AboutPillars() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.18, delayChildren: 0.1 } } }}
+          variants={{
+            hidden: {},
+            visible: {
+              transition: { staggerChildren: 0.18, delayChildren: 0.1 },
+            },
+          }}
           className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16"
         >
           {pillars.map((pillar, i) => (
@@ -169,5 +173,5 @@ export function AboutPillars() {
         <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-white/15 to-transparent mt-16 lg:mt-24" />
       </div>
     </section>
-  )
+  );
 }

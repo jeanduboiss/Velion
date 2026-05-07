@@ -139,14 +139,14 @@ export function PortfolioProcess() {
           <div className="space-y-5">
             <div className="process-eyebrow flex items-center gap-4">
               <span className="w-8 h-px bg-primary shrink-0" />
-              <span className="font-poppins text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
+              <span className="font-sans text-[9px] tracking-[0.45em] uppercase text-primary font-semibold">
                 Cómo construimos
               </span>
             </div>
             <div className="overflow-hidden">
               <h2
                 ref={titleRef}
-                className="font-cygrotesk font-black text-white leading-none tracking-tighter"
+                className="font-title font-black text-white leading-none tracking-tighter"
                 style={{ fontSize: "clamp(2.2rem, 4.5vw, 4rem)" }}
               >
                 El proceso Velion
@@ -154,7 +154,7 @@ export function PortfolioProcess() {
             </div>
           </div>
 
-          <p className="font-neue-haas text-zinc-500 text-[14px] leading-relaxed max-w-xs">
+          <p className="font-sans text-zinc-500 text-[14px] leading-relaxed max-w-xs">
             Cuatro fases que convierten una idea en un producto digital que dura.
           </p>
         </div>
@@ -172,12 +172,12 @@ export function PortfolioProcess() {
                 {/* Number node */}
                 <div className="flex items-center gap-4 mb-6">
                   <div className={`w-9 h-9 rounded-full border-2 flex items-center justify-center ${phase.accent === "text-primary" ? "border-primary/50 bg-primary/10" : phase.accent === "text-amber-400" ? "border-amber-400/40 bg-amber-400/10" : phase.accent === "text-sky-400" ? "border-sky-400/40 bg-sky-400/10" : "border-white/20 bg-white/5"}`}>
-                    <span className={`font-poppins text-[9px] font-bold ${phase.accent}`}>
+                    <span className={`font-sans text-[9px] font-bold ${phase.accent}`}>
                       {phase.num}
                     </span>
                   </div>
                   <span
-                    className="font-cygrotesk font-black text-white/[0.04] leading-none select-none"
+                    className="font-title font-black text-white/[0.04] leading-none select-none"
                     style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
                     aria-hidden
                   >
@@ -185,10 +185,10 @@ export function PortfolioProcess() {
                   </span>
                 </div>
 
-                <h3 className={`font-cygrotesk font-bold uppercase tracking-widest text-sm mb-3 ${phase.accent}`}>
+                <h3 className={`font-title font-bold uppercase tracking-widest text-sm mb-3 ${phase.accent}`}>
                   {phase.title}
                 </h3>
-                <p className="font-neue-haas text-zinc-500 text-[13px] leading-relaxed">
+                <p className="font-sans text-zinc-500 text-[13px] leading-relaxed">
                   {phase.desc}
                 </p>
               </div>
