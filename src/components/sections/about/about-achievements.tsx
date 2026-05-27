@@ -1,12 +1,12 @@
-"use client"
+"use client";
 
-import { useTranslations } from "next-intl"
-import { useRef, useEffect, useState, useCallback } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useTranslations } from "next-intl";
+import { useRef, useEffect, useState, useCallback } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger)
+  gsap.registerPlugin(ScrollTrigger);
 }
 
 function Counter({
@@ -14,47 +14,47 @@ function Counter({
   suffix = "",
   active,
 }: {
-  value: number
-  suffix?: string
-  active: boolean
+  value: number;
+  suffix?: string;
+  active: boolean;
 }) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!active) return
-    let start = 0
-    const end = value
-    const duration = 2000
-    const increment = end / (duration / 16)
+    if (!active) return;
+    let start = 0;
+    const end = value;
+    const duration = 2000;
+    const increment = end / (duration / 16);
 
     const timer = setInterval(() => {
-      start += increment
+      start += increment;
       if (start >= end) {
-        setCount(end)
-        clearInterval(timer)
+        setCount(end);
+        clearInterval(timer);
       } else {
-        setCount(Math.floor(start))
+        setCount(Math.floor(start));
       }
-    }, 16)
-    return () => clearInterval(timer)
-  }, [active, value])
+    }, 16);
+    return () => clearInterval(timer);
+  }, [active, value]);
 
   return (
     <span className="tabular-nums">
       {count}
       {suffix}
     </span>
-  )
+  );
 }
 
-const CARD_ROTATIONS = [-2, 1.5, -1, 2]
+const CARD_ROTATIONS = [-2, 1.5, -1, 2];
 
 const CARD_STYLES = [
   { bg: "bg-[#0d0d0d]", border: "border-primary/20" },
-  { bg: "bg-[#0f0a08]", border: "border-[#e87121]/20" },
+  { bg: "bg-[#0f0a08]", border: "border-[#FF1F2D]/20" },
   { bg: "bg-[#0d0d0d]", border: "border-white/[0.08]" },
   { bg: "bg-[#0a0808]", border: "border-primary/20" },
-]
+];
 
 const CARD_DESCRIPTIONS: Record<string, string> = {
   projects:
@@ -64,28 +64,28 @@ const CARD_DESCRIPTIONS: Record<string, string> = {
   years: "Iterando, aprendiendo y perfeccionando nuestro craft cada dia.",
   uptime:
     "Infraestructura resiliente con monitoreo 24/7 y respuesta inmediata.",
-}
+};
 
 export function AboutAchievements() {
-  const t = useTranslations("About.achievements")
-  const sectionRef = useRef<HTMLElement>(null)
-  const titleRef = useRef<HTMLDivElement>(null)
-  const [activeCards, setActiveCards] = useState<Set<number>>(new Set())
+  const t = useTranslations("About.achievements");
+  const sectionRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
+  const [activeCards, setActiveCards] = useState<Set<number>>(new Set());
 
   const activateCard = useCallback((index: number) => {
     setActiveCards((prev) => {
-      const next = new Set(prev)
-      next.add(index)
-      return next
-    })
-  }, [])
+      const next = new Set(prev);
+      next.add(index);
+      return next;
+    });
+  }, []);
 
   const stats = [
     { key: "projects", label: t("projects"), value: 48, suffix: "+" },
     { key: "clients", label: t("clients"), value: 25, suffix: "" },
     { key: "years", label: t("years"), value: 6, suffix: "" },
     { key: "uptime", label: t("uptime"), value: 99, suffix: ".9%" },
-  ]
+  ];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -101,11 +101,11 @@ export function AboutAchievements() {
             end: "15% top",
             scrub: true,
           },
-        })
+        });
       }
 
       // Card entrance animations
-      const cards = gsap.utils.toArray<HTMLElement>(".achievement-card")
+      const cards = gsap.utils.toArray<HTMLElement>(".achievement-card");
 
       cards.forEach((card, i) => {
         // Initial state: slightly below and scaled down
@@ -113,7 +113,7 @@ export function AboutAchievements() {
           opacity: 0,
           y: 80,
           scale: 0.92,
-        })
+        });
 
         // Animate in when card reaches its sticky position
         ScrollTrigger.create({
@@ -126,16 +126,16 @@ export function AboutAchievements() {
               scale: 1,
               duration: 1,
               ease: "expo.out",
-            })
-            activateCard(i)
+            });
+            activateCard(i);
           },
           once: true,
-        })
-      })
-    }, sectionRef)
+        });
+      });
+    }, sectionRef);
 
-    return () => ctx.revert()
-  }, [activateCard])
+    return () => ctx.revert();
+  }, [activateCard]);
 
   return (
     <section
@@ -197,5 +197,5 @@ export function AboutAchievements() {
         ))}
       </div>
     </section>
-  )
+  );
 }

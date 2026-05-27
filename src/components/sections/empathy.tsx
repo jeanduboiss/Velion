@@ -72,7 +72,7 @@ function PremiumCard({
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     // Update the gradient directly on the DOM element to avoid React re-renders
-    spotlightRef.current.style.background = `radial-gradient(circle 600px at ${x}px ${y}px, rgba(255,85,0,0.12), transparent 80%)`;
+    spotlightRef.current.style.background = `radial-gradient(circle 600px at ${x}px ${y}px, rgba(229,56,59,0.12), transparent 80%)`;
   };
 
   return (
@@ -109,7 +109,7 @@ function PremiumCard({
               <div className="flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white/70 shadow-inner">
                 {demo.icon}
               </div>
-              <span className="text-xs uppercase tracking-[0.3em] font-bold text-[#ff5500]">
+              <span className="text-xs uppercase tracking-[0.3em] font-bold text-[#FF1F2D]">
                 {demo.category}
               </span>
             </div>
@@ -151,7 +151,7 @@ function PremiumCard({
             {/* Interactive floating elements inside image */}
             <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between pointer-events-none opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-700 ease-[0.16,1,0.3,1]">
               <div className="flex items-center gap-3 bg-black/60 backdrop-blur-xl border border-white/10 px-5 py-2.5 rounded-full shadow-2xl">
-                <Sparkles className="w-4 h-4 text-[#ff5500]" />
+                <Sparkles className="w-4 h-4 text-[#FF1F2D]" />
                 <span className="text-sm font-semibold text-white tracking-wide">
                   Casos de Éxito
                 </span>
@@ -164,7 +164,7 @@ function PremiumCard({
         </div>
 
         {/* Subtle border shine effect */}
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#ff5500]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#FF1F2D]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
       </motion.div>
     </div>
   );
@@ -271,8 +271,8 @@ export function Empathy() {
       >
         {/* Luces Ambientales Premium y Particulas */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-[10%] left-[20%] w-[60vw] h-[60vw] bg-[#ff5500]/[0.05] blur-[150px] rounded-full mix-blend-screen transform-gpu" />
-          <div className="absolute bottom-[20%] right-[10%] w-[50vw] h-[50vw] bg-[#ff7a2e]/[0.03] blur-[150px] rounded-full mix-blend-screen transform-gpu" />
+          <div className="absolute top-[10%] left-[20%] w-[60vw] h-[60vw] bg-[#FF1F2D]/[0.05] blur-[150px] rounded-full mix-blend-screen transform-gpu" />
+          <div className="absolute bottom-[20%] right-[10%] w-[50vw] h-[50vw] bg-[#FF1F2D]/[0.03] blur-[150px] rounded-full mix-blend-screen transform-gpu" />
           <div
             className="absolute inset-0 opacity-[0.04] mix-blend-overlay"
             style={NOISE_STYLE}
@@ -284,16 +284,16 @@ export function Empathy() {
           ref={titleRef}
           className="absolute z-40 w-full px-4 flex flex-col items-center justify-center pointer-events-none transform-gpu origin-center"
         >
-          <div className="inline-flex items-center gap-3 px-5 py-2.5 border border-[#ff5500]/20 bg-[#ff5500]/5 backdrop-blur-xl rounded-full mb-8 shadow-[0_0_30px_rgba(255,85,0,0.1)]">
-            <Sparkles className="w-3.5 h-3.5 text-[#ff5500] animate-pulse" />
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-[#ff5500]">
+          <div className="inline-flex items-center gap-3 px-5 py-2.5 border border-[#FF1F2D]/20 bg-[#FF1F2D]/5 backdrop-blur-xl rounded-full mb-8 shadow-[0_0_30px_rgba(229,56,59,0.1)]">
+            <Sparkles className="w-3.5 h-3.5 text-[#FF1F2D] animate-pulse" />
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-[#FF1F2D]">
               Anatomía del éxito
             </span>
           </div>
 
           <h2 className="text-[clamp(3.5rem,8vw,10rem)] font-title tracking-tighter leading-[0.85] text-white text-center drop-shadow-2xl">
             El ADN de nuestra <br />
-            <span className="relative inline-block font-sans font-light text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-[length:200%_auto] animate-gradient">
+            <span className="relative inline-block font-sans font-light text-transparent bg-clip-text bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-[length:200%_auto] animate-gradient">
               confianza.
               <svg
                 className="absolute w-full h-[0.3em] -bottom-[0.1em] left-0 opacity-80"
@@ -337,11 +337,11 @@ export function Empathy() {
 
           {/* BLOQUE FINAL DE LLAMADA A LA ACCIÓN */}
           <div className="flex-shrink-0 w-[400px] h-full flex flex-col items-center justify-center gap-12 pl-10 relative pointer-events-auto">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#ff5500]/5 to-transparent blur-3xl rounded-full pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF1F2D]/5 to-transparent blur-3xl rounded-full pointer-events-none" />
 
             <h3 className="text-4xl lg:text-5xl font-sans text-white text-center leading-tight drop-shadow-2xl z-10">
               Descubrimos <br />{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff5500] to-[#ffaa33]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF1F2D] to-[#FF1F2D]">
                 horizontes.
               </span>
             </h3>
@@ -351,7 +351,7 @@ export function Empathy() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 layout={false}
-                className="relative h-16 px-10 rounded-full bg-white text-black overflow-hidden flex items-center gap-6 shadow-[0_0_40px_rgba(0,0,0,0.2)] hover:shadow-[0_0_60px_rgba(255,85,0,0.4)] transition-shadow duration-500"
+                className="relative h-16 px-10 rounded-full bg-white text-black overflow-hidden flex items-center gap-6 shadow-[0_0_40px_rgba(0,0,0,0.2)] hover:shadow-[0_0_60px_rgba(229,56,59,0.4)] transition-shadow duration-500"
               >
                 <div className="relative z-10 flex flex-col items-end overflow-hidden h-[40px] justify-center text-left">
                   <motion.div className="flex flex-col items-start transition-transform duration-500 ease-[0.16,1,0.3,1] group-hover:-translate-y-full">
@@ -360,7 +360,7 @@ export function Empathy() {
                         Ver Portafolio
                       </span>
                     </div>
-                    <div className="absolute top-full flex flex-col items-start h-[40px] justify-center text-[#ff5500]">
+                    <div className="absolute top-full flex flex-col items-start h-[40px] justify-center text-[#FF1F2D]">
                       <span className="text-[14px] font-bold uppercase tracking-[0.2em] w-max">
                         Explorar Ahora
                       </span>
@@ -368,7 +368,7 @@ export function Empathy() {
                   </motion.div>
                 </div>
 
-                <div className="relative w-10 h-10 flex items-center justify-center bg-black rounded-full group-hover:bg-[#ff5500] transition-colors duration-500">
+                <div className="relative w-10 h-10 flex items-center justify-center bg-black rounded-full group-hover:bg-[#FF1F2D] transition-colors duration-500">
                   <ArrowUpRight
                     size={20}
                     className="text-white group-hover:rotate-45 transition-transform duration-500"

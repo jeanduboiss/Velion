@@ -18,7 +18,7 @@ interface Step {
 function StepCard({ step, index }: { step: Step; index: number }) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const background = useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(255,85,0,0.06), transparent 40%)`;
+  const background = useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(229,56,59,0.06), transparent 40%)`;
 
   function handleMouseMove({
     currentTarget,
@@ -54,10 +54,10 @@ function StepCard({ step, index }: { step: Step; index: number }) {
 
       <div className="relative z-10">
         <div className="flex items-center gap-4 mb-8">
-          <span className="font-sans text-[#ff5500] text-xs tracking-[0.3em] font-bold">
+          <span className="font-sans text-[#FF1F2D] text-xs tracking-[0.3em] font-bold">
             {step.number}
           </span>
-          <div className="h-px w-8 bg-white/10 group-hover:w-12 group-hover:bg-[#ff5500]/50 transition-all duration-500" />
+          <div className="h-px w-8 bg-white/10 group-hover:w-12 group-hover:bg-[#FF1F2D]/50 transition-all duration-500" />
         </div>
 
         <h3 className="font-title text-3xl text-white mb-6 leading-tight tracking-tight group-hover:translate-x-1 transition-transform duration-500">
@@ -71,7 +71,7 @@ function StepCard({ step, index }: { step: Step; index: number }) {
 
       <div className="absolute bottom-0 left-0 w-full h-px bg-white/[0.08]" />
       <motion.div
-        className="absolute bottom-0 left-0 h-px bg-[#ff5500] z-20"
+        className="absolute bottom-0 left-0 h-px bg-[#FF1F2D] z-20"
         initial={{ width: 0 }}
         whileHover={{ width: "100%" }}
         transition={{ duration: 0.5, ease: "circOut" }}
@@ -112,8 +112,8 @@ export function ServicesProcess() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <div className="w-12 h-px bg-[#ff5500]" />
-            <span className="font-sans text-[11px] tracking-[0.5em] uppercase text-[#ff5500] font-bold">
+            <div className="w-12 h-px bg-[#FF1F2D]" />
+            <span className="font-sans text-[11px] tracking-[0.5em] uppercase text-[#FF1F2D] font-bold">
               {t("eyebrow")}
             </span>
           </motion.div>
@@ -127,7 +127,7 @@ export function ServicesProcess() {
           >
             {t("title")}
             <br />
-            <span className="font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff8800] to-[#ffaa33] bg-clip-text text-transparent ">
+            <span className="font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent ">
               {t("titleAccent")}
             </span>
           </motion.h2>
@@ -154,7 +154,7 @@ export function ServicesProcess() {
                 onClick={() => setActive(active === i ? null : i)}
               >
                 <div className="flex items-center gap-4">
-                  <span className="font-sans text-[#ff5500] text-xs font-bold">
+                  <span className="font-sans text-[#FF1F2D] text-xs font-bold">
                     {step.number}
                   </span>
                   <span className="font-title text-xl text-white tracking-tight">
@@ -163,7 +163,7 @@ export function ServicesProcess() {
                 </div>
                 <motion.div
                   animate={{ rotate: active === i ? 45 : 0 }}
-                  className="text-[#ff5500]"
+                  className="text-[#FF1F2D]"
                 >
                   <svg
                     width="20"

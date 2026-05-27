@@ -124,8 +124,8 @@ export function ProjectModal({
             <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white/[0.05] to-transparent" />
 
             {/* Decorative mesh */}
-            <div className="absolute -top-[30%] -left-[20%] w-[80%] h-[80%] bg-[#c2210f]/10 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute -bottom-[30%] -right-[20%] w-[80%] h-[80%] bg-[#e87121]/10 blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute -top-[30%] -left-[20%] w-[80%] h-[80%] bg-[#FF1F2D]/10 blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute -bottom-[30%] -right-[20%] w-[80%] h-[80%] bg-[#FF1F2D]/10 blur-[120px] rounded-full pointer-events-none" />
 
             <div className="absolute inset-0 border border-white/10 rounded-[3.5rem] pointer-events-none" />
 
@@ -166,7 +166,7 @@ export function ProjectModal({
                         {project.title}
                       </h1>
                       <div className="flex flex-wrap items-center gap-x-8 gap-y-3 mt-8">
-                        <span className="text-[11px] font-bold tracking-[0.5em] uppercase text-[#e87121]">
+                        <span className="text-[11px] font-bold tracking-[0.5em] uppercase text-[#FF1F2D]">
                           {project.category || "Case Study"}
                         </span>
                         <div className="w-1.5 h-1.5 rounded-full bg-white/20" />
@@ -200,7 +200,7 @@ export function ProjectModal({
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-16 lg:gap-32">
                     <div className="flex items-start gap-6 group">
-                      <div className="mt-2 w-3 h-3 rounded-full bg-[#c2210f] shadow-[0_0_15px_#c2210f]" />
+                      <div className="mt-2 w-3 h-3 rounded-full bg-[#FF1F2D] shadow-[0_0_15px_#FF1F2D]" />
                       <h2 className="font-title text-4xl text-white uppercase leading-[0.9] tracking-tighter">
                         UN POCO SOBRE <br /> {project.title}
                       </h2>
@@ -221,13 +221,13 @@ export function ProjectModal({
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-16 lg:gap-32">
                       <div className="flex items-start gap-6 group">
-                        <div className="mt-2 w-3 h-3 rounded-full bg-[#e87121] shadow-[0_0_15px_#e87121]" />
+                        <div className="mt-2 w-3 h-3 rounded-full bg-[#FF1F2D] shadow-[0_0_15px_#FF1F2D]" />
                         <h2 className="font-title text-4xl text-white uppercase leading-[0.9] tracking-tighter">
                           ESTRATEGIA <br /> & SOLUCIÓN
                         </h2>
                       </div>
                       <div className="max-w-4xl">
-                        <p className="font-sans text-xl md:text-2xl text-[#e87121]/80 uppercase tracking-[0.05em] leading-[1.3] font-light ">
+                        <p className="font-sans text-xl md:text-2xl text-[#FF1F2D]/80 uppercase tracking-[0.05em] leading-[1.3] font-light ">
                           &quot;{solutionText}&quot;
                         </p>
                       </div>
@@ -243,7 +243,7 @@ export function ProjectModal({
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-16 lg:gap-32">
                       <div className="flex items-start gap-6 group">
-                        <div className="mt-2 w-3 h-3 rounded-full bg-[#c2210f] shadow-[0_0_15px_#c2210f]" />
+                        <div className="mt-2 w-3 h-3 rounded-full bg-[#FF1F2D] shadow-[0_0_15px_#FF1F2D]" />
                         <h2 className="font-title text-4xl text-white uppercase leading-[0.9] tracking-tighter">
                           VISITAR <br /> PROYECTO
                         </h2>
@@ -255,10 +255,10 @@ export function ProjectModal({
                           rel="noopener noreferrer"
                           className="group inline-flex items-center gap-8 text-white"
                         >
-                          <span className="font-title text-2xl md:text-3xl uppercase tracking-wider border-b border-white/10 group-hover:border-[#c2210f] transition-all pb-2">
+                          <span className="font-title text-2xl md:text-3xl uppercase tracking-wider border-b border-white/10 group-hover:border-[#FF1F2D] transition-all pb-2">
                             Ir al sitio web
                           </span>
-                          <div className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-[#c2210f] group-hover:border-[#c2210f] transition-all duration-500">
+                          <div className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-[#FF1F2D] group-hover:border-[#FF1F2D] transition-all duration-500">
                             <ArrowUpRight
                               size={28}
                               className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -278,7 +278,7 @@ export function ProjectModal({
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-[350px_1fr] gap-16 lg:gap-32 mb-16">
                       <div className="flex items-start gap-6 group">
-                        <div className="mt-2 w-3 h-3 rounded-full bg-[#e87121] shadow-[0_0_15px_#e87121]" />
+                        <div className="mt-2 w-3 h-3 rounded-full bg-[#FF1F2D] shadow-[0_0_15px_#FF1F2D]" />
                         <h2 className="font-title text-4xl text-white uppercase leading-[0.9] tracking-tighter">
                           SNAPSHOTS <br /> VISUALES
                         </h2>

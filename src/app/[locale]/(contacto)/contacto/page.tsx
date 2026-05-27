@@ -25,12 +25,12 @@ export default async function ContactPage({
   setRequestLocale(locale);
 
   return (
-    <main className="relative selection:bg-[#ff5500] selection:text-white">
+    <main className="relative selection:bg-[#FF1F2D] selection:text-white">
       {/* Animated gradient background */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <AnimatedGradient
-          color1="#ff5500"
-          color2="#8b1a1a"
+          color1="#FF1F2D"
+          color2="#660708"
           color3="#0a0a0a"
           color4="#0a0a0a"
         />
@@ -59,8 +59,8 @@ export default async function ContactPage({
           <div className="relative">
             {/* Eyebrow */}
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-6 h-[1px] bg-[#ff5500]" />
-              <span className="text-[12px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+              <div className="w-6 h-[1px] bg-[#FF1F2D]" />
+              <span className="text-[12px] font-medium tracking-[0.3em] uppercase text-[#FF1F2D]">
                 Contacto
               </span>
             </div>
@@ -70,14 +70,14 @@ export default async function ContactPage({
               style={{ fontSize: "clamp(2.8rem, 5vw, 4.6rem)" }}
             >
               Hablemos de{" "}
-              <span className="font-sans bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+              <span className="font-sans bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent">
                 tu proyecto
               </span>
             </h1>
 
             <p className="font-sans text-lg text-white/40 max-w-xl leading-relaxed">
               ¿Tienes una idea? Estamos aquí para convertirla en{" "}
-              <span className="font-sans text-[#ff5500]/70">realidad.</span>
+              <span className="font-sans text-[#FF1F2D]/70">realidad.</span>
             </p>
           </div>
         </div>

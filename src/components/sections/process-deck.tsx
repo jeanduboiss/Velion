@@ -222,15 +222,15 @@ export function ProcessDeck({
 
         <div className="spd-header relative z-0 flex flex-col items-center justify-center h-full max-w-[1800px] mx-auto px-6 md:px-12 pointer-events-none">
           <div className="flex items-center gap-4 mb-6">
-            <div className="w-12 h-px bg-[#ff5500]" />
-            <span className="font-sans text-[11px] tracking-[0.5em] uppercase text-[#ff5500] font-bold">
+            <div className="w-12 h-px bg-[#FF1F2D]" />
+            <span className="font-sans text-[11px] tracking-[0.5em] uppercase text-[#FF1F2D] font-bold">
               {t("processDeck.eyebrow")}
             </span>
           </div>
 
           <h2 className="font-title font-medium text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.85] tracking-tighter text-white text-center max-w-4xl">
             {t("processDeck.title")}{" "}
-            <span className="font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff8800] to-[#ffaa33] bg-clip-text text-transparent">
+            <span className="font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent">
               {t("processDeck.titleAccent")}
             </span>
           </h2>
@@ -271,7 +271,7 @@ export function ProcessDeck({
                 </svg>
               </div>
               <div className="relative z-10 p-6 md:p-8 mt-auto">
-                <p className="font-sans font-normal !text-[8vw] md:!text-[3.8vw] xl:!text-[2vw] leading-[1.25] tracking-[1px] bg-gradient-to-r from-[#ff5500] via-[#ff8800] to-[#ffaa33] bg-clip-text text-transparent">
+                <p className="font-sans font-normal !text-[8vw] md:!text-[3.8vw] xl:!text-[2vw] leading-[1.25] tracking-[1px] bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent">
                   ({String(i + 1).padStart(2, "0")})
                 </p>
                 <h3 className="font-title text-white font-bold uppercase !text-[8vw] md:!text-[4vw] xl:!text-[1.7vw] leading-[1.15] tracking-[1px] mt-2">

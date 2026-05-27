@@ -530,7 +530,7 @@ function MemberLandingCard({
         ease: [0.16, 1, 0.3, 1],
       }}
       aria-label={`${viewMoreLabel} — ${member.name}`}
-      className="group/member relative block text-left bg-transparent focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#ff5500]"
+      className="group/member relative block text-left bg-transparent focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#FF1F2D]"
     >
       {/* Marco de la foto — retrato editorial 3:5 (alto, cinematico) con nombre overlay */}
       <div className="relative aspect-[3/5] w-full overflow-hidden bg-[#0a0a0a] rounded-[2rem] lg:rounded-[2.5rem] border border-white/10 group-hover/member:border-white/25 transition-colors duration-500">
@@ -561,8 +561,8 @@ function MemberLandingCard({
         <div className="absolute bottom-0 left-0 right-0 p-7 lg:p-9 z-10">
           {/* Rol — label destacado con linea naranja, arriba del nombre */}
           <div className="flex items-center gap-2.5 mb-3">
-            <span className="h-[1px] w-6 bg-[#ff5500]" />
-            <span className="font-sans text-[11px] lg:text-xs uppercase tracking-[0.28em] text-[#ff5500] font-semibold">
+            <span className="h-[1px] w-6 bg-[#FF1F2D]" />
+            <span className="font-sans text-[11px] lg:text-xs uppercase tracking-[0.28em] text-[#FF1F2D] font-semibold">
               {member.role}
             </span>
           </div>
@@ -579,8 +579,8 @@ function MemberLandingCard({
 
           {/* CTA minimal: linea + label en font-sans Velion */}
           <div className="mt-5 flex items-center gap-3">
-            <span className="inline-block h-[1px] w-6 bg-white/50 transition-all duration-500 group-hover/member:w-14 group-hover/member:bg-[#ff5500]" />
-            <span className="font-sans text-[11px] uppercase tracking-[0.25em] text-white/70 font-medium transition-colors duration-500 group-hover/member:text-[#ff5500]">
+            <span className="inline-block h-[1px] w-6 bg-white/50 transition-all duration-500 group-hover/member:w-14 group-hover/member:bg-[#FF1F2D]" />
+            <span className="font-sans text-[11px] uppercase tracking-[0.25em] text-white/70 font-medium transition-colors duration-500 group-hover/member:text-[#FF1F2D]">
               {viewMoreLabel}
             </span>
           </div>
@@ -739,8 +739,8 @@ export function AboutBento() {
             variants={HEADER_ITEM_VARIANTS}
             className="flex items-center gap-3 mb-8"
           >
-            <div className="h-[1px] w-5 bg-[#ff5500]" />
-            <span className="font-sans text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+            <div className="h-[1px] w-5 bg-[#FF1F2D]" />
+            <span className="font-sans text-[11px] font-medium tracking-[0.3em] uppercase text-[#FF1F2D]">
               {tTeam("eyebrow")}
             </span>
           </motion.div>
@@ -751,7 +751,7 @@ export function AboutBento() {
           >
             {tTeam("titleLine1")} <br />
             {tTeam("titleLine2Prefix")}{" "}
-            <span className="font-sans font-light bg-clip-text text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33]">
+            <span className="font-sans font-light bg-clip-text text-transparent bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D]">
               {tTeam("titleAccent")}
             </span>
           </motion.h2>

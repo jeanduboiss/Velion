@@ -72,8 +72,8 @@ function PillarRow({ pillar, index }: { pillar: Pillar; index: number }) {
 
       {/* Eyebrow */}
       <div className="flex items-center gap-3 mb-4">
-        <div className="h-[1px] w-8 bg-[#ff5500] transition-all duration-700 group-hover:w-14" />
-        <span className="font-sans text-[10px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+        <div className="h-[1px] w-8 bg-[#FF1F2D] transition-all duration-700 group-hover:w-14" />
+        <span className="font-sans text-[10px] font-medium tracking-[0.3em] uppercase text-[#FF1F2D]">
           Pilar {pillar.number}
         </span>
       </div>
@@ -121,8 +121,8 @@ export function AboutPillars() {
             variants={headerChildVariants}
             className="flex items-center gap-3 mb-8"
           >
-            <div className="h-[1px] w-5 bg-[#ff5500]" />
-            <span className="font-mono text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+            <div className="h-[1px] w-5 bg-[#FF1F2D]" />
+            <span className="font-mono text-[11px] font-medium tracking-[0.3em] uppercase text-[#FF1F2D]">
               {t("eyebrow")}
             </span>
           </motion.div>
@@ -134,7 +134,7 @@ export function AboutPillars() {
           >
             {t("titleLine1")} <br />
             {t("titleLine2Prefix")}{" "}
-            <span className="font-sans font-light bg-clip-text text-transparent bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33]">
+            <span className="font-sans font-light bg-clip-text text-transparent bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D]">
               {t("titleAccent")}
             </span>
           </motion.h2>

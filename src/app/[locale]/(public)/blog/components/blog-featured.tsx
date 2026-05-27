@@ -25,24 +25,24 @@ export function BlogFeatured() {
   return (
     <section className="relative w-full px-5 sm:px-8 md:px-12 lg:px-16 py-32 bg-transparent overflow-hidden">
       {/* Background Decorative Element */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#ff5500]/5 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#FF1F2D]/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-32 items-center">
           {/* ── Left Column: Velion Style List ── */}
           <div className="lg:col-span-7 flex flex-col">
             <div className="flex items-center gap-3 mb-10">
-              <div className="flex h-5 w-5 items-center justify-center rounded-sm bg-[#ff5500]/10 border border-[#ff5500]/20">
-                <Zap className="h-3 w-3 text-[#ff5500]" />
+              <div className="flex h-5 w-5 items-center justify-center rounded-sm bg-[#FF1F2D]/10 border border-[#FF1F2D]/20">
+                <Zap className="h-3 w-3 text-[#FF1F2D]" />
               </div>
-              <span className="font-sans text-[10px] tracking-[0.4em] uppercase text-[#ff5500] font-bold">
+              <span className="font-sans text-[10px] tracking-[0.4em] uppercase text-[#FF1F2D] font-bold">
                 Destacados
               </span>
             </div>
 
             <h2 className="font-title text-4xl md:text-5xl font-medium tracking-[-0.04em] text-white uppercase mb-16 leading-[0.9]">
               Artículos{" "}
-              <span className="font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent normal-case">
+              <span className="font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent normal-case">
                 Destacados
               </span>
             </h2>
@@ -61,7 +61,7 @@ export function BlogFeatured() {
                     <span
                       className={`font-title text-4xl transition-all duration-500 ${
                         activeIndex === index
-                          ? "text-[#ff5500] scale-110"
+                          ? "text-[#FF1F2D] scale-110"
                           : "text-white/5 group-hover:text-white/10"
                       }`}
                     >
@@ -81,7 +81,7 @@ export function BlogFeatured() {
                       <div
                         className={`flex items-center gap-3 transition-opacity duration-500 ${activeIndex === index ? "opacity-100" : "opacity-0"}`}
                       >
-                        <span className="font-sans text-[8px] tracking-[0.2em] uppercase text-[#ff5500]">
+                        <span className="font-sans text-[8px] tracking-[0.2em] uppercase text-[#FF1F2D]">
                           {post.category}
                         </span>
                       </div>
@@ -123,13 +123,13 @@ export function BlogFeatured() {
                     {/* Content overlay */}
                     <div className="absolute inset-0 z-10 p-8 flex flex-col justify-end">
                       <div className="flex flex-col gap-3 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <span className="font-sans text-[8px] tracking-[0.4em] uppercase text-[#ff5500] font-bold">
+                        <span className="font-sans text-[8px] tracking-[0.4em] uppercase text-[#FF1F2D] font-bold">
                           {activePost.category}
                         </span>
                         <h4 className="font-title text-2xl md:text-3xl font-medium text-white leading-tight uppercase">
                           {activePost.title}
                         </h4>
-                        <div className="w-12 h-px bg-[#ff5500] group-hover:w-24 transition-all duration-700" />
+                        <div className="w-12 h-px bg-[#FF1F2D] group-hover:w-24 transition-all duration-700" />
                       </div>
                     </div>
 
@@ -140,7 +140,7 @@ export function BlogFeatured() {
                 </AnimatePresence>
 
                 {/* Ambient Shadow/Glow following the card */}
-                <div className="absolute -inset-4 bg-[#ff5500]/5 blur-3xl rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                <div className="absolute -inset-4 bg-[#FF1F2D]/5 blur-3xl rounded-full -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
               </button>
             </motion.div>
           </div>

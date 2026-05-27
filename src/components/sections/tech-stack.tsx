@@ -247,7 +247,7 @@ export function TechStack() {
       {/* Decoración estática */}
       <div
         aria-hidden
-        className="absolute top-[5%] left-[-15%] w-[700px] h-[700px] bg-[#ff5500]/[0.04] blur-[140px] rounded-full pointer-events-none z-0"
+        className="absolute top-[5%] left-[-15%] w-[700px] h-[700px] bg-[#FF1F2D]/[0.04] blur-[140px] rounded-full pointer-events-none z-0"
       />
       <div
         aria-hidden
@@ -257,8 +257,8 @@ export function TechStack() {
       {/* Header */}
       <div className="z-40 w-full relative mb-16 md:mb-24 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-5 h-[1px] bg-[#ff5500]" />
-          <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+          <div className="w-5 h-[1px] bg-[#FF1F2D]" />
+          <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#FF1F2D]">
             {t("eyebrow")}
           </span>
         </div>
@@ -267,7 +267,7 @@ export function TechStack() {
           className="font-title font-medium text-[clamp(2.5rem,5vw,5rem)] leading-[0.9] tracking-[-0.04em] text-white mb-6"
         >
           {t("title")}{" "}
-          <span className="font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+          <span className="font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent">
             {t("titleAccent")}
           </span>
         </h2>

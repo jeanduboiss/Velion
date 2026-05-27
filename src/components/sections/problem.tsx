@@ -50,8 +50,8 @@ export function Problem() {
               {/* Eyebrow */}
               <FadeUp delay={0}>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-5 h-[1px] bg-[#ff5500]" />
-                  <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+                  <div className="w-5 h-[1px] bg-[#FF1F2D]" />
+                  <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#FF1F2D]">
                     {t("eyebrow")}
                   </span>
                 </div>
@@ -62,7 +62,7 @@ export function Problem() {
                 <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4.2rem)] leading-[0.95] tracking-[-0.04em] text-white">
                   {t("headline")}
                   <br />
-                  <span className="font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+                  <span className="font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent">
                     {t("headlineAccent")}
                   </span>
                 </h2>
@@ -82,7 +82,7 @@ export function Problem() {
               whileInView={BRIDGE_ANIMATE}
               viewport={BRIDGE_VIEWPORT_DESKTOP}
               transition={{ duration: 0.7, delay: 0.4, ease: EASE }}
-              className="border-l-2 border-[#ff5500]/40 pl-6 py-1 hidden lg:block"
+              className="border-l-2 border-[#FF1F2D]/40 pl-6 py-1 hidden lg:block"
             >
               <p className="font-title text-[1.15rem] leading-[1.5] tracking-[-0.02em] text-white/70">
                 {t("bridge1")}
@@ -125,7 +125,7 @@ export function Problem() {
             whileInView={BRIDGE_ANIMATE}
             viewport={BRIDGE_VIEWPORT_MOBILE}
             transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
-            className="border-l-2 border-[#ff5500]/40 pl-6 py-1 lg:hidden"
+            className="border-l-2 border-[#FF1F2D]/40 pl-6 py-1 lg:hidden"
           >
             <p className="font-title text-[1.1rem] leading-[1.5] tracking-[-0.02em] text-white/70">
               {t("bridge1")}

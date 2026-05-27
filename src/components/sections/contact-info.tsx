@@ -22,8 +22,8 @@ function InfoSection({
       )}
       <div>
         <div className="flex items-center gap-2.5 mb-1.5">
-          <div className="w-3 h-[1px] bg-[#ff5500] shrink-0" />
-          <h3 className="font-sans text-[#ff5500] text-[18px] font-medium leading-none">
+          <div className="w-3 h-[1px] bg-[#FF1F2D] shrink-0" />
+          <h3 className="font-sans text-[#FF1F2D] text-[18px] font-medium leading-none">
             {title}
           </h3>
           {badge && <div className="ml-1">{badge}</div>}
@@ -49,13 +49,13 @@ function InfoLink({
   return (
     <a
       href={href}
-      className="flex items-center gap-3 text-white/55 hover:text-[#ff5500] transition-all duration-200 group"
+      className="flex items-center gap-3 text-white/55 hover:text-[#FF1F2D] transition-all duration-200 group"
     >
       <Icon
         size={18}
-        className="shrink-0 group-hover:text-[#ff5500] transition-colors"
+        className="shrink-0 group-hover:text-[#FF1F2D] transition-colors"
       />
-      <span className="text-[14px] font-sans font-medium underline decoration-white/[0.12] underline-offset-4 group-hover:decoration-[#ff5500]/50 group-hover:translate-x-0.5 transition-all duration-200">
+      <span className="text-[14px] font-sans font-medium underline decoration-white/[0.12] underline-offset-4 group-hover:decoration-[#FF1F2D]/50 group-hover:translate-x-0.5 transition-all duration-200">
         {label}
       </span>
     </a>

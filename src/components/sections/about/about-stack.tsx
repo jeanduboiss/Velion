@@ -503,15 +503,15 @@ export function AboutStack() {
       className="relative pt-64 md:pt-80 pb-72 md:pb-96 lg:pb-[28rem] px-5 sm:px-8 md:px-12 lg:px-16 bg-transparent overflow-visible"
     >
       {/* Glow */}
-      <div className="pointer-events-none absolute top-1/3 right-[15%] w-[500px] h-[500px] rounded-full bg-[#ff5500] opacity-[0.03] blur-[120px]" />
+      <div className="pointer-events-none absolute top-1/3 right-[15%] w-[500px] h-[500px] rounded-full bg-[#FF1F2D] opacity-[0.03] blur-[120px]" />
 
       <div className="mx-auto max-w-7xl relative">
         {/* Text — left side */}
         <div className="stack-text relative z-10 max-w-[30vw] min-w-[300px]">
           {/* Eyebrow */}
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-5 h-[1px] bg-[#ff5500]" />
-            <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#ff5500]">
+            <div className="w-5 h-[1px] bg-[#FF1F2D]" />
+            <span className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#FF1F2D]">
               {t("eyebrow")}
             </span>
           </div>
@@ -521,7 +521,7 @@ export function AboutStack() {
             <button
               onClick={() => goToMember(activeMember - 1)}
               aria-label={t("prevMember")}
-              className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] flex items-center justify-center text-white/40 hover:text-[#ff5500] hover:border-[#ff5500]/30 transition-colors shrink-0"
+              className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] flex items-center justify-center text-white/40 hover:text-[#FF1F2D] hover:border-[#FF1F2D]/30 transition-colors shrink-0"
             >
               <CaretLeft size={18} weight="bold" />
             </button>
@@ -533,7 +533,7 @@ export function AboutStack() {
               {t("titlePrefix")}{" "}
               <span
                 ref={nameRef}
-                className="font-sans bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent inline-block"
+                className="font-sans bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent inline-block"
               >
                 {member.name}
               </span>
@@ -542,7 +542,7 @@ export function AboutStack() {
             <button
               onClick={() => goToMember(activeMember + 1)}
               aria-label={t("nextMember")}
-              className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] flex items-center justify-center text-white/40 hover:text-[#ff5500] hover:border-[#ff5500]/30 transition-colors shrink-0"
+              className="w-10 h-10 rounded-full border border-white/[0.1] bg-white/[0.03] flex items-center justify-center text-white/40 hover:text-[#FF1F2D] hover:border-[#FF1F2D]/30 transition-colors shrink-0"
             >
               <CaretRight size={18} weight="bold" />
             </button>
@@ -551,7 +551,7 @@ export function AboutStack() {
           {/* Role */}
           <p
             ref={roleRef}
-            className="font-sans text-[12px] tracking-[0.2em] uppercase text-[#ff5500]/60 mb-8"
+            className="font-sans text-[12px] tracking-[0.2em] uppercase text-[#FF1F2D]/60 mb-8"
           >
             {t(`roles.${member.roleKey}`)}
           </p>
@@ -591,7 +591,7 @@ export function AboutStack() {
               <button
                 key={m.name}
                 onClick={() => goToMember(i)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${i === activeMember ? "bg-[#ff5500] w-6" : "bg-white/20 hover:bg-white/40"}`}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${i === activeMember ? "bg-[#FF1F2D] w-6" : "bg-white/20 hover:bg-white/40"}`}
               />
             ))}
           </div>
@@ -664,15 +664,15 @@ export function AboutStack() {
               className="absolute inset-[-3px] rounded-full animate-spin pointer-events-none"
               style={{
                 background:
-                  "conic-gradient(from 0deg, transparent 0%, #ff5500 25%, transparent 50%, #ff7a2e 75%, transparent 100%)",
+                  "conic-gradient(from 0deg, transparent 0%, #FF1F2D 25%, transparent 50%, #FF1F2D 75%, transparent 100%)",
                 mask: "radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 2px))",
                 WebkitMask:
                   "radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 2px))",
                 animationDuration: "4s",
               }}
             />
-            <div className="absolute inset-0 rounded-full border border-[#ff5500]/20" />
-            <div className="absolute inset-0 rounded-full bg-[#ff5500]/[0.06]" />
+            <div className="absolute inset-0 rounded-full border border-[#FF1F2D]/20" />
+            <div className="absolute inset-0 rounded-full bg-[#FF1F2D]/[0.06]" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/logos/Velion-03.svg"

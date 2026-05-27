@@ -22,13 +22,13 @@ const PANELS = [
     index: "01",
     labelKey: "visionLabel" as const,
     textKey: "visionText" as const,
-    accent: "#c2210f",
+    accent: "#FF1F2D",
   },
   {
     index: "02",
     labelKey: "misionLabel" as const,
     textKey: "misionText" as const,
-    accent: "#e87121",
+    accent: "#FF1F2D",
   },
 ];
 

@@ -124,7 +124,7 @@ function TiltCard({
       <div className="p-6 md:p-8 flex flex-col gap-4">
         {/* Title */}
         <h3
-          className="font-title font-medium tracking-[-0.04em] text-white leading-[0.95] group-hover:text-[#ff5500] transition-colors duration-300"
+          className="font-title font-medium tracking-[-0.04em] text-white leading-[0.95] group-hover:text-[#FF1F2D] transition-colors duration-300"
           style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)" }}
         >
           {project.title}
@@ -143,7 +143,7 @@ function TiltCard({
           {project.technologies.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="font-mono text-[9px] tracking-[0.12em] uppercase text-white/40 px-2.5 py-1 border border-white/[0.06] rounded-full bg-white/[0.02] group-hover:border-[#ff5500]/20 group-hover:text-[#ff5500]/70 transition-colors duration-300"
+              className="font-mono text-[9px] tracking-[0.12em] uppercase text-white/40 px-2.5 py-1 border border-white/[0.06] rounded-full bg-white/[0.02] group-hover:border-[#FF1F2D]/20 group-hover:text-[#FF1F2D]/70 transition-colors duration-300"
             >
               {tech}
             </span>
@@ -168,7 +168,7 @@ function TiltCard({
       </div>
 
       {/* ── Bottom accent bar ── */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#ff5500]/0 to-transparent group-hover:via-[#ff5500]/40 transition-all duration-500" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FF1F2D]/0 to-transparent group-hover:via-[#FF1F2D]/40 transition-all duration-500" />
     </motion.div>
   );
 }
@@ -256,15 +256,15 @@ function FeaturedCard({
           <div className="flex flex-col gap-5">
             {/* Eyebrow */}
             <div className="flex items-center gap-3">
-              <span className="w-4 h-px bg-[#ff5500]" />
-              <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#ff5500]">
+              <span className="w-4 h-px bg-[#FF1F2D]" />
+              <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#FF1F2D]">
                 {project.category}
               </span>
             </div>
 
             {/* Title */}
             <h3
-              className="font-title font-medium tracking-[-0.04em] text-white leading-[0.92] group-hover:text-[#ff5500] transition-colors duration-300"
+              className="font-title font-medium tracking-[-0.04em] text-white leading-[0.92] group-hover:text-[#FF1F2D] transition-colors duration-300"
               style={{ fontSize: "clamp(1.8rem, 3vw, 2.8rem)" }}
             >
               {project.title}
@@ -295,7 +295,7 @@ function FeaturedCard({
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/lnk inline-flex items-center gap-2 px-5 py-2.5 border border-white/[0.1] rounded-full font-sans text-[12px] text-white/60 hover:text-white hover:border-[#ff5500]/50 transition-all duration-200"
+                className="group/lnk inline-flex items-center gap-2 px-5 py-2.5 border border-white/[0.1] rounded-full font-sans text-[12px] text-white/60 hover:text-white hover:border-[#FF1F2D]/50 transition-all duration-200"
               >
                 {t("visitProject")}
                 <ArrowUpRight className="w-3 h-3 group-hover/lnk:translate-x-0.5 group-hover/lnk:-translate-y-0.5 transition-transform" />
@@ -306,7 +306,7 @@ function FeaturedCard({
       </div>
 
       {/* Accent line bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#ff5500]/0 to-transparent group-hover:via-[#ff5500]/40 transition-all duration-500" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#FF1F2D]/0 to-transparent group-hover:via-[#FF1F2D]/40 transition-all duration-500" />
     </motion.div>
   );
 }
@@ -349,8 +349,8 @@ export function PortfolioCards() {
           variants={itemVariants}
           className="flex items-center gap-3 mb-5"
         >
-          <span className="block w-5 h-px bg-[#ff5500]" />
-          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#ff5500]">
+          <span className="block w-5 h-px bg-[#FF1F2D]" />
+          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#FF1F2D]">
             {t("eyebrow")}
           </span>
         </motion.div>

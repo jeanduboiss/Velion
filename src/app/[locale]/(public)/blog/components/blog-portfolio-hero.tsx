@@ -170,7 +170,7 @@ export function BlogPortfolioHero({
             </TypingAnimation>
             <TypingAnimation
               as="span"
-              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent"
+              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent"
               duration={60}
               delay={600 + (t("headlineLine1")?.length || 0) * 60}
               showCursor={false}
@@ -180,7 +180,7 @@ export function BlogPortfolioHero({
             </TypingAnimation>
             <TypingAnimation
               as="span"
-              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent"
+              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent"
               duration={60}
               delay={
                 600 +

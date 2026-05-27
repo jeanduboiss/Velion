@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import { useTranslations } from "next-intl"
-import { useRef, useEffect, useState } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useTranslations } from "next-intl";
+import { useRef, useEffect, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Github,
   Linkedin,
@@ -12,11 +12,11 @@ import {
   Code2,
   Palette,
   Megaphone,
-} from "lucide-react"
-import { CardBackPattern } from "./card-back-pattern"
+} from "lucide-react";
+import { CardBackPattern } from "./card-back-pattern";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger)
+  gsap.registerPlugin(ScrollTrigger);
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -24,17 +24,17 @@ if (typeof window !== "undefined") {
    ══════════════════════════════════════════════════════════ */
 
 interface MemberConfig {
-  id: "jean" | "lucas" | "juan" | "fernando"
-  name: string
-  role: string
-  archetype: string
-  icon: React.ReactNode
-  stack: string[]
-  socials: { icon: React.ReactNode; href: string }[]
-  accentColor: string
-  borderAccent: string
-  bgAccent: string
-  index: string
+  id: "jean" | "lucas" | "juan" | "fernando";
+  name: string;
+  role: string;
+  archetype: string;
+  icon: React.ReactNode;
+  stack: string[];
+  socials: { icon: React.ReactNode; href: string }[];
+  accentColor: string;
+  borderAccent: string;
+  bgAccent: string;
+  index: string;
 }
 
 const MEMBERS: MemberConfig[] = [
@@ -98,35 +98,40 @@ const MEMBERS: MemberConfig[] = [
       { icon: <Linkedin size={14} />, href: "#" },
       { icon: <Instagram size={14} />, href: "#" },
     ],
-    accentColor: "text-[#e87121]",
-    borderAccent: "border-[#e87121]/30",
-    bgAccent: "bg-[#e87121]/10",
+    accentColor: "text-[#FF1F2D]",
+    borderAccent: "border-[#FF1F2D]/30",
+    bgAccent: "bg-[#FF1F2D]/10",
   },
-]
+];
 
 /* ══════════════════════════════════════════════════════════
    Configuración de animación
    ══════════════════════════════════════════════════════════ */
 
-const CARD_W = 320
-const CARD_H = 580
+const CARD_W = 320;
+const CARD_H = 580;
 
 // Fan angles — fórmula Lusion: (i - 1.5) * 9
-const FAN_ANGLES = [-13.5, -4.5, 4.5, 13.5]
+const FAN_ANGLES = [-13.5, -4.5, 4.5, 13.5];
 
 // Posiciones finales alineadas horizontalmente
-const ALIGNED_GAP = 40
-const TOTAL_W = CARD_W * 4 + ALIGNED_GAP * 3
-const ALIGNED_X = [-TOTAL_W / 2 + CARD_W / 2, -TOTAL_W / 2 + CARD_W / 2 + CARD_W + ALIGNED_GAP, -TOTAL_W / 2 + CARD_W / 2 + (CARD_W + ALIGNED_GAP) * 2, -TOTAL_W / 2 + CARD_W / 2 + (CARD_W + ALIGNED_GAP) * 3]
+const ALIGNED_GAP = 40;
+const TOTAL_W = CARD_W * 4 + ALIGNED_GAP * 3;
+const ALIGNED_X = [
+  -TOTAL_W / 2 + CARD_W / 2,
+  -TOTAL_W / 2 + CARD_W / 2 + CARD_W + ALIGNED_GAP,
+  -TOTAL_W / 2 + CARD_W / 2 + (CARD_W + ALIGNED_GAP) * 2,
+  -TOTAL_W / 2 + CARD_W / 2 + (CARD_W + ALIGNED_GAP) * 3,
+];
 
 /* ══════════════════════════════════════════════════════════
    Cara frontal de la carta
    ══════════════════════════════════════════════════════════ */
 
 function CardFront({ member }: { member: MemberConfig }) {
-  const t = useTranslations(`About.team.members.${member.id}`)
-  const [firstName, ...lastParts] = member.name.split(" ")
-  const lastName = lastParts.join(" ")
+  const t = useTranslations(`About.team.members.${member.id}`);
+  const [firstName, ...lastParts] = member.name.split(" ");
+  const lastName = lastParts.join(" ");
 
   return (
     <div
@@ -138,9 +143,7 @@ function CardFront({ member }: { member: MemberConfig }) {
 
       {/* Cabecera: icono + socials */}
       <div className="flex items-center justify-between">
-        <div className={`${member.accentColor}`}>
-          {member.icon}
-        </div>
+        <div className={`${member.accentColor}`}>{member.icon}</div>
         <div className="flex gap-3">
           {member.socials.map((social, i) => (
             <a
@@ -195,7 +198,7 @@ function CardFront({ member }: { member: MemberConfig }) {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -203,22 +206,22 @@ function CardFront({ member }: { member: MemberConfig }) {
    ══════════════════════════════════════════════════════════ */
 
 export function AboutTeam() {
-  const t = useTranslations("About.team")
-  const sectionRef = useRef<HTMLElement>(null)
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const cardsContainerRef = useRef<HTMLDivElement>(null)
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
-  const [isMobile, setIsMobile] = useState(false)
+  const t = useTranslations("About.team");
+  const sectionRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const cardsContainerRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768)
-    checkMobile()
-    window.addEventListener("resize", checkMobile)
-    return () => window.removeEventListener("resize", checkMobile)
-  }, [])
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
-    if (!sectionRef.current || !cardsContainerRef.current) return
+    if (!sectionRef.current || !cardsContainerRef.current) return;
     if (isMobile) {
       const ctx = gsap.context(() => {
         gsap.from(".team-card-wrapper", {
@@ -231,15 +234,17 @@ export function AboutTeam() {
             trigger: cardsContainerRef.current,
             start: "top 85%",
           },
-        })
-      }, sectionRef)
-      return () => ctx.revert()
+        });
+      }, sectionRef);
+      return () => ctx.revert();
     }
 
-    const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[]
-    if (cards.length !== 4) return
+    const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[];
+    if (cards.length !== 4) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     const ctx = gsap.context(() => {
       /* ── Estado inicial: stack centrado, boca abajo, visible ── */
@@ -252,14 +257,20 @@ export function AboutTeam() {
           rotateY: 0,
           opacity: 1,
           zIndex: i,
-        })
-      })
+        });
+      });
 
       if (prefersReduced) {
         cards.forEach((card, i) => {
-          gsap.set(card, { rotateZ: 0, rotateY: 180, x: ALIGNED_X[i], opacity: 1, zIndex: i })
-        })
-        return
+          gsap.set(card, {
+            rotateZ: 0,
+            rotateY: 180,
+            x: ALIGNED_X[i],
+            opacity: 1,
+            zIndex: i,
+          });
+        });
+        return;
       }
 
       /* ── Sin pin: sección alta (350vh) + sticky interno ──
@@ -280,46 +291,62 @@ export function AboutTeam() {
           end: "bottom bottom",
           scrub: 1.2,
         },
-      })
+      });
 
       /* Título se desvanece al inicio */
-      tl.to(titleRef.current, {
-        opacity: 0,
-        y: -40,
-        duration: 0.12,
-        ease: "none",
-      }, 0.02)
+      tl.to(
+        titleRef.current,
+        {
+          opacity: 0,
+          y: -40,
+          duration: 0.12,
+          ease: "none",
+        },
+        0.02,
+      );
 
       /* ── FASE 1: Spread + Fan aparece (0.00 → 0.20) ──
          Cartas se mueven de stack central a posiciones finales X.
          Fan rotateZ crece de 0 a máximo. */
       cards.forEach((card, i) => {
-        tl.to(card, {
-          x: ALIGNED_X[i],
-          duration: 0.45,
-          ease: "expo.out",
-        }, 0.00)
+        tl.to(
+          card,
+          {
+            x: ALIGNED_X[i],
+            duration: 0.45,
+            ease: "expo.out",
+          },
+          0.0,
+        );
 
-        tl.to(card, {
-          rotateZ: FAN_ANGLES[i],
-          duration: 0.18,
-          ease: "expo.inOut",
-        }, 0.00)
-      })
+        tl.to(
+          card,
+          {
+            rotateZ: FAN_ANGLES[i],
+            duration: 0.18,
+            ease: "expo.inOut",
+          },
+          0.0,
+        );
+      });
 
       /* ── FASE 2: Flip secuencial izquierda → derecha (0.35 → 0.70) ──
          Todas empiezan a la vez pero izquierda completa primero. */
-      const FLIP_START = 0.35
-      const FLIP_DURATIONS = [0.20, 0.24, 0.28, 0.32]
+      const FLIP_START = 0.35;
+      const FLIP_DURATIONS = [0.2, 0.24, 0.28, 0.32];
 
       cards.forEach((card, i) => {
-        tl.set(card, { zIndex: 10 + i }, FLIP_START)
-        tl.to(card, {
-          rotateY: 180,
-          duration: FLIP_DURATIONS[i],
-          ease: "back.inOut(1.4)",
-        }, FLIP_START)
-      })
+        tl.set(card, { zIndex: 10 + i }, FLIP_START);
+        tl.to(
+          card,
+          {
+            rotateY: 180,
+            duration: FLIP_DURATIONS[i],
+            ease: "back.inOut(1.4)",
+          },
+          FLIP_START,
+        );
+      });
 
       /* 0.70 → 1.0 = cartas abiertas, legibles */
 
@@ -334,12 +361,12 @@ export function AboutTeam() {
           yoyo: true,
           ease: "sine.inOut",
           delay: i * 0.5,
-        })
-      })
-    }, sectionRef)
+        });
+      });
+    }, sectionRef);
 
-    return () => ctx.revert()
-  }, [isMobile])
+    return () => ctx.revert();
+  }, [isMobile]);
 
   return (
     <section
@@ -350,7 +377,7 @@ export function AboutTeam() {
       {/* Fondo parallax */}
       <div className="team-bg-drift absolute inset-0 pointer-events-none">
         <div className="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-primary/[0.03] rounded-full blur-[120px]" />
-        <div className="absolute top-[60%] right-[15%] w-[400px] h-[250px] bg-[#e87121]/[0.03] rounded-full blur-[100px]" />
+        <div className="absolute top-[60%] right-[15%] w-[400px] h-[250px] bg-[#FF1F2D]/[0.03] rounded-full blur-[100px]" />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 blur-[150px]" />
         <div className="absolute top-[30%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.03] to-transparent" />
         <div className="absolute top-[70%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.02] to-transparent" />
@@ -359,7 +386,10 @@ export function AboutTeam() {
       {/* Contenedor sticky — se queda fijo en el viewport mientras la sección scrollea */}
       <div className="relative z-10 md:sticky md:top-0 md:h-screen flex flex-col items-center justify-end pb-[10vh]">
         {/* Título flotante */}
-        <div ref={titleRef} className="absolute top-[12vh] left-0 right-0 z-20 px-6 md:px-16 lg:px-24">
+        <div
+          ref={titleRef}
+          className="absolute top-[12vh] left-0 right-0 z-20 px-6 md:px-16 lg:px-24"
+        >
           <div className="max-w-7xl mx-auto space-y-4">
             <div className="flex items-center gap-4">
               <span className="w-12 h-px bg-primary shrink-0" />
@@ -367,9 +397,7 @@ export function AboutTeam() {
                 {t("eyebrow")}
               </span>
             </div>
-            <h2
-              className="text-4xl md:text-6xl lg:text-7xl font-title font-black text-white tracking-tighter leading-none"
-            >
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-title font-black text-white tracking-tighter leading-none">
               {t("title")}
             </h2>
             <p className="text-zinc-500 font-sans text-lg max-w-md">
@@ -390,7 +418,7 @@ export function AboutTeam() {
               <div
                 key={member.id}
                 ref={(el) => {
-                  cardRefs.current[i] = el
+                  cardRefs.current[i] = el;
                 }}
                 className="team-card-wrapper absolute"
                 style={{
@@ -438,7 +466,9 @@ export function AboutTeam() {
                     <h3 className="text-2xl font-title font-black text-white tracking-tighter leading-[0.9]">
                       {member.name}
                     </h3>
-                    <div className={`w-8 h-[2px] mt-3 mb-2 ${member.bgAccent}`} />
+                    <div
+                      className={`w-8 h-[2px] mt-3 mb-2 ${member.bgAccent}`}
+                    />
                     <MobileRole member={member} />
                   </div>
                   <MobileBio memberId={member.id} />
@@ -450,7 +480,7 @@ export function AboutTeam() {
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 /* ── Subcomponentes mobile para usar hooks de traducción ── */
@@ -462,20 +492,20 @@ function MobileRole({ member }: { member: MemberConfig }) {
     >
       {member.role}
     </span>
-  )
+  );
 }
 
 function MobileBio({ memberId }: { memberId: MemberConfig["id"] }) {
-  const t = useTranslations(`About.team.members.${memberId}`)
+  const t = useTranslations(`About.team.members.${memberId}`);
   return (
     <p className="text-zinc-400 text-[13px] font-sans leading-relaxed flex-1">
       {t("bio")}
     </p>
-  )
+  );
 }
 
 function MobileFooter({ member }: { member: MemberConfig }) {
-  const t = useTranslations(`About.team.members.${member.id}`)
+  const t = useTranslations(`About.team.members.${member.id}`);
   return (
     <div className="pt-4 border-t border-white/[0.06] mt-4 space-y-3">
       <p className="text-[10px] text-zinc-600 font-mono tracking-wider leading-relaxed">
@@ -492,5 +522,5 @@ function MobileFooter({ member }: { member: MemberConfig }) {
         </span>
       </div>
     </div>
-  )
+  );
 }

@@ -137,8 +137,8 @@ export function DemosPortfolioHero({
         {/* Left: heading */}
         <div className="flex flex-col gap-6">
           <div ref={metaRef} className="flex items-center gap-3">
-            <span className="w-6 h-px bg-[#ff5500] shrink-0" />
-            <span className="font-sans text-[9px] tracking-[0.45em] uppercase text-[#ff5500] font-semibold">
+            <span className="w-6 h-px bg-[#FF1F2D] shrink-0" />
+            <span className="font-sans text-[9px] tracking-[0.45em] uppercase text-[#FF1F2D] font-semibold">
               {t("eyebrow")}
             </span>
           </div>
@@ -159,7 +159,7 @@ export function DemosPortfolioHero({
             </TypingAnimation>
             <TypingAnimation
               as="span"
-              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent"
+              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent"
               duration={60}
               delay={600 + (t("headlineLine1")?.length || 0) * 60}
               showCursor={false}
@@ -169,7 +169,7 @@ export function DemosPortfolioHero({
             </TypingAnimation>
             <TypingAnimation
               as="span"
-              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent"
+              className="block font-title font-medium leading-[0.92] tracking-[-0.04em] font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent"
               duration={60}
               delay={
                 600 +
@@ -191,7 +191,7 @@ export function DemosPortfolioHero({
               <motion.div
                 animate={{ y: ["-100%", "200%"] }}
                 transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
-                className="absolute top-0 w-full h-1/2 bg-[#ff5500]"
+                className="absolute top-0 w-full h-1/2 bg-[#FF1F2D]"
               />
             </div>
             <span className="font-sans text-[9px] tracking-[0.3em] uppercase text-white">

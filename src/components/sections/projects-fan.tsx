@@ -188,13 +188,13 @@ export function ProjectsFan() {
             opacity: isHoveringInteract ? 1 : 0,
           }}
         >
-          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#ff5500] ">
+          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-[#FF1F2D] ">
             {isPressed ? "Girar" : "Drag"}
           </span>
         </motion.div>
 
         <motion.div
-          className="absolute bg-[#ff5500]"
+          className="absolute bg-[#FF1F2D]"
           style={{
             x: mouseX,
             y: mouseY,
@@ -208,7 +208,7 @@ export function ProjectsFan() {
         />
 
         <motion.div
-          className="absolute border border-[#ff5500]/30 rounded-full"
+          className="absolute border border-[#FF1F2D]/30 rounded-full"
           style={{
             x: mouseX,
             y: mouseY,
@@ -227,15 +227,15 @@ export function ProjectsFan() {
       <div className="container mx-auto max-w-6xl px-6 mb-8 md:mb-12">
         <div className="flex flex-col items-center text-center">
           <div className="flex items-center gap-3 mb-4 md:mb-5">
-            <div className="w-5 h-[1px] bg-[#ff5500]" />
-            <span className="text-[10px] md:text-[11px] font-medium tracking-[0.3em] md:tracking-[0.45em] uppercase text-[#ff5500]">
+            <div className="w-5 h-[1px] bg-[#FF1F2D]" />
+            <span className="text-[10px] md:text-[11px] font-medium tracking-[0.3em] md:tracking-[0.45em] uppercase text-[#FF1F2D]">
               {t("eyebrow")}
             </span>
-            <div className="w-5 h-[1px] bg-[#ff5500]" />
+            <div className="w-5 h-[1px] bg-[#FF1F2D]" />
           </div>
           <h2 className="font-title font-medium text-[clamp(2rem,4.5vw,4.5rem)] leading-[0.9] tracking-[-0.04em] text-white">
             {t("titlePrefix")}{" "}
-            <span className="font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+            <span className="font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent">
               {t("titleAccent")}
             </span>
           </h2>
@@ -288,11 +288,11 @@ export function ProjectsFan() {
               className="flex flex-col items-center gap-1 text-center px-6"
             >
               <div className="flex items-center gap-3">
-                <div className="w-5 h-px bg-[#ff5500]" />
-                <span className="font-sans text-[10px] md:text-[11px] uppercase tracking-[0.3em] md:tracking-[0.4em] text-[#ff5500] font-bold">
+                <div className="w-5 h-px bg-[#FF1F2D]" />
+                <span className="font-sans text-[10px] md:text-[11px] uppercase tracking-[0.3em] md:tracking-[0.4em] text-[#FF1F2D] font-bold">
                   {projects[activeIndex].category}
                 </span>
-                <div className="w-5 h-px bg-[#ff5500]" />
+                <div className="w-5 h-px bg-[#FF1F2D]" />
               </div>
               <h3 className="font-title text-3xl md:text-6xl font-medium tracking-tight text-white leading-none uppercase">
                 {projects[activeIndex].title}
@@ -331,7 +331,7 @@ function PaginationDots({
           style={{
             width: activeIndex === i ? 28 : 8,
             background:
-              activeIndex === i ? "#ff5500" : "rgba(255,255,255,0.12)",
+              activeIndex === i ? "#FF1F2D" : "rgba(255,255,255,0.12)",
           }}
         />
       ))}

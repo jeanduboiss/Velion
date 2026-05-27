@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ========================================
-   Velion Identity System v1.9 - Original Orange
+   Velion Identity System v2.0 - Bloodline Red
    ======================================== */
 
 :root {
@@ -11,13 +11,22 @@
   --font-body: var(--font-raleway, "Raleway", system-ui, sans-serif);
 
   /* Global Scale Factor - Simula el 80% de zoom del navegador */
-  font-size: 13px; 
+  font-size: 13px;
 
-  /* Paleta Velion Original */
-  --background: #000000;
-  --foreground: #ffffff;
-  --brand-primary: #c2210f;
-  --brand-accent: #ff5500;
+  /* Paleta Velion Bloodline */
+  --background: #0b090a;
+  --foreground: #f5f3f4;
+  --brand-carbon: #161a1d;
+  --brand-blood: #660708;
+  --brand-dark-red: #a4161a;
+  --brand-carmine: #ba181b;
+  --brand-bright-red: #e5383b;
+  --brand-silver: #b1a7a6;
+  --brand-light-gray: #d3d3d3;
+  --brand-smoke: #f5f3f4;
+  --brand-pure-white: #ffffff;
+  --brand-primary: var(--brand-carmine);
+  --brand-accent: var(--brand-bright-red);
 }
 
 body {
@@ -30,36 +39,54 @@ body {
 }
 
 /* Typography System */
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-title);
   letter-spacing: -0.04em;
 }
 
-/* Accent Gradient System Original */
+/* Accent Gradient System */
 .accent-gradient-text {
-  background: linear-gradient(to right, #ff5500, #ff7a2e, #ffaa33);
+  background: linear-gradient(to right, #ba181b, #e5383b);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   display: inline-block;
 }
 
-/* Glass Effects Original */
+/* Glass Effects */
 .services-card-glass {
-  background: linear-gradient(165deg, rgba(28,23,30,0.88) 0%, rgba(37,32,41,0.78) 40%, rgba(55,48,62,0.62) 75%, rgba(255,85,0,0.05) 100%);
+  background: linear-gradient(
+    165deg,
+    rgba(22, 26, 29, 0.9) 0%,
+    rgba(11, 9, 10, 0.82) 38%,
+    rgba(102, 7, 8, 0.46) 72%,
+    rgba(229, 56, 59, 0.14) 100%
+  );
   backdrop-filter: blur(10px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 243, 244, 0.08);
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-100% - var(--gap))); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
 }
-.animate-marquee { animation: marquee var(--duration, 40s) infinite linear; }
+.animate-marquee {
+  animation: marquee var(--duration, 40s) infinite linear;
+}
 
 @keyframes marquee-vertical {
-  from { transform: translateY(0); }
-  to { transform: translateY(calc(-100% - var(--gap))); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
 }
 
 .animate-marquee-vertical {
@@ -70,11 +97,30 @@ h1, h2, h3 {
   animation: marquee-vertical var(--duration) linear infinite reverse;
 }
 
-@keyframes marqueeForward  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes marqueeReverse  { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes marqueeForward {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marqueeReverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
 
-.content-auto { content-visibility: auto; }
-::selection { background: #ff5500; color: #ffffff; }
+.content-auto {
+  content-visibility: auto;
+}
+::selection {
+  background: #e5383b;
+  color: #ffffff;
+}
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
@@ -83,24 +129,24 @@ h1, h2, h3 {
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #0b090a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #221d25;
-  border: 2px solid #000000;
+  background: #660708;
+  border: 2px solid #0b090a;
   border-radius: 10px;
   transition: all 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c2210f;
+  background: #e5383b;
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #221d25 #000000;
+  scrollbar-color: #660708 #0b090a;
 }
 
 /* Scroll Utilities */

@@ -1,21 +1,21 @@
-"use client"
+"use client";
 
-import { useRef, useEffect } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
-import Image from "next/image"
-import gsap from "gsap"
-import { TypingAnimation } from "@/components/ui/typing-animation"
-import { pageHeroImages } from "@/data/page-hero-images"
+import { useRef, useEffect } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
+import gsap from "gsap";
+import { TypingAnimation } from "@/components/ui/typing-animation";
+import { pageHeroImages } from "@/data/page-hero-images";
 
-const row1 = [...pageHeroImages, ...pageHeroImages]
-const row2 = [...pageHeroImages, ...pageHeroImages]
+const row1 = [...pageHeroImages, ...pageHeroImages];
+const row2 = [...pageHeroImages, ...pageHeroImages];
 
 interface PageHeroProps {
-  title: string
-  eyebrow: string
-  titleAccent?: string
-  scrollLabel?: string
-  variant?: "default" | "showcase"
+  title: string;
+  eyebrow: string;
+  titleAccent?: string;
+  scrollLabel?: string;
+  variant?: "default" | "showcase";
 }
 
 export function PageHero({
@@ -25,39 +25,40 @@ export function PageHero({
   scrollLabel = "Scroll",
   variant = "default",
 }: PageHeroProps) {
-  const sectionRef = useRef<HTMLElement>(null)
-  const metaRef    = useRef<HTMLDivElement>(null)
-  const scrollRef  = useRef<HTMLDivElement>(null)
-  const isShowcaseVariant = variant === "showcase"
+  const sectionRef = useRef<HTMLElement>(null);
+  const metaRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isShowcaseVariant = variant === "showcase";
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
-  })
+  });
 
-  const heroY  = useTransform(scrollYProgress, [0, 0.44], [0, -40])
-  const heroOp = useTransform(scrollYProgress, [0, 0.36], [1, 0])
+  const heroY = useTransform(scrollYProgress, [0, 0.44], [0, -40]);
+  const heroOp = useTransform(scrollYProgress, [0, 0.36], [1, 0]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.set(metaRef.current, { opacity: 0, y: 14 })
-      gsap.set(scrollRef.current, { opacity: 0 })
+      gsap.set(metaRef.current, { opacity: 0, y: 14 });
+      gsap.set(scrollRef.current, { opacity: 0 });
 
-      gsap.timeline({ defaults: { ease: "power4.out" }, delay: 0.1 })
-        .to(metaRef.current,   { opacity: 1, y: 0, duration: 0.9 })
-        .to(scrollRef.current, { opacity: 1, duration: 0.7 }, "-=0.4")
-    }, sectionRef)
+      gsap
+        .timeline({ defaults: { ease: "power4.out" }, delay: 0.1 })
+        .to(metaRef.current, { opacity: 1, y: 0, duration: 0.9 })
+        .to(scrollRef.current, { opacity: 1, duration: 0.7 }, "-=0.4");
+    }, sectionRef);
 
-    return () => ctx.revert()
-  }, [])
+    return () => ctx.revert();
+  }, []);
 
   const carouselTransform = isShowcaseVariant
     ? "rotateX(15deg) rotateZ(7deg) translateY(132px)"
-    : "rotateX(15deg) rotateZ(10deg) translateY(120px)"
+    : "rotateX(15deg) rotateZ(10deg) translateY(120px)";
 
   const carouselFilter = isShowcaseVariant
     ? "blur(8px) brightness(0.72) saturate(0.88)"
-    : "blur(8px) brightness(0.7)"
+    : "blur(8px) brightness(0.7)";
 
   return (
     <>
@@ -80,9 +81,11 @@ export function PageHero({
           className="absolute inset-0 z-0 pointer-events-none"
         >
           {isShowcaseVariant && (
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,85,0,0.035),transparent_54%)] z-[1]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(229,56,59,0.035),transparent_54%)] z-[1]" />
           )}
-          <div className={`absolute bottom-0 left-0 right-0 h-48 z-10 pointer-events-none ${isShowcaseVariant ? "bg-gradient-to-t from-black/45 to-transparent" : "bg-gradient-to-t from-black to-transparent"}`} />
+          <div
+            className={`absolute bottom-0 left-0 right-0 h-48 z-10 pointer-events-none ${isShowcaseVariant ? "bg-gradient-to-t from-black/45 to-transparent" : "bg-gradient-to-t from-black to-transparent"}`}
+          />
 
           {/* CSS animation — compositor thread, zero JS per frame */}
           <div
@@ -92,14 +95,21 @@ export function PageHero({
             {row1.map((image, i) => (
               <div key={`r1-${i}`} className="flex-shrink-0">
                 <div
-                  style={{ width: "clamp(280px, 26vw, 420px)", height: "clamp(190px, 18vw, 270px)" }}
+                  style={{
+                    width: "clamp(280px, 26vw, 420px)",
+                    height: "clamp(190px, 18vw, 270px)",
+                  }}
                   className={`relative overflow-hidden rounded-2xl ${isShowcaseVariant ? "border border-white/[0.05] shadow-[0_24px_80px_rgba(0,0,0,0.28)]" : "border border-white/[0.07]"}`}
                 >
                   <Image
                     src={image}
                     alt=""
                     fill
-                    className={isShowcaseVariant ? "object-cover brightness-[0.56] saturate-[0.9]" : "object-cover brightness-50"}
+                    className={
+                      isShowcaseVariant
+                        ? "object-cover brightness-[0.56] saturate-[0.9]"
+                        : "object-cover brightness-50"
+                    }
                     sizes="420px"
                   />
                 </div>
@@ -114,14 +124,21 @@ export function PageHero({
             {row2.map((image, i) => (
               <div key={`r2-${i}`} className="flex-shrink-0">
                 <div
-                  style={{ width: "clamp(280px, 26vw, 420px)", height: "clamp(190px, 18vw, 270px)" }}
+                  style={{
+                    width: "clamp(280px, 26vw, 420px)",
+                    height: "clamp(190px, 18vw, 270px)",
+                  }}
                   className={`relative overflow-hidden rounded-2xl ${isShowcaseVariant ? "border border-white/[0.05] shadow-[0_24px_80px_rgba(0,0,0,0.28)]" : "border border-white/[0.07]"}`}
                 >
                   <Image
                     src={image}
                     alt=""
                     fill
-                    className={isShowcaseVariant ? "object-cover brightness-[0.56] saturate-[0.9]" : "object-cover brightness-50"}
+                    className={
+                      isShowcaseVariant
+                        ? "object-cover brightness-[0.56] saturate-[0.9]"
+                        : "object-cover brightness-50"
+                    }
                     sizes="420px"
                   />
                 </div>
@@ -150,17 +167,23 @@ export function PageHero({
             <TypingAnimation
               as="span"
               className="block font-title font-medium leading-[0.92] tracking-[-0.04em] text-white"
-              duration={60} delay={600} showCursor={!titleAccent} cursorStyle="line" startOnView={false}
+              duration={60}
+              delay={600}
+              showCursor={!titleAccent}
+              cursorStyle="line"
+              startOnView={false}
             >
               {title}
             </TypingAnimation>
             {titleAccent && (
               <TypingAnimation
                 as="span"
-                className="block font-title font-medium leading-[0.92] tracking-[-0.04em] bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent"
+                className="block font-title font-medium leading-[0.92] tracking-[-0.04em] bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent"
                 duration={60}
                 delay={600 + title.length * 60}
-                showCursor={true} cursorStyle="line" startOnView={false}
+                showCursor={true}
+                cursorStyle="line"
+                startOnView={false}
               >
                 {titleAccent}
               </TypingAnimation>
@@ -169,7 +192,10 @@ export function PageHero({
         </motion.div>
 
         {/* Scroll indicator */}
-        <div ref={scrollRef} className="absolute bottom-8 left-0 right-0 z-20 flex flex-col items-center gap-3">
+        <div
+          ref={scrollRef}
+          className="absolute bottom-8 left-0 right-0 z-20 flex flex-col items-center gap-3"
+        >
           <span className="font-sans text-[9px] tracking-[0.3em] text-white/30">
             {scrollLabel}
           </span>
@@ -179,17 +205,36 @@ export function PageHero({
           >
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
               <defs>
-                <linearGradient id="page-hero-arrow-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#ff5500" stopOpacity="0.9" />
-                  <stop offset="100%" stopColor="#ffaa33" stopOpacity="0.4" />
+                <linearGradient
+                  id="page-hero-arrow-grad"
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="1"
+                >
+                  <stop offset="0%" stopColor="#FF1F2D" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#FF1F2D" stopOpacity="0.4" />
                 </linearGradient>
               </defs>
-              <path d="M6 9l8 8 8-8" stroke="url(#page-hero-arrow-grad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M6 15l8 8 8-8" stroke="url(#page-hero-arrow-grad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
+              <path
+                d="M6 9l8 8 8-8"
+                stroke="url(#page-hero-arrow-grad)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M6 15l8 8 8-8"
+                stroke="url(#page-hero-arrow-grad)"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                opacity="0.4"
+              />
             </svg>
           </motion.div>
         </div>
       </section>
     </>
-  )
+  );
 }

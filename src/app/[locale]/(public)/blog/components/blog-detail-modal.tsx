@@ -121,7 +121,7 @@ function BlogModalContent({
       <div className="fixed inset-0 pointer-events-none bg-gradient-to-b from-white/[0.08] via-transparent to-transparent z-[-1]" />
 
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#ff5500] to-transparent z-[220] origin-left"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF1F2D] to-transparent z-[220] origin-left"
         style={{ scaleX }}
       />
 
@@ -160,8 +160,8 @@ function BlogModalContent({
           >
             <div className="flex flex-wrap items-center gap-8">
               <div className="flex items-center gap-3">
-                <div className="w-1 h-1 rounded-full bg-[#ff5500]" />
-                <span className="font-sans text-[10px] uppercase tracking-[0.3em] font-bold text-[#ff5500]">
+                <div className="w-1 h-1 rounded-full bg-[#FF1F2D]" />
+                <span className="font-sans text-[10px] uppercase tracking-[0.3em] font-bold text-[#FF1F2D]">
                   {gt(`categories.${post.category}`)}
                 </span>
               </div>
@@ -204,7 +204,7 @@ function BlogModalContent({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
             <aside className="lg:col-span-4">
               <div className="lg:sticky lg:top-32">
-                <p className="font-sans text-xl md:text-2xl text-white/90 leading-relaxed font-light mb-8 border-l border-[#ff5500]/30 pl-8 ">
+                <p className="font-sans text-xl md:text-2xl text-white/90 leading-relaxed font-light mb-8 border-l border-[#FF1F2D]/30 pl-8 ">
                   {post.excerpt}
                 </p>
 
@@ -242,7 +242,7 @@ function BlogModalContent({
                       <h2 className="font-title text-xl md:text-2xl text-white uppercase tracking-wider font-medium">
                         {section.content}
                       </h2>
-                      <div className="w-10 h-[1px] bg-[#ff5500] mt-4" />
+                      <div className="w-10 h-[1px] bg-[#FF1F2D] mt-4" />
                     </div>
                   )}
 
@@ -282,7 +282,7 @@ function BlogModalContent({
           <footer className="mt-24 pt-20 border-t border-white/5 flex justify-center">
             <button
               onClick={onClose}
-              className="px-12 py-5 rounded-full border border-white/10 hover:border-[#ff5500] hover:text-[#ff5500] transition-all duration-500 font-sans text-[10px] uppercase tracking-[0.3em] font-bold"
+              className="px-12 py-5 rounded-full border border-white/10 hover:border-[#FF1F2D] hover:text-[#FF1F2D] transition-all duration-500 font-sans text-[10px] uppercase tracking-[0.3em] font-bold"
             >
               {t("backToBlog")}
             </button>

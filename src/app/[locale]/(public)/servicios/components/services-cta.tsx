@@ -156,7 +156,7 @@ export function ServicesCTA() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle 300px at var(--mx) var(--my), rgba(255,85,0,0.16), transparent 70%)",
+            "radial-gradient(circle 300px at var(--mx) var(--my), rgba(229,56,59,0.16), transparent 70%)",
         }}
       />
 
@@ -186,7 +186,7 @@ export function ServicesCTA() {
               className="mx-8 font-title uppercase text-white/[0.1] text-sm tracking-[0.4em]"
             >
               {w}
-              <span className="mx-4 text-[#ff5500]/25">※</span>
+              <span className="mx-4 text-[#FF1F2D]/25">※</span>
             </span>
           ))}
         </Marquee>
@@ -201,7 +201,7 @@ export function ServicesCTA() {
               className="mx-8 font-title uppercase text-white/[0.1] text-sm tracking-[0.4em]"
             >
               {w}
-              <span className="mx-4 text-[#ff5500]/25">※</span>
+              <span className="mx-4 text-[#FF1F2D]/25">※</span>
             </span>
           ))}
         </Marquee>
@@ -211,8 +211,8 @@ export function ServicesCTA() {
       <div className="relative z-20 min-h-screen flex flex-col justify-center px-6 md:px-16 py-20 md:py-32">
         {/* Eyebrow */}
         <div className="flex items-center gap-4 mb-6 md:mb-10">
-          <div className="w-12 h-px bg-[#ff5500]" />
-          <span className="font-sans text-[10px] tracking-[0.5em] uppercase text-[#ff5500] font-semibold">
+          <div className="w-12 h-px bg-[#FF1F2D]" />
+          <span className="font-sans text-[10px] tracking-[0.5em] uppercase text-[#FF1F2D] font-semibold">
             {t("eyebrow")}
           </span>
         </div>
@@ -226,7 +226,7 @@ export function ServicesCTA() {
             {t("title")}
           </span>
           <span
-            className="cta-line font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff8800] to-[#ffaa33] bg-clip-text text-transparent ml-[4vw] md:ml-[8vw]"
+            className="cta-line font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent ml-[4vw] md:ml-[8vw]"
             style={{ fontSize: "clamp(3.2rem, 11vw, 12rem)" }}
           >
             {t("titleAccent")}
@@ -249,14 +249,14 @@ export function ServicesCTA() {
             <MagneticButton strength={0.45}>
               <Link
                 href={`/${locale}/contacto`}
-                className="group relative flex flex-col items-center justify-center w-40 h-40 md:w-44 md:h-44 rounded-full bg-[#ff5500] text-white"
+                className="group relative flex flex-col items-center justify-center w-40 h-40 md:w-44 md:h-44 rounded-full bg-[#FF1F2D] text-white"
                 style={{
                   boxShadow:
-                    "0 30px 80px rgba(255,85,0,0.28), inset 0 0 0 1px rgba(255,255,255,0.12)",
+                    "0 30px 80px rgba(229,56,59,0.28), inset 0 0 0 1px rgba(255,255,255,0.12)",
                 }}
               >
                 {/* Pulse ring on hover */}
-                <span className="absolute inset-0 rounded-full border border-[#ff5500] opacity-0 scale-100 group-hover:opacity-50 group-hover:scale-[1.3] transition-all duration-700 ease-out pointer-events-none" />
+                <span className="absolute inset-0 rounded-full border border-[#FF1F2D] opacity-0 scale-100 group-hover:opacity-50 group-hover:scale-[1.3] transition-all duration-700 ease-out pointer-events-none" />
                 <span className="font-title uppercase text-[10px] md:text-[11px] tracking-[0.4em] leading-tight font-bold">
                   {btnWord1}
                 </span>

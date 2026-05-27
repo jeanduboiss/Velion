@@ -18,7 +18,7 @@ function ReviewCard({ item }: { item: TestimonialItem }) {
   return (
     <div className="relative w-[300px] md:w-[380px] p-6 md:p-8 rounded-2xl flex flex-col gap-4 shrink-0 border border-white/[0.12] bg-white/[0.05] backdrop-blur-sm">
       {/* Quote mark */}
-      <span className="text-[#ff5500]/50 text-3xl font-sans leading-none select-none">
+      <span className="text-[#FF1F2D]/50 text-3xl font-sans leading-none select-none">
         &ldquo;
       </span>
 
@@ -30,7 +30,7 @@ function ReviewCard({ item }: { item: TestimonialItem }) {
         <span className="block font-title font-semibold text-white text-[15px] uppercase tracking-tight">
           {item.name}
         </span>
-        <span className="block text-[11px] font-mono text-[#ff5500] uppercase tracking-[0.2em] mt-0.5">
+        <span className="block text-[11px] font-mono text-[#FF1F2D] uppercase tracking-[0.2em] mt-0.5">
           {item.role}
         </span>
       </div>
@@ -125,7 +125,7 @@ export function Testimonials() {
           className="absolute inset-0 pointer-events-none z-0"
           style={{
             background:
-              "radial-gradient(ellipse 70% 50% at 50% 90%, rgba(255,85,0,0.05) 0%, transparent 70%)",
+              "radial-gradient(ellipse 70% 50% at 50% 90%, rgba(229,56,59,0.05) 0%, transparent 70%)",
           }}
         />
 
@@ -138,16 +138,16 @@ export function Testimonials() {
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-5 h-px bg-[#ff5500]" />
-            <span className="text-[11px] font-medium tracking-[0.4em] uppercase text-[#ff5500]">
+            <div className="w-5 h-px bg-[#FF1F2D]" />
+            <span className="text-[11px] font-medium tracking-[0.4em] uppercase text-[#FF1F2D]">
               {t("eyebrow")}
             </span>
-            <div className="w-5 h-px bg-[#ff5500]" />
+            <div className="w-5 h-px bg-[#FF1F2D]" />
           </div>
 
           <h2 className="font-title font-medium text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.9] tracking-[-0.04em] text-white">
             Qué opinan{" "}
-            <span className="font-sans font-normal bg-gradient-to-r from-[#ff5500] via-[#ff7a2e] to-[#ffaa33] bg-clip-text text-transparent">
+            <span className="font-sans font-normal bg-gradient-to-r from-[#FF1F2D] via-[#FF1F2D] to-[#FF1F2D] bg-clip-text text-transparent">
               nuestros clientes
             </span>
           </h2>

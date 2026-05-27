@@ -185,7 +185,7 @@ export function Contact() {
         <motion.div
           className="absolute -top-[30%] -right-[20%] w-[60vw] h-[60vw] rounded-full opacity-[0.04]"
           style={{
-            background: "radial-gradient(circle, #e87121 0%, transparent 70%)",
+            background: "radial-gradient(circle, #FF1F2D 0%, transparent 70%)",
           }}
           animate={{
             scale: [1, 1.1, 1],
