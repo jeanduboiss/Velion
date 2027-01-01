@@ -2,6 +2,7 @@
 
 import { revalidatePath, unstable_cache } from 'next/cache'
 import { prisma } from '@/lib/prisma/client'
+import { FALLBACK_DEMOS } from '@/data/demos-fallback'
 import { getUser } from '@/lib/actions/auth'
 
 const LEGACY_DEMO_THUMBNAILS: Record<string, string> = {
@@ -34,6 +35,9 @@ const getCachedDemos = unstable_cache(
 )
 
 export async function getDemos() {
+  // Sin base de datos configurada, la web pública muestra los demos de respaldo
+  if (!process.env.DATABASE_URL) return FALLBACK_DEMOS
+
   const demos = await getCachedDemos()
   return demos.map(normalizeDemoThumbnail)
 }
