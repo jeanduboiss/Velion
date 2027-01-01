@@ -1,18 +1,14 @@
-import { NavbarClient } from "@/components/layout/navbar-client"
-import { Footer } from "@/components/layout/footer"
+import type { ReactNode } from "react"
+import { setRequestLocale } from "next-intl/server"
+import { SiteChrome } from "@/components/layout/site-chrome"
+import { LOCALES } from "@/lib/site/content"
 
-export default function PublicLayout({
-    children,
-}: {
-    children: React.ReactNode
-}) {
-    return (
-        <div className="relative min-h-screen bg-transparent text-foreground flex flex-col">
-            <NavbarClient />
-            <main className="flex-1 w-full flex flex-col">
-                {children}
-            </main>
-            <Footer />
-        </div>
-    )
+export function generateStaticParams() {
+    return LOCALES.map((locale) => ({ locale }))
+}
+
+export default async function PublicLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
+    const { locale } = await params
+    setRequestLocale(locale)
+    return <SiteChrome locale={locale}>{children}</SiteChrome>
 }

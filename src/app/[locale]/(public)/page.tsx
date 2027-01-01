@@ -1,48 +1,36 @@
+import { setRequestLocale } from "next-intl/server"
 import { Hero } from "@/components/sections/hero"
-import { HeroCredoWrapper } from "@/components/sections/hero-credo-wrapper"
-import { ProcessDeckClient } from "@/components/sections/process-deck-client"
-import { ProjectsFanClient } from "@/components/sections/projects-fan-client"
-import { WhatWeDo } from "@/components/sections/what-we-do"
-import { Demos } from "@/components/sections/demos"
-import { TechStack } from "@/components/sections/tech-stack"
-import { Testimonials } from "@/components/sections/testimonials"
-import { getSiteConfig } from "@/lib/actions/config"
-import { getDemos } from "@/lib/actions/demos"
+import { AboutSection } from "@/components/site/home/about-section"
+import { PortfolioSection } from "@/components/site/home/portfolio-section"
+import { ProcessSection } from "@/components/site/home/process-section"
+import { ProjectsSection } from "@/components/site/home/projects-section"
+import { ServicesSection } from "@/components/site/home/services-section"
+import { StackSection } from "@/components/site/home/stack-section"
+import { ContactBand } from "@/components/site/contact-band"
+import { getSite } from "@/lib/site/content"
+import { pageMetadata } from "@/lib/site/metadata"
 
-export default async function HomePage() {
-    const [config, rawDemos] = await Promise.all([getSiteConfig(), getDemos()])
+type Props = { params: Promise<{ locale: string }> }
 
-    const demos = rawDemos.map((d) => ({
-        slug: d.slug,
-        industry: d.industry,
-        title: d.title as Record<string, string>,
-        description: d.description as Record<string, string>,
-        features: d.features,
-        thumbnail_url: d.thumbnail_url,
-        preview_url: d.preview_url,
-    }))
+export async function generateMetadata({ params }: Props) {
+    const { locale } = await params
+    return pageMetadata({ locale, path: "", ...getSite(locale).meta.home })
+}
 
+export default async function HomePage({ params }: Props) {
+    const { locale } = await params
+    setRequestLocale(locale)
+    const copy = getSite(locale)
     return (
-        <main className="flex flex-col min-h-screen bg-transparent">
-            <HeroCredoWrapper>
-                <Hero />
-                
-                <Demos demos={demos} />
-
-                {config.show_what_we_do && (
-                    <WhatWeDo />
-                )}
-
-                {config.show_projects && <ProjectsFanClient />}
-
-                {config.show_process && (
-                    <ProcessDeckClient sectionId="process-section" />
-                )}
-
-                {config.show_tech_stack && <TechStack />}
-
-                {config.show_testimonials && <Testimonials />}
-            </HeroCredoWrapper>
-        </main>
+        <>
+            <Hero copy={copy} locale={locale} />
+            <ServicesSection copy={copy} locale={locale} />
+            <ProjectsSection copy={copy} locale={locale} />
+            <PortfolioSection copy={copy} locale={locale} />
+            <ProcessSection copy={copy} locale={locale} />
+            <StackSection copy={copy} />
+            <AboutSection copy={copy} locale={locale} />
+            <ContactBand copy={copy} locale={locale} />
+        </>
     )
 }

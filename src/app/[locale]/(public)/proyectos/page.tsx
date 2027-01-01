@@ -1,44 +1,31 @@
-import { getTranslations } from "next-intl/server"
-import { PageHero }          from "@/components/sections/page-hero"
-import { ProjectsGrid }      from "./components/ProjectsGrid"
-import { ProjectTestimonials } from "./components/ProjectTestimonials"
-import { ShowcaseStaticBackground } from "@/components/layout/showcase-static-background"
+import { Suspense } from "react"
+import { setRequestLocale } from "next-intl/server"
+import { ContactBand } from "@/components/site/contact-band"
+import { PageIntro } from "@/components/site/page-intro"
+import { ProjectBrowser } from "@/components/site/project-browser"
+import { getSite } from "@/lib/site/content"
+import { pageMetadata } from "@/lib/site/metadata"
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: "ProjectsPage.metadata" })
-  return {
-    title: `${t("title")} | Velion Studio`,
-    description: t("description"),
-    openGraph: {
-      title: `${t("title")} | Velion Studio`,
-      description: t("description"),
-      images: ["/assets/logos/Velion-01.svg"],
-    },
-  }
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props) {
+    const { locale } = await params
+    return pageMetadata({ locale, path: "/proyectos", ...getSite(locale).meta.projects })
 }
 
-export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params
-  const tHero = await getTranslations({ locale, namespace: "ProjectsPage.hero" })
-  return (
-    <main className="relative flex flex-col min-h-screen bg-transparent">
-      <ShowcaseStaticBackground />
-      <div className="relative z-10">
-        <PageHero
-          eyebrow={tHero("eyebrow")}
-          title={tHero("headlineLine1")}
-          titleAccent={`${tHero("headlineLine2")} ${tHero("headlineLine3")}`}
-          scrollLabel={tHero("scrollCta")}
-          variant="showcase"
-        />
-
-        {/* 2. Grid — ClicLab inspired layout with Velion identity */}
-        <ProjectsGrid />
-
-        {/* 3. Testimonials — Filtrables por categoría */}
-        <ProjectTestimonials />
-      </div>
-    </main>
-  )
+export default async function ProjectsPage({ params }: Props) {
+    const { locale } = await params
+    setRequestLocale(locale)
+    const copy = getSite(locale)
+    return (
+        <>
+            <PageIntro title={copy.projects.pageTitle} intro={copy.projects.pageIntro} className="lg:pb-14" />
+            <div className="wrap pb-28">
+                <Suspense fallback={<div className="min-h-screen" />}>
+                    <ProjectBrowser copy={copy.projects} locale={locale} />
+                </Suspense>
+            </div>
+            <ContactBand copy={copy} locale={locale} />
+        </>
+    )
 }

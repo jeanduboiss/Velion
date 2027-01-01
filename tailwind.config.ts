@@ -43,6 +43,17 @@ const config: Config = {
     				DEFAULT: '#2a2430',
     				foreground: '#ffffff'
     			},
+    			// Public site tokens, defined per theme in src/app/site.css
+    			paper: 'rgb(var(--paper) / <alpha-value>)',
+    			panel: 'rgb(var(--panel) / <alpha-value>)',
+    			raised: 'rgb(var(--raised) / <alpha-value>)',
+    			ink: 'rgb(var(--ink) / <alpha-value>)',
+    			soft: 'rgb(var(--soft) / <alpha-value>)',
+    			action: 'rgb(var(--action) / <alpha-value>)',
+    			'action-hover': 'rgb(var(--action-hover) / <alpha-value>)',
+    			accented: 'rgb(var(--accented) / <alpha-value>)',
+    			spark: 'rgb(var(--spark) / <alpha-value>)',
+    			field: 'rgb(var(--field) / <alpha-value>)',
     			brand: {
     				primary: '#c2210f',
     				accent: '#e87121',
@@ -61,6 +72,9 @@ const config: Config = {
     				border: 'hsl(var(--sidebar-border))',
     				ring: 'hsl(var(--sidebar-ring))'
     			}
+    		},
+    		opacity: {
+    			12: '0.12'
     		},
     		fontFamily: {
     			title: [

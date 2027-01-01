@@ -1,42 +1,19 @@
-import { getTranslations } from "next-intl/server"
+import { setRequestLocale } from "next-intl/server"
+import { LegalPage } from "@/components/site/legal-page"
+import { getSite } from "@/lib/site/content"
+import { pageMetadata } from "@/lib/site/metadata"
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: "Privacy" })
-  return {
-    title: `${t("title")} | Velion Studio`,
-    description: t("body"),
-  }
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props) {
+    const { locale } = await params
+    const { legal } = getSite(locale)
+    return { ...pageMetadata({ locale, path: "/privacidad", title: `${legal.privacy} | Velion`, description: legal.privacy }), robots: { index: false } }
 }
 
-export default async function PrivacyPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: "Privacy" })
-
-  return (
-    <main className="relative flex flex-col min-h-screen bg-transparent">
-      <section className="max-w-[800px] mx-auto px-6 py-24 md:py-32">
-        <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-white/40 mb-4">
-          {t("updatedAt")}
-        </p>
-        <h1
-          className="font-title font-medium text-white mb-10 tracking-tight leading-[0.9]"
-          style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)" }}
-        >
-          {t("title")}
-        </h1>
-        <div className="text-white/60 leading-relaxed text-base">
-          <p>{t("body")}</p>
-        </div>
-      </section>
-    </main>
-  )
+export default async function Page({ params }: Props) {
+    const { locale } = await params
+    setRequestLocale(locale)
+    const copy = getSite(locale)
+    return <LegalPage copy={copy} title={copy.legal.privacy} />
 }

@@ -1,0 +1,1500 @@
+{
+  "ui": {
+    "skip": "Saltar al contenido",
+    "menu": "Menú",
+    "openMenu": "Abrir menú de navegación",
+    "closeMenu": "Cerrar menú de navegación",
+    "themeToLight": "Cambiar a tema claro",
+    "themeToDark": "Cambiar a tema oscuro",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "theme": "Tema",
+    "language": "Idioma",
+    "pause": "Pausar movimiento",
+    "play": "Reanudar movimiento",
+    "concept": "Demo conceptual",
+    "conceptNote": "Datos de ejemplo. Nada de lo que hagas aquí se envía ni se guarda.",
+    "reset": "Reiniciar demo",
+    "openDemo": "Abrir la demo",
+    "allProjects": "Ver todos los proyectos",
+    "allDemos": "Ver todas las demos",
+    "allServices": "Ver los cuatro servicios",
+    "nextProject": "Siguiente proyecto",
+    "prevProject": "Proyecto anterior",
+    "nextService": "Siguiente servicio",
+    "nextDemo": "Siguiente demo",
+    "visit": "Visitar el sitio",
+    "newTab": "se abre en una pestaña nueva",
+    "breadcrumb": "Ruta de navegación"
+  },
+  "nav": {
+    "services": "Servicios",
+    "projects": "Proyectos",
+    "demos": "Demos",
+    "about": "Nosotros",
+    "process": "Proceso",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "home": "Inicio"
+  },
+  "meta": {
+    "home": {
+      "title": "Velion | Agencia digital con ingeniería propia",
+      "description": "Diseñamos marcas, desarrollamos software y construimos sitios y tiendas. Un solo equipo para identidad, producto digital y automatización."
+    },
+    "services": {
+      "title": "Servicios | Velion",
+      "description": "Software y apps, web y e-commerce, marca y diseño, growth y automatización. Qué incluye cada línea y cómo se contrata."
+    },
+    "projects": {
+      "title": "Proyectos | Velion",
+      "description": "Sitios, tiendas y plataformas construidas por el equipo de Velion, con el estado real de cada una."
+    },
+    "demos": {
+      "title": "Demos interactivas | Velion",
+      "description": "Cinco prototipos que puedes usar en el navegador: reservas, operaciones, tienda, marca y automatización."
+    },
+    "about": {
+      "title": "Nosotros | Velion",
+      "description": "Quiénes somos, cómo repartimos el trabajo y hacia dónde va Velion."
+    },
+    "process": {
+      "title": "Proceso | Velion",
+      "description": "Descubrimiento, diseño, desarrollo, pruebas y entrega: qué pasa en cada etapa y qué recibes."
+    },
+    "contact": {
+      "title": "Contacto | Velion",
+      "description": "Cuéntanos qué necesitas construir o mejorar."
+    },
+    "blog": {
+      "title": "Blog | Velion",
+      "description": "Notas del equipo sobre ingeniería, diseño e inteligencia artificial."
+    }
+  },
+  "hero": {
+    "line1": "Ingeniería Digital",
+    "line2": "para Empresas",
+    "line3": "que Crecen.",
+    "sub": "Una agencia integral con ingenieros en casa. Diseñamos tu marca, desarrollamos tu software y construimos la experiencia digital que los une.",
+    "primary": "Cuéntanos tu proyecto",
+    "secondary": "Ver proyectos",
+    "keywords": [
+      "Software a medida",
+      "Apps móviles",
+      "SaaS",
+      "Dashboards",
+      "Sitios web",
+      "E-commerce",
+      "Identidad visual",
+      "Diseño de interfaz",
+      "Automatización",
+      "Marketing digital"
+    ]
+  },
+  "services": {
+    "title": "Cuatro líneas de trabajo, un solo equipo",
+    "intro": "Puedes contratar una sola o combinarlas. Quien diseña tu marca se sienta con quien programa tu producto.",
+    "pageTitle": "Qué podemos construir contigo",
+    "pageIntro": "Cada línea funciona por separado. Juntas cubren el recorrido completo, desde el nombre en la puerta hasta el sistema que corre por detrás.",
+    "includes": "Qué incluye",
+    "fits": "Encaja si",
+    "notFits": "Mejor otra opción si",
+    "related": "Trabajo relacionado",
+    "tryIt": "Pruébalo",
+    "questions": "Preguntas frecuentes",
+    "items": [
+      {
+        "slug": "software-apps",
+        "name": "Software & Apps",
+        "headline": "El sistema que tu operación necesita, hecho a su medida",
+        "summary": "Aplicaciones web y móviles, plataformas SaaS, dashboards y sistemas internos.",
+        "link": "Ver Software & Apps",
+        "body": "Empezamos por el trabajo que hoy se hace en hojas de cálculo, chats y cuadernos. De ahí sale un sistema con los roles, los permisos y las pantallas que tu equipo usa cada día.",
+        "includes": [
+          {
+            "t": "Aplicaciones web y SaaS",
+            "d": "Cuentas, roles, pagos y paneles de administración."
+          },
+          {
+            "t": "Apps móviles",
+            "d": "iOS y Android conectadas al mismo sistema que tu web."
+          },
+          {
+            "t": "Dashboards",
+            "d": "Los datos de tu negocio en una pantalla que se entiende en segundos."
+          },
+          {
+            "t": "Sistemas internos",
+            "d": "Inventario, pedidos, agenda, facturación o lo que tu proceso pida."
+          }
+        ],
+        "fits": [
+          "Tu equipo copia los mismos datos en varios lugares.",
+          "Ninguna herramienta del mercado sigue tu forma de trabajar.",
+          "Quieres lanzar un producto digital propio."
+        ],
+        "not": [
+          "Un software estándar ya resuelve tu caso. Te lo diremos en la primera reunión.",
+          "Buscas solo una página informativa. Mira Web & E-commerce."
+        ],
+        "faq": [
+          {
+            "q": "¿El código es mío?",
+            "a": "La propiedad del código y de las cuentas se define por escrito en la propuesta, antes de empezar."
+          },
+          {
+            "q": "¿Pueden continuar un sistema que ya existe?",
+            "a": "Sí, después de una revisión técnica. Te entregamos un diagnóstico y decides si conviene continuar o rehacer."
+          }
+        ],
+        "demo": "operaciones",
+        "projects": [
+          "victoria-highlanders",
+          "velion-finance"
+        ]
+      },
+      {
+        "slug": "web-ecommerce",
+        "name": "Web & E-commerce",
+        "headline": "Sitios y tiendas que se ven como tu marca y cargan rápido",
+        "summary": "Páginas web, landing pages, tiendas y experiencias digitales.",
+        "link": "Ver Web & E-commerce",
+        "body": "Diseñamos cada sitio desde su contenido: qué vendes, a quién y qué necesita ver esa persona para decidir. Después lo construimos con código propio, sin plantillas.",
+        "includes": [
+          {
+            "t": "Sitios corporativos",
+            "d": "Estructura clara para explicar servicios complejos."
+          },
+          {
+            "t": "Landing pages",
+            "d": "Una página, un objetivo, lista para medir."
+          },
+          {
+            "t": "Tiendas en línea",
+            "d": "Catálogo, carrito, pagos y gestión de pedidos."
+          },
+          {
+            "t": "Experiencias interactivas",
+            "d": "Animación y scroll con un propósito narrativo."
+          }
+        ],
+        "fits": [
+          "Tu sitio actual no representa lo que tu empresa es hoy.",
+          "Vendes por mensajes y quieres un catálogo ordenado.",
+          "Necesitas editar el contenido sin depender de un programador."
+        ],
+        "not": [
+          "Necesitas una página mañana y un constructor visual te alcanza.",
+          "Lo que buscas es gestionar tu operación. Mira Software & Apps."
+        ],
+        "faq": [
+          {
+            "q": "¿Incluye textos y fotos?",
+            "a": "Podemos escribir los textos contigo. La producción de fotos se cotiza aparte o trabajamos con tu material."
+          },
+          {
+            "q": "¿Puedo actualizarlo yo?",
+            "a": "Sí. Definimos contigo qué partes quieres editar y te entregamos un panel para hacerlo."
+          }
+        ],
+        "demo": "tienda",
+        "projects": [
+          "sweet-franny",
+          "solugrifos",
+          "nuclear"
+        ]
+      },
+      {
+        "slug": "brand-design",
+        "name": "Brand & Design",
+        "headline": "Una identidad que se reconoce sin leer el nombre",
+        "summary": "Identidad, estrategia visual y diseño para comunicación.",
+        "link": "Ver Brand & Design",
+        "body": "Diseñamos marcas pensando en dónde van a vivir: una app, una factura, un letrero, una publicación. El resultado es un sistema con reglas que tu equipo puede aplicar.",
+        "includes": [
+          {
+            "t": "Identidad visual",
+            "d": "Logotipo, color, tipografía y sus reglas de uso."
+          },
+          {
+            "t": "Estrategia visual",
+            "d": "Qué debe transmitir la marca y frente a quién compite."
+          },
+          {
+            "t": "Sistema de diseño",
+            "d": "Componentes y estilos listos para producto digital."
+          },
+          {
+            "t": "Piezas de comunicación",
+            "d": "Redes, presentaciones, papelería y campañas."
+          }
+        ],
+        "fits": [
+          "Cada pieza que publicas parece de una empresa distinta.",
+          "Vas a lanzar un producto y todavía no tiene cara.",
+          "Tu marca creció y el logo se quedó atrás."
+        ],
+        "not": [
+          "Solo necesitas una pieza suelta para mañana.",
+          "Aún no está definido qué vendes. Conviene empezar por el descubrimiento."
+        ],
+        "faq": [
+          {
+            "q": "¿Entregan los archivos editables?",
+            "a": "Sí, los archivos fuente y las versiones para web e impresión."
+          },
+          {
+            "q": "¿Se puede renovar sin cambiar el logo?",
+            "a": "Sí. A veces basta con ordenar color, tipografía y reglas de uso alrededor de la marca actual."
+          }
+        ],
+        "demo": "marca",
+        "projects": [
+          "juan-benites",
+          "nuclear"
+        ]
+      },
+      {
+        "slug": "growth-automation",
+        "name": "Growth & Automation",
+        "headline": "Que cada contacto reciba respuesta, aunque nadie esté mirando",
+        "summary": "Automatización, marketing, optimización y crecimiento digital.",
+        "link": "Ver Growth & Automation",
+        "body": "Conectamos tu web, tu correo y tus herramientas para que la información avance sola. Con eso funcionando, medimos qué canal trae clientes y ajustamos.",
+        "includes": [
+          {
+            "t": "Automatización de procesos",
+            "d": "Seguimientos, avisos, reportes y tareas repetidas."
+          },
+          {
+            "t": "Asistentes con IA",
+            "d": "Clasificar mensajes, resumir o redactar borradores con revisión humana."
+          },
+          {
+            "t": "SEO y analítica",
+            "d": "Base técnica, medición de eventos y tableros legibles."
+          },
+          {
+            "t": "Campañas y optimización",
+            "d": "Pruebas sobre páginas y anuncios, con hipótesis escritas."
+          }
+        ],
+        "fits": [
+          "Los contactos llegan y se pierden entre chats.",
+          "Alguien arma el mismo reporte a mano cada semana.",
+          "Inviertes en anuncios y no sabes qué funciona."
+        ],
+        "not": [
+          "Buscas resultados garantizados en una fecha. Nadie serio puede prometerlo.",
+          "Todavía no tienes una web donde recibir el tráfico."
+        ],
+        "faq": [
+          {
+            "q": "¿Con qué herramientas se integran?",
+            "a": "Con las que tengan API o conexión disponible. Lo verificamos antes de cotizar."
+          },
+          {
+            "q": "¿La IA responde sola a mis clientes?",
+            "a": "Solo si tú lo decides. Por defecto, una persona revisa antes de enviar."
+          }
+        ],
+        "demo": "automatizacion",
+        "projects": [
+          "sweet-franny",
+          "solugrifos"
+        ]
+      }
+    ],
+    "models": {
+      "title": "Tres formas de trabajar juntos",
+      "intro": "El precio depende del alcance, por eso va en la propuesta y no en una tabla.",
+      "items": [
+        {
+          "name": "Diagnóstico",
+          "when": "Tienes un problema claro y dudas sobre la solución.",
+          "gets": "Revisión de tu caso, opciones comparadas y un plan con estimación."
+        },
+        {
+          "name": "Proyecto",
+          "when": "Sabes qué quieres construir o rediseñar.",
+          "gets": "Alcance cerrado, entregas por etapa y fecha de lanzamiento acordada."
+        },
+        {
+          "name": "Equipo continuo",
+          "when": "Tu producto ya funciona y necesita evolucionar.",
+          "gets": "Una bolsa mensual de diseño y desarrollo con prioridades que tú ordenas."
+        }
+      ],
+      "when": "Para cuando",
+      "gets": "Recibes"
+    }
+  },
+  "projects": {
+    "title": "Trabajo que puedes abrir y revisar",
+    "intro": "Capturas reales de cada proyecto. Indicamos cuáles están en línea y cuáles siguen en desarrollo.",
+    "pageTitle": "Proyectos",
+    "pageIntro": "Cada ficha muestra el estado del proyecto a diciembre de 2026 y evita cifras que no podamos demostrar.",
+    "filters": {
+      "label": "Filtrar por tipo",
+      "all": "Todos",
+      "web": "Sitios web",
+      "store": "Tiendas",
+      "platform": "Plataformas"
+    },
+    "empty": "No hay proyectos de este tipo todavía.",
+    "clear": "Ver todos",
+    "count": "proyectos",
+    "facts": {
+      "status": "Estado",
+      "type": "Tipo",
+      "year": "Año",
+      "services": "Servicios",
+      "stack": "Tecnología"
+    },
+    "contextTitle": "El punto de partida",
+    "workTitle": "Lo que hicimos",
+    "videoTitle": "Recorrido en video",
+    "videoNote": "Grabación de pantalla sin sonido.",
+    "items": [
+      {
+        "slug": "sweet-franny",
+        "name": "Sweet Franny",
+        "kind": "store",
+        "type": "Tienda en línea",
+        "year": "2026",
+        "status": "En línea",
+        "statusNote": "Sitio publicado, verificado en diciembre de 2026.",
+        "url": "https://www.sweetfranny.com/",
+        "line": "Repostería artesanal con catálogo bilingüe y carrito.",
+        "context": "Una marca familiar de postres y bocaditos que necesitaba mostrar más de treinta productos con sus presentaciones y recibir pedidos personalizados.",
+        "work": [
+          "Catálogo por categorías con fotos grandes y precio visible desde la lista.",
+          "Carrito y pedido con contacto directo por WhatsApp.",
+          "Versión en español y en inglés con el mismo contenido."
+        ],
+        "stack": [
+          "Next.js",
+          "Supabase",
+          "Stripe",
+          "Tailwind CSS"
+        ],
+        "services": [
+          "web-ecommerce"
+        ],
+        "field": "#F3D3DA",
+        "video": "/projects/sweetfranny-tour.mp4",
+        "images": [
+          {
+            "src": "/site/sweet-franny-1.webp",
+            "w": 1600,
+            "h": 906,
+            "alt": "Portada de Sweet Franny con alfajores artesanales sobre una mesa de madera"
+          },
+          {
+            "src": "/site/sweet-franny-3.webp",
+            "w": 1600,
+            "h": 900,
+            "alt": "Catálogo de productos salados con foto, unidades y precio"
+          },
+          {
+            "src": "/site/sweet-franny-2.webp",
+            "w": 1600,
+            "h": 900,
+            "alt": "Página Quiénes somos con una mesa de postres"
+          }
+        ]
+      },
+      {
+        "slug": "victoria-highlanders",
+        "name": "Victoria Highlanders",
+        "kind": "platform",
+        "type": "Sitio y panel de gestión",
+        "year": "2026",
+        "status": "Entorno de pruebas",
+        "statusNote": "Plataforma construida con datos de prueba. No tiene enlace público.",
+        "url": "",
+        "line": "Sitio de un club de fútbol y el panel que lo administra.",
+        "context": "Un club publica noticias, partidos y plantel. Cada cambio debía poder hacerlo el propio equipo, sin tocar código.",
+        "work": [
+          "Sitio público con noticias, partidos, plantel y galería.",
+          "Panel con secciones para partidos, clasificación, jugadores y artículos.",
+          "Configuración de menú, colores y visibilidad desde el panel, en tres idiomas."
+        ],
+        "stack": [
+          "Next.js",
+          "Supabase",
+          "Prisma",
+          "PostgreSQL"
+        ],
+        "services": [
+          "software-apps",
+          "web-ecommerce"
+        ],
+        "field": "#2A2A14",
+        "video": "/projects/victoria-highlanders-tour.mp4",
+        "images": [
+          {
+            "src": "/site/victoria-1.webp",
+            "w": 1600,
+            "h": 907,
+            "alt": "Portada del sitio de Victoria Highlanders con un balón y botas de fútbol"
+          },
+          {
+            "src": "/site/victoria-3.webp",
+            "w": 1600,
+            "h": 851,
+            "alt": "Panel de gestión con jugadores activos, partidos y artículos, con datos de prueba"
+          },
+          {
+            "src": "/site/victoria-2.webp",
+            "w": 1600,
+            "h": 907,
+            "alt": "Sección de noticias del club"
+          }
+        ]
+      },
+      {
+        "slug": "solugrifos",
+        "name": "Solugrifos",
+        "kind": "web",
+        "type": "Sitio corporativo",
+        "year": "2026",
+        "status": "En línea",
+        "statusNote": "Sitio publicado, verificado en diciembre de 2026.",
+        "url": "https://solugrifos.vercel.app/",
+        "line": "Ingeniería y gestión normativa para estaciones de servicio.",
+        "context": "Una empresa técnica del sector de hidrocarburos en Perú, con muchos servicios regulados que explicar y sin presencia digital previa.",
+        "work": [
+          "Arquitectura de información que separa diseño, mantenimiento, ambiente y seguridad.",
+          "Página propia para el Plan Verde, su servicio de cumplimiento.",
+          "Fichas de proyecto con ubicación, servicio y entidad reguladora."
+        ],
+        "stack": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
+        "services": [
+          "web-ecommerce"
+        ],
+        "field": "#CFE3D6",
+        "video": "",
+        "images": [
+          {
+            "src": "/site/solugrifos-1.webp",
+            "w": 1600,
+            "h": 909,
+            "alt": "Portada de Solugrifos con sus cuatro líneas de servicio"
+          },
+          {
+            "src": "/site/solugrifos-2.webp",
+            "w": 1600,
+            "h": 910,
+            "alt": "Ficha de un proyecto de construcción de estación de servicio"
+          },
+          {
+            "src": "/site/solugrifos-3.webp",
+            "w": 1600,
+            "h": 910,
+            "alt": "Página del Plan Verde de cumplimiento"
+          }
+        ]
+      },
+      {
+        "slug": "nuclear",
+        "name": "Nuclear",
+        "kind": "web",
+        "type": "Landing page",
+        "year": "2026",
+        "status": "Sin publicar hoy",
+        "statusNote": "Landing construida. El enlace de prueba ya no estaba activo en diciembre de 2026.",
+        "url": "",
+        "line": "Fisioterapia deportiva contada con fotografía y ritmo.",
+        "context": "Una clínica de fisioterapia deportiva en Lima. La página debía llevar del dolor que reconoce el paciente a una evaluación agendada.",
+        "work": [
+          "Relato en tres momentos: evaluar, tratar y preparar.",
+          "Animaciones ligadas al scroll que acompañan la lectura.",
+          "Acceso a WhatsApp y a la evaluación siempre a la vista."
+        ],
+        "stack": [
+          "Next.js",
+          "GSAP",
+          "Lenis",
+          "TypeScript"
+        ],
+        "services": [
+          "web-ecommerce",
+          "brand-design"
+        ],
+        "field": "#E4D9C6",
+        "video": "",
+        "images": [
+          {
+            "src": "/site/nuclear-1.webp",
+            "w": 1600,
+            "h": 908,
+            "alt": "Portada de Nuclear con un deportista corriendo"
+          },
+          {
+            "src": "/site/nuclear-3.webp",
+            "w": 1600,
+            "h": 879,
+            "alt": "Sección del proceso: evaluamos, tratamos, preparamos"
+          },
+          {
+            "src": "/site/nuclear-2.webp",
+            "w": 1600,
+            "h": 908,
+            "alt": "Cuatro tipos de dolor ilustrados con fotografías en blanco y negro"
+          }
+        ]
+      },
+      {
+        "slug": "juan-benites",
+        "name": "Juan Benites",
+        "kind": "web",
+        "type": "Portafolio personal",
+        "year": "2025",
+        "status": "En línea",
+        "statusNote": "El sitio publicado evolucionó desde estas capturas.",
+        "url": "https://jabg.vercel.app/",
+        "line": "Marca y portafolio de un profesional de marketing y eventos.",
+        "context": "Un portafolio que reúne marketing, eventos, diseño y fotografía sin que parezcan cuatro personas distintas.",
+        "work": [
+          "Monograma y una paleta de alto contraste como hilo conductor.",
+          "Trabajos agrupados por disciplina con imágenes de campo.",
+          "Versión en español e inglés, y tema claro y oscuro."
+        ],
+        "stack": [
+          "Next.js",
+          "Framer Motion",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
+        "services": [
+          "brand-design",
+          "web-ecommerce"
+        ],
+        "field": "#D5E58A",
+        "video": "/projects/jabg-tour.mp4",
+        "images": [
+          {
+            "src": "/site/juan-benites-1.webp",
+            "w": 1600,
+            "h": 909,
+            "alt": "Portada del portafolio de Juan Benites con retrato y monograma"
+          },
+          {
+            "src": "/site/juan-benites-3.webp",
+            "w": 1600,
+            "h": 907,
+            "alt": "Selección de trabajos con piezas de eventos deportivos"
+          },
+          {
+            "src": "/site/juan-benites-2.webp",
+            "w": 1600,
+            "h": 909,
+            "alt": "Página Sobre mí con herramientas de trabajo"
+          }
+        ]
+      },
+      {
+        "slug": "velion-finance",
+        "name": "Velion Finance",
+        "kind": "platform",
+        "type": "Producto propio",
+        "year": "2026",
+        "status": "En desarrollo",
+        "statusNote": "Producto interno de Velion. Todavía no se ha lanzado.",
+        "url": "",
+        "line": "Finanzas personales: ingresos, gastos y metas.",
+        "context": "Un producto nuestro para registrar en qué se va el dinero y planificar el mes.",
+        "work": [
+          "Primeros pasos guiados para registrar un gasto, crear un presupuesto y definir una meta.",
+          "Navegación por cuentas, movimientos, presupuestos y reportes.",
+          "Interfaz oscura pensada para revisarla cada día."
+        ],
+        "stack": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
+        "services": [
+          "software-apps"
+        ],
+        "field": "#3A1713",
+        "video": "",
+        "images": [
+          {
+            "src": "/site/velion-finance-1.webp",
+            "w": 1600,
+            "h": 704,
+            "alt": "Pantalla de bienvenida de Velion Finance con los primeros pasos"
+          }
+        ]
+      }
+    ]
+  },
+  "demos": {
+    "title": "Usa un producto antes de encargarlo",
+    "intro": "Son prototipos conceptuales que hicimos para mostrar ideas. Funcionan en tu navegador con datos inventados.",
+    "pageTitle": "Entra y toca todo",
+    "pageIntro": "Cinco productos que imaginamos y construimos para mostrarte cómo trabajamos. Son conceptos nuestros con datos inventados: nada se envía ni se cobra.",
+    "shows": "Qué puedes probar",
+    "real": "Qué tendría en producción",
+    "service": "Servicio relacionado",
+    "choose": "Elige una demo",
+    "items": [
+      {
+        "slug": "reservas",
+        "name": "Reservas",
+        "line": "Agenda en línea para una clínica o un estudio.",
+        "sector": "Salud y belleza",
+        "service": "software-apps",
+        "shows": [
+          "Elegir un servicio cambia la duración y los horarios libres.",
+          "Los horarios ocupados se ven, pero no se pueden tomar.",
+          "La confirmación resume la cita y permite cambiarla."
+        ],
+        "real": [
+          "Calendario conectado con tu equipo",
+          "Recordatorios por correo o WhatsApp",
+          "Pago o adelanto al reservar"
+        ]
+      },
+      {
+        "slug": "operaciones",
+        "name": "Operaciones",
+        "line": "Tablero de pedidos para un equipo interno.",
+        "sector": "Retail y logística",
+        "service": "software-apps",
+        "shows": [
+          "Filtrar pedidos por estado o buscar por nombre.",
+          "Avanzar un pedido y ver cómo cambian los totales.",
+          "Encontrar un resultado vacío y volver."
+        ],
+        "real": [
+          "Roles y permisos por área",
+          "Historial de cada cambio",
+          "Conexión con inventario y facturación"
+        ]
+      },
+      {
+        "slug": "tienda",
+        "name": "Tienda",
+        "line": "Configurador de producto con carrito.",
+        "sector": "Gastronomía y retail",
+        "service": "web-ecommerce",
+        "shows": [
+          "Cambiar tamaño, color y grabado actualiza el precio.",
+          "Agregar, sumar y quitar piezas del carrito.",
+          "Revisar el carrito vacío."
+        ],
+        "real": [
+          "Pagos en línea",
+          "Stock en tiempo real",
+          "Panel para editar productos"
+        ]
+      },
+      {
+        "slug": "marca",
+        "name": "Marca",
+        "line": "Una identidad aplicada en vivo a tres piezas.",
+        "sector": "Cualquier negocio nuevo",
+        "service": "brand-design",
+        "shows": [
+          "Escribir un nombre y verlo en tarjeta, app y letrero.",
+          "Cambiar paleta, tipografía y símbolo.",
+          "Ver el contraste real de la combinación."
+        ],
+        "real": [
+          "Logotipo dibujado desde cero",
+          "Manual de uso",
+          "Archivos para web e impresión"
+        ]
+      },
+      {
+        "slug": "automatizacion",
+        "name": "Automatización",
+        "line": "El recorrido de un contacto desde el formulario.",
+        "sector": "Servicios y ventas",
+        "service": "growth-automation",
+        "shows": [
+          "Encender o apagar pasos del flujo.",
+          "Ejecutarlo y seguir el registro línea por línea.",
+          "Simular que falla el CRM y ver el plan alterno."
+        ],
+        "real": [
+          "Conexión con tus herramientas",
+          "Alertas cuando algo falla",
+          "Registro para auditar cada envío"
+        ]
+      }
+    ]
+  },
+  "process": {
+    "title": "Cómo llegamos de la idea a la entrega",
+    "intro": "Cinco etapas. Al cierre de cada una recibes algo concreto y decides si seguimos.",
+    "pageTitle": "De una nota suelta a un producto en uso",
+    "pageIntro": "Sigue el mismo pedido de una panadería inventada por las cinco etapas. En cada una ves qué recibes tú y qué necesitamos de ti.",
+    "you": "Tu parte",
+    "deliver": "Recibes",
+    "more": "Ver el proceso completo",
+    "steps": [
+      {
+        "name": "Descubrimiento",
+        "short": "Entendemos el negocio, a quién sirve y qué está fallando.",
+        "deliver": "Documento de alcance con prioridades y estimación",
+        "detail": "Hablamos con quienes usarán el producto y revisamos lo que ya existe. Si la mejor respuesta es una herramienta que puedes contratar hoy, lo decimos aquí.",
+        "you": "Dos o tres conversaciones y acceso a lo que usas ahora."
+      },
+      {
+        "name": "Diseño",
+        "short": "Dibujamos la experiencia y la probamos como prototipo.",
+        "deliver": "Prototipo navegable y sistema visual",
+        "detail": "Primero la estructura, después el estilo. El prototipo se abre en tu teléfono y se prueba con personas reales antes de programar.",
+        "you": "Comentarios sobre el prototipo y una persona que decida."
+      },
+      {
+        "name": "Desarrollo",
+        "short": "Construimos por partes en un entorno privado.",
+        "deliver": "Enlace privado que se actualiza con cada avance",
+        "detail": "Cada función se revisa al terminarla. Ves el producto crecer en un enlace privado y puedes reordenar prioridades entre entregas.",
+        "you": "Revisiones cortas y contenido final."
+      },
+      {
+        "name": "Pruebas",
+        "short": "Lo revisamos en pantallas, navegadores y situaciones difíciles.",
+        "deliver": "Lista de pruebas con resultados y pendientes",
+        "detail": "Probamos teclado, lectores de pantalla, conexiones lentas, formularios vacíos y errores. Lo que queda pendiente se escribe.",
+        "you": "Una ronda de uso con tu equipo."
+      },
+      {
+        "name": "Entrega",
+        "short": "Publicamos, te enseñamos a usarlo y dejamos todo documentado.",
+        "deliver": "Producto en línea, accesos y guía de uso",
+        "detail": "Publicamos cuando tú lo apruebas. Recibes las cuentas, la documentación y una sesión para tu equipo. El soporte posterior se acuerda por separado.",
+        "you": "Aprobación final y dominio."
+      }
+    ],
+    "visual": {
+      "alt": "El mismo pedido de panadería en cinco estados: nota, boceto, código, pruebas y app terminada",
+      "note": "Los pedidos llegan por chat y se pierden",
+      "note2": "¿Y si cada cliente ve el suyo?",
+      "shop": "Pan de Barrio",
+      "order": "Hogaza de masa madre",
+      "price": "S/ 18",
+      "button": "Pedir",
+      "checks": [
+        "Teclado",
+        "Sin conexión",
+        "Pantalla chica",
+        "Pedido vacío"
+      ],
+      "toast": "Pedido recibido",
+      "ready": "Listo a las 8:30"
+    }
+  },
+  "stack": {
+    "title": "Nuestro stack tecnológico",
+    "intro": "Cada herramienta está aquí por algo que tú o tu cliente van a notar.",
+    "items": [
+      {
+        "benefit": "Abre al instante",
+        "detail": "La página llega lista desde el servidor, también con datos móviles.",
+        "tools": [
+          [
+            "Next.js",
+            "nextdotjs"
+          ],
+          [
+            "React",
+            "react"
+          ],
+          [
+            "Vercel",
+            "vercel"
+          ]
+        ]
+      },
+      {
+        "benefit": "Avisa antes de fallar",
+        "detail": "El código marca el error mientras se escribe.",
+        "tools": [
+          [
+            "TypeScript",
+            "typescript"
+          ],
+          [
+            "GitHub",
+            "github"
+          ]
+        ]
+      },
+      {
+        "benefit": "Tus datos son tuyos",
+        "detail": "Se exportan y se mueven a otro proveedor cuando quieras.",
+        "tools": [
+          [
+            "PostgreSQL",
+            "postgresql"
+          ],
+          [
+            "Docker",
+            "docker"
+          ]
+        ]
+      },
+      {
+        "benefit": "Cobras en línea",
+        "detail": "La pasarela procesa la tarjeta. El número nunca pasa por tu servidor.",
+        "tools": [
+          [
+            "Stripe",
+            "stripe"
+          ],
+          [
+            "Mercado Pago",
+            "mercadopago"
+          ]
+        ]
+      },
+      {
+        "benefit": "El diseño y el código coinciden",
+        "detail": "Cambias un color una vez y cambia en todo el producto.",
+        "tools": [
+          [
+            "Figma",
+            "figma"
+          ],
+          [
+            "Tailwind CSS",
+            "tailwind-css"
+          ]
+        ]
+      }
+    ],
+    "visual": {
+      "wrong": "precio: \"doce\"",
+      "right": "precio: 12",
+      "err": "Se esperaba un número",
+      "ok": "Corregido",
+      "file": "clientes.csv",
+      "paid": "Pago aprobado",
+      "button": "Comprar"
+    }
+  },
+  "about": {
+    "title": "Cuatro personas, un solo león",
+    "intro": "Aquí quien dibuja tu idea se sienta al lado de quien la programa. Nacimos en Lima convencidos de que una marca y un software salen mejor cuando los hace el mismo equipo.",
+    "more": "Conocer al equipo",
+    "pageTitle": "Nos gusta ver tu idea funcionando",
+    "pageIntro": "Somos cuatro personas en Lima: dos programan, una diseña y otra cuida que tu negocio crezca. Cada una hace su parte y juntas armamos el león.",
+    "whyTitle": "Por qué trabajamos pegados",
+    "why": [
+      "Muchas ideas digitales se quedan a medio camino porque quien las dibuja y quien las construye no se conocen. El diseño promete algo, el desarrollo entrega otra cosa y el cliente paga la diferencia.",
+      "Aquí las decisiones de marca, interfaz y código se toman en la misma conversación. Cuando algo no es viable, lo sabes en la etapa de diseño."
+    ],
+    "visionTitle": "Hacia dónde vamos",
+    "vision": "Queremos crecer hasta ser una empresa de software sólida, con productos propios además de los proyectos por encargo. Velion Finance es el primero de ellos y sigue en desarrollo.",
+    "teamTitle": "Quién hace qué",
+    "team": [
+      {
+        "name": "Jean Dubois",
+        "role": "Ingeniería",
+        "does": "Arquitectura, bases de datos e integraciones."
+      },
+      {
+        "name": "Lucas Cruz",
+        "role": "Desarrollo de interfaz",
+        "does": "Aplicaciones web, animación y rendimiento."
+      },
+      {
+        "name": "Juan Benites",
+        "role": "Dirección visual",
+        "does": "Identidad, diseño de interfaz y sistemas de marca."
+      },
+      {
+        "name": "Fernando Benites",
+        "role": "Crecimiento",
+        "does": "Estrategia, SEO, analítica y campañas."
+      }
+    ],
+    "principlesTitle": "Lo que puedes esperar",
+    "principles": [
+      {
+        "t": "Estimaciones por escrito",
+        "d": "Con lo que incluye, lo que queda fuera y las dudas abiertas."
+      },
+      {
+        "t": "Avances que se pueden tocar",
+        "d": "Un enlace privado en lugar de una presentación."
+      },
+      {
+        "t": "Un no a tiempo",
+        "d": "Si una función no aporta, preferimos decirlo antes de cobrarla."
+      }
+    ]
+  },
+  "contact": {
+    "bandTitle": "¿Qué necesitas construir?",
+    "bandText": "Con unas líneas basta para empezar. Nosotros hacemos las preguntas.",
+    "pageTitle": "Cuéntanos qué necesitas",
+    "pageIntro": "Una idea a medias también sirve. Escribe lo que tengas y te respondemos con preguntas concretas.",
+    "directTitle": "Contacto directo",
+    "email": "hola@velion.dev",
+    "place": "Lima, Perú",
+    "nextTitle": "Qué pasa después",
+    "next": [
+      "Leemos tu mensaje y vemos si somos el equipo adecuado.",
+      "Te proponemos una llamada corta para entender el caso.",
+      "Recibes una propuesta escrita con alcance y estimación."
+    ],
+    "form": {
+      "name": "Nombre",
+      "email": "Correo",
+      "company": "Empresa",
+      "optional": "opcional",
+      "topics": "¿Sobre qué es?",
+      "message": "Tu proyecto",
+      "messageHint": "Qué quieres lograr, qué tienes hoy y si hay una fecha.",
+      "submit": "Enviar mensaje",
+      "sending": "Enviando…",
+      "privacy": "Usamos estos datos solo para responderte.",
+      "errors": {
+        "name": "Escribe tu nombre.",
+        "email": "Revisa el correo. Debe verse como nombre@empresa.com.",
+        "message": "Cuéntanos un poco más, al menos 20 caracteres.",
+        "long": "El texto es demasiado largo."
+      },
+      "summary": "Revisa los campos marcados.",
+      "sentTitle": "Mensaje enviado",
+      "sentText": "Gracias. Te responderemos al correo que dejaste.",
+      "testTitle": "Prueba completada. No se envió ningún correo.",
+      "testText": "El formulario validó tus datos correctamente, pero este entorno no tiene configurado el servicio de correo. Para contactarnos de verdad, escribe a hola@velion.dev.",
+      "failTitle": "No pudimos enviar el mensaje",
+      "failText": "Tu texto sigue aquí. Inténtalo otra vez o escríbenos a hola@velion.dev.",
+      "again": "Escribir otro mensaje"
+    }
+  },
+  "footer": {
+    "line": "Agencia digital con ingeniería propia.",
+    "explore": "Explorar",
+    "services": "Servicios",
+    "legal": "Legal",
+    "contact": "Contacto",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "cookies": "Cookies",
+    "rights": "Velion Studio"
+  },
+  "blog": {
+    "title": "Blog",
+    "intro": "Notas del equipo sobre ingeniería, diseño e inteligencia artificial.",
+    "read": "min de lectura",
+    "back": "Volver al blog",
+    "langNote": "",
+    "next": "Siguiente artículo"
+  },
+  "legal": {
+    "pending": "Este documento está en preparación y se publicará antes del lanzamiento. Si tienes una consulta sobre tus datos, escríbenos a",
+    "privacy": "Política de privacidad",
+    "terms": "Términos y condiciones",
+    "cookies": "Política de cookies"
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "text": "El enlace puede estar incompleto o la página cambió de lugar.",
+    "home": "Ir al inicio",
+    "projects": "Ver proyectos"
+  },
+  "demoUi": {
+    "scene": {
+      "board": "Pedidos de hoy",
+      "orders": [
+        "Pan de masa madre",
+        "Torta de lúcuma",
+        "Caja de alfajores",
+        "Empanadas surtidas"
+      ],
+      "states": [
+        "En cocina",
+        "Listo",
+        "En ruta",
+        "Listo"
+      ],
+      "phone": "Tu pedido va en camino",
+      "phoneSub": "Llega entre 4:10 y 4:30",
+      "track": "Ver recorrido",
+      "week": "Pedidos por día",
+      "days": [
+        "L",
+        "M",
+        "M",
+        "J",
+        "V",
+        "S",
+        "D"
+      ],
+      "softwareAlt": "Ilustración de un tablero de pedidos conectado a una app móvil, con datos inventados",
+      "webAlt": "Capturas reales de Sweet Franny y Solugrifos",
+      "brandAlt": "Construcción del símbolo de Velion, con paleta y tipografía",
+      "brandCaption": "Nuestro propio símbolo, sobre su retícula",
+      "flow": [
+        "Formulario web",
+        "Clasificación",
+        "CRM",
+        "Aviso al equipo",
+        "Reporte semanal"
+      ],
+      "flowSub": [
+        "Llega una consulta",
+        "Se detecta el tema",
+        "Se crea la ficha",
+        "Con contexto",
+        "Los lunes, solo"
+      ],
+      "flowAlt": "Recorrido de una consulta desde el formulario hasta el reporte"
+    },
+    "booking": {
+      "services": [
+        {
+          "id": "eval",
+          "name": "Evaluación inicial",
+          "min": 45,
+          "price": 120
+        },
+        {
+          "id": "ses",
+          "name": "Sesión de terapia",
+          "min": 60,
+          "price": 150
+        },
+        {
+          "id": "ctl",
+          "name": "Control breve",
+          "min": 20,
+          "price": 60
+        }
+      ],
+      "step1": "Servicio",
+      "step2": "Día",
+      "step3": "Hora",
+      "days": [
+        "Lun 11",
+        "Mar 12",
+        "Mié 13",
+        "Jue 14",
+        "Vie 15"
+      ],
+      "taken": "ocupado",
+      "none": "Este día está completo. Prueba con otro.",
+      "confirm": "Reservar",
+      "pick": "Elige una hora para continuar",
+      "done": "Cita reservada",
+      "doneNote": "En un sistema real, aquí saldría la confirmación por correo.",
+      "change": "Cambiar la cita",
+      "min": "min",
+      "currency": "S/",
+      "pay": "Pagas en la clínica"
+    },
+    "ops": {
+      "title": "Pedidos",
+      "search": "Buscar por cliente o número",
+      "all": "Todos",
+      "states": [
+        "Nuevo",
+        "En preparación",
+        "Listo",
+        "Entregado"
+      ],
+      "advance": "Avanzar",
+      "done": "Completado",
+      "empty": "Ningún pedido coincide con la búsqueda.",
+      "clear": "Limpiar filtros",
+      "open": "Abiertos",
+      "value": "Por cobrar",
+      "cols": [
+        "Pedido",
+        "Cliente",
+        "Total",
+        "Estado"
+      ],
+      "currency": "S/",
+      "rows": [
+        [
+          "#1042",
+          "Rosa M.",
+          86,
+          0
+        ],
+        [
+          "#1041",
+          "Café Olivo",
+          240,
+          1
+        ],
+        [
+          "#1040",
+          "Diego P.",
+          54,
+          1
+        ],
+        [
+          "#1039",
+          "Hotel Brisa",
+          610,
+          2
+        ],
+        [
+          "#1038",
+          "Lucía T.",
+          72,
+          3
+        ]
+      ]
+    },
+    "store": {
+      "product": "Termo Andina",
+      "desc": "Acero, doble pared, tapa de bambú.",
+      "size": "Tamaño",
+      "sizes": [
+        [
+          "350 ml",
+          89
+        ],
+        [
+          "500 ml",
+          109
+        ],
+        [
+          "750 ml",
+          129
+        ]
+      ],
+      "color": "Color",
+      "colors": [
+        [
+          "Arcilla",
+          "#B4532A"
+        ],
+        [
+          "Noche",
+          "#1E2A44"
+        ],
+        [
+          "Salvia",
+          "#7C8F73"
+        ],
+        [
+          "Hueso",
+          "#E4DCCB"
+        ]
+      ],
+      "engrave": "Grabado",
+      "engraveHint": "Hasta 10 letras, S/ 15 más",
+      "add": "Agregar al carrito",
+      "cart": "Carrito",
+      "empty": "Tu carrito está vacío. Configura un termo y agrégalo.",
+      "total": "Total",
+      "remove": "Quitar",
+      "less": "Quitar uno",
+      "more": "Agregar uno",
+      "checkout": "Ir a pagar",
+      "checkoutNote": "Aquí termina la demo. No se realiza ningún cobro.",
+      "currency": "S/",
+      "engraved": "grabado"
+    },
+    "brand": {
+      "name": "Nombre de tu negocio",
+      "def": "Marea",
+      "palette": "Paleta",
+      "palettes": [
+        [
+          "Costa",
+          "#0E3B43",
+          "#F2E8D5"
+        ],
+        [
+          "Brasa",
+          "#C2210F",
+          "#FFF1E8"
+        ],
+        [
+          "Viña",
+          "#4A1942",
+          "#F4D9C6"
+        ],
+        [
+          "Lima",
+          "#1E3A1A",
+          "#DDEB9D"
+        ]
+      ],
+      "type": "Tipografía",
+      "types": [
+        "Geométrica",
+        "Clásica",
+        "Técnica"
+      ],
+      "symbol": "Símbolo",
+      "symbols": [
+        "Círculo",
+        "Arco",
+        "Ola"
+      ],
+      "contrast": "Contraste",
+      "pass": "Cumple AA para texto",
+      "fail": "Solo para títulos grandes",
+      "tag": "Abierto de 8 a 18 h",
+      "cta": "Reservar",
+      "card": "Tarjeta",
+      "app": "App",
+      "sign": "Letrero"
+    },
+    "flow": {
+      "steps": [
+        [
+          "Recibir consulta",
+          "Formulario web",
+          true
+        ],
+        [
+          "Clasificar el tema",
+          "Regla o IA con revisión",
+          false
+        ],
+        [
+          "Crear ficha en el CRM",
+          "Nombre, correo y tema",
+          false
+        ],
+        [
+          "Avisar al equipo",
+          "Mensaje con contexto",
+          false
+        ],
+        [
+          "Agendar seguimiento",
+          "Si no hay respuesta en 2 días",
+          false
+        ]
+      ],
+      "run": "Ejecutar flujo",
+      "running": "Ejecutando…",
+      "fail": "Simular que falla el CRM",
+      "log": "Registro",
+      "logEmpty": "Ejecuta el flujo para ver cada paso aquí.",
+      "required": "Siempre activo",
+      "lines": [
+        "Consulta recibida de Ana (ejemplo)",
+        "Tema detectado: cotización",
+        "Ficha creada en el CRM",
+        "Aviso enviado a ventas",
+        "Seguimiento programado para el jueves"
+      ],
+      "crmFail": "El CRM no respondió. Datos guardados en cola para reintentar",
+      "skipped": "Paso omitido",
+      "end": "Flujo terminado",
+      "endFail": "Flujo terminado con un reintento pendiente",
+      "lead": "Ana (ejemplo)",
+      "message": "Necesito cotizar 40 cajas para un evento.",
+      "fields": [
+        [
+          "Tema",
+          "Cotización"
+        ],
+        [
+          "CRM",
+          "Ficha lista"
+        ],
+        [
+          "Ventas",
+          "Ya lo sabe"
+        ],
+        [
+          "Seguimiento",
+          "Jueves"
+        ]
+      ],
+      "queued": "En cola"
+    },
+    "products": {
+      "reservas": "Pulso",
+      "operaciones": "Despacho",
+      "tienda": "Andina",
+      "marca": "Taller de marca",
+      "automatizacion": "Enlace"
+    }
+  },
+  "navbar": {
+    "join": "Unirse",
+    "pagesLabel": "Páginas",
+    "availableNow": "Disponible ahora",
+    "ctaTitle": "¿Listo para empezar",
+    "ctaAccent": "tu proyecto?",
+    "ctaSubtitle": "Cuéntanos qué necesitas construir.",
+    "ctaButton": "Contáctanos"
+  },
+  "portfolio": {
+    "title": "Nuestro portafolio",
+    "intro": "Elige un sector y mira qué construiríamos ahí. Cada ventana indica si es un proyecto real o un concepto nuestro con datos de ejemplo.",
+    "real": "Proyecto real",
+    "concept": "Concepto de Velion",
+    "labels": {
+      "list": "Sectores",
+      "rail": "Portafolio por sector",
+      "previous": "Sector anterior",
+      "next": "Sector siguiente"
+    },
+    "items": [
+      {
+        "sector": "Salud",
+        "name": "Pulso",
+        "line": "La agenda de una clínica en una sola pantalla: quién llega, a qué hora y qué falta confirmar.",
+        "href": "/demos/reservas",
+        "link": "Probar una reserva",
+        "screen": "health",
+        "project": "",
+        "labels": {
+          "title": "Lunes, cuatro citas",
+          "a": "Rosa M.",
+          "a2": "Control",
+          "b": "Diego P.",
+          "b2": "Primera visita",
+          "c": "Inés L.",
+          "c2": "Terapia",
+          "d": "Óscar V.",
+          "d2": "Por confirmar",
+          "next": "Siguiente paciente",
+          "cta": "Abrir ficha"
+        }
+      },
+      {
+        "sector": "SaaS",
+        "name": "Velion Finance",
+        "line": "Nuestro primer producto propio: ingresos, gastos y metas personales en un panel.",
+        "href": "/proyectos/velion-finance",
+        "link": "Ver el proyecto",
+        "screen": "",
+        "project": "velion-finance",
+        "labels": {}
+      },
+      {
+        "sector": "IA",
+        "name": "Criterio",
+        "line": "Un asistente que lee contratos largos, responde en lenguaje simple y señala de qué párrafo salió.",
+        "href": "/servicios/growth-automation",
+        "link": "Ver automatización",
+        "screen": "reader",
+        "project": "",
+        "labels": {
+          "doc": "Contrato de alquiler",
+          "clause": "El aviso de salida se entrega con 60 días de anticipación.",
+          "ask": "¿Con cuánto tiempo aviso si me voy?",
+          "answer": "Con 60 días. Si sales el 30 de junio, avisa antes del 1 de mayo.",
+          "source": "Cláusula 8, página 3",
+          "input": "Pregunta sobre este documento"
+        }
+      },
+      {
+        "sector": "Sostenibilidad",
+        "name": "Ciclo",
+        "line": "Rutas de reciclaje por barrio. El vecino sabe cuándo pasan y el conductor ve su siguiente parada.",
+        "href": "/servicios/software-apps",
+        "link": "Ver software y apps",
+        "screen": "routes",
+        "project": "",
+        "labels": {
+          "title": "Hoy toca vidrio",
+          "line": "La ruta pasa por tu calle a las 10:40.",
+          "stop": "Parque Central",
+          "stop2": "Siguiente parada"
+        }
+      },
+      {
+        "sector": "Educación",
+        "name": "Aula Doce",
+        "line": "Clases cortas que se dibujan mientras se explican, con el avance guardado para seguir después.",
+        "href": "/servicios/software-apps",
+        "link": "Ver software y apps",
+        "screen": "learning",
+        "project": "",
+        "labels": {
+          "title": "La parábola, paso a paso",
+          "list": "Unidad 3",
+          "a": "Qué es una función",
+          "b": "El vértice",
+          "c": "Cortes con el eje",
+          "d": "Practica"
+        }
+      },
+      {
+        "sector": "Creativas",
+        "name": "Juan Benites",
+        "line": "Marca y portafolio de un profesional de marketing y eventos.",
+        "href": "/proyectos/juan-benites",
+        "link": "Ver el proyecto",
+        "screen": "",
+        "project": "juan-benites",
+        "labels": {}
+      },
+      {
+        "sector": "Consultoría",
+        "name": "Hito",
+        "line": "El plan de una consultoría que el cliente puede abrir sin pedir el archivo: qué va, qué sigue y quién responde.",
+        "href": "/demos/operaciones",
+        "link": "Probar un tablero",
+        "screen": "planning",
+        "project": "",
+        "labels": {
+          "title": "Plan de apertura en cuatro semanas",
+          "period": "Marzo",
+          "week": "Semana",
+          "today": "Hoy",
+          "a": "Diagnóstico",
+          "b": "Entrevistas",
+          "c": "Propuesta",
+          "d": "Piloto"
+        }
+      },
+      {
+        "sector": "Servicios profesionales",
+        "name": "Alegato",
+        "line": "Un estudio legal que explica en qué ayuda antes de hablar de sí mismo, y agenda la primera consulta.",
+        "href": "/demos/automatizacion",
+        "link": "Probar el flujo",
+        "screen": "practice",
+        "project": "",
+        "labels": {
+          "nav1": "Áreas",
+          "nav2": "Equipo",
+          "title": "Cuéntanos el problema",
+          "a": "Trabajo",
+          "b": "Familia",
+          "c": "Empresa",
+          "line": "Elige un tema y te decimos qué documentos traer."
+        }
+      },
+      {
+        "sector": "Deporte",
+        "name": "Minuto Uno",
+        "line": "El día de partido en una página: rival, hora y entrada en tres toques.",
+        "href": "/proyectos/victoria-highlanders",
+        "link": "Ver un club real",
+        "screen": "match",
+        "project": "",
+        "labels": {
+          "when": "Sábado, 15:30",
+          "home": "Halcones",
+          "away": "Puerto Sur",
+          "a": "Popular",
+          "b": "Oriente",
+          "c": "Palco"
+        }
+      }
+    ]
+  }
+}

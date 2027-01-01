@@ -13,6 +13,8 @@ export default defineConfig({
     timeout: 60000,
     use: {
         baseURL,
+        // Set PLAYWRIGHT_CHANNEL=chrome to use the installed browser instead of Playwright's own.
+        channel: process.env.PLAYWRIGHT_CHANNEL,
         trace: "on-first-retry",
         navigationTimeout: 30000,
     },

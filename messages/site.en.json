@@ -1,0 +1,1500 @@
+{
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "light": "Light",
+    "dark": "Dark",
+    "theme": "Theme",
+    "language": "Language",
+    "pause": "Pause motion",
+    "play": "Resume motion",
+    "concept": "Concept demo",
+    "conceptNote": "Sample data. Nothing you do here is sent or stored.",
+    "reset": "Reset demo",
+    "openDemo": "Open the demo",
+    "allProjects": "See all projects",
+    "allDemos": "See all demos",
+    "allServices": "See all four services",
+    "nextProject": "Next project",
+    "prevProject": "Previous project",
+    "nextService": "Next service",
+    "nextDemo": "Next demo",
+    "visit": "Visit the site",
+    "newTab": "opens in a new tab",
+    "breadcrumb": "Breadcrumb"
+  },
+  "nav": {
+    "services": "Services",
+    "projects": "Projects",
+    "demos": "Demos",
+    "about": "About",
+    "process": "Process",
+    "blog": "Blog",
+    "contact": "Contact",
+    "home": "Home"
+  },
+  "meta": {
+    "home": {
+      "title": "Velion | Digital agency with in-house engineering",
+      "description": "We design brands, develop software and build sites and stores. One team for identity, digital product and automation."
+    },
+    "services": {
+      "title": "Services | Velion",
+      "description": "Software and apps, web and e-commerce, brand and design, growth and automation. What each line includes and how to hire it."
+    },
+    "projects": {
+      "title": "Projects | Velion",
+      "description": "Sites, stores and platforms built by the Velion team, each with its real status."
+    },
+    "demos": {
+      "title": "Interactive demos | Velion",
+      "description": "Five prototypes you can use in the browser: bookings, operations, store, brand and automation."
+    },
+    "about": {
+      "title": "About | Velion",
+      "description": "Who we are, how we split the work and where Velion is heading."
+    },
+    "process": {
+      "title": "Process | Velion",
+      "description": "Discovery, design, development, testing and delivery: what happens at each stage and what you receive."
+    },
+    "contact": {
+      "title": "Contact | Velion",
+      "description": "Tell us what you need to build or improve."
+    },
+    "blog": {
+      "title": "Blog | Velion",
+      "description": "Team notes on engineering, design and artificial intelligence."
+    }
+  },
+  "hero": {
+    "line1": "Digital Engineering",
+    "line2": "for Companies",
+    "line3": "that Grow.",
+    "sub": "A full-service agency with engineers in the room. We design your brand, develop your software and build the digital experience that connects them.",
+    "primary": "Tell us about your project",
+    "secondary": "See projects",
+    "keywords": [
+      "Custom software",
+      "Mobile apps",
+      "SaaS",
+      "Dashboards",
+      "Websites",
+      "E-commerce",
+      "Visual identity",
+      "Interface design",
+      "Automation",
+      "Digital marketing"
+    ]
+  },
+  "services": {
+    "title": "Four lines of work, one team",
+    "intro": "Hire one or combine them. The person designing your brand sits with the person coding your product.",
+    "pageTitle": "What we can build with you",
+    "pageIntro": "Each line works on its own. Together they cover the whole path, from the name on the door to the system running behind it.",
+    "includes": "What's included",
+    "fits": "A good fit if",
+    "notFits": "Consider something else if",
+    "related": "Related work",
+    "tryIt": "Try it",
+    "questions": "Common questions",
+    "items": [
+      {
+        "slug": "software-apps",
+        "name": "Software & Apps",
+        "headline": "The system your operation needs, made to measure",
+        "summary": "Web and mobile apps, SaaS platforms, dashboards and internal systems.",
+        "link": "See Software & Apps",
+        "body": "We start with the work that lives in spreadsheets, chats and notebooks today. From there we shape a system with the roles, permissions and screens your team uses every day.",
+        "includes": [
+          {
+            "t": "Web apps and SaaS",
+            "d": "Accounts, roles, payments and admin panels."
+          },
+          {
+            "t": "Mobile apps",
+            "d": "iOS and Android, connected to the same system as your website."
+          },
+          {
+            "t": "Dashboards",
+            "d": "Your business data on a screen you can read in seconds."
+          },
+          {
+            "t": "Internal systems",
+            "d": "Inventory, orders, scheduling, invoicing or whatever your process needs."
+          }
+        ],
+        "fits": [
+          "Your team copies the same data into several places.",
+          "No off-the-shelf tool follows the way you work.",
+          "You want to launch a digital product of your own."
+        ],
+        "not": [
+          "Standard software already solves your case. We will tell you in the first meeting.",
+          "You only need an informational page. See Web & E-commerce."
+        ],
+        "faq": [
+          {
+            "q": "Do I own the code?",
+            "a": "Ownership of the code and accounts is set in writing in the proposal, before we start."
+          },
+          {
+            "q": "Can you take over an existing system?",
+            "a": "Yes, after a technical review. You get an assessment and decide whether to continue or rebuild."
+          }
+        ],
+        "demo": "operaciones",
+        "projects": [
+          "victoria-highlanders",
+          "velion-finance"
+        ]
+      },
+      {
+        "slug": "web-ecommerce",
+        "name": "Web & E-commerce",
+        "headline": "Sites and stores that look like your brand and load fast",
+        "summary": "Websites, landing pages, stores and digital experiences.",
+        "link": "See Web & E-commerce",
+        "body": "We design each site from its content: what you sell, to whom, and what that person needs to see to decide. Then we build it with our own code, without templates.",
+        "includes": [
+          {
+            "t": "Corporate sites",
+            "d": "A clear structure for explaining complex services."
+          },
+          {
+            "t": "Landing pages",
+            "d": "One page, one goal, ready to measure."
+          },
+          {
+            "t": "Online stores",
+            "d": "Catalogue, cart, payments and order management."
+          },
+          {
+            "t": "Interactive experiences",
+            "d": "Animation and scroll that help tell the story."
+          }
+        ],
+        "fits": [
+          "Your current site doesn't represent the company you are today.",
+          "You sell through messages and want an organised catalogue.",
+          "You need to edit content without depending on a developer."
+        ],
+        "not": [
+          "You need a page tomorrow and a visual builder is enough.",
+          "What you need is to run your operation. See Software & Apps."
+        ],
+        "faq": [
+          {
+            "q": "Are copy and photos included?",
+            "a": "We can write the copy with you. Photo production is quoted separately, or we work with your material."
+          },
+          {
+            "q": "Can I update it myself?",
+            "a": "Yes. We agree on which parts you want to edit and hand over a panel to do it."
+          }
+        ],
+        "demo": "tienda",
+        "projects": [
+          "sweet-franny",
+          "solugrifos",
+          "nuclear"
+        ]
+      },
+      {
+        "slug": "brand-design",
+        "name": "Brand & Design",
+        "headline": "An identity people recognise before reading the name",
+        "summary": "Identity, visual strategy and communication design.",
+        "link": "See Brand & Design",
+        "body": "We design brands around the places they will live: an app, an invoice, a sign, a post. The result is a system with rules your team can apply.",
+        "includes": [
+          {
+            "t": "Visual identity",
+            "d": "Logo, colour, typography and the rules for using them."
+          },
+          {
+            "t": "Visual strategy",
+            "d": "What the brand should convey and who it competes with."
+          },
+          {
+            "t": "Design system",
+            "d": "Components and styles ready for digital product."
+          },
+          {
+            "t": "Communication pieces",
+            "d": "Social, presentations, stationery and campaigns."
+          }
+        ],
+        "fits": [
+          "Every piece you publish looks like a different company.",
+          "You are about to launch a product and it has no face yet.",
+          "Your brand grew and the logo stayed behind."
+        ],
+        "not": [
+          "You only need a single piece for tomorrow.",
+          "What you sell isn't defined yet. Starting with discovery makes more sense."
+        ],
+        "faq": [
+          {
+            "q": "Do you hand over editable files?",
+            "a": "Yes, source files plus versions for web and print."
+          },
+          {
+            "q": "Can you refresh a brand without changing the logo?",
+            "a": "Yes. Sometimes it is enough to organise colour, typography and usage rules around the current mark."
+          }
+        ],
+        "demo": "marca",
+        "projects": [
+          "juan-benites",
+          "nuclear"
+        ]
+      },
+      {
+        "slug": "growth-automation",
+        "name": "Growth & Automation",
+        "headline": "Every contact gets an answer, even when nobody is watching",
+        "summary": "Automation, marketing, optimisation and digital growth.",
+        "link": "See Growth & Automation",
+        "body": "We connect your site, your email and your tools so information moves on its own. With that running, we measure which channel brings customers and adjust.",
+        "includes": [
+          {
+            "t": "Process automation",
+            "d": "Follow-ups, alerts, reports and repetitive tasks."
+          },
+          {
+            "t": "AI assistants",
+            "d": "Sorting messages, summarising or drafting, with human review."
+          },
+          {
+            "t": "SEO and analytics",
+            "d": "Technical foundations, event tracking and readable dashboards."
+          },
+          {
+            "t": "Campaigns and optimisation",
+            "d": "Tests on pages and ads, with written hypotheses."
+          }
+        ],
+        "fits": [
+          "Leads arrive and get lost between chats.",
+          "Someone builds the same report by hand every week.",
+          "You pay for ads and can't tell what works."
+        ],
+        "not": [
+          "You want guaranteed results by a date. Nobody serious can promise that.",
+          "You don't have a site to send the traffic to yet."
+        ],
+        "faq": [
+          {
+            "q": "Which tools do you integrate with?",
+            "a": "Any that offer an API or a connector. We check before quoting."
+          },
+          {
+            "q": "Does AI answer my customers on its own?",
+            "a": "Only if you decide so. By default, a person reviews before anything is sent."
+          }
+        ],
+        "demo": "automatizacion",
+        "projects": [
+          "sweet-franny",
+          "solugrifos"
+        ]
+      }
+    ],
+    "models": {
+      "title": "Three ways to work together",
+      "intro": "Price depends on scope, so it goes in the proposal and not in a table.",
+      "items": [
+        {
+          "name": "Assessment",
+          "when": "You have a clear problem and doubts about the solution.",
+          "gets": "A review of your case, options compared and a plan with an estimate."
+        },
+        {
+          "name": "Project",
+          "when": "You know what you want to build or redesign.",
+          "gets": "Fixed scope, deliveries by stage and an agreed launch date."
+        },
+        {
+          "name": "Ongoing team",
+          "when": "Your product already works and needs to evolve.",
+          "gets": "A monthly block of design and development, with priorities you set."
+        }
+      ],
+      "when": "For when",
+      "gets": "You receive"
+    }
+  },
+  "projects": {
+    "title": "Work you can open and inspect",
+    "intro": "Real captures of each project. We say which ones are live and which are still in development.",
+    "pageTitle": "Projects",
+    "pageIntro": "Each page shows the project's status as of December 2026 and leaves out figures we can't prove.",
+    "filters": {
+      "label": "Filter by type",
+      "all": "All",
+      "web": "Websites",
+      "store": "Stores",
+      "platform": "Platforms"
+    },
+    "empty": "There are no projects of this type yet.",
+    "clear": "See all",
+    "count": "projects",
+    "facts": {
+      "status": "Status",
+      "type": "Type",
+      "year": "Year",
+      "services": "Services",
+      "stack": "Technology"
+    },
+    "contextTitle": "The starting point",
+    "workTitle": "What we did",
+    "videoTitle": "Video walkthrough",
+    "videoNote": "Screen recording without sound.",
+    "items": [
+      {
+        "slug": "sweet-franny",
+        "name": "Sweet Franny",
+        "kind": "store",
+        "type": "Online store",
+        "year": "2026",
+        "status": "Live",
+        "statusNote": "Published site, checked in December 2026.",
+        "url": "https://www.sweetfranny.com/",
+        "line": "Handmade desserts with a bilingual catalogue and cart.",
+        "context": "A family brand of desserts and savoury bites that needed to show more than thirty products with their sizes, and take custom orders.",
+        "work": [
+          "A catalogue by category with large photos and prices visible from the list.",
+          "Cart and order with direct contact over WhatsApp.",
+          "Spanish and English versions with the same content."
+        ],
+        "stack": [
+          "Next.js",
+          "Supabase",
+          "Stripe",
+          "Tailwind CSS"
+        ],
+        "services": [
+          "web-ecommerce"
+        ],
+        "field": "#F3D3DA",
+        "video": "/projects/sweetfranny-tour.mp4",
+        "images": [
+          {
+            "src": "/site/sweet-franny-1.webp",
+            "w": 1600,
+            "h": 906,
+            "alt": "Sweet Franny home page with handmade alfajores on a wooden table"
+          },
+          {
+            "src": "/site/sweet-franny-3.webp",
+            "w": 1600,
+            "h": 900,
+            "alt": "Savoury product catalogue with photo, units and price"
+          },
+          {
+            "src": "/site/sweet-franny-2.webp",
+            "w": 1600,
+            "h": 900,
+            "alt": "About page with a dessert table"
+          }
+        ]
+      },
+      {
+        "slug": "victoria-highlanders",
+        "name": "Victoria Highlanders",
+        "kind": "platform",
+        "type": "Site and admin panel",
+        "year": "2026",
+        "status": "Test environment",
+        "statusNote": "Platform built with test data. It has no public link.",
+        "url": "",
+        "line": "A football club's site and the panel that runs it.",
+        "context": "A club publishes news, matches and its roster. Its own team had to be able to make every change without touching code.",
+        "work": [
+          "Public site with news, matches, roster and gallery.",
+          "Panel with sections for matches, standings, players and articles.",
+          "Menu, colours and visibility settings managed from the panel, in three languages."
+        ],
+        "stack": [
+          "Next.js",
+          "Supabase",
+          "Prisma",
+          "PostgreSQL"
+        ],
+        "services": [
+          "software-apps",
+          "web-ecommerce"
+        ],
+        "field": "#2A2A14",
+        "video": "/projects/victoria-highlanders-tour.mp4",
+        "images": [
+          {
+            "src": "/site/victoria-1.webp",
+            "w": 1600,
+            "h": 907,
+            "alt": "Victoria Highlanders home page with a football and boots"
+          },
+          {
+            "src": "/site/victoria-3.webp",
+            "w": 1600,
+            "h": 851,
+            "alt": "Admin panel with active players, matches and articles, using test data"
+          },
+          {
+            "src": "/site/victoria-2.webp",
+            "w": 1600,
+            "h": 907,
+            "alt": "The club's news section"
+          }
+        ]
+      },
+      {
+        "slug": "solugrifos",
+        "name": "Solugrifos",
+        "kind": "web",
+        "type": "Corporate site",
+        "year": "2026",
+        "status": "Live",
+        "statusNote": "Published site, checked in December 2026.",
+        "url": "https://solugrifos.vercel.app/",
+        "line": "Engineering and compliance for service stations.",
+        "context": "A technical company in Peru's fuel sector, with many regulated services to explain and no previous digital presence.",
+        "work": [
+          "Information architecture that separates design, maintenance, environment and safety.",
+          "A dedicated page for Plan Verde, its compliance service.",
+          "Project pages with location, service and regulator."
+        ],
+        "stack": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
+        "services": [
+          "web-ecommerce"
+        ],
+        "field": "#CFE3D6",
+        "video": "",
+        "images": [
+          {
+            "src": "/site/solugrifos-1.webp",
+            "w": 1600,
+            "h": 909,
+            "alt": "Solugrifos home page with its four service lines"
+          },
+          {
+            "src": "/site/solugrifos-2.webp",
+            "w": 1600,
+            "h": 910,
+            "alt": "Project page for a service station build"
+          },
+          {
+            "src": "/site/solugrifos-3.webp",
+            "w": 1600,
+            "h": 910,
+            "alt": "Plan Verde compliance page"
+          }
+        ]
+      },
+      {
+        "slug": "nuclear",
+        "name": "Nuclear",
+        "kind": "web",
+        "type": "Landing page",
+        "year": "2026",
+        "status": "Not published today",
+        "statusNote": "Landing page built. Its test link was no longer active in December 2026.",
+        "url": "",
+        "line": "Sports physiotherapy told through photography and rhythm.",
+        "context": "A sports physiotherapy clinic in Lima. The page had to lead from the pain a patient recognises to a booked assessment.",
+        "work": [
+          "A story in three moments: assess, treat and prepare.",
+          "Scroll-linked animation that follows the reading.",
+          "WhatsApp and assessment links always in view."
+        ],
+        "stack": [
+          "Next.js",
+          "GSAP",
+          "Lenis",
+          "TypeScript"
+        ],
+        "services": [
+          "web-ecommerce",
+          "brand-design"
+        ],
+        "field": "#E4D9C6",
+        "video": "",
+        "images": [
+          {
+            "src": "/site/nuclear-1.webp",
+            "w": 1600,
+            "h": 908,
+            "alt": "Nuclear home page with an athlete running"
+          },
+          {
+            "src": "/site/nuclear-3.webp",
+            "w": 1600,
+            "h": 879,
+            "alt": "Process section: assess, treat, prepare"
+          },
+          {
+            "src": "/site/nuclear-2.webp",
+            "w": 1600,
+            "h": 908,
+            "alt": "Four kinds of pain shown with black and white photographs"
+          }
+        ]
+      },
+      {
+        "slug": "juan-benites",
+        "name": "Juan Benites",
+        "kind": "web",
+        "type": "Personal portfolio",
+        "year": "2025",
+        "status": "Live",
+        "statusNote": "The published site has evolved since these captures.",
+        "url": "https://jabg.vercel.app/",
+        "line": "Brand and portfolio for a marketing and events professional.",
+        "context": "A portfolio that brings together marketing, events, design and photography without looking like four different people.",
+        "work": [
+          "A monogram and a high-contrast palette as the common thread.",
+          "Work grouped by discipline with images from the field.",
+          "Spanish and English versions, with light and dark themes."
+        ],
+        "stack": [
+          "Next.js",
+          "Framer Motion",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
+        "services": [
+          "brand-design",
+          "web-ecommerce"
+        ],
+        "field": "#D5E58A",
+        "video": "/projects/jabg-tour.mp4",
+        "images": [
+          {
+            "src": "/site/juan-benites-1.webp",
+            "w": 1600,
+            "h": 909,
+            "alt": "Juan Benites portfolio home page with portrait and monogram"
+          },
+          {
+            "src": "/site/juan-benites-3.webp",
+            "w": 1600,
+            "h": 907,
+            "alt": "Selected works with pieces from sports events"
+          },
+          {
+            "src": "/site/juan-benites-2.webp",
+            "w": 1600,
+            "h": 909,
+            "alt": "About me page with working tools"
+          }
+        ]
+      },
+      {
+        "slug": "velion-finance",
+        "name": "Velion Finance",
+        "kind": "platform",
+        "type": "Own product",
+        "year": "2026",
+        "status": "In development",
+        "statusNote": "Velion's internal product. It has not launched yet.",
+        "url": "",
+        "line": "Personal finance: income, expenses and goals.",
+        "context": "A product of our own for recording where the money goes and planning the month.",
+        "work": [
+          "Guided first steps to record an expense, create a budget and set a goal.",
+          "Navigation across accounts, transactions, budgets and reports.",
+          "A dark interface meant for a daily check."
+        ],
+        "stack": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
+        "services": [
+          "software-apps"
+        ],
+        "field": "#3A1713",
+        "video": "",
+        "images": [
+          {
+            "src": "/site/velion-finance-1.webp",
+            "w": 1600,
+            "h": 704,
+            "alt": "Velion Finance welcome screen with the first steps"
+          }
+        ]
+      }
+    ]
+  },
+  "demos": {
+    "title": "Use a product before you commission it",
+    "intro": "These are concept prototypes we made to show ideas. They run in your browser on invented data.",
+    "pageTitle": "Come in and touch everything",
+    "pageIntro": "Five products we imagined and built to show you how we work. They are our own concepts with made-up data: nothing is sent or charged.",
+    "shows": "What you can try",
+    "real": "What production would add",
+    "service": "Related service",
+    "choose": "Choose a demo",
+    "items": [
+      {
+        "slug": "reservas",
+        "name": "Bookings",
+        "line": "Online scheduling for a clinic or studio.",
+        "sector": "Health and beauty",
+        "service": "software-apps",
+        "shows": [
+          "Choosing a service changes the duration and the open slots.",
+          "Taken slots are visible but can't be picked.",
+          "The confirmation sums up the appointment and lets you change it."
+        ],
+        "real": [
+          "Calendar connected to your team",
+          "Email or WhatsApp reminders",
+          "Payment or deposit at booking"
+        ]
+      },
+      {
+        "slug": "operaciones",
+        "name": "Operations",
+        "line": "An order board for an internal team.",
+        "sector": "Retail and logistics",
+        "service": "software-apps",
+        "shows": [
+          "Filter orders by status or search by name.",
+          "Move an order forward and watch the totals change.",
+          "Hit an empty result and come back."
+        ],
+        "real": [
+          "Roles and permissions by area",
+          "A history of every change",
+          "Inventory and invoicing integration"
+        ]
+      },
+      {
+        "slug": "tienda",
+        "name": "Store",
+        "line": "A product configurator with a cart.",
+        "sector": "Food and retail",
+        "service": "web-ecommerce",
+        "shows": [
+          "Size, colour and engraving update the price.",
+          "Add, increase and remove items in the cart.",
+          "See the empty cart."
+        ],
+        "real": [
+          "Online payments",
+          "Live stock",
+          "A panel for editing products"
+        ]
+      },
+      {
+        "slug": "marca",
+        "name": "Brand",
+        "line": "An identity applied live to three pieces.",
+        "sector": "Any new business",
+        "service": "brand-design",
+        "shows": [
+          "Type a name and see it on a card, an app and a sign.",
+          "Change palette, typeface and symbol.",
+          "See the real contrast of the combination."
+        ],
+        "real": [
+          "A logo drawn from scratch",
+          "Usage guidelines",
+          "Files for web and print"
+        ]
+      },
+      {
+        "slug": "automatizacion",
+        "name": "Automation",
+        "line": "A lead's path from the contact form.",
+        "sector": "Services and sales",
+        "service": "growth-automation",
+        "shows": [
+          "Switch flow steps on or off.",
+          "Run it and follow the log line by line.",
+          "Simulate a CRM failure and see the fallback."
+        ],
+        "real": [
+          "Connection to your tools",
+          "Alerts when something fails",
+          "A log to audit every send"
+        ]
+      }
+    ]
+  },
+  "process": {
+    "title": "How we get from idea to delivery",
+    "intro": "Five stages. Each one closes with something concrete, and you decide whether we go on.",
+    "pageTitle": "From a loose note to a product in use",
+    "pageIntro": "Follow one order from a made-up bakery through all five stages. Each one shows what you receive and what we need from you.",
+    "you": "Your part",
+    "deliver": "You receive",
+    "more": "See the full process",
+    "steps": [
+      {
+        "name": "Discovery",
+        "short": "We learn the business, who it serves and what is failing.",
+        "deliver": "Scope document with priorities and an estimate",
+        "detail": "We talk to the people who will use the product and review what already exists. If the best answer is a tool you can subscribe to today, we say so here.",
+        "you": "Two or three conversations and access to what you use now."
+      },
+      {
+        "name": "Design",
+        "short": "We draw the experience and try it as a prototype.",
+        "deliver": "Clickable prototype and visual system",
+        "detail": "Structure first, style second. The prototype opens on your phone and is tried with real people before any code is written.",
+        "you": "Feedback on the prototype and one person who decides."
+      },
+      {
+        "name": "Development",
+        "short": "We build in parts, in a private environment.",
+        "deliver": "A private link that updates with every step",
+        "detail": "Each feature is reviewed as it is finished. You watch the product grow on a private link and can reorder priorities between deliveries.",
+        "you": "Short reviews and final content."
+      },
+      {
+        "name": "Testing",
+        "short": "We check it across screens, browsers and difficult situations.",
+        "deliver": "A test list with results and open items",
+        "detail": "We test keyboards, screen readers, slow connections, empty forms and errors. Whatever stays open is written down.",
+        "you": "One round of use with your team."
+      },
+      {
+        "name": "Delivery",
+        "short": "We publish, show you how to use it and leave it documented.",
+        "deliver": "Live product, access and a usage guide",
+        "detail": "We publish when you approve. You receive the accounts, the documentation and a session for your team. Ongoing support is agreed separately.",
+        "you": "Final approval and the domain."
+      }
+    ],
+    "visual": {
+      "alt": "The same bakery order in five states: note, sketch, code, tests and finished app",
+      "note": "Orders come by chat and get lost",
+      "note2": "What if each customer sees theirs?",
+      "shop": "Pan de Barrio",
+      "order": "Sourdough loaf",
+      "price": "S/ 18",
+      "button": "Order",
+      "checks": [
+        "Keyboard",
+        "Offline",
+        "Small screen",
+        "Empty order"
+      ],
+      "toast": "Order received",
+      "ready": "Ready at 8:30"
+    }
+  },
+  "stack": {
+    "title": "Our tech stack",
+    "intro": "Every tool is here for something you or your customer will notice.",
+    "items": [
+      {
+        "benefit": "Opens right away",
+        "detail": "The page arrives ready from the server, on mobile data too.",
+        "tools": [
+          [
+            "Next.js",
+            "nextdotjs"
+          ],
+          [
+            "React",
+            "react"
+          ],
+          [
+            "Vercel",
+            "vercel"
+          ]
+        ]
+      },
+      {
+        "benefit": "Warns before it breaks",
+        "detail": "The code flags the mistake while it is being written, before your customer sees it.",
+        "tools": [
+          [
+            "TypeScript",
+            "typescript"
+          ],
+          [
+            "GitHub",
+            "github"
+          ]
+        ]
+      },
+      {
+        "benefit": "Your data stays yours",
+        "detail": "Export it and move it to another provider whenever you want.",
+        "tools": [
+          [
+            "PostgreSQL",
+            "postgresql"
+          ],
+          [
+            "Docker",
+            "docker"
+          ]
+        ]
+      },
+      {
+        "benefit": "You get paid online",
+        "detail": "The gateway handles the card. Its number never touches your server.",
+        "tools": [
+          [
+            "Stripe",
+            "stripe"
+          ],
+          [
+            "Mercado Pago",
+            "mercadopago"
+          ]
+        ]
+      },
+      {
+        "benefit": "Design and code match",
+        "detail": "Change a colour once and it changes across the product.",
+        "tools": [
+          [
+            "Figma",
+            "figma"
+          ],
+          [
+            "Tailwind CSS",
+            "tailwind-css"
+          ]
+        ]
+      }
+    ],
+    "visual": {
+      "wrong": "price: \"twelve\"",
+      "right": "price: 12",
+      "err": "Expected a number",
+      "ok": "Fixed",
+      "file": "customers.csv",
+      "paid": "Payment approved",
+      "button": "Buy"
+    }
+  },
+  "about": {
+    "title": "Four people, one lion",
+    "intro": "Here, the person drawing your idea sits next to the person coding it. We started in Lima convinced that a brand and its software turn out better when the same team makes both.",
+    "more": "Meet the team",
+    "pageTitle": "We love seeing your idea work",
+    "pageIntro": "We are four people in Lima: two write code, one designs and one looks after your growth. Each of us does our part, and together we make the lion.",
+    "whyTitle": "Why we work side by side",
+    "why": [
+      "Many digital ideas stall because the people drawing them and the people building them never meet. Design promises one thing, development delivers another and the client pays the difference.",
+      "Here, decisions about brand, interface and code happen in the same conversation. When something isn't feasible, you find out during design."
+    ],
+    "visionTitle": "Where we are heading",
+    "vision": "We want to grow into a solid software company, with products of our own alongside commissioned projects. Velion Finance is the first of them and is still in development.",
+    "teamTitle": "Who does what",
+    "team": [
+      {
+        "name": "Jean Dubois",
+        "role": "Engineering",
+        "does": "Architecture, databases and integrations."
+      },
+      {
+        "name": "Lucas Cruz",
+        "role": "Interface development",
+        "does": "Web apps, animation and performance."
+      },
+      {
+        "name": "Juan Benites",
+        "role": "Visual direction",
+        "does": "Identity, interface design and brand systems."
+      },
+      {
+        "name": "Fernando Benites",
+        "role": "Growth",
+        "does": "Strategy, SEO, analytics and campaigns."
+      }
+    ],
+    "principlesTitle": "What you can expect",
+    "principles": [
+      {
+        "t": "Estimates in writing",
+        "d": "With what is included, what is left out and the open questions."
+      },
+      {
+        "t": "Progress you can touch",
+        "d": "A private link instead of a slide deck."
+      },
+      {
+        "t": "An early no",
+        "d": "If a feature adds nothing, we would rather say so before charging for it."
+      }
+    ]
+  },
+  "contact": {
+    "bandTitle": "What do you need to build?",
+    "bandText": "A few lines are enough to start. We will ask the questions.",
+    "pageTitle": "Tell us what you need",
+    "pageIntro": "Half an idea is fine too. Write what you have and we will reply with specific questions.",
+    "directTitle": "Direct contact",
+    "email": "hola@velion.dev",
+    "place": "Lima, Peru",
+    "nextTitle": "What happens next",
+    "next": [
+      "We read your message and see whether we are the right team.",
+      "We suggest a short call to understand the case.",
+      "You receive a written proposal with scope and estimate."
+    ],
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "optional": "optional",
+      "topics": "What is it about?",
+      "message": "Your project",
+      "messageHint": "What you want to achieve, what you have today and whether there is a date.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "privacy": "We use these details only to reply to you.",
+      "errors": {
+        "name": "Enter your name.",
+        "email": "Check the email. It should look like name@company.com.",
+        "message": "Tell us a little more, at least 20 characters.",
+        "long": "The text is too long."
+      },
+      "summary": "Check the marked fields.",
+      "sentTitle": "Message sent",
+      "sentText": "Thank you. We will reply to the email you left.",
+      "testTitle": "Test complete. No email was sent.",
+      "testText": "The form validated your details correctly, but this environment has no email service configured. To reach us for real, write to hola@velion.dev.",
+      "failTitle": "We couldn't send the message",
+      "failText": "Your text is still here. Try again or write to hola@velion.dev.",
+      "again": "Write another message"
+    }
+  },
+  "footer": {
+    "line": "Digital agency with in-house engineering.",
+    "explore": "Explore",
+    "services": "Services",
+    "legal": "Legal",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "cookies": "Cookies",
+    "rights": "Velion Studio"
+  },
+  "blog": {
+    "title": "Blog",
+    "intro": "Team notes on engineering, design and artificial intelligence.",
+    "read": "min read",
+    "back": "Back to the blog",
+    "langNote": "These articles are available in Spanish.",
+    "next": "Next article"
+  },
+  "legal": {
+    "pending": "This document is being prepared and will be published before launch. If you have a question about your data, write to",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
+    "cookies": "Cookie policy"
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "text": "The link may be incomplete, or the page has moved.",
+    "home": "Go to the home page",
+    "projects": "See projects"
+  },
+  "demoUi": {
+    "scene": {
+      "board": "Today's orders",
+      "orders": [
+        "Sourdough loaf",
+        "Lucuma cake",
+        "Alfajores box",
+        "Assorted empanadas"
+      ],
+      "states": [
+        "In kitchen",
+        "Ready",
+        "On its way",
+        "Ready"
+      ],
+      "phone": "Your order is on its way",
+      "phoneSub": "Arrives between 4:10 and 4:30",
+      "track": "Track it",
+      "week": "Orders per day",
+      "days": [
+        "M",
+        "T",
+        "W",
+        "T",
+        "F",
+        "S",
+        "S"
+      ],
+      "softwareAlt": "Illustration of an order board connected to a mobile app, with invented data",
+      "webAlt": "Real captures of Sweet Franny and Solugrifos",
+      "brandAlt": "Construction of the Velion symbol, with palette and typeface",
+      "brandCaption": "Our own symbol, on its grid",
+      "flow": [
+        "Web form",
+        "Sorting",
+        "CRM",
+        "Team alert",
+        "Weekly report"
+      ],
+      "flowSub": [
+        "An enquiry arrives",
+        "Topic detected",
+        "Record created",
+        "With context",
+        "Mondays, on its own"
+      ],
+      "flowAlt": "An enquiry's path from the form to the report"
+    },
+    "booking": {
+      "services": [
+        {
+          "id": "eval",
+          "name": "First assessment",
+          "min": 45,
+          "price": 120
+        },
+        {
+          "id": "ses",
+          "name": "Therapy session",
+          "min": 60,
+          "price": 150
+        },
+        {
+          "id": "ctl",
+          "name": "Short check-up",
+          "min": 20,
+          "price": 60
+        }
+      ],
+      "step1": "Service",
+      "step2": "Day",
+      "step3": "Time",
+      "days": [
+        "Mon 11",
+        "Tue 12",
+        "Wed 13",
+        "Thu 14",
+        "Fri 15"
+      ],
+      "taken": "taken",
+      "none": "This day is full. Try another one.",
+      "confirm": "Book",
+      "pick": "Pick a time to continue",
+      "done": "Appointment booked",
+      "doneNote": "In a real system, the email confirmation would go out here.",
+      "change": "Change appointment",
+      "min": "min",
+      "currency": "S/",
+      "pay": "Pay at the clinic"
+    },
+    "ops": {
+      "title": "Orders",
+      "search": "Search by customer or number",
+      "all": "All",
+      "states": [
+        "New",
+        "Preparing",
+        "Ready",
+        "Delivered"
+      ],
+      "advance": "Move on",
+      "done": "Completed",
+      "empty": "No order matches the search.",
+      "clear": "Clear filters",
+      "open": "Open",
+      "value": "To collect",
+      "cols": [
+        "Order",
+        "Customer",
+        "Total",
+        "Status"
+      ],
+      "currency": "S/",
+      "rows": [
+        [
+          "#1042",
+          "Rosa M.",
+          86,
+          0
+        ],
+        [
+          "#1041",
+          "Café Olivo",
+          240,
+          1
+        ],
+        [
+          "#1040",
+          "Diego P.",
+          54,
+          1
+        ],
+        [
+          "#1039",
+          "Hotel Brisa",
+          610,
+          2
+        ],
+        [
+          "#1038",
+          "Lucía T.",
+          72,
+          3
+        ]
+      ]
+    },
+    "store": {
+      "product": "Andina flask",
+      "desc": "Steel, double wall, bamboo lid.",
+      "size": "Size",
+      "sizes": [
+        [
+          "350 ml",
+          89
+        ],
+        [
+          "500 ml",
+          109
+        ],
+        [
+          "750 ml",
+          129
+        ]
+      ],
+      "color": "Colour",
+      "colors": [
+        [
+          "Clay",
+          "#B4532A"
+        ],
+        [
+          "Night",
+          "#1E2A44"
+        ],
+        [
+          "Sage",
+          "#7C8F73"
+        ],
+        [
+          "Bone",
+          "#E4DCCB"
+        ]
+      ],
+      "engrave": "Engraving",
+      "engraveHint": "Up to 10 letters, S/ 15 extra",
+      "add": "Add to cart",
+      "cart": "Cart",
+      "empty": "Your cart is empty. Configure a flask and add it.",
+      "total": "Total",
+      "remove": "Remove",
+      "less": "Remove one",
+      "more": "Add one",
+      "checkout": "Check out",
+      "checkoutNote": "The demo ends here. Nothing is charged.",
+      "currency": "S/",
+      "engraved": "engraved"
+    },
+    "brand": {
+      "name": "Your business name",
+      "def": "Marea",
+      "palette": "Palette",
+      "palettes": [
+        [
+          "Coast",
+          "#0E3B43",
+          "#F2E8D5"
+        ],
+        [
+          "Ember",
+          "#C2210F",
+          "#FFF1E8"
+        ],
+        [
+          "Vineyard",
+          "#4A1942",
+          "#F4D9C6"
+        ],
+        [
+          "Lime",
+          "#1E3A1A",
+          "#DDEB9D"
+        ]
+      ],
+      "type": "Typeface",
+      "types": [
+        "Geometric",
+        "Classic",
+        "Technical"
+      ],
+      "symbol": "Symbol",
+      "symbols": [
+        "Circle",
+        "Arch",
+        "Wave"
+      ],
+      "contrast": "Contrast",
+      "pass": "Meets AA for text",
+      "fail": "Large headings only",
+      "tag": "Open 8 am to 6 pm",
+      "cta": "Book",
+      "card": "Card",
+      "app": "App",
+      "sign": "Sign"
+    },
+    "flow": {
+      "steps": [
+        [
+          "Receive enquiry",
+          "Web form",
+          true
+        ],
+        [
+          "Sort the topic",
+          "Rule, or AI with review",
+          false
+        ],
+        [
+          "Create CRM record",
+          "Name, email and topic",
+          false
+        ],
+        [
+          "Alert the team",
+          "Message with context",
+          false
+        ],
+        [
+          "Schedule follow-up",
+          "If no reply in 2 days",
+          false
+        ]
+      ],
+      "run": "Run the flow",
+      "running": "Running…",
+      "fail": "Simulate a CRM failure",
+      "log": "Log",
+      "logEmpty": "Run the flow to see each step here.",
+      "required": "Always on",
+      "lines": [
+        "Enquiry received from Ana (example)",
+        "Topic detected: quote",
+        "Record created in the CRM",
+        "Alert sent to sales",
+        "Follow-up scheduled for Thursday"
+      ],
+      "crmFail": "The CRM did not respond. Data queued for a retry",
+      "skipped": "Step skipped",
+      "end": "Flow finished",
+      "endFail": "Flow finished with one retry pending",
+      "lead": "Ana (example)",
+      "message": "I need a quote for 40 boxes for an event.",
+      "fields": [
+        [
+          "Topic",
+          "Quote"
+        ],
+        [
+          "CRM",
+          "Record ready"
+        ],
+        [
+          "Sales",
+          "Notified"
+        ],
+        [
+          "Follow-up",
+          "Thursday"
+        ]
+      ],
+      "queued": "In queue"
+    },
+    "products": {
+      "reservas": "Pulso",
+      "operaciones": "Dispatch",
+      "tienda": "Andina",
+      "marca": "Brand studio",
+      "automatizacion": "Relay"
+    }
+  },
+  "navbar": {
+    "join": "Join",
+    "pagesLabel": "Pages",
+    "availableNow": "Available now",
+    "ctaTitle": "Ready to start",
+    "ctaAccent": "your project?",
+    "ctaSubtitle": "Tell us what you need to build.",
+    "ctaButton": "Contact us"
+  },
+  "portfolio": {
+    "title": "Our portfolio",
+    "intro": "Pick a sector and see what we would build there. Every window says whether it is a real project or a concept of ours with sample data.",
+    "real": "Real project",
+    "concept": "Velion concept",
+    "labels": {
+      "list": "Sectors",
+      "rail": "Portfolio by sector",
+      "previous": "Previous sector",
+      "next": "Next sector"
+    },
+    "items": [
+      {
+        "sector": "Health",
+        "name": "Pulso",
+        "line": "A clinic's day on one screen: who is coming, when, and what still needs confirming.",
+        "href": "/demos/reservas",
+        "link": "Try a booking",
+        "screen": "health",
+        "project": "",
+        "labels": {
+          "title": "Monday, four visits",
+          "a": "Rosa M.",
+          "a2": "Check-up",
+          "b": "Diego P.",
+          "b2": "First visit",
+          "c": "Inés L.",
+          "c2": "Therapy",
+          "d": "Óscar V.",
+          "d2": "To confirm",
+          "next": "Next patient",
+          "cta": "Open record"
+        }
+      },
+      {
+        "sector": "SaaS",
+        "name": "Velion Finance",
+        "line": "Our first product of our own: personal income, spending and goals on one dashboard.",
+        "href": "/proyectos/velion-finance",
+        "link": "See the project",
+        "screen": "",
+        "project": "velion-finance",
+        "labels": {}
+      },
+      {
+        "sector": "AI",
+        "name": "Criterio",
+        "line": "An assistant that reads long contracts, answers in plain words and shows which paragraph it used.",
+        "href": "/servicios/growth-automation",
+        "link": "See automation",
+        "screen": "reader",
+        "project": "",
+        "labels": {
+          "doc": "Rental agreement",
+          "clause": "Notice to leave must be given 60 days in advance.",
+          "ask": "How early do I give notice if I leave?",
+          "answer": "60 days. If you leave on June 30, give notice before May 1.",
+          "source": "Clause 8, page 3",
+          "input": "Ask about this document"
+        }
+      },
+      {
+        "sector": "Sustainability",
+        "name": "Ciclo",
+        "line": "Recycling routes by neighbourhood. Residents know when the truck comes and drivers see their next stop.",
+        "href": "/servicios/software-apps",
+        "link": "See software and apps",
+        "screen": "routes",
+        "project": "",
+        "labels": {
+          "title": "Today is glass day",
+          "line": "The route reaches your street at 10:40.",
+          "stop": "Parque Central",
+          "stop2": "Next stop"
+        }
+      },
+      {
+        "sector": "Education",
+        "name": "Aula Doce",
+        "line": "Short lessons drawn as they are explained, with progress saved for later.",
+        "href": "/servicios/software-apps",
+        "link": "See software and apps",
+        "screen": "learning",
+        "project": "",
+        "labels": {
+          "title": "The parabola, step by step",
+          "list": "Unit 3",
+          "a": "What a function is",
+          "b": "The vertex",
+          "c": "Axis crossings",
+          "d": "Practice"
+        }
+      },
+      {
+        "sector": "Creative",
+        "name": "Juan Benites",
+        "line": "Brand and portfolio for a marketing and events professional.",
+        "href": "/proyectos/juan-benites",
+        "link": "See the project",
+        "screen": "",
+        "project": "juan-benites",
+        "labels": {}
+      },
+      {
+        "sector": "Consulting",
+        "name": "Hito",
+        "line": "A consulting plan the client can open without asking for the file: what is moving, what is next and who owns it.",
+        "href": "/demos/operaciones",
+        "link": "Try a board",
+        "screen": "planning",
+        "project": "",
+        "labels": {
+          "title": "Opening plan in four weeks",
+          "period": "March",
+          "week": "Week",
+          "today": "Today",
+          "a": "Diagnosis",
+          "b": "Interviews",
+          "c": "Proposal",
+          "d": "Pilot"
+        }
+      },
+      {
+        "sector": "Professional services",
+        "name": "Alegato",
+        "line": "A law firm that explains how it can help before talking about itself, and books the first call.",
+        "href": "/demos/automatizacion",
+        "link": "Try the flow",
+        "screen": "practice",
+        "project": "",
+        "labels": {
+          "nav1": "Areas",
+          "nav2": "Team",
+          "title": "Tell us the problem",
+          "a": "Work",
+          "b": "Family",
+          "c": "Business",
+          "line": "Pick a topic and we tell you which documents to bring."
+        }
+      },
+      {
+        "sector": "Sports",
+        "name": "Minuto Uno",
+        "line": "Match day on one page: opponent, kick-off and a ticket in three taps.",
+        "href": "/proyectos/victoria-highlanders",
+        "link": "See a real club",
+        "screen": "match",
+        "project": "",
+        "labels": {
+          "when": "Saturday, 15:30",
+          "home": "Halcones",
+          "away": "Puerto Sur",
+          "a": "Popular",
+          "b": "East",
+          "c": "Box"
+        }
+      }
+    ]
+  }
+}

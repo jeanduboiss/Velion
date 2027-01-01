@@ -57,16 +57,13 @@ test.describe("Home page", () => {
         const section = page.locator("#what-we-do-section")
         await expect(section).toBeAttached()
 
-        // Exactly 5 service entries should render (matches the 5 entries in
-        // `home.whatWeDo.services` translations).
+        // One scene per line of work, each linking to its own page.
         const services = section.locator('[data-testid="what-we-do-service"]')
-        await expect(services).toHaveCount(5)
-        await expect(section.getByRole("heading", {
-            name: "Hacemos las cosas diferentes",
-        })).toBeAttached()
-        await expect(section.getByRole("link", {
-            name: /COMIENZA TU PROYECTO/i,
-        })).toHaveAttribute("href", "/es/contacto")
+        await expect(services).toHaveCount(4)
+        await expect(section.getByRole("link", { name: /Software & Apps/ })).toHaveAttribute(
+            "href",
+            "/es/servicios/software-apps"
+        )
 
         // Scroll through the section and assert no public-section regressions.
         await section.scrollIntoViewIfNeeded()

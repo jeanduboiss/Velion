@@ -1,4 +1,5 @@
 import { signOut } from "@/lib/actions/auth"
+import { FullMessages } from "@/components/providers/full-messages"
 import { AdminLayoutClient } from "./admin-layout-client"
 
 export default function AdminLayout({
@@ -7,8 +8,8 @@ export default function AdminLayout({
   children: React.ReactNode
 }) {
   return (
-    <AdminLayoutClient signOut={signOut}>
-      {children}
-    </AdminLayoutClient>
+    <FullMessages>
+      <AdminLayoutClient signOut={signOut}>{children}</AdminLayoutClient>
+    </FullMessages>
   )
 }

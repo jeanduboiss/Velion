@@ -33,7 +33,8 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
 
         // Desactivar Lenis en movil — scroll nativo es mas eficiente en tactil
         const isMobile = window.matchMedia("(max-width: 767px)").matches
-        if (isMobile) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        if (isMobile || reduced) {
             // Solo refrescar ScrollTrigger para que funcione con scroll nativo
             ScrollTrigger.refresh()
             return

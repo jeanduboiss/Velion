@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation"
 import { getCurrentSessionProfile } from "@/lib/auth/permissions"
+import { FullMessages } from "@/components/providers/full-messages"
 import { DashboardShell } from "@/components/dashboard/dashboard-shell"
 
 export default async function DashboardLayout({
@@ -22,5 +23,9 @@ export default async function DashboardLayout({
     return null
   }
 
-  return <DashboardShell profile={profile}>{children}</DashboardShell>
+  return (
+    <FullMessages>
+      <DashboardShell profile={profile}>{children}</DashboardShell>
+    </FullMessages>
+  )
 }

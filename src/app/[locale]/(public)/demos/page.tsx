@@ -1,37 +1,40 @@
-import { DemosHero } from "./components/demos-hero"
-import { DemosExplorer } from "./components/demos-explorer"
-import { getDemos } from "@/lib/actions/demos"
-import { ShowcaseStaticBackground } from "@/components/layout/showcase-static-background"
+import Link from "next/link"
+import { setRequestLocale } from "next-intl/server"
+import { ArrowRight } from "lucide-react"
+import { ContactBand } from "@/components/site/contact-band"
+import { PageIntro } from "@/components/site/page-intro"
+import { DemoPreview } from "@/components/site/demos/previews"
+import { getSite } from "@/lib/site/content"
+import { pageMetadata } from "@/lib/site/metadata"
 
-export const metadata = {
-    title: "Demos | Velion Studio",
-    description:
-        "Explora nuestra colección de soluciones digitales listas para desplegar. Ingeniería de alto nivel empaquetada en productos de élite.",
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props) {
+    const { locale } = await params
+    return pageMetadata({ locale, path: "/demos", ...getSite(locale).meta.demos })
 }
 
-export default async function DemosPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function DemosPage({ params }: Props) {
     const { locale } = await params
-
-    const rawDemos = await getDemos()
-
-    const demos = rawDemos.map((d) => ({
-        slug: d.slug,
-        industry: d.industry,
-        title: d.title as Record<string, string>,
-        description: d.description as Record<string, string>,
-        features: d.features,
-        thumbnail_url: d.thumbnail_url,
-        preview_url: d.preview_url,
-    }))
-
+    setRequestLocale(locale)
+    const copy = getSite(locale)
     return (
-        <main className="relative flex flex-col min-h-screen bg-transparent">
-            <ShowcaseStaticBackground />
-
-            <div className="relative z-10">
-                <DemosHero />
-                <DemosExplorer demos={demos} locale={locale} />
-            </div>
-        </main>
+        <>
+            <PageIntro title={copy.demos.pageTitle} intro={copy.demos.pageIntro} className="lg:pb-12" />
+            <ul className="wrap grid gap-4 pb-20 md:grid-cols-6 lg:gap-6 lg:pb-28">
+                {copy.demos.items.map((demo, i) => (
+                    <li key={demo.slug} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
+                        <Link href={`/${locale}/demos/${demo.slug}`} className={`skin skin-${demo.slug} group flex h-full flex-col overflow-hidden rounded-2xl bg-panel text-ink`}>
+                            <span className="flex flex-1 flex-col p-6 pb-5 sm:p-8 sm:pb-6">
+                                <span className="flex items-center justify-between gap-4"><span className={i < 2 ? "t-section" : "font-title text-[clamp(1.2rem,6.3vw,2rem)] font-medium leading-tight tracking-[-0.04em] md:text-[clamp(1.1rem,2.1vw,2rem)]"}>{demo.name}</span><ArrowRight aria-hidden="true" className="h-7 w-7 flex-none transition-transform duration-300 group-hover:translate-x-1.5" /></span>
+                                <span className="block max-w-[34ch] pt-2 text-lg">{demo.line}</span>
+                            </span>
+                            <span aria-hidden="true" className={`block overflow-hidden px-6 sm:px-8 ${i < 2 ? "h-48 md:h-64" : "h-48 md:h-56"}`}><DemoPreview slug={demo.slug} /></span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+            <ContactBand copy={copy} locale={locale} />
+        </>
     )
 }

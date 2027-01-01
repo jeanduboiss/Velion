@@ -3,14 +3,14 @@ import { Raleway, Unbounded } from "next/font/google";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
-import { GlobalBackground } from "@/components/layout/global-background";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { AppChrome } from "@/components/layout/app-chrome";
 import { Toaster } from "@/components/ui/sonner";
 import { getSiteConfig } from "@/lib/actions/config";
 import { ClarityScript } from "@/components/clarity-script";
-import { LoadingScreen } from "@/components/loading-screen";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "../globals.css";
+import "../site.css";
 
 const raleway = Raleway({
   subsets: ["latin"],
@@ -50,11 +50,11 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const [{ locale }, messages, config] = await Promise.all([
-    params,
-    getMessages().then((m) => m ?? {}),
-    getSiteConfig(),
-  ]);
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const [allMessages, config] = await Promise.all([getMessages(), getSiteConfig()]);
+  // The public site renders its copy on the server. Private layouts add the full dictionary.
+  const messages = { errors: allMessages.errors, Auth: allMessages.Auth };
 
   const cssVars = `:root { --color-primary: ${config.primary_color}; --color-secondary: ${config.secondary_color}; --color-accent: ${config.accent_color}; }`;
 
@@ -66,6 +66,8 @@ export default async function RootLayout({
     >
       <head>
         <style dangerouslySetInnerHTML={{ __html: cssVars }} />
+        {/* Remembers a tap on the menu made before the page is interactive; the navbar opens it on mount. */}
+        <script dangerouslySetInnerHTML={{ __html: `addEventListener("click",function(e){if(!window.__navReady&&e.target.closest&&e.target.closest("[data-testid=site-menu-button]"))window.__navTap=!window.__navTap},true)` }} />
       </head>
       <body
         className="antialiased bg-background text-foreground overflow-x-clip"
@@ -80,8 +82,7 @@ export default async function RootLayout({
           >
             <LenisProvider>
               <NuqsAdapter>
-                <LoadingScreen />
-                <GlobalBackground />
+                <AppChrome />
                 {children}
               </NuqsAdapter>
             </LenisProvider>
