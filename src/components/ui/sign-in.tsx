@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import React, { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ArrowLeft, Eye, EyeOff } from 'lucide-react'
@@ -31,7 +32,7 @@ interface AuthPageProps {
   onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void
   onGoogleSignIn?: () => void
   onResetPassword?: () => void
-  onSwitchMode?: () => void
+  switchHref: string
   onGoHome?: () => void
 }
 
@@ -65,7 +66,7 @@ export function AuthPage({
   onSubmit,
   onGoogleSignIn,
   onResetPassword,
-  onSwitchMode,
+  switchHref,
   onGoHome,
 }: AuthPageProps) {
   const t = useTranslations('Auth')
@@ -267,16 +268,9 @@ export function AuthPage({
 
             <p className="animate-element animate-delay-900 text-center text-sm text-zinc-500">
               {t(switchTextKey)}{' '}
-              <a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault()
-                  onSwitchMode?.()
-                }}
-                className="text-brand-accent hover:underline transition-colors"
-              >
+              <Link href={switchHref} className="text-brand-accent hover:underline transition-colors">
                 {t(switchLinkKey)}
-              </a>
+              </Link>
             </p>
           </div>
         </div>

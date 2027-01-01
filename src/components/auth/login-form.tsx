@@ -48,7 +48,7 @@ export function LoginForm() {
       onSubmit={handleSubmit}
       onGoogleSignIn={handleGoogleSignIn}
       onResetPassword={() => router.push(`/${locale}/auth/reset-password`)}
-      onSwitchMode={() => router.push(`/${locale}/auth/register`)}
+      switchHref={`/${locale}/auth/register`}
       onGoHome={() => router.push(`/${locale}`)}
     />
   )

@@ -976,6 +976,8 @@
       "testText": "El formulario validó tus datos correctamente, pero este entorno no tiene configurado el servicio de correo. Para contactarnos de verdad, escribe a hola@velion.dev.",
       "failTitle": "No pudimos enviar el mensaje",
       "failText": "Tu texto sigue aquí. Inténtalo otra vez o escríbenos a hola@velion.dev.",
+      "limitTitle": "Recibimos varios mensajes seguidos",
+      "limitText": "Tu texto sigue aquí. Espera unos diez minutos y envíalo otra vez, o escríbenos a hola@velion.dev.",
       "again": "Escribir otro mensaje"
     }
   },

@@ -47,7 +47,7 @@ export function RegisterForm() {
       loading={loading}
       onSubmit={handleSubmit}
       onGoogleSignIn={handleGoogleSignIn}
-      onSwitchMode={() => router.push(`/${locale}/auth/login`)}
+      switchHref={`/${locale}/auth/login`}
       onGoHome={() => router.push(`/${locale}`)}
     />
   )

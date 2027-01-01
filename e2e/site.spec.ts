@@ -234,3 +234,10 @@ test.describe("Opening services", () => {
         await expect(page).toHaveURL(/\/es\/servicios\/web-ecommerce$/)
     })
 })
+
+test("register and login link to each other", async ({ page }) => {
+    await page.goto("/es/auth/register")
+    await page.locator('a[href="/es/auth/login"]').click()
+    await expect(page).toHaveURL(/\/es\/auth\/login$/)
+    await expect(page.locator('a[href="/es/auth/register"]').last()).toBeVisible()
+})

@@ -976,6 +976,8 @@
       "testText": "The form validated your details correctly, but this environment has no email service configured. To reach us for real, write to hola@velion.dev.",
       "failTitle": "We couldn't send the message",
       "failText": "Your text is still here. Try again or write to hola@velion.dev.",
+      "limitTitle": "We received several messages in a row",
+      "limitText": "Your text is still here. Wait about ten minutes and send it again, or write to hola@velion.dev.",
       "again": "Write another message"
     }
   },

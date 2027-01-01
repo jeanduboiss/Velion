@@ -15,7 +15,7 @@ export type ContactInput = z.input<typeof contactSchema>
 export type ContactErrorKey = "name" | "email" | "message" | "long"
 export type ContactField = "name" | "email" | "company" | "message"
 export type ContactErrors = Partial<Record<ContactField, ContactErrorKey>>
-export type ContactResult = { status: "sent" | "test" | "failed" } | { status: "invalid"; errors: ContactErrors }
+export type ContactResult = { status: "sent" | "test" | "failed" | "limited" } | { status: "invalid"; errors: ContactErrors }
 
 export function readContactErrors(error: z.ZodError): ContactErrors {
     const errors: ContactErrors = {}

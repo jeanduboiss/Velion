@@ -1,10 +1,14 @@
 "use server"
 
+import { headers } from "next/headers"
 import { getResend } from "@/lib/resend"
 import { contactSchema, readContactErrors, type ContactInput, type ContactResult } from "@/lib/contact-schema"
+import { createRateLimiter } from "@/lib/rate-limit"
 
 const INBOX = process.env.CONTACT_INBOX ?? "hola@velion.dev"
 const SENDER = process.env.CONTACT_SENDER ?? "onboarding@resend.dev"
+
+const allowMessage = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 })
 
 /**
  * Validates the contact form and emails it. Without RESEND_API_KEY it returns "test",
@@ -17,6 +21,9 @@ export async function submitContactForm(input: ContactInput): Promise<ContactRes
     const { name, email, company, topics, message, website } = parsed.data
     if (website) return { status: "sent" }
     if (!process.env.RESEND_API_KEY) return { status: "test" }
+
+    const forwarded = (await headers()).get("x-forwarded-for")
+    if (!allowMessage(forwarded?.split(",")[0].trim() || "unknown")) return { status: "limited" }
 
     try {
         // Plain text on purpose: visitor input never becomes HTML in the inbox.

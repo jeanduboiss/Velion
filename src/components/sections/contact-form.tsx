@@ -7,7 +7,7 @@ import { contactSchema, readContactErrors, type ContactErrors, type ContactField
 import { cn } from "@/lib/utils"
 
 type Copy = SiteCopy["contact"]["form"]
-type Status = "idle" | "sending" | "sent" | "test" | "failed"
+type Status = "idle" | "sending" | "sent" | "test" | "failed" | "limited"
 
 const FIELD_ORDER: ContactField[] = ["name", "email", "company", "message"]
 
@@ -45,7 +45,7 @@ export function ContactForm({ copy, topics }: { copy: Copy; topics: string[] }) 
     const resultRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        if (status === "sent" || status === "test" || status === "failed") resultRef.current?.focus()
+        if (status !== "idle" && status !== "sending") resultRef.current?.focus()
     }, [status])
 
     const showErrors = (next: ContactErrors) => {
@@ -104,10 +104,10 @@ export function ContactForm({ copy, topics }: { copy: Copy; topics: string[] }) 
 
     return (
         <form ref={formRef} noValidate onSubmit={onSubmit} onInput={(event) => clearError((event.target as HTMLInputElement).name)} className="flex flex-col gap-7">
-            {status === "failed" && (
+            {(status === "failed" || status === "limited") && (
                 <div ref={resultRef} tabIndex={-1} role="alert" className="rounded-xl bg-panel p-5 outline-none">
-                    <p className="font-bold">{copy.failTitle}</p>
-                    <p className="pt-1 text-soft">{copy.failText}</p>
+                    <p className="font-bold">{status === "limited" ? copy.limitTitle : copy.failTitle}</p>
+                    <p className="pt-1 text-soft">{status === "limited" ? copy.limitText : copy.failText}</p>
                 </div>
             )}
             <div className="grid gap-7 sm:grid-cols-2">
